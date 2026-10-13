@@ -11,5 +11,8 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 
+# Saved models are binary and tied to the scikit-learn version: re-create them with notebook 01
+results/models/*.joblib
+
 # OS files
 .DS_Store
