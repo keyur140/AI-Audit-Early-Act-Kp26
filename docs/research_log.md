@@ -160,3 +160,18 @@ Findings and decisions:
 - Limitation: the white paper is a 2023 policy document and the ICO pages state the guidance is under review after the Data (Use and Access) Act. Both may be out of date as statements of current UK expectations. Amendments or corrigenda to the AI Act after the 12.7.2024 Official Journal version are not included.
 - Tests: 78 passing.
 - Next: the LLM parts (requirement extractor, risk-tier classifier). Needs an API key or a local model.
+
+### Phase 3, part 2: requirement extractor and risk-tier classifier (code complete, not yet run on the real LLM)
+
+- LLM choice: Anthropic API, model `claude-opus-5-5`, called through the official `anthropic` SDK with structured JSON output (`llm.py`). No frameworks. The key is read from `.env`.
+- Status: there is no `.env` file yet, so the two LLM steps have NOT been run against the real model. They are tested against a fake LLM (11 tests). Real results are still to come.
+- Requirement extractor (`extract.py`): for each article, code selects every chunk of that article and the LLM restates them as atomic requirements, each with chunk ids, a verbatim quote, a testability class (`automatic`, `semi_automatic`, `human`) and a one-sentence rationale. Requirement ids, article and paragraph numbers are assigned by code from chunk metadata, never by the LLM.
+- Risk-tier classifier (`risk.py`): retrieves the 10 closest passages from Article 5, Article 6, Annex III and Article 50, then asks for one of `prohibited_practice`, `high_risk`, `transparency_obligations`, `not_covered_by_retrieved`, `insufficient_context`, with citations and caveats. The tier labels are project shorthand, not terms defined by the regulation.
+- Grounding check (both steps): every cited chunk id must be one of the passages shown, and the quote must occur word for word in a cited passage (compared on letters and digits only). An extracted requirement that fails is kept with `grounded = False`; a risk answer that fails is downgraded to `insufficient_context`. This gives a measurable hallucination rate for Phase 5.
+- Both prompts tell the model to use only the passages and to answer "insufficient context" when unsure. With no passages the LLM is not called at all.
+- Decision: automatic fallback to another model on refusal is not enabled, so results never mix models silently. A refusal raises an error.
+- Limitation for reproducibility: the current model does not accept a temperature setting, so runs cannot be pinned to be identical. Phase 5 runs each pipeline five times and reports the variation.
+- Check before the real run: the 10 passages the classifier retrieves for the German Credit system description include Annex III part 4 (the creditworthiness entry) and Article 6(2), so the evidence the model needs is in its context.
+- Added `data/processed/system_description.txt`, a draft description of the case-study system. Keyur to review the wording, because the risk tier depends on it.
+- Notebook 03 shows the chunks, retrieval with filters, and runs the two LLM steps when a key is present (skipped for now).
+- Tests: 89 passing.

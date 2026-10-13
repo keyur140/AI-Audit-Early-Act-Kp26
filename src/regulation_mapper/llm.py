@@ -1,0 +1,146 @@
+"""The LLM client: one small interface, one real implementation (Claude).
+
+The rest of the code depends only on the LLMClient interface, which has a
+single method. That keeps LLM calls in one place, and lets the tests use a fake
+client with canned answers, so they need no API key and cost nothing.
+
+The API key is read from the environment. Put it in a file named `.env` in the
+project root (the file is git-ignored):
+
+    ANTHROPIC_API_KEY=sk-ant-...
+
+Never paste the key into code or a notebook.
+
+Notes on reproducibility for the dissertation:
+- Current Claude models do not accept a `temperature` setting, so output cannot
+  be pinned to be identical across runs. Phase 5 therefore runs each pipeline
+  several times and reports the variation.
+- Every call records the model name and token counts in `usage_log`.
+- Automatic fallback to a different model is deliberately NOT enabled: results
+  from two models must not be mixed silently. A refusal raises LLMError.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Protocol
+
+DEFAULT_MODEL = "claude-opus-5-5"
+
+
+class LLMError(RuntimeError):
+    """Raised when the LLM call fails or returns something unusable."""
+
+
+# A Protocol is a structural interface: any class with this method fits.
+class LLMClient(Protocol):
+    model: str
+
+    def complete_json(self, system: str, user: str, schema: dict) -> dict:
+        """Send one prompt and return the reply parsed as JSON matching `schema`."""
+        ...
+
+
+class AnthropicLLM:
+    """LLMClient backed by the Anthropic API (official `anthropic` SDK)."""
+
+    def __init__(
+        self, model: str = DEFAULT_MODEL, effort: str = "medium", max_tokens: int = 16000
+    ):
+        # Imported here so the package can be used (and tested) without these installed.
+        import anthropic
+        from dotenv import load_dotenv
+
+        load_dotenv()   # copies the variables from .env into the environment
+        self.model = model
+        self.effort = effort
+        self.max_tokens = max_tokens
+        self._anthropic = anthropic
+        self._client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY from the environment
+        self.usage_log: list[dict] = []        # one entry per call, for the methodology chapter
+
+    def complete_json(self, system: str, user: str, schema: dict) -> dict:
+        anthropic = self._anthropic
+        try:
+            response = self._client.messages.create(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                system=system,
+                messages=[{"role": "user", "content": user}],
+                output_config={
+                    # How much reasoning effort the model spends: low | medium | high | xhigh | max.
+                    "effort": self.effort,
+                    # Structured output: the reply is guaranteed to be JSON matching the schema.
+                    "format": {"type": "json_schema", "schema": schema},
+                },
+            )
+        # Most specific errors first, so each gets a useful message.
+        except anthropic.AuthenticationError as error:
+            raise LLMError(
+                "The API key was rejected. Check ANTHROPIC_API_KEY in your .env file."
+            ) from error
+        except anthropic.RateLimitError as error:
+            raise LLMError("Rate limit reached. Wait a minute and run again.") from error
+        except anthropic.APIStatusError as error:
+            raise LLMError(f"API error {error.status_code}: {error.message}") from error
+        except anthropic.APIConnectionError as error:
+            raise LLMError("Could not reach the API. Check the internet connection.") from error
+        except TypeError as error:
+            # The SDK raises this when no credentials are found at all.
+            raise LLMError(
+                "No API key found. Create a .env file with ANTHROPIC_API_KEY=..."
+            ) from error
+
+        self.usage_log.append(
+            {
+                "model": response.model,
+                "input_tokens": response.usage.input_tokens,
+                "output_tokens": response.usage.output_tokens,
+                "stop_reason": response.stop_reason,
+            }
+        )
+
+        if response.stop_reason == "refusal":
+            raise LLMError("The model declined to answer this request.")
+        if response.stop_reason == "max_tokens":
+            raise LLMError("The reply was cut off. Increase max_tokens.")
+
+        # The reply is a list of blocks (thinking, text, ...). The JSON is in the text block.
+        text = next((block.text for block in response.content if block.type == "text"), None)
+        if text is None:
+            raise LLMError("The reply contained no text block.")
+        try:
+            return json.loads(text)
+        except json.JSONDecodeError as error:
+            raise LLMError("The reply was not valid JSON.") from error
+
+
+def format_passages(chunks) -> str:
+    """Lay retrieved chunks out for a prompt, each labelled with its chunk id.
+
+    The model is told to cite these ids, and the code later checks that every
+    cited id is one of the ids shown here.
+    """
+    blocks = []
+    for chunk in chunks:
+        blocks.append(
+            f'<passage chunk_id="{chunk.chunk_id}">\n{chunk.text_for_embedding()}\n</passage>'
+        )
+    return "\n\n".join(blocks)
+
+
+def normalise_for_matching(text: str) -> str:
+    """Lower-case and strip everything except letters and digits.
+
+    Used to test whether a quote really occurs in a passage, while ignoring
+    differences in spacing, line breaks, punctuation and quote-mark style.
+    """
+    return "".join(character for character in text.lower() if character.isalnum())
+
+
+def quote_is_in_chunks(quote: str, chunks) -> bool:
+    """True if `quote` occurs, word for word, in at least one of the chunks."""
+    needle = normalise_for_matching(quote)
+    if len(needle) < 20:
+        return False   # too short to be meaningful evidence
+    return any(needle in normalise_for_matching(chunk.text) for chunk in chunks)
