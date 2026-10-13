@@ -1,0 +1,128 @@
+[
+  {
+    "source_id": "eu_ai_act",
+    "file": "raw/eu_ai_act/32024R1689_EN.xhtml",
+    "download_url": "http://publications.europa.eu/resource/celex/32024R1689",
+    "final_url": "http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+    "accessed_at_utc": "2026-10-13T18:06:16+00:00",
+    "bytes": 1262391,
+    "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a"
+  },
+  {
+    "source_id": "uk_ai_white_paper",
+    "file": "raw/uk_ai_white_paper/white-paper.json",
+    "download_url": "https://www.gov.uk/api/content/government/publications/ai-regulation-a-pro-innovation-approach/white-paper",
+    "final_url": "https://www.gov.uk/api/content/government/publications/ai-regulation-a-pro-innovation-approach/white-paper",
+    "accessed_at_utc": "2026-10-13T18:06:19+00:00",
+    "bytes": 369675,
+    "sha256": "fe64daa9ae5193a66607ab18cad2d04a085e67c3404230114322550124051095"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/about-this-guidance.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/about-this-guidance/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/about-this-guidance/",
+    "accessed_at_utc": "2026-10-13T18:06:21+00:00",
+    "bytes": 59634,
+    "sha256": "cc2c2dc0ba87834ae4cdcdbd1aaced972d3c5f448f22e1d1f2a0dc221eca0b96"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/what-are-the-accountability-and-governance-implications-of-ai.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-are-the-accountability-and-governance-implications-of-ai/",
+    "accessed_at_utc": "2026-10-13T18:06:23+00:00",
+    "bytes": 98248,
+    "sha256": "3160e974d912e024580a56bab723eb6ef72ab93b470ea0a25cc8627d4c7599b9"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-do-we-ensure-transparency-in-ai.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-transparency-in-ai/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-transparency-in-ai/",
+    "accessed_at_utc": "2026-10-13T18:06:25+00:00",
+    "bytes": 44275,
+    "sha256": "3468239c62da1210dc424585f23530dcb10038b8c932c7b08f06da9d8f3cf750"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-do-we-ensure-lawfulness-in-ai.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-lawfulness-in-ai/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-lawfulness-in-ai/",
+    "accessed_at_utc": "2026-10-13T18:06:27+00:00",
+    "bytes": 76404,
+    "sha256": "365e620844c8925ca9ec3c78f337164f8929e1f93a5d501101de33a6a2be20d0"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/what-do-we-need-to-know-about-accuracy-and-statistical-accuracy/",
+    "accessed_at_utc": "2026-10-13T18:06:29+00:00",
+    "bytes": 61132,
+    "sha256": "ea694083395f1852cee319d2885eb6ea55d36eee3314c298d7cc4401549f42ac"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-do-we-ensure-fairness-in-ai.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/",
+    "accessed_at_utc": "2026-10-13T18:06:31+00:00",
+    "bytes": 74163,
+    "sha256": "92f0e3d7376f8d06306264123dadfc99f0f2d48ec6dde9f645a229400d0a3e27"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-do-we-ensure-fairness-in-ai__what-about-fairness-bias-and-discrimination.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/what-about-fairness-bias-and-discrimination/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/what-about-fairness-bias-and-discrimination/",
+    "accessed_at_utc": "2026-10-13T18:06:33+00:00",
+    "bytes": 113610,
+    "sha256": "4a22d0040804949e731ca754201dc50211c060677b8b7fa51722e0ca08d79544"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-do-we-ensure-fairness-in-ai__what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-fairness-in-ai/what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness/",
+    "accessed_at_utc": "2026-10-13T18:06:35+00:00",
+    "bytes": 49528,
+    "sha256": "16eb3906128f000a84ab1f597f42998d91c6bcee80a810eaf9658bf6019eeacb"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-should-we-assess-security-and-data-minimisation-in-ai.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-should-we-assess-security-and-data-minimisation-in-ai/",
+    "accessed_at_utc": "2026-10-13T18:06:37+00:00",
+    "bytes": 96860,
+    "sha256": "41988cf03569a9eac98cd1271b284ad22c84e279e508c393c2350eda23c9040f"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/how-do-we-ensure-individual-rights-in-our-ai-systems.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/how-do-we-ensure-individual-rights-in-our-ai-systems/",
+    "accessed_at_utc": "2026-10-13T18:06:40+00:00",
+    "bytes": 98128,
+    "sha256": "6b9ecb8638d9c62c1a349dd0192d0ea34a0a6529eaadc78d2db38913a074e190"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/annex-a-fairness-in-the-ai-lifecycle.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/annex-a-fairness-in-the-ai-lifecycle/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/annex-a-fairness-in-the-ai-lifecycle/",
+    "accessed_at_utc": "2026-10-13T18:06:43+00:00",
+    "bytes": 118670,
+    "sha256": "697505ff5dd283073466cd21e8ad966e099264ca02f4451606ca67bdd647a2bd"
+  },
+  {
+    "source_id": "ico_ai_guidance",
+    "file": "raw/ico_ai_guidance/glossary.html",
+    "download_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/glossary/",
+    "final_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/glossary/",
+    "accessed_at_utc": "2026-10-13T18:06:46+00:00",
+    "bytes": 59124,
+    "sha256": "1e9597e2a86404df8a930c810f35fc01a467fa2f26fd8d49b13b2b648dbd6ea9"
+  }
+]

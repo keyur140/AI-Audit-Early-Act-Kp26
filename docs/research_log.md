@@ -134,3 +134,29 @@ Findings and decisions:
 - SHAP stability is measured across different background samples. Both explainers are otherwise deterministic, so "rerun stability" here means sensitivity to the reference sample.
 - The model card is 8 of 12 sections complete. Intended use, out-of-scope use, human oversight and owner need human input (set `AuditConfig.model_card_info`). The check correctly returns `needs_review`.
 - Still provisional: `requirement_ref` values (Art. 10, 11, 12, 13, 15) are article-level pointers to verify against the EUR-Lex text in Phase 3. No check produces evidence for Art. 9 (risk management) or Art. 14 (human oversight) yet; these are likely to be `human` testability items.
+
+### Phase 3, part 1: regulation download, chunking, embeddings and retrieval (no LLM yet)
+
+- Built `src/regulation_mapper/`: downloader with provenance manifest (`sources.py`), parsers (`parse_eu.py`, `parse_uk.py`), the `Chunk` type (`chunk.py`), Chroma index (`index.py`) and retrieval with metadata filters (`retrieval.py`). Command line: `python -m regulation_mapper download | build | index | search "..."`.
+- Sources downloaded on 2026-10-13 (14 files, 2.6 MB), recorded in `regulations/SOURCES.md` with URL, access date and SHA-256:
+  - EU AI Act, Regulation (EU) 2024/1689, English Official Journal version.
+  - UK white paper "A pro-innovation approach to AI regulation" (GOV.UK content API).
+  - ICO "Guidance on AI and data protection" (12 chapter pages).
+- Problem: the EUR-Lex website returns HTTP 202 with a browser challenge to scripted requests, so no document comes back. Decision: download the same Official Journal document from the EU Publications Office repository (Cellar) by CELEX number 32024R1689. This is the official store behind EUR-Lex. The EUR-Lex address is recorded for citation. To do: open the EUR-Lex page in a browser once and confirm the text matches.
+- Chunking: the AI Act file marks articles and paragraphs with ids (`art_10`, `010.002`), so the split follows the document's own structure. One chunk per numbered paragraph; paragraphs over 1,000 characters are split at point boundaries into parts that carry the opening sentence as context. The 1,000-character limit matches the embedding model's 256-token window.
+
+  | Source | Chunks | Notes |
+  |---|---|---|
+  | EU AI Act | 979 | 113 articles (607 chunks), 180 recitals (327), 13 annexes (45) |
+  | UK white paper | 231 | by heading; correction slip and consultation annex left out |
+  | ICO guidance | 458 | by chapter page and question heading |
+
+- Metadata on every chunk: `source`, `jurisdiction`, `article`, `paragraph`, `chunk_id`, plus `section_type`, `title`, `context` and `url`. For the UK documents `article` holds the section heading because they have no articles.
+- Provenance test: every line of every AI Act chunk is found verbatim in the raw download (whitespace ignored). This guards against the parser inventing or altering text.
+- Embeddings: `sentence-transformers/all-MiniLM-L6-v2` on CPU, cosine similarity, stored in Chroma at `data/processed/chroma/` (git-ignored, rebuilt in about 2.5 minutes). The index records the model name and refuses queries from a different model.
+- Retrieval spot checks (top hit, cosine similarity): "examination of training data for possible biases" gives Art. 10(2) part 2 (0.47); "automatic recording of events logs" gives Art. 12(1) (0.63); "human oversight ... override the output" gives Art. 14(4) (0.64); "creditworthiness of natural persons" gives Recital 58 first and Annex III part 4 third. These are informal; recall at k is measured in Phase 5.
+- Observation: for the credit question a recital outranks the binding Annex III text. Recitals explain but do not bind, so the requirement extractor should filter to `section_type` article and annex, and use recitals only as context.
+- Requirement references verified against the downloaded text and narrowed to paragraphs (`src/audit_runner/requirement_refs.py`): data quality Art. 10(3); fairness Art. 10(2)(f)-(g); accuracy Art. 15(1), 15(3); robustness Art. 15(1), 15(4); explainability Art. 13(1); record-keeping Art. 12(1)-(2); documentation Art. 11(1), 13(3)(b). A test checks each cited chunk id exists. These are an analyst's reading of relevance, not a legal determination. Caveat: Art. 10 concerns data sets, while the fairness checks measure model outputs, so that evidence is indirect.
+- Limitation: the white paper is a 2023 policy document and the ICO pages state the guidance is under review after the Data (Use and Access) Act. Both may be out of date as statements of current UK expectations. Amendments or corrigenda to the AI Act after the 12.7.2024 Official Journal version are not included.
+- Tests: 78 passing.
+- Next: the LLM parts (requirement extractor, risk-tier classifier). Needs an API key or a local model.

@@ -9,3 +9,9 @@ shap
 lime
 evidently
 pytest
+requests
+beautifulsoup4
+lxml
+sentence-transformers
+chromadb
+python-dotenv
