@@ -1,0 +1,4 @@
+# Tool configuration. Run the tests from the project root with:  pytest
+[tool.pytest.ini_options]
+pythonpath = ["src"]    # lets tests write `import audit_runner`
+testpaths = ["tests"]

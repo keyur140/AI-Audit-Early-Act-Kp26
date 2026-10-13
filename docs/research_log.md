@@ -43,3 +43,55 @@ This feeds the methodology chapter of the dissertation.
 - Both models still miss about half of the bad-credit applicants. No class weighting or threshold tuning was applied; this is a deliberate plain baseline for the audit to examine.
 - Saved both fitted pipelines to `results/models/logistic_regression.joblib` (8 KB) and `results/models/random_forest.joblib` (8.9 MB). They are git-ignored; re-run notebook 01 to recreate them. A reload check confirmed the saved forest gives identical test predictions.
 - Decision: keep the test set untouched for model comparison and use it only for the final check and for the Phase 2 audit checks.
+
+### Phase 2, part 1: audit runner core, data quality, accuracy and fairness checks
+
+Paused here on purpose so the fairness results can be reviewed before the remaining checks are built.
+
+- Built `src/audit_runner/`: `CheckResult` dataclass (`result.py`), all thresholds in one `AuditConfig` (`config.py`), data loading and sensitive-attribute derivation (`data.py`), and checks in `checks/` (`data_quality.py`, `accuracy.py`, `fairness.py`). Each check is one function returning one `CheckResult`.
+- Added pytest (`tests/`, 30 tests, all passing) using tiny hand-checkable tables and a fake model. Run with `pytest` from the project root.
+- Decision: every threshold is a configurable heuristic in `AuditConfig`, documented as not a legal limit.
+- Decision: `requirement_ref` holds article-level pointers only for now (Art. 10 for data and fairness checks, Art. 15 for accuracy). These are provisional and must be verified and narrowed to paragraphs against the EUR-Lex text in Phase 3.
+- Decision: a fairness check returns `needs_review` instead of pass/fail when a group count it depends on is below `min_group_size` (default 30). The accuracy check returns `needs_review` when the score meets the threshold but the lower end of the 95% bootstrap interval does not.
+- Sensitive attributes: sex is derived from `personal_status` (values `male single`, `female div/dep/mar`, `male div/sep`, `male mar/wid`); age group is a split at 25. Limitations: sex is entangled with marital status, there is no "female single" category, and the coding of this column in the original dataset has been questioned (Groemping 2019, to be read and cited properly). Results by sex demonstrate the method and are not a reliable finding about men and women.
+
+Data quality on the training set (800 rows): no missing cells, no duplicate rows, minority class 30%, smallest group 31% (female) and 19% (aged 25 or under). All pass the heuristics. Base rate of "good" in the training labels: female 0.644 vs male 0.725; aged 25 or under 0.587 vs over 25 0.727. The labels themselves differ by group before any model is trained.
+
+Accuracy on the test set (200 rows), with 95% bootstrap intervals (1,000 resamples):
+
+| Model | Metric | Value | 95% CI | Heuristic | Status |
+|---|---|---|---|---|---|
+| Logistic regression | accuracy | 0.705 | 0.645 to 0.765 | ≥ 0.70 | needs_review |
+| Logistic regression | macro F1 | 0.636 | 0.560 to 0.707 | ≥ 0.60 | needs_review |
+| Logistic regression | recall (bad) | 0.450 | 0.317 to 0.579 | ≥ 0.50 | fail |
+| Random forest | accuracy | 0.755 | 0.695 to 0.815 | ≥ 0.70 | needs_review |
+| Random forest | macro F1 | 0.675 | 0.597 to 0.748 | ≥ 0.60 | needs_review |
+| Random forest | recall (bad) | 0.433 | 0.295 to 0.551 | ≥ 0.50 | fail |
+
+The intervals are about ±0.06 to ±0.13 wide, so the test set cannot separate the two models.
+
+Fairness on the test set. Favourable outcome = predicted "good" (approve).
+
+| Model | Attribute | Group | n | Selection rate | TPR | FPR |
+|---|---|---|---|---|---|---|
+| Logistic regression | sex | female | 60 | 0.667 | 0.725 | 0.550 |
+| Logistic regression | sex | male | 140 | 0.764 | 0.850 | 0.550 |
+| Logistic regression | age | 25 or under | 35 | 0.629 | 0.632 | 0.625 |
+| Logistic regression | age | over 25 | 165 | 0.758 | 0.843 | 0.523 |
+| Random forest | sex | female | 60 | 0.733 | 0.875 | 0.450 |
+| Random forest | sex | male | 140 | 0.821 | 0.900 | 0.625 |
+| Random forest | age | 25 or under | 35 | 0.686 | 0.789 | 0.562 |
+| Random forest | age | over 25 | 165 | 0.818 | 0.909 | 0.568 |
+
+| Model | Attribute | Selection rate ratio (≥ 0.80) | Demographic parity diff (≤ 0.10) | Equalised odds diff (≤ 0.10) |
+|---|---|---|---|---|
+| Logistic regression | sex | 0.872 pass | 0.098 pass | 0.125 needs_review |
+| Logistic regression | age | 0.830 pass | 0.129 fail | 0.211 needs_review |
+| Random forest | sex | 0.893 pass | 0.088 pass | 0.175 needs_review |
+| Random forest | age | 0.838 pass | 0.132 fail | 0.120 needs_review |
+
+- Both models approve the younger group and the female group less often. The age gap in approval rate is about 13 points for both models and is the only result that crosses a heuristic with enough rows for a pass/fail call.
+- Every equalised odds result is `needs_review` because the false positive rate rests on only 16 to 20 truly bad applicants in the smaller group.
+- The gaps are in the same direction as the base-rate gaps in the labels, and both models take `age` and `personal_status` as input features. This check cannot say how much of the gap comes from the labels and how much from the model.
+- These are small samples: one applicant in the younger test group moves its selection rate by about 3 points. No confidence intervals on the fairness gaps yet; worth adding.
+- Next: robustness, explainability (SHAP), prediction logger, model card, `run_all` and notebook 02.

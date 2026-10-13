@@ -8,3 +8,4 @@ fairlearn
 shap
 lime
 evidently
+pytest
