@@ -1,0 +1,15 @@
+# Secrets and local config
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Raw data can be large: keep the folder, not the files
+data/raw/*
+!data/raw/.gitkeep
+
+# OS files
+.DS_Store
