@@ -189,3 +189,39 @@ Findings and decisions:
 - Problem: the PDF library (xhtml2pdf) repeated the first image in place of later ones. Fix: the three summary charts are stacked into one image. PDF layout is plain.
 - Not yet exercised with real data: the LLM narrative mode, the risk-tier section and the extracted-requirement sections, because the LLM steps have not been run (no API key yet). They are covered by tests with a fake LLM.
 - Tests: 110 passing.
+
+### Phase 5: evaluation (non-LLM parts run; LLM parts and human gold data outstanding)
+
+- Built `src/evaluation/`: `seeded_faults.py` (fault injection and detection rates), `pipeline_eval.py` (retrieval, risk classifier, extraction, narrative and manual-audit comparisons) and `metrics.py`. Command: `python -m evaluation`, with `--llm` for the LLM stages. Results go to `results/evaluation/`. Notebook 04 reports them.
+- Gold data in `data/gold/`: `retrieval_questions.json` (15 questions) and `risk_cases.json` (10 cases) are DRAFTS written by the coding assistant from the downloaded text and are not yet reviewed. `requirement_checklist.csv` (42 passages of Articles 9 to 15) and `manual_audit.csv` (33 checks) are empty templates for Keyur to fill in.
+- Decision: the assistant did not write the requirement checklist or the manual audit. A gold standard written by one LLM to score another would measure agreement between models, not correctness.
+
+Seeded faults in the model (10 seeds x 2 model types = 20 runs per scenario, each trained on a bootstrap resample, all scored on the same 200-row test set). Share of runs where the check status is `fail`:
+
+| Check | Clean (false alarms) | Biased sample 0.5 | Biased sample 0.9 |
+|---|---|---|---|
+| FAIR-01 selection rate ratio, age | 0.30 | 0.85 | 0.95 |
+| FAIR-02 demographic parity difference, age | 0.70 | 0.95 | 0.95 |
+| FAIR-03 equalised odds difference, age | 0.00 | 0.00 | 0.00 |
+
+| Check | Clean (false alarms) | Labels flipped 0.3 | Labels flipped 0.5 |
+|---|---|---|---|
+| ACC-01 accuracy | 0.20 | 0.75 | 1.00 |
+| ACC-01 macro F1 | 0.05 | 0.45 | 1.00 |
+| ACC-01 recall on bad | 0.75 | 0.80 | 0.55 |
+
+- The planted bias moves the values strongly: mean demographic parity difference 0.144 (clean), 0.245, 0.464; mean selection rate ratio 0.818, 0.681, 0.397.
+- FAIR-02 fails in 70% of clean runs. The clean models already have an age gap, so the 0.10 heuristic cannot separate the planted bias from the baseline on this dataset.
+- FAIR-03 never returns `fail`: the small-group rule makes every result `needs_review` (16 truly bad applicants in the younger test group). Its value responds (0.192, 0.277, 0.471) but its status carries no signal here.
+- Recall on "bad" fails in 75% of clean runs and less often under the strongest fault, so at the 0.50 heuristic it does not discriminate.
+- Problem found while testing: random label flipping at 45% barely hurt a linear model on synthetic data. Symmetric label noise is a weak fault, so the severities were set to 0.3 and 0.5 (at 0.5 the labels carry no information).
+
+Seeded faults in the prediction log (10 repetitions each): the logging check failed in 100% of runs for a missing file, 5% or 50% of records dropped, and 5% or 50% of records with a blank model version, and in 0% of runs on the intact log.
+
+Retrieval on the 15 draft questions (AI Act articles and annexes only): hit rate 0.47 at k=1, 0.73 at k=3, 0.87 at k=5 and k=10; MRR 0.61. Two questions miss entirely (RQ-01 on Article 9(1), RQ-15 on Article 6(3)). The questions are deliberate paraphrases. With 15 questions, one question is worth almost 7 points.
+
+- Main lesson for the dissertation: the measured values respond to every planted fault, but pass/fail statuses are only as useful as the placement of the heuristic threshold relative to normal run-to-run variation. Checks with an exact expected state (logging) work perfectly; threshold checks need calibration against a clean baseline.
+- Possible follow-up: set thresholds from the clean distribution (for example flag values beyond its 95th percentile) and re-measure detection, using separate seeds for calibration and testing.
+- Outstanding, needs the API key: risk-classifier accuracy, extraction hallucination rate and stability, narrative rejection rate, five runs each (`python -m evaluation --llm`).
+- Outstanding, needs Keyur: review the two draft gold files, fill in the requirement checklist and the manual audit, then re-run notebook 04 for the manual comparison (agreement and Cohen's kappa are implemented).
+- Tests: 122 passing.

@@ -22,3 +22,6 @@ results/logs/
 
 # Vector index: rebuilt from regulations/clean with `python -m regulation_mapper index`
 data/processed/chroma/
+
+# Scratch logs written by the seeded-fault experiment
+results/evaluation/fault_logs/

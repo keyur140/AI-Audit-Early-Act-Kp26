@@ -16,6 +16,7 @@ The project builds a prototype that runs technical checks on a machine-learning 
 | `src/regulation_mapper/` | RAG over the regulations and the risk classifier |
 | `src/reporting/` | Report templates and generator |
 | `src/app/` | Streamlit front end |
+| `src/evaluation/` | Seeded-fault experiments and evaluation metrics |
 | `regulations/` | Raw downloads, cleaned chunks and `SOURCES.md` for the EU AI Act, UK white paper and ICO guidance |
 | `results/` | Output JSON, tables and figures |
 | `reports/` | Generated audit reports |
@@ -59,6 +60,7 @@ $env:PYTHONPATH = "src"
 | 7. Classify the risk tier (LLM) | `python -m regulation_mapper classify` | `results/risk_classification.json` |
 | 8. Generate the report | `python -m reporting` | `reports/audit_report.md`, `.html`, `.pdf` |
 | 9. Open the app | `streamlit run src/app/app.py` | browser page |
+| 10. Run the evaluation | `python -m evaluation` (add `--llm` for the LLM stages) | `results/evaluation/` |
 
 Steps 6 and 7 call the Anthropic API. Create a file named `.env` in the project root containing one line, `ANTHROPIC_API_KEY=...`. The file is git-ignored. Add `--llm` to step 8 to let the LLM write the report's narrative sentences.
 

@@ -283,3 +283,8 @@ def plot_local_cases(output: dict, model: str) -> Figure:
     )
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     return fig
+
+
+# Public name for the shared axis styling, for charts drawn outside this module
+# (for example in notebook 04).
+apply_style = _style
