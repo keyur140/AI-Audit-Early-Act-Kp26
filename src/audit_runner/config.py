@@ -23,6 +23,9 @@ class AuditConfig:
     test_size: float = 0.2          # must match notebook 01 to reproduce its split
 
     # --- Sensitive attributes ---
+    # Tuples (round brackets) are used for fixed lists: they cannot be changed
+    # by accident, so they are safe as defaults.
+    sensitive_attributes: tuple[str, ...] = ("sex", "age_group")
     # Applicants aged <= this value form the younger group. 25 is a split often
     # used with German Credit in the fairness literature; it is a convention.
     age_threshold: int = 25
@@ -34,6 +37,7 @@ class AuditConfig:
     min_group_fraction: float = 0.10        # each sensitive group should be at least 10%
 
     # --- Accuracy (heuristics, not legal limits) ---
+    accuracy_metrics: tuple[str, ...] = ("accuracy", "macro_f1", "recall_negative_class")
     n_bootstrap: int = 1000                 # bootstrap resamples for confidence intervals
     confidence_level: float = 0.95
     # Minimum acceptable score per metric. field(default_factory=...) gives each
@@ -55,3 +59,37 @@ class AuditConfig:
     # Below this many rows in a group, rates are too noisy to judge, so the
     # check returns "needs_review" instead of pass or fail.
     min_group_size: int = 30
+
+    # --- Robustness (heuristics, not legal limits) ---
+    robustness_metric: str = "macro_f1"
+    # Noise levels as a multiple of each numeric feature's standard deviation.
+    noise_levels: tuple[float, ...] = (0.1, 0.25, 0.5, 1.0)
+    reference_noise_level: float = 0.5      # the level the pass/fail call is made at
+    # Share of all feature cells blanked out at random.
+    missing_fractions: tuple[float, ...] = (0.05, 0.1, 0.2)
+    reference_missing_fraction: float = 0.1
+    n_robustness_repeats: int = 10          # repeats per level, averaged
+    max_performance_drop: float = 0.05      # largest acceptable absolute drop in the metric
+
+    # --- Explainability (heuristics, not legal limits) ---
+    shap_background_size: int = 100         # training rows used as the SHAP reference sample
+    shap_n_explain: int = 100               # test rows that are explained
+    shap_n_reruns: int = 5                  # reruns with different background samples
+    shap_top_k: int = 5                     # features listed per local explanation
+    # Lowest acceptable rank correlation between the importance rankings of two reruns.
+    min_shap_rank_correlation: float = 0.90
+
+    # --- Record-keeping (heuristics, not legal limits) ---
+    required_log_fields: tuple[str, ...] = (
+        "record_id",
+        "timestamp",
+        "model_version",
+        "inputs",
+        "prediction",
+    )
+    min_log_completeness: float = 1.0       # every log record should be complete
+
+    # --- Model card ---
+    # Facts only a person can supply. Keys: intended_use, out_of_scope_use,
+    # human_oversight, owner. Anything left out is marked as needing human input.
+    model_card_info: dict[str, str] = field(default_factory=dict)

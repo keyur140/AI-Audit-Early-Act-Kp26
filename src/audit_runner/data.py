@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import numpy as np
 import pandas as pd
 from sklearn.datasets import fetch_openml
 from sklearn.model_selection import train_test_split
@@ -48,6 +49,11 @@ class AuditDataset:
     positive_label: str = "good"
     negative_label: str = "bad"
     name: str = "dataset"
+
+
+def binarise(labels, positive_label: str) -> np.ndarray:
+    """Turn labels such as "good"/"bad" into an array of 1 (positive) and 0."""
+    return (np.asarray(labels).astype(str) == positive_label).astype(int)
 
 
 def derive_sex(personal_status: pd.Series) -> pd.Series:

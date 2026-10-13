@@ -95,3 +95,42 @@ Fairness on the test set. Favourable outcome = predicted "good" (approve).
 - The gaps are in the same direction as the base-rate gaps in the labels, and both models take `age` and `personal_status` as input features. This check cannot say how much of the gap comes from the labels and how much from the model.
 - These are small samples: one applicant in the younger test group moves its selection rate by about 3 points. No confidence intervals on the fairness gaps yet; worth adding.
 - Next: robustness, explainability (SHAP), prediction logger, model card, `run_all` and notebook 02.
+
+### Phase 2 complete: full audit runner and notebook 02
+
+- Added the remaining checks: robustness (`checks/robustness.py`), SHAP explainability (`checks/explainability.py`), a prediction logger (`prediction_logger.py`) with a log completeness check (`checks/record_keeping.py`), and a model card generator with a completeness check (`model_card.py`).
+- Added `run_all(models, data, config)` in `runner.py`. It runs 5 data checks and 14 checks per model (33 results for two models), saves `results/audit_results.json`, writes prediction logs to `results/logs/` (git-ignored) and model cards to `reports/model_cards/`. Each result has a unique `result_id` of the form `<scope>:<check_id>`, for reports to cite. Command line: `python -m audit_runner` with `src` on `PYTHONPATH`.
+- Added bootstrap 95% intervals to the three fairness gap metrics (stored in each result's evidence).
+- Added `plotting.py` (charts drawn only from the results file) and notebook 02 with fairness, robustness and SHAP plots and an interpretation of each.
+- Tests: 59 passing.
+- Model version = file name plus the first 12 characters of the file's SHA-256 hash, so a retrained model always gets a new version.
+
+Results (test set, 200 rows):
+
+| Check | Logistic regression | Random forest |
+|---|---|---|
+| ROB-01 macro F1 drop at noise 0.5 std (≤ 0.05) | -0.007 pass | -0.003 pass |
+| ROB-02 macro F1 drop at 10% missing cells (≤ 0.05) | cannot predict: fail | 0.017 pass |
+| EXP-01 lowest SHAP rank correlation across 5 reruns (≥ 0.90) | 0.988 pass | 0.985 pass |
+| LOG-01 complete log records (= 1.0) | 1.000 pass | 1.000 pass |
+| DOC-01 complete model card sections (= 1.0) | 0.667 needs_review | 0.667 needs_review |
+
+Fairness gaps with 95% bootstrap intervals:
+
+| Model | Attribute | Selection rate ratio | Demographic parity diff | Equalised odds diff |
+|---|---|---|---|---|
+| Logistic regression | sex | 0.872 (0.696 to 0.992) | 0.098 (0.006 to 0.241) | 0.125 (0.040 to 0.332) |
+| Logistic regression | age | 0.830 (0.610 to 0.986) | 0.129 (0.010 to 0.300) | 0.211 (0.056 to 0.465) |
+| Random forest | sex | 0.893 (0.748 to 0.993) | 0.088 (0.005 to 0.214) | 0.175 (0.035 to 0.447) |
+| Random forest | age | 0.838 (0.640 to 0.986) | 0.132 (0.011 to 0.304) | 0.120 (0.032 to 0.378) |
+
+Findings and decisions:
+
+- Every fairness interval crosses its heuristic threshold. The test set shows a consistent direction (younger and female-derived groups approved less often) but cannot establish the size of the gap. This is a limitation of a 200-row evaluation set and should be stated in the dissertation.
+- The logistic regression pipeline raises `ValueError: Input X contains NaN` when any numeric input is missing, because the pipeline has no imputer. The check reports this as a fail with the error text. The random forest tolerates missing values and loses 0.045 macro F1 at 20% missing cells.
+- Numeric noise barely affects either model. SHAP explains why this is weak evidence of robustness: the most important features are categorical (`checking_status` 15% and 22% of total importance, then `purpose`, `savings_status`, `credit_history`), and the noise test does not disturb categorical features. A category-flip test would be a useful addition.
+- `age` and `personal_status` are direct model inputs with about 4 to 5% of SHAP importance each (rank 7 to 12 of 20).
+- SHAP units differ by model (log-odds for the linear model, probability for the forest), so models are compared on importance share and rank.
+- SHAP stability is measured across different background samples. Both explainers are otherwise deterministic, so "rerun stability" here means sensitivity to the reference sample.
+- The model card is 8 of 12 sections complete. Intended use, out-of-scope use, human oversight and owner need human input (set `AuditConfig.model_card_info`). The check correctly returns `needs_review`.
+- Still provisional: `requirement_ref` values (Art. 10, 11, 12, 13, 15) are article-level pointers to verify against the EUR-Lex text in Phase 3. No check produces evidence for Art. 9 (risk management) or Art. 14 (human oversight) yet; these are likely to be `human` testability items.

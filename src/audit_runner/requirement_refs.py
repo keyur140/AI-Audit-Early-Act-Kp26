@@ -15,3 +15,7 @@ ACCURACY = "EU AI Act Art. 15"
 # Fairness checks look for bias in outcomes. They are filed under Art. 10 for
 # now; whether Art. 10, Art. 15 or both is the better home is a Phase 3 question.
 FAIRNESS = "EU AI Act Art. 10"
+ROBUSTNESS = "EU AI Act Art. 15"
+EXPLAINABILITY = "EU AI Act Art. 13"
+RECORD_KEEPING = "EU AI Act Art. 12"
+DOCUMENTATION = "EU AI Act Art. 11"

@@ -22,6 +22,8 @@ The sensitive attributes are derived; see the limitations in audit_runner/data.p
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 import pandas as pd
 from fairlearn.metrics import (
@@ -36,7 +38,7 @@ from fairlearn.metrics import (
 )
 
 from ..config import AuditConfig
-from ..data import AuditDataset
+from ..data import AuditDataset, binarise
 from ..requirement_refs import FAIRNESS
 from ..result import NEEDS_REVIEW, CheckResult, status_from_threshold
 
@@ -47,10 +49,8 @@ def _binary_labels(model, data: AuditDataset) -> tuple[np.ndarray, np.ndarray]:
     The leading underscore in the function name is the Python convention for
     "private to this module" (there is no `private` keyword).
     """
-    y_true = (data.y.astype(str) == data.positive_label).to_numpy().astype(int)
-    y_pred = (
-        np.asarray(model.predict(data.X)).astype(str) == data.positive_label
-    ).astype(int)
+    y_true = binarise(data.y, data.positive_label)
+    y_pred = binarise(model.predict(data.X), data.positive_label)
     return y_true, y_pred
 
 
@@ -84,17 +84,72 @@ def group_metrics(model, data: AuditDataset, sensitive_attribute: str) -> pd.Dat
     return table
 
 
-def _common_evidence(
-    table: pd.DataFrame, data: AuditDataset, sensitive_attribute: str
-) -> dict:
-    """Evidence shared by all three fairness checks."""
-    return {
-        "dataset": data.name,
-        "sensitive_attribute": sensitive_attribute,
-        "favourable_label": data.positive_label,
-        # orient="index" gives {group: {column: value}}.
-        "by_group": table.to_dict(orient="index"),
-    }
+def gap_metrics(
+    y_true: np.ndarray, y_pred: np.ndarray, group_codes: np.ndarray, n_groups: int
+) -> dict[str, float]:
+    """The three between-group gaps, computed with plain numpy.
+
+    Gives the same numbers as Fairlearn (the tests check this) but runs much
+    faster, which matters because the bootstrap calls it 1,000 times.
+    `group_codes` holds one integer per row: 0 for the first group, 1 for the
+    second, and so on.
+    """
+    sel = np.full(n_groups, np.nan)   # one slot per group, NaN until filled
+    tpr = np.full(n_groups, np.nan)
+    fpr = np.full(n_groups, np.nan)
+    for g in range(n_groups):
+        in_group = group_codes == g                 # boolean mask over the rows
+        positives = in_group & (y_true == 1)
+        negatives = in_group & (y_true == 0)
+        if in_group.any():
+            sel[g] = y_pred[in_group].mean()
+        if positives.any():
+            tpr[g] = y_pred[positives].mean()
+        if negatives.any():
+            fpr[g] = y_pred[negatives].mean()
+
+    # nanmax / nanmin ignore groups that had no rows in a bootstrap resample.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", category=RuntimeWarning)   # all-NaN slices
+        highest_sel = np.nanmax(sel)
+        ratio = np.nanmin(sel) / highest_sel if highest_sel > 0 else np.nan
+        return {
+            "selection_rate_ratio": float(ratio),
+            "demographic_parity_difference": float(highest_sel - np.nanmin(sel)),
+            "equalised_odds_difference": float(
+                max(np.nanmax(tpr) - np.nanmin(tpr), np.nanmax(fpr) - np.nanmin(fpr))
+            ),
+        }
+
+
+def bootstrap_gap_ci(
+    y_true: np.ndarray, y_pred: np.ndarray, groups: pd.Series, config: AuditConfig
+) -> dict[str, tuple[float, float]]:
+    """Percentile bootstrap interval for each of the three gap metrics.
+
+    Caveat: a gap between a highest and a lowest group can never be negative,
+    so resampling noise pushes it upwards. With small groups the interval sits
+    somewhat high; read it as a rough guide to uncertainty.
+    """
+    # pd.factorize maps group names to integer codes 0, 1, 2, ...
+    codes, names = pd.factorize(groups)
+    n_groups = len(names)
+    rng = np.random.default_rng(config.random_state)
+    n = len(y_true)
+
+    samples: dict[str, list[float]] = {}
+    for _ in range(config.n_bootstrap):     # `_` is the usual name for an unused loop variable
+        idx = rng.integers(0, n, size=n)
+        gaps = gap_metrics(y_true[idx], y_pred[idx], codes[idx], n_groups)
+        for name, value in gaps.items():
+            samples.setdefault(name, []).append(value)   # create the list on first use
+
+    alpha = 1.0 - config.confidence_level
+    intervals = {}
+    for name, values in samples.items():
+        low, high = np.nanquantile(values, [alpha / 2, 1 - alpha / 2])
+        intervals[name] = (float(low), float(high))
+    return intervals
 
 
 def _apply_small_group_rule(
@@ -116,34 +171,78 @@ def _apply_small_group_rule(
     return status, ""
 
 
-def check_selection_rate_ratio(
-    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
+def _fairness_result(
+    model,
+    data: AuditDataset,
+    config: AuditConfig,
+    sensitive_attribute: str,
+    *,                       # everything after * must be passed by name
+    check_number: str,
+    title: str,
+    metric: str,
+    fairlearn_fn,
+    threshold: float,
+    higher_is_better: bool,
+    count_columns: list[str],
+    notes: str,
 ) -> CheckResult:
-    """Lowest group selection rate divided by the highest."""
+    """Shared body of the three fairness checks."""
     y_true, y_pred = _binary_labels(model, data)
     groups = data.sensitive[sensitive_attribute]
     table = group_metrics(model, data, sensitive_attribute)
 
-    value = float(
-        demographic_parity_ratio(y_true, y_pred, sensitive_features=groups)
-    )
-    status = status_from_threshold(
-        value, config.min_selection_rate_ratio, higher_is_better=True
-    )
-    status, small_note = _apply_small_group_rule(status, table, config, ["n"])
+    value = float(fairlearn_fn(y_true, y_pred, sensitive_features=groups))
+    status = status_from_threshold(value, threshold, higher_is_better)
+    status, small_note = _apply_small_group_rule(status, table, config, count_columns)
+    ci_low, ci_high = bootstrap_gap_ci(y_true, y_pred, groups, config)[metric]
 
     return CheckResult(
-        check_id=f"FAIR-01-{sensitive_attribute}",
+        check_id=f"{check_number}-{sensitive_attribute}",
         requirement_ref=FAIRNESS,
-        name=f"Selection rate ratio by {sensitive_attribute}",
-        metric="selection_rate_ratio",
+        name=f"{title} by {sensitive_attribute}",
+        metric=metric,
         value=value,
-        threshold=config.min_selection_rate_ratio,
+        threshold=threshold,
         status=status,
-        evidence=_common_evidence(table, data, sensitive_attribute),
+        evidence={
+            "dataset": data.name,
+            "sensitive_attribute": sensitive_attribute,
+            "favourable_label": data.positive_label,
+            # orient="index" gives {group: {column: value}}.
+            "by_group": table.to_dict(orient="index"),
+            "ci_low": ci_low,
+            "ci_high": ci_high,
+            "confidence_level": config.confidence_level,
+            "true_positive_rate_difference": float(
+                table["true_positive_rate"].max() - table["true_positive_rate"].min()
+            ),
+            "false_positive_rate_difference": float(
+                table["false_positive_rate"].max() - table["false_positive_rate"].min()
+            ),
+        },
+        notes=notes + small_note,
+    )
+
+
+def check_selection_rate_ratio(
+    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
+) -> CheckResult:
+    """Lowest group selection rate divided by the highest."""
+    return _fairness_result(
+        model,
+        data,
+        config,
+        sensitive_attribute,
+        check_number="FAIR-01",
+        title="Selection rate ratio",
+        metric="selection_rate_ratio",
+        fairlearn_fn=demographic_parity_ratio,
+        threshold=config.min_selection_rate_ratio,
+        higher_is_better=True,
+        count_columns=["n"],
         notes=(
             "Ratio of the lowest to the highest group approval rate. The 0.8 "
-            "default is a screening heuristic, not a legal limit." + small_note
+            "default is a screening heuristic, not a legal limit."
         ),
     )
 
@@ -152,32 +251,23 @@ def check_demographic_parity_difference(
     model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
 ) -> CheckResult:
     """Highest group selection rate minus the lowest."""
-    y_true, y_pred = _binary_labels(model, data)
-    groups = data.sensitive[sensitive_attribute]
-    table = group_metrics(model, data, sensitive_attribute)
-
-    value = float(
-        demographic_parity_difference(y_true, y_pred, sensitive_features=groups)
-    )
-    status = status_from_threshold(
-        value, config.max_demographic_parity_difference, higher_is_better=False
-    )
-    status, small_note = _apply_small_group_rule(status, table, config, ["n"])
-
-    return CheckResult(
-        check_id=f"FAIR-02-{sensitive_attribute}",
-        requirement_ref=FAIRNESS,
-        name=f"Demographic parity difference by {sensitive_attribute}",
+    return _fairness_result(
+        model,
+        data,
+        config,
+        sensitive_attribute,
+        check_number="FAIR-02",
+        title="Demographic parity difference",
         metric="demographic_parity_difference",
-        value=value,
+        fairlearn_fn=demographic_parity_difference,
         threshold=config.max_demographic_parity_difference,
-        status=status,
-        evidence=_common_evidence(table, data, sensitive_attribute),
+        higher_is_better=False,
+        count_columns=["n"],
         notes=(
             "Gap in approval rates between groups. It ignores whether the "
             "approvals were correct, so groups with different true repayment "
             "rates can show a gap even for a perfectly accurate model. The "
-            "threshold is a configurable heuristic." + small_note
+            "threshold is a configurable heuristic."
         ),
     )
 
@@ -186,41 +276,22 @@ def check_equalised_odds_difference(
     model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
 ) -> CheckResult:
     """The larger of the between-group gaps in TPR and FPR."""
-    y_true, y_pred = _binary_labels(model, data)
-    groups = data.sensitive[sensitive_attribute]
-    table = group_metrics(model, data, sensitive_attribute)
-
-    value = float(
-        equalized_odds_difference(y_true, y_pred, sensitive_features=groups)
-    )
-    status = status_from_threshold(
-        value, config.max_equalised_odds_difference, higher_is_better=False
-    )
-    # TPR needs truly positive rows and FPR needs truly negative rows in every group.
-    status, small_note = _apply_small_group_rule(
-        status, table, config, ["n_actual_positive", "n_actual_negative"]
-    )
-
-    evidence = _common_evidence(table, data, sensitive_attribute)
-    evidence["true_positive_rate_difference"] = float(
-        table["true_positive_rate"].max() - table["true_positive_rate"].min()
-    )
-    evidence["false_positive_rate_difference"] = float(
-        table["false_positive_rate"].max() - table["false_positive_rate"].min()
-    )
-
-    return CheckResult(
-        check_id=f"FAIR-03-{sensitive_attribute}",
-        requirement_ref=FAIRNESS,
-        name=f"Equalised odds difference by {sensitive_attribute}",
+    return _fairness_result(
+        model,
+        data,
+        config,
+        sensitive_attribute,
+        check_number="FAIR-03",
+        title="Equalised odds difference",
         metric="equalised_odds_difference",
-        value=value,
+        fairlearn_fn=equalized_odds_difference,
         threshold=config.max_equalised_odds_difference,
-        status=status,
-        evidence=evidence,
+        higher_is_better=False,
+        # TPR needs truly positive rows and FPR needs truly negative rows in every group.
+        count_columns=["n_actual_positive", "n_actual_negative"],
         notes=(
             "Compares error behaviour between groups: the larger of the gap in "
             "true positive rates and the gap in false positive rates. The "
-            "threshold is a configurable heuristic." + small_note
+            "threshold is a configurable heuristic."
         ),
     )
