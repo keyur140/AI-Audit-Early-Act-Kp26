@@ -1,2 +1,7 @@
 # Raw downloads must stay byte-identical so their SHA-256 hashes in manifest.json keep matching.
 regulations/raw/** -text
+
+# Binary files must never have their line endings converted.
+*.pdf binary
+*.png binary
+*.joblib binary
