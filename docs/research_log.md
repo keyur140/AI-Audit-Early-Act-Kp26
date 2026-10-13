@@ -175,3 +175,17 @@ Findings and decisions:
 - Added `data/processed/system_description.txt`, a draft description of the case-study system. Keyur to review the wording, because the risk tier depends on it.
 - Notebook 03 shows the chunks, retrieval with filters, and runs the two LLM steps when a key is present (skipped for now).
 - Tests: 89 passing.
+
+### Phase 4 complete: report generator, verifier and Streamlit app
+
+- Built `src/reporting/`: `linking.py` (check results to regulation passages and extracted requirements), `narrative.py` (sentences with placeholders), `report.py` (Markdown), `render.py` (HTML and PDF), `verify.py` (the automatic check) and `pipeline.py` (`python -m reporting`). Built the Streamlit app in `src/app/app.py`.
+- How "numbers are inserted by code" is enforced: sentences are written with placeholders such as `{{random_forest:ACC-01-macro_f1.value}}`, and code replaces each with the number from the results file followed by the result id. In LLM mode the model is not shown any numbers, and a sentence is rejected if it contains a digit, has no placeholder, or uses an unknown placeholder. The default narrative uses fixed templates and no LLM.
+- Linking is done by code. A check links to regulation text through its verified `requirement_ref`; an extracted requirement links to a check when both cite the same passage. Only requirements that passed the grounding check are reported.
+- The verifier re-reads the finished Markdown and checks: every cited id exists; every table row matches the results file; summary counts match a recount; every "number [result id]" pair matches; every quote is identical to the downloaded chunk and has a source line; every narrative sentence cites a result and contains no unverified number; every requirement line matches the requirements file.
+- Real result: the report generated from `results/audit_results.json` passes verification. Checked 193 citations, 33 table rows, 3 summary rows, 133 number pairs, 27 quotes and 33 narrative sentences, with 0 errors. The PDF has 13 pages.
+- Tamper tests: nine tests change one thing in a correct report (a table number, a status, a number in the text, a summary count, an invented citation, altered regulation text, a quote without a source, an uncited or numeric narrative claim, an altered requirement line). The verifier catches each one.
+- Coverage gap found by the report: no automated check refers to Article 9 (risk management system) or Article 14 (human oversight). The report quotes the opening paragraph of each and marks them for human review.
+- UK comparison: for each EU provision the report adds the two most similar UK passages (white paper or ICO guidance), labelled as found by similarity and not as legal equivalents. A proper mapping between the two regimes still needs human analysis.
+- Problem: the PDF library (xhtml2pdf) repeated the first image in place of later ones. Fix: the three summary charts are stacked into one image. PDF layout is plain.
+- Not yet exercised with real data: the LLM narrative mode, the risk-tier section and the extracted-requirement sections, because the LLM steps have not been run (no API key yet). They are covered by tests with a fake LLM.
+- Tests: 110 passing.

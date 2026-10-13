@@ -16,3 +16,6 @@ sentence-transformers
 chromadb
 python-dotenv
 anthropic
+markdown
+xhtml2pdf
+streamlit

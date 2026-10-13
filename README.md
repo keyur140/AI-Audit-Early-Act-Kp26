@@ -12,14 +12,15 @@ The project builds a prototype that runs technical checks on a machine-learning 
 | `data/processed/` | Cleaned data |
 | `data/gold/` | Your hand-made checklists and test questions for evaluation |
 | `notebooks/` | Experiments: `01_baseline_model` to `04_evaluation` |
-| `src/audit_runner/` | Technical checks (fairness, robustness, explainability, logging) |
+| `src/audit_runner/` | Technical checks (data quality, accuracy, fairness, robustness, explainability, logging, model card) |
 | `src/regulation_mapper/` | RAG over the regulations and the risk classifier |
 | `src/reporting/` | Report templates and generator |
 | `src/app/` | Streamlit front end |
-| `regulations/` | Cleaned text of the EU AI Act, UK guidance, ICO and NIST documents |
+| `regulations/` | Raw downloads, cleaned chunks and `SOURCES.md` for the EU AI Act, UK white paper and ICO guidance |
 | `results/` | Output JSON, tables and figures |
 | `reports/` | Generated audit reports |
 | `docs/` | Research log and dissertation drafts |
+| `tests/` | pytest tests for the code in `src/` |
 
 ## Set up (Python 3.11 or newer)
 
@@ -39,13 +40,31 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Run the first notebook
+## Run the pipeline
 
-```bash
-jupyter notebook notebooks/01_baseline_model.ipynb
+All commands run from the project root with the virtual environment active. In PowerShell, set the import path once per session:
+
+```powershell
+$env:PYTHONPATH = "src"
 ```
 
-Or open the folder in VS Code, open the notebook, and pick the `.venv` interpreter as the kernel. The first run downloads the German Credit dataset from OpenML, so it needs an internet connection.
+| Step | Command | Output |
+|---|---|---|
+| 1. Train the models | run `notebooks/01_baseline_model.ipynb` | `results/models/*.joblib` |
+| 2. Run the technical checks | `python -m audit_runner` | `results/audit_results.json`, `reports/model_cards/` |
+| 3. Download the regulations | `python -m regulation_mapper download` | `regulations/raw/`, `regulations/SOURCES.md` |
+| 4. Split into chunks | `python -m regulation_mapper build` | `regulations/clean/*.jsonl` |
+| 5. Build the search index | `python -m regulation_mapper index` | `data/processed/chroma/` |
+| 6. Extract requirements (LLM) | `python -m regulation_mapper extract` | `results/requirements.json` |
+| 7. Classify the risk tier (LLM) | `python -m regulation_mapper classify` | `results/risk_classification.json` |
+| 8. Generate the report | `python -m reporting` | `reports/audit_report.md`, `.html`, `.pdf` |
+| 9. Open the app | `streamlit run src/app/app.py` | browser page |
+
+Steps 6 and 7 call the Anthropic API. Create a file named `.env` in the project root containing one line, `ANTHROPIC_API_KEY=...`. The file is git-ignored. Add `--llm` to step 8 to let the LLM write the report's narrative sentences.
+
+Run the tests with `pytest`.
+
+Notebooks 01 to 04 show each stage with explanations. The first run of notebook 01 downloads the German Credit dataset from OpenML, so it needs an internet connection.
 
 ## Notes
 

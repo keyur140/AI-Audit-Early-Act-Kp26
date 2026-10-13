@@ -1,0 +1,198 @@
+"""Automatic verification of a generated report.
+
+The verifier reads the finished Markdown and checks it against the results
+file and the downloaded chunks. It does not trust the generator: it re-derives
+everything from the report text.
+
+Checks:
+    1. Every citation [id] refers to an existing result, chunk or requirement.
+    2. Every results-table row shows the same value, interval, threshold and
+       status as the results file.
+    3. Every summary-table row shows counts that match a recount.
+    4. Every "number [result_id]" pair in the text shows a number that the
+       named result really has.
+    5. Every blockquote is followed by a Source line, and its text is
+       identical to the cited chunk (so regulation text cannot be altered).
+    6. Inside narrative zones: every sentence cites a result, and no free-
+       standing number appears that is not part of a verified pair.
+    7. Every extracted-requirement bullet matches the requirements file.
+
+`verify_report` returns a dict with "ok" (True when there are no errors),
+the list of errors, and counts of what was checked.
+"""
+
+from __future__ import annotations
+
+import re
+
+from regulation_mapper.chunk import Chunk
+from regulation_mapper.extract import ExtractionResult
+
+from .narrative import format_number
+from .report import NARRATIVE_END, NARRATIVE_START
+
+# A citation: [scope:CHECK-ID], [source:part:part] or [REQ-10-03].
+CITATION = re.compile(r"\[((?:[A-Za-z0-9_\-]+:[^\]\s]+)|(?:REQ-[^\]\s]+))\]")
+# "0.129 [result_id]" or "pass [result_id]": a rendered placeholder.
+NUMBER_PAIR = re.compile(r"(-?\d+\.\d+|n/a|pass|fail|needs_review) \[([^\]\s]+)\]")
+# A free-standing number: digits not glued to a letter or underscore (so "macro_f1" is ignored).
+FREE_NUMBER = re.compile(r"(?<![A-Za-z_\d.])-?\d+(?:\.\d+)?(?![A-Za-z_\d])")
+
+
+def _numbers_of(entry: dict) -> set[str]:
+    """Every string a placeholder for this result may legitimately render as."""
+    evidence = entry["evidence"]
+    return {
+        format_number(entry["value"]),
+        format_number(entry["threshold"]),
+        format_number(evidence.get("ci_low")),
+        format_number(evidence.get("ci_high")),
+        entry["status"],
+    }
+
+
+def _cells(row: str) -> list[str]:
+    """Split a Markdown table row into its cell texts."""
+    return [cell.strip() for cell in row.strip().strip("|").split("|")]
+
+
+def verify_report(
+    markdown: str,
+    audit_output: dict,
+    chunks: list[Chunk],
+    extraction: list[ExtractionResult] | None = None,
+) -> dict:
+    results = {entry["result_id"]: entry for entry in audit_output["results"]}
+    chunks_by_id = {chunk.chunk_id: chunk for chunk in chunks}
+    requirements = {
+        r.requirement_id: r for result in (extraction or []) for r in result.requirements
+    }
+    scopes = {entry["scope"] for entry in audit_output["results"]}
+
+    errors: list[str] = []
+    counts = {
+        "citations": 0,
+        "table_rows": 0,
+        "summary_rows": 0,
+        "number_pairs": 0,
+        "quotes": 0,
+        "narrative_sentences": 0,
+        "requirement_lines": 0,
+    }
+    lines = markdown.splitlines()
+
+    # --- 1. Every citation exists ---
+    for identifier in CITATION.findall(markdown):
+        counts["citations"] += 1
+        if identifier not in results and identifier not in chunks_by_id and identifier not in requirements:
+            errors.append(f"citation [{identifier}] does not exist")
+
+    # --- 2 and 3. Table rows ---
+    for line in lines:
+        if not line.startswith("|"):
+            continue
+        cells = _cells(line)
+        first = CITATION.fullmatch(cells[0])
+        if first and first.group(1) in results:
+            counts["table_rows"] += 1
+            entry = results[first.group(1)]
+            low, high = entry["evidence"].get("ci_low"), entry["evidence"].get("ci_high")
+            expected = [
+                entry["name"],
+                format_number(entry["value"]),
+                f"{format_number(low)} to {format_number(high)}" if low is not None else "n/a",
+                format_number(entry["threshold"]),
+                entry["status"],
+            ]
+            if cells[1:] != expected:
+                errors.append(
+                    f"table row for [{entry['result_id']}] shows {cells[1:]} but the results file gives {expected}"
+                )
+        elif cells[0] in scopes and len(cells) == 5:
+            counts["summary_rows"] += 1
+            statuses = [e["status"] for e in audit_output["results"] if e["scope"] == cells[0]]
+            expected = [
+                str(statuses.count("pass")),
+                str(statuses.count("fail")),
+                str(statuses.count("needs_review")),
+                str(len(statuses)),
+            ]
+            if cells[1:] != expected:
+                errors.append(f"summary row for {cells[0]} shows {cells[1:]} but a recount gives {expected}")
+
+    # --- 4. Number pairs anywhere in the text ---
+    for line in lines:
+        if line.startswith("|"):
+            continue
+        for shown, identifier in NUMBER_PAIR.findall(line):
+            if identifier not in results:
+                continue   # a citation of a chunk after an ordinary word; covered by check 1
+            counts["number_pairs"] += 1
+            if shown not in _numbers_of(results[identifier]):
+                errors.append(f"'{shown} [{identifier}]' does not match any number of that result")
+
+    # --- 5. Blockquotes are verbatim chunk text with a Source line ---
+    index = 0
+    while index < len(lines):
+        if not lines[index].startswith(">"):
+            index += 1
+            continue
+        quoted = []
+        while index < len(lines) and lines[index].startswith(">"):
+            quoted.append(lines[index][1:].strip())   # drop the ">" marker
+            index += 1
+        # Skip blank lines, then expect the Source line.
+        while index < len(lines) and not lines[index].strip():
+            index += 1
+        source_line = lines[index] if index < len(lines) else ""
+        counts["quotes"] += 1
+        cited = CITATION.findall(source_line)
+        if not source_line.startswith("Source:") or len(cited) != 1:
+            errors.append(f"quote starting '{quoted[0][:40]}' has no Source line with one chunk id")
+            continue
+        chunk = chunks_by_id.get(cited[0])
+        if chunk is None:
+            continue   # already reported by check 1
+        if quoted != [line.strip() for line in chunk.text.splitlines()]:
+            errors.append(f"quote cited as [{chunk.chunk_id}] differs from the downloaded text")
+        if source_line != f"Source: {chunk.citation()} [{chunk.chunk_id}]":
+            errors.append(f"Source label for [{chunk.chunk_id}] does not match the chunk's metadata")
+
+    # --- 6. Narrative zones ---
+    in_zone = False
+    for line in lines:
+        if line.strip() == NARRATIVE_START:
+            in_zone = True
+            continue
+        if line.strip() == NARRATIVE_END:
+            in_zone = False
+            continue
+        if not in_zone or not line.strip():
+            continue
+        counts["narrative_sentences"] += 1
+        if not any(identifier in results for identifier in CITATION.findall(line)):
+            errors.append(f"narrative sentence cites no result: '{line[:60]}'")
+        # Remove verified pairs and remaining citations, then look for stray numbers.
+        remainder = CITATION.sub("", NUMBER_PAIR.sub("", line))
+        stray = FREE_NUMBER.findall(remainder)
+        if stray:
+            errors.append(f"narrative sentence contains unverified number(s) {stray}: '{line[:60]}'")
+
+    # --- 7. Extracted-requirement bullets ---
+    for line in lines:
+        match = re.match(r"- \[(REQ-[^\]\s]+)\] \((\w+)\) (.*)$", line)
+        if not match:
+            continue
+        counts["requirement_lines"] += 1
+        requirement = requirements.get(match.group(1))
+        if requirement is None:
+            continue   # already reported by check 1
+        expected = (
+            f"{requirement.text} " + " ".join(f"[{cid}]" for cid in requirement.chunk_ids)
+        ).strip()
+        if match.group(2) != requirement.testability or match.group(3).strip() != expected:
+            errors.append(f"requirement line [{requirement.requirement_id}] differs from the requirements file")
+        if not requirement.grounded:
+            errors.append(f"requirement [{requirement.requirement_id}] failed the grounding check and must not be reported")
+
+    return {"ok": not errors, "errors": errors, "checked": counts}
