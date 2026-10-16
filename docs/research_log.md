@@ -409,3 +409,26 @@ Run 2 (claude-haiku-5-5, 8 calls, 138,994 input and 40,996 output tokens, about 
 - Retrieval fix worked: the Article 10(5) special-category requirements now find the ICO section on processing special category data to address discrimination (for example REQ-10-18).
 - New problem, overcorrection: Haiku no longer uses align at all, and differ now absorbs weak matches. In 10 of 100 differ mappings the explanation itself says the UK text sets no comparable expectation, or the cited passage is a glossary definition (for example REQ-15-06 cites the glossary's definition of precision; REQ-15-15 cites the glossary's definition of a black box attack). Under the agreed definitions these are no counterpart.
 - Output kept as `results/uk_comparison_haiku-5-5_run2.json` (with its usage file). Run 1 kept unchanged.
+
+### Phase B: Haiku development run 3 (calibrated labels, two code flags)
+
+Changes requested by Keyur after run 2 (overcorrection):
+- Prompt: align allowed when a UK passage sets a comparable expectation and the only differences are minor (scope or wording), which the explanation must name and call minor; differ requires a UK expectation on the same matter with a more-than-minor difference, which must be named; a passage that only defines a term, describes a technique or mentions the topic without setting an expectation is not a counterpart.
+- Code flags (applied read-only to runs 1 and 2 for comparison): (1) align whose explanation names a difference without calling it minor; (2) differ whose explanation says the UK text sets no expectation, or whose UK citation is a glossary definition.
+
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| UK principles grounded | 5 | 5 | 5 |
+| Mappings grounded (of 110) | 110 | 109 | 107 |
+| align | 12 | 0 | 27 |
+| differ | 54 | 100 | 52 |
+| no counterpart | 44 | 9 | 28 |
+| Flag 1: align naming a non-minor difference | 3 | 0 | 1 |
+| Flag 2: differ that sets no expectation or cites the glossary | 5 | 11 | 2 |
+| Cost (Haiku) | about $0.03 | $0.034 | $0.034 |
+
+- Run 3 ungrounded: REQ-9-05 (quote not found) and REQ-13-13 and REQ-13-15, which cited an invented chunk id that mixes the white paper source name with an ICO page name. The grounding check caught all three.
+- Run 3 flags: REQ-9-03 (align, but its own explanation says the scope "differs more than minorly"), correctly flagged; REQ-13-03 and REQ-13-04 (differ, explanation says the UK text sets no requirement or no quality attributes). REQ-13-04 looks like a false positive of the wording flag: the UK passage does set an expectation of sufficient information.
+- Finding for the dissertation: the label distribution is highly sensitive to the label definitions in the prompt (align 12 -> 0 -> 27 across three wordings with the same model and nearly the same evidence). The grounding check keeps citations honest under every wording, but it cannot judge whether a label is right; the code flags catch some, not all, inconsistent labels.
+- Spot checks of run 3 (10, shown to Keyur): align examples REQ-14-09, REQ-9-16 and REQ-15-03 are reasonable with the minor difference named; REQ-12-05 (differ) is a stretch, comparing logging traceability with explainability proportionality.
+- Output kept as `results/uk_comparison_haiku-5-5_run3.json`. Waiting for Keyur's approval before the Opus run.

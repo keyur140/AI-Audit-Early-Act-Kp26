@@ -162,7 +162,7 @@ def main() -> None:
                 )
                 articles.append(article)
                 ok = sum(m.grounded for m in article.mappings)
-                flagged = sum(m.consistency_flag for m in article.mappings)
+                flagged = sum(m.consistency_flag or m.weak_differ_flag for m in article.mappings)
                 print(f"Article {result.article}: {len(requirements)} requirements, {len(ico_passages)} ICO "
                       f"passages, {len(article.mappings)} mapped, {ok} grounded, {flagged} flagged, "
                       f"{len(article.unmapped)} unmapped, spent about ${llm.cost_usd():.2f}")

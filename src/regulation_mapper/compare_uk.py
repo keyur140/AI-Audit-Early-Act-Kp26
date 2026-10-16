@@ -155,19 +155,24 @@ Use ONLY what you are given. Do not use any other knowledge of EU or UK law or p
 For EVERY EU requirement, give exactly one mapping:
 - requirement_id: as given.
 - label: one of the following. The label MUST follow from your explanation.
-    align           the UK text imposes a comparable obligation, with NO stated difference in
-                    scope or force. If your explanation mentions any difference, do not use align.
-    differ          the UK text covers the topic but with a different scope, strength or mechanism.
-    no_counterpart  ONLY if nothing relevant was retrieved or found in the UK passages shown.
-                    Check the requirement's candidate passages and the principles before using it.
+    align           a UK passage sets a comparable expectation (an obligation, recommendation or
+                    principle) on the same matter, and the only differences are minor ones of scope
+                    or wording. If there is a minor difference, the explanation must name it and
+                    call it minor.
+    differ          a UK passage sets an expectation on the same matter, but with a different scope,
+                    strength or mechanism that is more than minor. The explanation must name the
+                    difference (scope, strength or mechanism).
+    no_counterpart  no UK passage shown sets an expectation on this matter. A passage that only
+                    defines a term, describes a technique or mentions the topic without setting any
+                    expectation is NOT a counterpart. Check the requirement's candidate passages and
+                    the principles before using this label.
 - principle_ids: the UK principles involved (empty if none).
 - uk_chunk_ids: the UK passages your label relies on (empty only for no_counterpart). Any passage
   shown may be used, not only the candidates.
 - uk_quote: for align or differ, a phrase of at least six words copied EXACTLY, word for word,
   from one of those passages; "" for no_counterpart.
-- explanation: one sentence on the similarity or difference. For differ, name the difference
-  (scope, strength or mechanism). Do not judge which approach is better. Do not state what the
-  law requires in either jurisdiction.
+- explanation: one sentence on the similarity and, if there is any, the difference (always name it).
+  Do not judge which approach is better. Do not state what the law requires in either jurisdiction.
 
 no_counterpart means only that the UK passages SHOWN do not address the point.
 """
@@ -208,8 +213,11 @@ class RequirementMapping:
     explanation: str
     grounded: bool
     grounding_problems: list[str] = field(default_factory=list)
-    # True if labelled align while the explanation mentions a difference.
+    # True if labelled align while the explanation names a difference not called minor.
     consistency_flag: bool = False
+    # True if labelled differ while the explanation says the UK text sets no
+    # expectation, or the only UK citation is a glossary definition.
+    weak_differ_flag: bool = False
 
 
 @dataclass
@@ -259,6 +267,39 @@ DIFFERENCE_MARKERS = re.compile(
 def explanation_mentions_difference(explanation: str) -> bool:
     """True if the explanation contains wording that signals a difference."""
     return bool(DIFFERENCE_MARKERS.search(explanation))
+
+
+# An align may mention a difference only if it calls it minor.
+MINOR_MARKERS = re.compile(r"\b(minor|slight(ly)?|wording|phrasing|small)\b", re.IGNORECASE)
+
+# Wording that says the UK text sets no expectation at all.
+NO_EXPECTATION_MARKERS = re.compile(
+    r"(imposes? no|sets? (out )?no|no (duty|obligation|requirement|expectation)|"
+    r"not an? (specific )?(duty|obligation|requirement|expectation)|"
+    r"does not (set|impose|require|establish)|only (defines|describes|mentions)|"
+    r"\bdefin(es|ition)\b)",
+    re.IGNORECASE,
+)
+
+
+def align_flag(label: str, explanation: str) -> bool:
+    """align whose explanation names a difference without calling it minor."""
+    return (
+        label == "align"
+        and explanation_mentions_difference(explanation)
+        and not MINOR_MARKERS.search(explanation)
+    )
+
+
+def weak_differ_flag(label: str, explanation: str, uk_chunk_ids: list[str]) -> bool:
+    """differ whose explanation says the UK text sets no expectation, or that cites the glossary.
+
+    Both suggest the item should have been no_counterpart.
+    """
+    return label == "differ" and (
+        bool(NO_EXPECTATION_MARKERS.search(explanation))
+        or any(":glossary:" in chunk_id for chunk_id in uk_chunk_ids)
+    )
 
 
 def _format_requirements(requirements: list[Requirement], candidates: dict[str, list[str]] | None = None) -> str:
@@ -341,7 +382,8 @@ def map_article(
                 explanation=raw["explanation"],
                 grounded=not problems,
                 grounding_problems=problems,
-                consistency_flag=label == "align" and explanation_mentions_difference(raw["explanation"]),
+                consistency_flag=align_flag(label, raw["explanation"]),
+                weak_differ_flag=weak_differ_flag(label, raw["explanation"], [c.chunk_id for c in cited]),
             )
         )
     unmapped = [rid for rid in requirement_ids if rid not in seen]

@@ -163,6 +163,21 @@ def test_consistency_flag_for_align_with_a_stated_difference(principles):
                                      explanation="The UK text is general rather than specific."),
                          ]}))
     assert [m.consistency_flag for m in result.mappings] == [False, True, False]   # only align is flagged
+    assert [m.weak_differ_flag for m in result.mappings] == [False, False, False]
+
+
+def test_minor_differences_are_allowed_in_align_and_weak_differ_is_flagged(principles):
+    from regulation_mapper.compare_uk import align_flag, weak_differ_flag
+
+    assert not align_flag("align", "Both expect fairness; minor difference: the UK wording is broader.")
+    assert align_flag("align", "Both expect fairness, but the UK text is not tied to data sets.")
+    assert weak_differ_flag("differ", "The ICO glossary defines precision but imposes no duty.", ["ico:1"])
+    assert weak_differ_flag("differ", "Related topic.", ["ico_ai_guidance:glossary:c10"])
+    assert not weak_differ_flag("differ", "The UK expectation is general rather than specific.", ["ico:1"])
+    assert not weak_differ_flag("no_counterpart", "Nothing sets an expectation; it only defines a term.", [])
+    result = map_article("10", [requirement("REQ-10-01")], principles, WP + ICO, FakeLLM({"mappings": [
+        mapping(explanation="The ICO passage only describes the topic and imposes no duty.")]}))
+    assert result.mappings[0].weak_differ_flag and result.mappings[0].grounded
     assert all(m.grounded for m in result.mappings)                                # a flag does not make it ungrounded
 
 
@@ -187,7 +202,7 @@ def test_report_section_is_verified(principles):
     markdown, _ = build_report(ReportInputs(audit_output=audit, chunks=WP + ICO + eu, extraction=extraction,
                                             uk_comparison=comparison))
 
-    assert "| Article 10 | 0 | 1 | 1 | 1 | 0 |" in markdown    # align, differ, no counterpart, not mapped, flagged
+    assert "| Article 10 | 0 | 1 | 1 | 1 | 0 | 0 |" in markdown   # align, differ, none, not mapped, 2 flags
     assert "- [UKP-01] Sample fairness: Be fair." in markdown
     assert "- [REQ-10-01] (differ)" in markdown and "Principles: [UKP-01]" in markdown
     assert "[REQ-10-03] (differ)" not in markdown              # ungrounded mapping left out
@@ -202,7 +217,7 @@ def test_report_section_is_verified(principles):
 
     assert any("not in that passage" in e for e in errors_after(
         "make sure sample processing is fair", "make sure sample processing is lawful"))
-    assert any("recount" in e for e in errors_after("| Article 10 | 0 | 1 | 1 | 1 | 0 |", "| Article 10 | 1 | 1 | 1 | 0 | 0 |"))
+    assert any("recount" in e for e in errors_after("| Article 10 | 0 | 1 | 1 | 1 | 0 | 0 |", "| Article 10 | 1 | 1 | 1 | 0 | 0 | 0 |"))
     tampered = markdown + "\n- [REQ-10-03] (differ) added by hand.\n"
     assert any("failed the grounding check" in e
                for e in verify_report(tampered, audit, WP + ICO + eu, extraction, uk_comparison=comparison)["errors"])
