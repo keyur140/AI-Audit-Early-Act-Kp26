@@ -100,7 +100,6 @@ def main() -> None:
         print(f"Saved {RESULTS_DIR / 'requirements.json'}")
 
     elif args.command == "classify":
-        import json
         from dataclasses import asdict
 
         from .index import SentenceTransformerEmbedder, open_index

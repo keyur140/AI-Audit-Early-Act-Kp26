@@ -359,3 +359,30 @@ Keyur's revised plan (phases A to J, with cost estimates before API use and a $5
 - **H. Helpers.** Empty templates `requirement_gold.csv` (120 rows), `missed_requirements.csv` (15 blank rows), `manual_audit.csv` (33 rows); the old passage-level `requirement_checklist.csv` template (empty) was removed. `validate_gold.py` (format only), `timer.py`, and `docs/gold_standard_guide.md`. `data/gold/README.md` was left unedited and is now partly out of date; the guide is current.
 - **I. Writing helpers.** `python -m evaluation.results_chapter` writes tables T1 to T18 and figures F1 to F6 to `docs/results_chapter/` from the results files only. Decisions and limitations register added at the top of this log.
 - Still running: seeded faults with cross-validation intervals; notebooks 02 and 04 to be refreshed after it.
+
+### Phase A completed: seeded faults with cross-validated intervals
+
+Seeded faults re-run with the fault planted in each cross-validation training fold and scoring on clean held-out folds (10 seeds x 2 models). Share of runs with status `fail`, version 1 -> version 2 bootstrap -> version 2 cross-validation (current):
+
+| Check | Clean (false alarms) | Moderate fault | Strong fault |
+|---|---|---|---|
+| FAIR-01 selection rate ratio, age | 0.30 -> 0.00 -> 0.00 | 0.85 -> 0.25 -> 0.50 | 0.95 -> 0.80 -> 0.90 |
+| FAIR-02 demographic parity difference, age | 0.70 -> 0.05 -> 0.00 | 0.95 -> 0.30 -> 0.85 | 0.95 -> 0.85 -> 1.00 |
+| FAIR-03 equalised odds difference, age | 0.00 -> 0.00 -> 0.00 | 0.00 -> 0.00 -> 0.00 | 0.00 -> 0.00 -> 0.00 |
+| ACC-01 accuracy | 0.20 -> 0.00 -> 0.00 | 0.75 -> 0.05 -> 0.00 | 1.00 -> 1.00 -> 1.00 |
+| ACC-01 macro F1 | 0.05 -> 0.00 -> 0.00 | 0.45 -> 0.05 -> 0.00 | 1.00 -> 0.95 -> 1.00 |
+| ACC-01 recall on bad | 0.75 -> 0.15 -> 0.50 | 0.80 -> 0.30 -> 0.10 | 0.55 -> 0.20 -> 0.00 |
+
+- Finding: cross-validated intervals give the best trade-off: no false alarms on the age fairness checks, accuracy or macro F1, while catching 85% to 100% of planted bias on the demographic parity difference. Moderate label noise (30%) is not failed but is flagged `needs_review` in 100% (accuracy) and 90% (macro F1) of runs, against 0% flagged on clean runs.
+- Recall on bad fails on half the clean runs because the models' recall (about 0.44) sits below the 0.50 heuristic; this describes the model, not noise, and the check does not respond to label noise.
+- FAIR-03 never fails: about 16 truly bad young applicants per fold trigger the small-group rule.
+- Notebooks 02 and 04 rebuilt with updated interpretations; report regenerated (verification 0 errors); results-chapter tables regenerated.
+
+### Phase B: Haiku development run (claude-haiku-5-5, about $0.03 of a $0.50 cap)
+
+- UK principles: 5 extracted from white paper section 3.2.3, all grounded (name and quote verified): Safety, security and robustness; Appropriate transparency and explainability; Fairness; Accountability and governance; Contestability and redress.
+- 110 applicable requirements mapped, 110 grounded (100%), 0 unmapped. Labels: differ 54, no counterpart 44, align 12. UK citations: white paper 44, ICO 26.
+- Spot check of 10 stratified random mappings shown to Keyur. Observations: (1) Haiku labels some items align while its own explanation describes differences (REQ-9-07, REQ-14-01); (2) Article 10 has 22 of 27 no counterpart, partly a retrieval artefact: each article receives only the 10 most similar ICO passages, and the ICO section on processing special category data to address discrimination was not among them, so the seven Article 10(5) requirements could not be matched.
+- Bug found and fixed: the run's usage file was not written because of a local `import json` in the command-line code; the comparison output itself was saved. Token counts for this run are therefore not recorded; the printed running estimate was about $0.03.
+- Output kept as `results/uk_comparison_haiku-5-5.json` (development version). Waiting for Keyur's decision on retrieval before the Opus run.
+- Tests: 161 passing.

@@ -42,7 +42,7 @@ Every count above is recomputed from the results files by the verifier. Nothing 
 
 | Item | Detail |
 |---|---|
-| Results created | 2026-10-16T19:33:28.162936+00:00 |
+| Results created | 2026-10-16T19:55:41.328284+00:00 |
 | Model | logistic_regression (version logistic_regression-51b9b4c714a9) |
 | Model | random_forest (version random_forest-0a6743d12112) |
 | Data | german_credit_train (800 rows), german_credit_test (200 rows) |
