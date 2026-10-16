@@ -24,7 +24,7 @@ from regulation_mapper.extract import ExtractionResult, Requirement
 from regulation_mapper.llm import LLMClient
 
 from .linking import RequirementGroup, group_results, uncovered_articles, unlinked_requirements
-from .narrative import format_number, llm_narrative, template_narrative
+from .narrative import format_number, llm_narrative, template_narrative, value_text
 
 NARRATIVE_START = "<!-- narrative:start -->"
 NARRATIVE_END = "<!-- narrative:end -->"
@@ -58,6 +58,11 @@ class ReportInputs:
     uk_related: dict[str, list[Chunk]] = field(default_factory=dict)   # requirement_ref -> UK chunks
     figures: dict[str, str] = field(default_factory=dict)              # caption -> image path
     llm: LLMClient | None = None                        # set to use LLM-written narrative
+    # requirement id -> Applicability (see regulation_mapper/applicability.py).
+    # Requirements judged not applicable are listed separately, not as evidence or gaps.
+    applicability: dict = field(default_factory=dict)
+    # EU-UK comparison per article (see regulation_mapper/compare_uk.py), if run.
+    uk_comparison: list = field(default_factory=list)
     title: str = "Audit report: German Credit loan approval models"
 
 
@@ -83,7 +88,7 @@ def results_table(entries: list[dict]) -> list[str]:
         low, high = e["evidence"].get("ci_low"), e["evidence"].get("ci_high")
         interval = f"{format_number(low)} to {format_number(high)}" if low is not None else "n/a"
         lines.append(
-            f"| {cite(e['result_id'])} | {e['name']} | {format_number(e['value'])} | {interval} "
+            f"| {cite(e['result_id'])} | {e['name']} | {value_text(e)} | {interval} "
             f"| {format_number(e['threshold'])} | {e['status']} |"
         )
     return lines
@@ -111,6 +116,65 @@ def requirement_line(requirement: Requirement) -> str:
     )
 
 
+RELATION_LABELS = {
+    "aligned": "aligned",
+    "partly_aligned": "partly aligned",
+    "eu_only": "EU only",
+    "uk_only": "UK only",
+}
+
+
+def comparison_counts(article_comparison) -> list[int]:
+    """Grounded items per relation, in RELATION_LABELS order."""
+    grounded = [item for item in article_comparison.items if item.grounded]
+    return [sum(item.relation == relation for item in grounded) for relation in RELATION_LABELS]
+
+
+def comparison_section(comparisons, chunks_by_id: dict[str, Chunk]) -> list[str]:
+    """The EU-UK comparison: a count table, then each grounded item with both quotes."""
+    md = [
+        "## EU and UK expectations compared",
+        "",
+        "For each article, an LLM compared the article's applicable passages with the most "
+        "similar passages from the UK white paper and the ICO guidance, using only those "
+        "passages. Each item quotes both sides, and code checked that every quote occurs word "
+        "for word in the passage it cites. Items that failed the check are left out.",
+        "",
+        "How to read this: EU only means the UK passages that were retrieved do not address "
+        "the point; it does not mean UK law or guidance is silent on it. The UK white paper "
+        "proposes principles that are not statutory duties. This is a textual comparison, "
+        "not a legal analysis.",
+        "",
+        "| Article | " + " | ".join(label[0].upper() + label[1:] for label in RELATION_LABELS.values()) + " |",
+        "|---|" + "---|" * len(RELATION_LABELS),
+    ]
+    for comparison in comparisons:
+        md.append(
+            f"| Article {comparison.eu_article} | "
+            + " | ".join(str(n) for n in comparison_counts(comparison)) + " |"
+        )
+    md.append("")
+
+    for comparison in comparisons:
+        first = next((chunks_by_id[c] for c in comparison.eu_passage_ids if c in chunks_by_id), None)
+        title = f": {first.title}" if first and first.title else ""
+        md += [f"### Article {comparison.eu_article}{title}", ""]
+        grounded = [item for item in comparison.items if item.grounded]
+        if not grounded:
+            md += ["No grounded comparison items.", ""]
+            continue
+        for item in grounded:
+            md.append(
+                f"- {cite(item.item_id)} ({RELATION_LABELS[item.relation]}) {item.topic}. {item.explanation}"
+            )
+            if item.eu_chunk_ids:
+                md.append(f'  - EU quote: "{item.eu_quote}" {cite(item.eu_chunk_ids[0])}')
+            if item.uk_chunk_ids:
+                md.append(f'  - UK quote: "{item.uk_quote}" {cite(item.uk_chunk_ids[0])}')
+        md.append("")
+    return md
+
+
 def build_report(inputs: ReportInputs) -> tuple[str, dict]:
     """Return (markdown text, build info).
 
@@ -121,6 +185,11 @@ def build_report(inputs: ReportInputs) -> tuple[str, dict]:
     chunks_by_id = {chunk.chunk_id: chunk for chunk in inputs.chunks}
     results_by_id = {entry["result_id"]: entry for entry in output["results"]}
     groups = group_results(output, chunks_by_id, inputs.extraction)
+
+    def is_applicable(requirement: Requirement) -> bool:
+        """Requirements with no applicability decision count as applicable."""
+        decision = inputs.applicability.get(requirement.requirement_id)
+        return decision is None or decision.applicable
     info = {"narrative": "llm" if inputs.llm else "template", "rejected_sentences": []}
 
     md: list[str] = [f"# {inputs.title}", "", DISCLAIMER, ""]
@@ -179,9 +248,10 @@ def build_report(inputs: ReportInputs) -> tuple[str, dict]:
             sentences = template_narrative(group.results, results_by_id)
         md += [NARRATIVE_START] + sentences + [NARRATIVE_END, ""]
 
-        if group.requirements:
+        relevant = [r for r in group.requirements if is_applicable(r)]
+        if relevant:
             md += ["Extracted requirements this evidence is relevant to:", ""]
-            md += [requirement_line(r) for r in group.requirements] + [""]
+            md += [requirement_line(r) for r in relevant] + [""]
 
         related = inputs.uk_related.get(group.requirement_ref, [])
         if related:
@@ -194,10 +264,42 @@ def build_report(inputs: ReportInputs) -> tuple[str, dict]:
 
     # --- Coverage gaps ---
     md += ["## Provisions with no automated evidence", ""]
-    gaps = unlinked_requirements(groups, inputs.extraction)
+    gaps = [r for r in unlinked_requirements(groups, inputs.extraction) if is_applicable(r)]
     if gaps:
-        md += ["No check in this audit gives evidence for these extracted requirements:", ""]
-        md += [requirement_line(r) for r in gaps] + [""]
+        md += [
+            "No check in this audit gives evidence for these extracted requirements. "
+            "The class in brackets is the extractor's judgement of how the requirement "
+            "could be checked, not a statement that this audit checked it.",
+            "",
+        ]
+        for requirement in gaps:
+            md.append(requirement_line(requirement))
+            if requirement.testability == "automatic":
+                md.append(
+                    "  - Why there is no evidence: a program could check this, given the right "
+                    "records, but no check in this audit cites the same passage, and the records "
+                    "it would need (for example the provider's own test or release records) were "
+                    "not available to the audit."
+                )
+        md.append("")
+
+        excluded = [
+            r for result in (inputs.extraction or []) for r in result.grounded() if not is_applicable(r)
+        ]
+        if excluded:
+            md += [
+                "## Requirements judged not applicable to this system",
+                "",
+                "These requirements come from paragraphs that open by limiting themselves to "
+                "other kinds of system. The judgement is read from that opening wording and the "
+                "system profile set by the analyst; it is not a legal opinion.",
+                "",
+            ]
+            for requirement in excluded:
+                decision = inputs.applicability[requirement.requirement_id]
+                md.append(requirement_line(requirement))
+                md.append(f"  - Not applicable: {decision.reason}.")
+            md.append("")
     else:
         articles = uncovered_articles(groups, inputs.chunks, IN_SCOPE_ARTICLES)
         if articles:
@@ -210,6 +312,10 @@ def build_report(inputs: ReportInputs) -> tuple[str, dict]:
                 md += quote_block(chunk)
         else:
             md += ["Every in-scope article is referred to by at least one check.", ""]
+
+    # --- EU-UK comparison ---
+    if inputs.uk_comparison:
+        md += comparison_section(inputs.uk_comparison, chunks_by_id)
 
     # --- Method ---
     md += ["## Method and limitations", "", METHOD_TEXT, ""]

@@ -78,9 +78,11 @@ def test_missing_values_reports_a_drop_for_a_tolerant_model(income_data):
     assert len(result.evidence["by_level"]) == len(config.missing_fractions)
 
 
-def test_missing_values_fails_with_the_error_when_the_model_cannot_predict(income_data):
+def test_missing_values_is_not_measurable_when_the_model_cannot_predict(income_data):
     result = check_missing_value_robustness(StrictModel(), income_data, AuditConfig())
-    assert result.status == "fail"
+    assert result.status == "needs_review"
     assert result.value is None
+    assert result.evidence["measurable"] is False
+    assert result.notes.startswith("Not measurable")
     assert result.evidence["error_type"] == "ValueError"
     assert "NaN" in result.evidence["error_message"]

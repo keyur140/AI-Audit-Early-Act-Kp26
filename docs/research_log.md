@@ -252,3 +252,40 @@ Retrieval on the 15 draft questions (AI Act articles and annexes only): hit rate
 - Finding: the model wrote numbers into 17% of narrative sentences despite an explicit instruction not to. Instructions alone do not enforce "numbers by code"; the code guard does. Good evidence for the design choice.
 - Finding: zero invented citations or quotes across about 594 extracted requirements. The grounding check is strict (verbatim quote in a provided passage), so this is a meaningful result. It does not show the requirements are complete or correctly worded; that needs the gold checklist.
 - Notebook 04 updated with these results and their interpretation.
+
+## Version 2 (started 2026-10-16)
+
+Outputs from before these changes are kept unchanged in `reports/v1/` and `results/v1/` (code at commit 42f974e).
+
+### Step 1: report fixes
+
+Changes requested by Keyur after reviewing the version 1 report:
+
+1. **Applicability filter** (`src/regulation_mapper/applicability.py`, system profile in `data/processed/system_profile.json`). A paragraph that opens by limiting itself to other systems ("For high-risk AI systems referred to in point 1 (a), of Annex III, ..." or "Where a high-risk AI system related to a product covered by ... Annex I ...") is read by pattern matching and compared with the profile (Annex III point 5(b), not an Annex I product). Result: 7 of 120 requirements judged not applicable, exactly the intended ones: REQ-12-06 to 12-09 (Art. 12(3)), REQ-14-12 (Art. 14(5)), both biometric identification; REQ-11-07 and 11-08 (Art. 11(2), Annex I products). They are listed in their own report section with the reason, and no longer appear as evidence or gaps. Limitation: other kinds of condition are not detected. Saved to `results/applicability.json`.
+2. **Interval-based status.** A check with a confidence interval now fails only when the whole interval is beyond the threshold, passes only when the whole interval is on the right side, and is `needs_review` otherwise (`status_from_interval` in `result.py`). Applies to accuracy and fairness checks. Decision: the rule was applied symmetrically, so values that pass on the point estimate but have intervals crossing the threshold also became `needs_review`. If Keyur prefers to change only the fail side, that is a one-line change.
+3. **Missing-value robustness for logistic regression** is now "not measurable" (`needs_review`, `measurable: false`) instead of `fail`, with the error recorded. No imputer was added, so the audited model is unchanged.
+4. **PDF table layout.** Results tables have fixed column widths, and result ids break after the colon, so they no longer run into the Check column. Display only; the Markdown and its verification are unchanged.
+5. **Independent log check.** The audit runner no longer writes the log it checks. It reads a log supplied by the system under audit (`results/deployment_logs/`, produced here by `python -m audit_runner.simulate_deployment`, which plays the operator and counts requests itself). Without a supplied log, LOG-01 is "not measurable". The check now also flags records whose model version differs from the audited model.
+6. **REQ-9-23 and REQ-9-25** (Art. 9(8), testing against prior-defined metrics and probabilistic thresholds) are "automatic" because the extractor judged that a program could check them given the provider's test records. They have no evidence because no check cites Art. 9(8) and the audit has no provider test records. The report now adds this explanation under every automatic requirement that has no evidence (2 after the filter; the other 4 automatic ones were the biometric Art. 12(3) requirements, now excluded).
+
+Statuses after the changes (real results; version 1 in brackets):
+
+- No check fails any more (6 fails in version 1). Changed: both models' FAIR-02 age gap fail -> needs_review (value 0.129 / 0.132, interval about 0.01 to 0.30); recall on `bad` fail -> needs_review; LR ROB-02 fail -> needs_review (not measurable); FAIR-01 and FAIR-02 by sex and FAIR-01 by age pass -> needs_review (intervals cross the threshold).
+- Totals: logistic regression 4 pass, 0 fail, 10 needs_review; random forest 5 pass, 0 fail, 9 needs_review.
+- Report verification passed with 0 errors.
+
+Seeded faults re-run under the version 2 rule (same seeds, 20 runs per scenario). Share of runs with status `fail`, version 1 -> version 2:
+
+| Check | Clean (false alarms) | Moderate fault | Strong fault |
+|---|---|---|---|
+| FAIR-01 selection rate ratio, age | 0.30 -> 0.00 | 0.85 -> 0.25 | 0.95 -> 0.80 |
+| FAIR-02 demographic parity difference, age | 0.70 -> 0.05 | 0.95 -> 0.30 | 0.95 -> 0.85 |
+| ACC-01 accuracy | 0.20 -> 0.00 | 0.75 -> 0.05 | 1.00 -> 1.00 |
+| ACC-01 macro F1 | 0.05 -> 0.00 | 0.45 -> 0.05 | 1.00 -> 0.95 |
+
+(Moderate = 50% of young good applicants removed, or 30% of labels flipped. Strong = 90% removed, or 50% flipped.)
+
+- Finding: the interval rule removes almost all false alarms but misses most moderate faults as fails; they become `needs_review`, as do most clean runs (85% to 100% of runs flagged for the target checks). On a 200-row test set no threshold rule both avoids false alarms and catches moderate faults. The measured values and intervals carry the evidence; the statuses are a coarse summary. Notebook 04 shows both versions side by side.
+- Logging faults: unchanged, every fault detected, no false alarms.
+- Retrieval: unchanged (hit rate 0.87 at k = 5).
+- Tests: 144 passing. This includes tests for the step 2 comparison code, which is written but not yet run against the real model.

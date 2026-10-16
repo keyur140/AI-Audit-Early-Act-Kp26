@@ -28,11 +28,13 @@ import re
 from regulation_mapper.chunk import Chunk
 from regulation_mapper.extract import ExtractionResult
 
-from .narrative import format_number
+from .narrative import format_number, value_text
 from .report import NARRATIVE_END, NARRATIVE_START
 
 # A citation: [scope:CHECK-ID], [source:part:part] or [REQ-10-03].
-CITATION = re.compile(r"\[((?:[A-Za-z0-9_\-]+:[^\]\s]+)|(?:REQ-[^\]\s]+))\]")
+CITATION = re.compile(r"\[((?:[A-Za-z0-9_\-]+:[^\]\s]+)|(?:(?:REQ|CMP)-[^\]\s]+))\]")
+# A quoted line in the EU-UK comparison:  - EU quote: "..." [chunk_id]
+COMPARISON_QUOTE = re.compile(r'^  - (EU|UK) quote: "(.*)" \[([^\]\s]+)\]$')
 # "0.129 [result_id]" or "pass [result_id]": a rendered placeholder.
 NUMBER_PAIR = re.compile(r"(-?\d+\.\d+|n/a|pass|fail|needs_review) \[([^\]\s]+)\]")
 # A free-standing number: digits not glued to a letter or underscore (so "macro_f1" is ignored).
@@ -44,6 +46,7 @@ def _numbers_of(entry: dict) -> set[str]:
     evidence = entry["evidence"]
     return {
         format_number(entry["value"]),
+        value_text(entry),
         format_number(entry["threshold"]),
         format_number(evidence.get("ci_low")),
         format_number(evidence.get("ci_high")),
@@ -56,11 +59,16 @@ def _cells(row: str) -> list[str]:
     return [cell.strip() for cell in row.strip().strip("|").split("|")]
 
 
+def _letters_and_digits(text: str) -> str:
+    return "".join(character for character in text.lower() if character.isalnum())
+
+
 def verify_report(
     markdown: str,
     audit_output: dict,
     chunks: list[Chunk],
     extraction: list[ExtractionResult] | None = None,
+    uk_comparison: list | None = None,
 ) -> dict:
     results = {entry["result_id"]: entry for entry in audit_output["results"]}
     chunks_by_id = {chunk.chunk_id: chunk for chunk in chunks}
@@ -68,6 +76,10 @@ def verify_report(
         r.requirement_id: r for result in (extraction or []) for r in result.requirements
     }
     scopes = {entry["scope"] for entry in audit_output["results"]}
+    comparison_items = {
+        item.item_id: item for article in (uk_comparison or []) for item in article.items
+    }
+    comparison_by_article = {f"Article {a.eu_article}": a for a in (uk_comparison or [])}
 
     errors: list[str] = []
     counts = {
@@ -78,13 +90,20 @@ def verify_report(
         "quotes": 0,
         "narrative_sentences": 0,
         "requirement_lines": 0,
+        "comparison_quotes": 0,
+        "comparison_rows": 0,
     }
     lines = markdown.splitlines()
 
     # --- 1. Every citation exists ---
     for identifier in CITATION.findall(markdown):
         counts["citations"] += 1
-        if identifier not in results and identifier not in chunks_by_id and identifier not in requirements:
+        if (
+            identifier not in results
+            and identifier not in chunks_by_id
+            and identifier not in requirements
+            and identifier not in comparison_items
+        ):
             errors.append(f"citation [{identifier}] does not exist")
 
     # --- 2 and 3. Table rows ---
@@ -99,7 +118,7 @@ def verify_report(
             low, high = entry["evidence"].get("ci_low"), entry["evidence"].get("ci_high")
             expected = [
                 entry["name"],
-                format_number(entry["value"]),
+                value_text(entry),
                 f"{format_number(low)} to {format_number(high)}" if low is not None else "n/a",
                 format_number(entry["threshold"]),
                 entry["status"],
@@ -194,5 +213,29 @@ def verify_report(
             errors.append(f"requirement line [{requirement.requirement_id}] differs from the requirements file")
         if not requirement.grounded:
             errors.append(f"requirement [{requirement.requirement_id}] failed the grounding check and must not be reported")
+
+    # --- 8. EU-UK comparison: quotes are verbatim, counts match, only grounded items ---
+    from reporting.report import comparison_counts   # imported here to avoid a circular import
+
+    for line in lines:
+        match = COMPARISON_QUOTE.match(line)
+        if match:
+            counts["comparison_quotes"] += 1
+            chunk = chunks_by_id.get(match.group(3))
+            if chunk is None:
+                continue   # reported by check 1
+            if _letters_and_digits(match.group(2)) not in _letters_and_digits(chunk.text):
+                errors.append(f"{match.group(1)} quote cited as [{chunk.chunk_id}] is not in that passage")
+        bullet = re.match(r"- \[(CMP-[^\]\s]+)\]", line)
+        if bullet and bullet.group(1) in comparison_items and not comparison_items[bullet.group(1)].grounded:
+            errors.append(f"comparison item [{bullet.group(1)}] failed the grounding check and must not be reported")
+        if line.startswith("| Article ") and comparison_by_article:
+            cells = _cells(line)
+            article = comparison_by_article.get(cells[0])
+            if article is not None:
+                counts["comparison_rows"] += 1
+                expected = [str(n) for n in comparison_counts(article)]
+                if cells[1:] != expected:
+                    errors.append(f"comparison counts for {cells[0]} show {cells[1:]} but a recount gives {expected}")
 
     return {"ok": not errors, "errors": errors, "checked": counts}

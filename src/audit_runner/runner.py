@@ -30,7 +30,7 @@ from . import checks
 from .config import AuditConfig
 from .data import AuditDataset
 from .model_card import build_model_card, check_model_card
-from .prediction_logger import PredictionLogger, model_version_from_file
+from .prediction_logger import model_version_from_file
 from .result import CheckResult, to_jsonable
 
 RESULTS_FILE_NAME = "audit_results.json"
@@ -70,8 +70,13 @@ def run_model_checks(
     test: AuditDataset,
     config: AuditConfig,
     project_root: Path,
+    supplied_log: dict | None = None,
 ) -> tuple[list[CheckResult], str]:
-    """All checks for one model. Returns (results, model card text)."""
+    """All checks for one model. Returns (results, model card text).
+
+    `supplied_log` describes the prediction log handed over by the system
+    under audit: {"path": ..., "expected_records": ...}. See find_deployment_logs.
+    """
     results: list[CheckResult] = []
 
     for metric in config.accuracy_metrics:
@@ -90,17 +95,17 @@ def run_model_checks(
     results.append(checks.check_missing_value_robustness(model, test, config))
     results.append(checks.check_explainability(model, test, config, background=train))
 
-    # Record-keeping: score the test rows through the logging wrapper, then
-    # inspect the log it wrote. The log is started fresh for each audit run.
-    log_path = project_root / "results" / "logs" / f"{model_name}_predictions.jsonl"
-    log_path.unlink(missing_ok=True)   # delete the old log if there is one
-    PredictionLogger(model, model_version, log_path).predict(test.X)
+    # Record-keeping. The audit only READS a log supplied by the system under
+    # audit; it never writes the log it checks. Without a supplied log the
+    # check returns "not measurable".
+    supplied_log = supplied_log or {}
     results.append(
         checks.check_log_completeness(
-            log_path,
+            supplied_log.get("path"),
             config,
             expected_input_columns=list(test.X.columns),
-            expected_records=len(test.X),
+            expected_records=supplied_log.get("expected_records"),
+            expected_model_version=model_version,
         )
     )
 
@@ -108,6 +113,26 @@ def run_model_checks(
     card = build_model_card(model_name, model, model_version, train, test, results, config)
     results.append(check_model_card(card, config))
     return results, card
+
+
+def find_deployment_logs(log_dir: str | Path) -> dict[str, dict]:
+    """Find prediction logs handed over by the system under audit.
+
+    Looks for <model name>_predictions.jsonl in `log_dir`, and for an
+    independent request count in <model name>_request_count.json
+    ({"requests": N}), counted by the service, not by the logger.
+    Returns {model name: {"path": ..., "expected_records": N or None}}.
+    """
+    log_dir = Path(log_dir)
+    found = {}
+    for path in sorted(log_dir.glob("*_predictions.jsonl")):
+        model_name = path.name.removesuffix("_predictions.jsonl")
+        count_file = log_dir / f"{model_name}_request_count.json"
+        expected = None
+        if count_file.exists():
+            expected = json.loads(count_file.read_text(encoding="utf-8"))["requests"]
+        found[model_name] = {"path": path, "expected_records": expected}
+    return found
 
 
 def _library_versions() -> dict[str, str]:
@@ -122,6 +147,7 @@ def run_all(
     config: AuditConfig,
     model_versions: dict[str, str] | None = None,
     project_root: str | Path = ".",
+    deployment_logs: dict[str, dict] | None = None,
 ) -> dict:
     """Run every check on every model and save the results.
 
@@ -131,6 +157,9 @@ def run_all(
         config: Settings and heuristic thresholds.
         model_versions: {model name: version label}. Optional.
         project_root: Folder that holds results/ and reports/.
+        deployment_logs: Prediction logs supplied by the system under audit,
+            as returned by find_deployment_logs. Optional; without one the
+            record-keeping check is "not measurable".
 
     Returns:
         The same dict that is written to results/audit_results.json.
@@ -156,7 +185,8 @@ def run_all(
     for model_name, model in models.items():
         model_version = model_versions.get(model_name, f"{model_name}-unversioned")
         results, card = run_model_checks(
-            model_name, model, model_version, train, test, config, project_root
+            model_name, model, model_version, train, test, config, project_root,
+            supplied_log=(deployment_logs or {}).get(model_name),
         )
         for result in results:
             add(model_name, result)

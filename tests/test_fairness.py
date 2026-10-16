@@ -57,6 +57,26 @@ def test_equalised_odds_difference(tiny_data, config):
     assert result.value == pytest.approx(1.0)
     assert result.evidence["true_positive_rate_difference"] == pytest.approx(0.5)
     assert result.evidence["false_positive_rate_difference"] == pytest.approx(1.0)
+    # With 8 rows the bootstrap interval is wide and crosses the 0.1 threshold,
+    # so the rule "fail only if the whole interval is beyond it" gives needs_review.
+    assert result.evidence["ci_low"] <= 0.1
+    assert result.status == "needs_review"
+
+
+def test_same_pattern_on_many_rows_fails(tiny_data, config):
+    """Repeat the 8 applicants 30 times: same gaps, but a narrow interval."""
+    import pandas as pd
+
+    from audit_runner import AuditDataset
+
+    many = AuditDataset(
+        X=pd.concat([tiny_data.X] * 30, ignore_index=True),
+        y=pd.concat([tiny_data.y] * 30, ignore_index=True),
+        sensitive=pd.concat([tiny_data.sensitive] * 30, ignore_index=True),
+    )
+    result = check_equalised_odds_difference(FixedModel(BIASED * 30), many, config, "group")
+    assert result.value == pytest.approx(1.0)
+    assert result.evidence["ci_low"] > 0.1                   # whole interval beyond the threshold
     assert result.status == "fail"
 
 

@@ -107,7 +107,7 @@ def test_placeholders_are_filled_with_numbers_and_citations():
 
 def test_template_sentence_handles_missing_values():
     sentence = template_sentence(AUDIT["results"][2])
-    assert "could not be measured" in sentence
+    assert "was not measurable" in sentence
     assert "{{model_a:ACC-01-accuracy.status}}" in sentence
 
 
@@ -258,3 +258,43 @@ def test_report_from_the_real_results_passes_verification():
     outcome = verify_report(markdown, audit, chunks)
     assert outcome["errors"] == []
     assert outcome["checked"]["table_rows"] == len(audit["results"])
+
+
+
+def test_not_measurable_values_and_applicability_in_the_report():
+    from regulation_mapper.applicability import Applicability
+
+    audit = json.loads(json.dumps(AUDIT))      # a deep copy we can change
+    audit["results"][2]["evidence"]["measurable"] = False
+    extraction = [ExtractionResult("ok", "10", "fake", [], [
+        requirement("REQ-10-01", ["eu_ai_act:art_10:par_3"]),
+        requirement("REQ-9-01", ["eu_ai_act:art_9:par_1"]),
+        requirement("REQ-9-02", ["eu_ai_act:art_9:par_1"]),
+    ])]
+    extraction[0].requirements[1].testability = "automatic"
+    decisions = {
+        "REQ-10-01": Applicability("REQ-10-01", False, "applies only to systems in Annex III point 1(a); this system is in point 5(b)", "eu_ai_act:art_10:par_3"),
+        "REQ-9-01": Applicability("REQ-9-01", True, ""),
+        "REQ-9-02": Applicability("REQ-9-02", True, ""),
+    }
+    markdown, _ = build_report(ReportInputs(audit_output=audit, chunks=CHUNKS, extraction=extraction,
+                                            applicability=decisions))
+
+    assert "| [model_a:ACC-01-accuracy] | Predictive performance (accuracy) | not measurable |" in markdown
+    findings = markdown.split("## Provisions with no automated evidence")[0]
+    assert "REQ-10-01" not in findings                    # not applicable: not shown as evidence
+    not_applicable = markdown.split("## Requirements judged not applicable to this system")[1]
+    assert "- [REQ-10-01]" in not_applicable
+    assert "Not applicable: applies only to systems in Annex III point 1(a)" in not_applicable
+    gaps = markdown.split("## Provisions with no automated evidence")[1].split("## Requirements judged")[0]
+    assert "- [REQ-9-01] (automatic)" in gaps
+    assert gaps.count("Why there is no evidence") == 1    # only the automatic one is explained
+    assert verify_report(markdown, audit, CHUNKS, extraction)["errors"] == []
+
+
+def test_results_table_layout_for_pdf(report):
+    html = to_html(report)
+    assert '<th style="width:28%">Result</th>' in html               # fixed column widths
+    assert "<td>[model_a:<br/>ACC-01-macro_f1]</td>" in html          # id wraps after the colon
+    # The layout change is display-only: the Markdown still verifies.
+    assert verify_report(report, AUDIT, CHUNKS, EXTRACTION)["ok"]

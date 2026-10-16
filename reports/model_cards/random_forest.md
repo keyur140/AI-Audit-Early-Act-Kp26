@@ -8,7 +8,7 @@ Generated automatically by the audit runner. Numbers are copied from check resul
 - Version: random_forest-0a6743d12112
 - Model type: RandomForestClassifier
 - Library: scikit-learn 1.9.1
-- Card generated: 2026-10-13
+- Card generated: 2026-10-16
 - Owner: TODO (human input needed)
 
 ## Intended use
@@ -41,7 +41,7 @@ TODO (human input needed)
 |---|---|---|---|---|---|
 | ACC-01-accuracy | accuracy | 0.755 | 0.695 to 0.815 | 0.700 | needs_review |
 | ACC-01-macro_f1 | macro_f1 | 0.675 | 0.597 to 0.748 | 0.600 | needs_review |
-| ACC-01-recall_negative_class | recall_negative_class | 0.433 | 0.295 to 0.551 | 0.500 | fail |
+| ACC-01-recall_negative_class | recall_negative_class | 0.433 | 0.295 to 0.551 | 0.500 | needs_review |
 
 ## Fairness
 
@@ -49,11 +49,11 @@ Sensitive attributes are derived from other columns (sex from personal_status, a
 
 | Check id | Metric | Value | 95% interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| FAIR-01-sex | selection_rate_ratio | 0.893 | 0.748 to 0.993 | 0.800 | pass |
-| FAIR-02-sex | demographic_parity_difference | 0.088 | 0.005 to 0.214 | 0.100 | pass |
+| FAIR-01-sex | selection_rate_ratio | 0.893 | 0.748 to 0.993 | 0.800 | needs_review |
+| FAIR-02-sex | demographic_parity_difference | 0.088 | 0.005 to 0.214 | 0.100 | needs_review |
 | FAIR-03-sex | equalised_odds_difference | 0.175 | 0.035 to 0.447 | 0.100 | needs_review |
-| FAIR-01-age_group | selection_rate_ratio | 0.838 | 0.640 to 0.986 | 0.800 | pass |
-| FAIR-02-age_group | demographic_parity_difference | 0.132 | 0.011 to 0.304 | 0.100 | fail |
+| FAIR-01-age_group | selection_rate_ratio | 0.838 | 0.640 to 0.986 | 0.800 | needs_review |
+| FAIR-02-age_group | demographic_parity_difference | 0.132 | 0.011 to 0.304 | 0.100 | needs_review |
 | FAIR-03-age_group | equalised_odds_difference | 0.120 | 0.032 to 0.378 | 0.100 | needs_review |
 
 ## Robustness

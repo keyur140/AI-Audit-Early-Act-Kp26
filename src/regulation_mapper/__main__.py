@@ -8,13 +8,16 @@ PowerShell:
     python -m regulation_mapper search "bias in training data" --source eu_ai_act
     python -m regulation_mapper extract             # LLM: requirements from Articles 9 to 15
     python -m regulation_mapper classify            # LLM: risk tier of the system description
+    python -m regulation_mapper compare --model claude-sonnet-5-5 --max-cost 2
+                                                    # LLM: EU Articles 9 to 15 compared with UK sources
 
-The last two call the LLM and need ANTHROPIC_API_KEY in a .env file.
+The last three call the LLM and need ANTHROPIC_API_KEY in a .env file.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 REGULATIONS_DIR = Path("regulations")
@@ -39,6 +42,10 @@ def main() -> None:
     search.add_argument("--article", nargs="*")   # zero or more values
     commands.add_parser("extract", help="LLM: extract requirements from Articles 9 to 15")
     commands.add_parser("classify", help="LLM: classify the risk tier of the system")
+    compare = commands.add_parser("compare", help="LLM: compare Articles 9 to 15 with UK sources")
+    compare.add_argument("--model", default="claude-sonnet-5-5")
+    compare.add_argument("--max-cost", type=float, default=2.0, help="spending cap in US dollars")
+    compare.add_argument("--output", default=str(RESULTS_DIR / "uk_comparison.json"))
     args = parser.parse_args()
 
     if args.command == "download":
@@ -107,6 +114,44 @@ def main() -> None:
         output.write_text(json.dumps(asdict(result), indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"Tier: {result.tier} (grounded: {result.grounded})")
         print(f"Saved {output}")
+
+    elif args.command == "compare":
+        from .applicability import load_profile, scope_exclusion
+        from .build import load_all_chunks
+        from .compare_uk import compare_article, retrieve_uk_passages, save_comparison
+        from .index import SentenceTransformerEmbedder, open_index
+        from .llm import AnthropicLLM, LLMError
+        from .retrieval import Retriever
+
+        profile = load_profile(Path("data") / "processed" / "system_profile.json")
+        chunks = load_all_chunks(REGULATIONS_DIR)
+        retriever = Retriever(open_index(INDEX_DIR), SentenceTransformerEmbedder())
+        llm = AnthropicLLM(model=args.model, max_cost_usd=args.max_cost)
+
+        results = []
+        for article in IN_SCOPE_ARTICLES:
+            # Only the article's passages that apply to this system.
+            eu_passages = [
+                c for c in chunks
+                if c.source == "eu_ai_act" and c.section_type == "article" and c.article == article
+                and not scope_exclusion(c, profile)
+            ]
+            uk_passages = retrieve_uk_passages(retriever, eu_passages)
+            try:
+                result = compare_article(article, eu_passages, uk_passages, llm)
+            except LLMError as error:
+                print(f"Stopped at Article {article}: {error}")
+                break
+            results.append(result)
+            grounded = sum(item.grounded for item in result.items)
+            print(f"Article {article}: {len(result.items)} items, {grounded} grounded, "
+                  f"spent so far about ${llm.cost_usd():.2f}")
+        save_comparison(results, args.output)
+        Path(args.output).with_suffix(".usage.json").write_text(
+            json.dumps({"model": args.model, "estimated_cost_usd": llm.cost_usd(), "calls": llm.usage_log}, indent=2),
+            encoding="utf-8",
+        )
+        print(f"Saved {args.output}")
 
 
 if __name__ == "__main__":

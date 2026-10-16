@@ -93,6 +93,27 @@ def to_jsonable(obj: Any) -> Any:
     return obj
 
 
+def status_from_interval(
+    ci_low: float, ci_high: float, threshold: float, higher_is_better: bool
+) -> str:
+    """Status from a confidence interval instead of a single value.
+
+    fail          the WHOLE interval is on the wrong side of the threshold
+    pass          the whole interval is on the right side (or touches it)
+    needs_review  the interval crosses the threshold, so the data cannot
+                  tell which side the true value is on
+
+    The threshold is a configurable heuristic, not a legal limit.
+    """
+    if higher_is_better:
+        if ci_high < threshold:
+            return FAIL
+        return PASS if ci_low >= threshold else NEEDS_REVIEW
+    if ci_low > threshold:
+        return FAIL
+    return PASS if ci_high <= threshold else NEEDS_REVIEW
+
+
 def status_from_threshold(
     value: float, threshold: float, higher_is_better: bool
 ) -> str:

@@ -52,7 +52,8 @@ $env:PYTHONPATH = "src"
 | Step | Command | Output |
 |---|---|---|
 | 1. Train the models | run `notebooks/01_baseline_model.ipynb` | `results/models/*.joblib` |
-| 2. Run the technical checks | `python -m audit_runner` | `results/audit_results.json`, `reports/model_cards/` |
+| 2a. Simulate the operator's prediction log | `python -m audit_runner.simulate_deployment` | `results/deployment_logs/` |
+| 2b. Run the technical checks | `python -m audit_runner` | `results/audit_results.json`, `reports/model_cards/` |
 | 3. Download the regulations | `python -m regulation_mapper download` | `regulations/raw/`, `regulations/SOURCES.md` |
 | 4. Split into chunks | `python -m regulation_mapper build` | `regulations/clean/*.jsonl` |
 | 5. Build the search index | `python -m regulation_mapper index` | `data/processed/chroma/` |
@@ -63,6 +64,10 @@ $env:PYTHONPATH = "src"
 | 10. Run the evaluation | `python -m evaluation` (add `--llm` for the LLM stages) | `results/evaluation/` |
 
 Steps 6 and 7 call the Anthropic API. Create a file named `.env` in the project root containing one line, `ANTHROPIC_API_KEY=...`. The file is git-ignored. Add `--llm` to step 8 to let the LLM write the report's narrative sentences.
+
+Step 2a stands in for the operator of a deployed system handing over its prediction log. The audit only reads that log; it never writes the log it checks. Without it, the record-keeping check reports "not measurable".
+
+Outputs from before the version 2 changes are kept in `reports/v1/` and `results/v1/`.
 
 Run the tests with `pytest`.
 

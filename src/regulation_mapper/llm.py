@@ -27,6 +27,15 @@ from typing import Protocol
 
 DEFAULT_MODEL = "claude-opus-5-5"
 
+# List prices in US dollars per million tokens (input, output), from the
+# Anthropic price list in October 2026. Used only to estimate spending and to
+# enforce a spending cap; check current prices before quoting them.
+PRICES_PER_MILLION = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),
+}
+
 
 class LLMError(RuntimeError):
     """Raised when the LLM call fails or returns something unusable."""
@@ -45,7 +54,11 @@ class AnthropicLLM:
     """LLMClient backed by the Anthropic API (official `anthropic` SDK)."""
 
     def __init__(
-        self, model: str = DEFAULT_MODEL, effort: str = "medium", max_tokens: int = 16000
+        self,
+        model: str = DEFAULT_MODEL,
+        effort: str = "medium",
+        max_tokens: int = 16000,
+        max_cost_usd: float | None = None,
     ):
         # Imported here so the package can be used (and tested) without these installed.
         import anthropic
@@ -58,9 +71,23 @@ class AnthropicLLM:
         self._anthropic = anthropic
         self._client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY from the environment
         self.usage_log: list[dict] = []        # one entry per call, for the methodology chapter
+        # Stop making calls once the estimated spend reaches this many dollars.
+        self.max_cost_usd = max_cost_usd
+
+    def cost_usd(self) -> float:
+        """Estimated spend so far, from the token counts and PRICES_PER_MILLION."""
+        total = 0.0
+        for call in self.usage_log:
+            input_price, output_price = PRICES_PER_MILLION.get(call["model"], PRICES_PER_MILLION[DEFAULT_MODEL])
+            total += call["input_tokens"] * input_price / 1e6 + call["output_tokens"] * output_price / 1e6
+        return total
 
     def complete_json(self, system: str, user: str, schema: dict) -> dict:
         anthropic = self._anthropic
+        if self.max_cost_usd is not None and self.cost_usd() >= self.max_cost_usd:
+            raise LLMError(
+                f"Spending cap reached: about ${self.cost_usd():.2f} of ${self.max_cost_usd:.2f} used."
+            )
         try:
             response = self._client.messages.create(
                 model=self.model,

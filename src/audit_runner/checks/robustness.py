@@ -23,7 +23,7 @@ import pandas as pd
 from ..config import AuditConfig
 from ..data import AuditDataset, binarise
 from ..requirement_refs import ROBUSTNESS
-from ..result import FAIL, CheckResult, status_from_threshold
+from ..result import NEEDS_REVIEW, CheckResult, status_from_threshold
 from .accuracy import METRICS
 
 
@@ -124,8 +124,9 @@ def check_missing_value_robustness(
 ) -> CheckResult:
     """Drop in the metric when a random share of feature cells is missing.
 
-    If the model cannot predict at all on rows with missing cells, the check
-    fails and records the error. That is itself a robustness finding.
+    If the model cannot predict at all on rows with missing cells, the drop
+    is not measurable: the check returns needs_review with evidence
+    measurable = False and the error message.
     """
     metric_fn = METRICS[config.robustness_metric]
     y_true = binarise(data.y, data.positive_label)
@@ -159,7 +160,8 @@ def check_missing_value_robustness(
                     "drop": baseline - float(np.mean(scores)),
                 }
             )
-    except Exception as error:   # noqa: BLE001 - any failure to predict is the finding
+    except Exception as error:   # noqa: BLE001 - any failure to predict is recorded
+        evidence["measurable"] = False
         evidence["error_type"] = type(error).__name__
         evidence["error_message"] = str(error)[:300]   # [:300] keeps the first 300 characters
         return CheckResult(
@@ -169,12 +171,18 @@ def check_missing_value_robustness(
             metric=metric_name,
             value=None,
             threshold=config.max_performance_drop,
-            status=FAIL,
+            # Not a fail: the drop could not be measured at all. Whether
+            # refusing incomplete input is acceptable depends on how the
+            # deployed service handles the error, which a person must review.
+            status=NEEDS_REVIEW,
             evidence=evidence,
             notes=(
-                "The model raised an error instead of predicting when input "
-                "cells were missing, so no score could be measured. The "
-                "pipeline has no step that handles missing values."
+                "Not measurable: the model raised an error instead of "
+                "predicting when input cells were missing, because the "
+                "pipeline has no step that handles missing values. Whether "
+                "that is acceptable depends on how the deployed service "
+                "handles the error (for example rejecting incomplete "
+                "applications for manual processing), which needs review."
             ),
         )
 

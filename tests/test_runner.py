@@ -85,12 +85,39 @@ def test_every_result_has_a_valid_status_and_the_config_is_recorded(audit_output
     assert output["run"]["models"] == {"linear": "linear-abc", "forest": "forest-def"}
 
 
-def test_run_all_writes_model_cards_and_logs(audit_output):
-    root, _ = audit_output
+def test_run_all_writes_model_cards_and_never_writes_its_own_log(audit_output):
+    root, output = audit_output
     card = (root / "reports" / "model_cards" / "linear.md").read_text(encoding="utf-8")
     assert "# Model card: linear" in card
     assert "linear-abc" in card
-    assert (root / "results" / "logs" / "forest_predictions.jsonl").exists()
+    assert not (root / "results" / "logs").exists()            # the audit wrote no log
+    log_result = next(e for e in output["results"] if e["result_id"] == "linear:LOG-01")
+    assert log_result["status"] == "needs_review"               # no log supplied: not measurable
+    assert log_result["evidence"]["measurable"] is False
+
+
+def test_supplied_deployment_log_is_found_and_checked(tmp_path, linear_model, synthetic_train, synthetic_test, fast_config):
+    import json as json_module
+
+    from audit_runner import PredictionLogger, find_deployment_logs
+
+    log_dir = tmp_path / "deployment_logs"
+    PredictionLogger(linear_model, "linear-abc", log_dir / "linear_predictions.jsonl").predict(synthetic_test.X)
+    (log_dir / "linear_request_count.json").write_text(json_module.dumps({"requests": len(synthetic_test.X)}))
+
+    logs = find_deployment_logs(log_dir)
+    assert logs["linear"]["expected_records"] == len(synthetic_test.X)
+    results, _ = run_model_checks("linear", linear_model, "linear-abc", synthetic_train, synthetic_test,
+                                  fast_config, tmp_path, supplied_log=logs["linear"])
+    log_result = next(r for r in results if r.check_id == "LOG-01")
+    assert log_result.status == "pass"
+
+    # The same log checked against a different model version is not complete.
+    results, _ = run_model_checks("linear", linear_model, "linear-NEW", synthetic_train, synthetic_test,
+                                  fast_config, tmp_path, supplied_log=logs["linear"])
+    log_result = next(r for r in results if r.check_id == "LOG-01")
+    assert log_result.status == "fail"
+    assert "model version does not match the audited model" in log_result.evidence["problem_counts"]
 
 
 def test_model_card_numbers_come_from_the_results(

@@ -49,9 +49,33 @@ def embed_images(html: str, base_dir: str | Path) -> str:
     return re.sub(r'src="([^"]+\.png)"', replace, html)
 
 
+# Column widths for the results tables. Without them the PDF converter gives
+# every column the same width, and long result ids run into the next column.
+RESULTS_HEADER = (
+    "<th>Result</th>\n<th>Check</th>\n<th>Value</th>\n<th>Interval</th>\n"
+    "<th>Heuristic threshold</th>\n<th>Status</th>"
+)
+RESULTS_HEADER_SIZED = (
+    '<th style="width:28%">Result</th>\n<th style="width:23%">Check</th>\n'
+    '<th style="width:9%">Value</th>\n<th style="width:13%">Interval</th>\n'
+    '<th style="width:11%">Heuristic threshold</th>\n<th style="width:16%">Status</th>'
+)
+
+
+def layout_tables(html: str) -> str:
+    """Make the results tables fit the page (display only; the Markdown is unchanged).
+
+    - fixed column widths for the results tables
+    - a line break after the ":" in a result id such as
+      [random_forest:ACC-01-recall_negative_class], so it wraps inside its cell
+    """
+    html = html.replace(RESULTS_HEADER, RESULTS_HEADER_SIZED)
+    return re.sub(r"<td>\[([A-Za-z0-9_\-]+):([^\]<\s]+)\]</td>", r"<td>[\1:<br/>\2]</td>", html)
+
+
 def to_html(markdown_text: str, title: str = "Audit report", base_dir: str | Path | None = None) -> str:
     """Convert the report to a complete HTML page. With base_dir, images are embedded."""
-    body = markdown_lib.markdown(markdown_text, extensions=["tables"])
+    body = layout_tables(markdown_lib.markdown(markdown_text, extensions=["tables"]))
     if base_dir is not None:
         body = embed_images(body, base_dir)
     return (

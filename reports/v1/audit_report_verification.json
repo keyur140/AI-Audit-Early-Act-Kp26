@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "errors": [],
+  "checked": {
+    "citations": 443,
+    "table_rows": 33,
+    "summary_rows": 3,
+    "number_pairs": 133,
+    "quotes": 31,
+    "narrative_sentences": 33,
+    "requirement_lines": 121
+  },
+  "build": {
+    "narrative": "template",
+    "rejected_sentences": []
+  },
+  "files": {
+    "md": "audit_report.md",
+    "html": "audit_report.html",
+    "pdf": "audit_report.pdf"
+  }
+}

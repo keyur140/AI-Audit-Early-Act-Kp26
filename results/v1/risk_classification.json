@@ -1,0 +1,36 @@
+{
+  "tier": "high_risk",
+  "llm_tier": "high_risk",
+  "rationale": "The system predicts whether a consumer loan applicant is a good or bad credit risk, and a lender would use that prediction in the approval decision. This is evaluating the creditworthiness of natural persons, which Annex III point 5(b) lists. Article 6(2) says Annex III systems are high-risk. The Article 6(3) derogation probably does not help, for two reasons. The output is meant to help decide loan approval, so it may materially influence the decision. And Article 6(3) says Annex III systems that profile natural persons are always high-risk. Scoring individuals on attributes such as employment, age, savings and personal status appears to be profiling, but none of the passages define profiling. The financial-fraud exception does not apply. No prohibited practice fits. The social-scoring prohibition in Article 5(1)(c) concerns evaluation over time based on social behaviour or personal characteristics leading to detrimental treatment in unrelated contexts or disproportionate treatment. A credit decision in a lending context does not clearly meet those conditions.",
+  "chunk_ids": [
+    "eu_ai_act:anx_III:p4",
+    "eu_ai_act:art_6:par_2",
+    "eu_ai_act:art_6:par_3:p2",
+    "eu_ai_act:anx_III:p3",
+    "eu_ai_act:art_5:par_1:p2",
+    "eu_ai_act:art_5:par_1:p3"
+  ],
+  "source_quote": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score",
+  "caveats": [
+    "The system is a study prototype and is not deployed or placed on the market. The passages do not say whether research or non-deployed prototypes are excluded from scope. The classification describes the intended use if the system were put into service.",
+    "Whether the system performs 'profiling' of natural persons, which would rule out the Article 6(3) derogation, depends on a definition not given in the passages.",
+    "If a provider claimed the Article 6(3) derogation, it would have to document that assessment and register under Article 6(4).",
+    "The social-scoring prohibition in Article 5(1)(c) would only apply if the system were used over time, leading to detrimental treatment in unrelated contexts or treatment disproportionate to social behaviour. The description does not suggest this.",
+    "The model uses age and personal status as inputs, which may raise discrimination concerns. The passages provided do not address this."
+  ],
+  "grounded": true,
+  "grounding_problems": [],
+  "passage_chunk_ids": [
+    "eu_ai_act:art_6:par_5",
+    "eu_ai_act:art_5:par_1:p3",
+    "eu_ai_act:art_6:par_4",
+    "eu_ai_act:anx_III:p1",
+    "eu_ai_act:art_5:par_1:p2",
+    "eu_ai_act:anx_III:p2",
+    "eu_ai_act:anx_III:p4",
+    "eu_ai_act:art_6:par_2",
+    "eu_ai_act:anx_III:p3",
+    "eu_ai_act:art_6:par_3:p2"
+  ],
+  "model": "claude-opus-5-5"
+}

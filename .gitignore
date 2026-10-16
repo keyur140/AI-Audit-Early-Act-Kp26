@@ -25,3 +25,6 @@ data/processed/chroma/
 
 # Scratch logs written by the seeded-fault experiment
 results/evaluation/fault_logs/
+
+# Simulated operator logs: regenerate with python -m audit_runner.simulate_deployment
+results/deployment_logs/

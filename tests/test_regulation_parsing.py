@@ -216,3 +216,15 @@ def test_requirement_references_point_at_real_chunks():
         assert chunk_ids, reference
         for chunk_id in chunk_ids:
             assert chunk_id in ids, f"{reference} cites unknown chunk {chunk_id}"
+
+
+
+def test_ico_page_furniture_is_left_out():
+    from regulation_mapper.parse_uk import is_boilerplate
+
+    assert is_boilerplate("Due to changes made by the Data (Use and Access) Act, this guidance is under review.")
+    assert is_boilerplate("15 March 2023 - This is a new chapter with new content.")
+    assert is_boilerplate("Further reading outside this guidance")
+    assert is_boilerplate("Supplementary reading in this guidance")
+    assert not is_boilerplate("Further reading of the sample data shows that sample groups differ in many sample ways.")
+    assert not is_boilerplate("You must consider whether sample processing is fair.")

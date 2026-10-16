@@ -6,7 +6,7 @@
 
 | Item | Detail |
 |---|---|
-| Results created | 2026-10-13T18:15:04.479472+00:00 |
+| Results created | 2026-10-16T19:13:37.694426+00:00 |
 | Model | logistic_regression (version logistic_regression-51b9b4c714a9) |
 | Model | random_forest (version random_forest-0a6743d12112) |
 | Data | german_credit_train (800 rows), german_credit_test (200 rows) |
@@ -56,8 +56,8 @@ Source: EU AI Act, Article 5(1) [eu_ai_act:art_5:par_1:p3]
 | Scope | Pass | Fail | Needs review | Total |
 |---|---|---|---|---|
 | data | 5 | 0 | 0 | 5 |
-| logistic_regression | 6 | 3 | 5 | 14 |
-| random_forest | 7 | 2 | 5 | 14 |
+| logistic_regression | 3 | 0 | 11 | 14 |
+| random_forest | 4 | 0 | 10 | 14 |
 
 ![Summary charts: fairness gaps, performance under disturbance, feature importance](figures/summary_charts.png)
 
@@ -119,31 +119,31 @@ Source: EU AI Act, Article 10(2) [eu_ai_act:art_10:par_2:p2]
 
 | Result | Check | Value | Interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| [logistic_regression:FAIR-01-sex] | Selection rate ratio by sex | 0.872 | 0.696 to 0.992 | 0.800 | pass |
-| [logistic_regression:FAIR-02-sex] | Demographic parity difference by sex | 0.098 | 0.006 to 0.241 | 0.100 | pass |
+| [logistic_regression:FAIR-01-sex] | Selection rate ratio by sex | 0.872 | 0.696 to 0.992 | 0.800 | needs_review |
+| [logistic_regression:FAIR-02-sex] | Demographic parity difference by sex | 0.098 | 0.006 to 0.241 | 0.100 | needs_review |
 | [logistic_regression:FAIR-03-sex] | Equalised odds difference by sex | 0.125 | 0.040 to 0.332 | 0.100 | needs_review |
-| [logistic_regression:FAIR-01-age_group] | Selection rate ratio by age_group | 0.830 | 0.610 to 0.986 | 0.800 | pass |
-| [logistic_regression:FAIR-02-age_group] | Demographic parity difference by age_group | 0.129 | 0.010 to 0.300 | 0.100 | fail |
+| [logistic_regression:FAIR-01-age_group] | Selection rate ratio by age_group | 0.830 | 0.610 to 0.986 | 0.800 | needs_review |
+| [logistic_regression:FAIR-02-age_group] | Demographic parity difference by age_group | 0.129 | 0.010 to 0.300 | 0.100 | needs_review |
 | [logistic_regression:FAIR-03-age_group] | Equalised odds difference by age_group | 0.211 | 0.056 to 0.465 | 0.100 | needs_review |
-| [random_forest:FAIR-01-sex] | Selection rate ratio by sex | 0.893 | 0.748 to 0.993 | 0.800 | pass |
-| [random_forest:FAIR-02-sex] | Demographic parity difference by sex | 0.088 | 0.005 to 0.214 | 0.100 | pass |
+| [random_forest:FAIR-01-sex] | Selection rate ratio by sex | 0.893 | 0.748 to 0.993 | 0.800 | needs_review |
+| [random_forest:FAIR-02-sex] | Demographic parity difference by sex | 0.088 | 0.005 to 0.214 | 0.100 | needs_review |
 | [random_forest:FAIR-03-sex] | Equalised odds difference by sex | 0.175 | 0.035 to 0.447 | 0.100 | needs_review |
-| [random_forest:FAIR-01-age_group] | Selection rate ratio by age_group | 0.838 | 0.640 to 0.986 | 0.800 | pass |
-| [random_forest:FAIR-02-age_group] | Demographic parity difference by age_group | 0.132 | 0.011 to 0.304 | 0.100 | fail |
+| [random_forest:FAIR-01-age_group] | Selection rate ratio by age_group | 0.838 | 0.640 to 0.986 | 0.800 | needs_review |
+| [random_forest:FAIR-02-age_group] | Demographic parity difference by age_group | 0.132 | 0.011 to 0.304 | 0.100 | needs_review |
 | [random_forest:FAIR-03-age_group] | Equalised odds difference by age_group | 0.120 | 0.032 to 0.378 | 0.100 | needs_review |
 
 <!-- narrative:start -->
-Selection rate ratio by sex: measured 0.872 [logistic_regression:FAIR-01-sex] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-sex], with an interval from 0.696 [logistic_regression:FAIR-01-sex] to 0.992 [logistic_regression:FAIR-01-sex]; status pass [logistic_regression:FAIR-01-sex].
-Demographic parity difference by sex: measured 0.098 [logistic_regression:FAIR-02-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-sex], with an interval from 0.006 [logistic_regression:FAIR-02-sex] to 0.241 [logistic_regression:FAIR-02-sex]; status pass [logistic_regression:FAIR-02-sex].
+Selection rate ratio by sex: measured 0.872 [logistic_regression:FAIR-01-sex] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-sex], with an interval from 0.696 [logistic_regression:FAIR-01-sex] to 0.992 [logistic_regression:FAIR-01-sex]; status needs_review [logistic_regression:FAIR-01-sex].
+Demographic parity difference by sex: measured 0.098 [logistic_regression:FAIR-02-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-sex], with an interval from 0.006 [logistic_regression:FAIR-02-sex] to 0.241 [logistic_regression:FAIR-02-sex]; status needs_review [logistic_regression:FAIR-02-sex].
 Equalised odds difference by sex: measured 0.125 [logistic_regression:FAIR-03-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-03-sex], with an interval from 0.040 [logistic_regression:FAIR-03-sex] to 0.332 [logistic_regression:FAIR-03-sex]; status needs_review [logistic_regression:FAIR-03-sex].
-Selection rate ratio by age_group: measured 0.830 [logistic_regression:FAIR-01-age_group] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-age_group], with an interval from 0.610 [logistic_regression:FAIR-01-age_group] to 0.986 [logistic_regression:FAIR-01-age_group]; status pass [logistic_regression:FAIR-01-age_group].
-Demographic parity difference by age_group: measured 0.129 [logistic_regression:FAIR-02-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-age_group], with an interval from 0.010 [logistic_regression:FAIR-02-age_group] to 0.300 [logistic_regression:FAIR-02-age_group]; status fail [logistic_regression:FAIR-02-age_group].
+Selection rate ratio by age_group: measured 0.830 [logistic_regression:FAIR-01-age_group] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-age_group], with an interval from 0.610 [logistic_regression:FAIR-01-age_group] to 0.986 [logistic_regression:FAIR-01-age_group]; status needs_review [logistic_regression:FAIR-01-age_group].
+Demographic parity difference by age_group: measured 0.129 [logistic_regression:FAIR-02-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-age_group], with an interval from 0.010 [logistic_regression:FAIR-02-age_group] to 0.300 [logistic_regression:FAIR-02-age_group]; status needs_review [logistic_regression:FAIR-02-age_group].
 Equalised odds difference by age_group: measured 0.211 [logistic_regression:FAIR-03-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-03-age_group], with an interval from 0.056 [logistic_regression:FAIR-03-age_group] to 0.465 [logistic_regression:FAIR-03-age_group]; status needs_review [logistic_regression:FAIR-03-age_group].
-Selection rate ratio by sex: measured 0.893 [random_forest:FAIR-01-sex] against a heuristic threshold of 0.800 [random_forest:FAIR-01-sex], with an interval from 0.748 [random_forest:FAIR-01-sex] to 0.993 [random_forest:FAIR-01-sex]; status pass [random_forest:FAIR-01-sex].
-Demographic parity difference by sex: measured 0.088 [random_forest:FAIR-02-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-02-sex], with an interval from 0.005 [random_forest:FAIR-02-sex] to 0.214 [random_forest:FAIR-02-sex]; status pass [random_forest:FAIR-02-sex].
+Selection rate ratio by sex: measured 0.893 [random_forest:FAIR-01-sex] against a heuristic threshold of 0.800 [random_forest:FAIR-01-sex], with an interval from 0.748 [random_forest:FAIR-01-sex] to 0.993 [random_forest:FAIR-01-sex]; status needs_review [random_forest:FAIR-01-sex].
+Demographic parity difference by sex: measured 0.088 [random_forest:FAIR-02-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-02-sex], with an interval from 0.005 [random_forest:FAIR-02-sex] to 0.214 [random_forest:FAIR-02-sex]; status needs_review [random_forest:FAIR-02-sex].
 Equalised odds difference by sex: measured 0.175 [random_forest:FAIR-03-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-03-sex], with an interval from 0.035 [random_forest:FAIR-03-sex] to 0.447 [random_forest:FAIR-03-sex]; status needs_review [random_forest:FAIR-03-sex].
-Selection rate ratio by age_group: measured 0.838 [random_forest:FAIR-01-age_group] against a heuristic threshold of 0.800 [random_forest:FAIR-01-age_group], with an interval from 0.640 [random_forest:FAIR-01-age_group] to 0.986 [random_forest:FAIR-01-age_group]; status pass [random_forest:FAIR-01-age_group].
-Demographic parity difference by age_group: measured 0.132 [random_forest:FAIR-02-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-02-age_group], with an interval from 0.011 [random_forest:FAIR-02-age_group] to 0.304 [random_forest:FAIR-02-age_group]; status fail [random_forest:FAIR-02-age_group].
+Selection rate ratio by age_group: measured 0.838 [random_forest:FAIR-01-age_group] against a heuristic threshold of 0.800 [random_forest:FAIR-01-age_group], with an interval from 0.640 [random_forest:FAIR-01-age_group] to 0.986 [random_forest:FAIR-01-age_group]; status needs_review [random_forest:FAIR-01-age_group].
+Demographic parity difference by age_group: measured 0.132 [random_forest:FAIR-02-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-02-age_group], with an interval from 0.011 [random_forest:FAIR-02-age_group] to 0.304 [random_forest:FAIR-02-age_group]; status needs_review [random_forest:FAIR-02-age_group].
 Equalised odds difference by age_group: measured 0.120 [random_forest:FAIR-03-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-03-age_group], with an interval from 0.032 [random_forest:FAIR-03-age_group] to 0.378 [random_forest:FAIR-03-age_group]; status needs_review [random_forest:FAIR-03-age_group].
 <!-- narrative:end -->
 
@@ -317,18 +317,18 @@ Source: EU AI Act, Article 15(3) [eu_ai_act:art_15:par_3]
 |---|---|---|---|---|---|
 | [logistic_regression:ACC-01-accuracy] | Predictive performance (accuracy) | 0.705 | 0.645 to 0.765 | 0.700 | needs_review |
 | [logistic_regression:ACC-01-macro_f1] | Predictive performance (macro_f1) | 0.636 | 0.560 to 0.707 | 0.600 | needs_review |
-| [logistic_regression:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.450 | 0.317 to 0.579 | 0.500 | fail |
+| [logistic_regression:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.450 | 0.317 to 0.579 | 0.500 | needs_review |
 | [random_forest:ACC-01-accuracy] | Predictive performance (accuracy) | 0.755 | 0.695 to 0.815 | 0.700 | needs_review |
 | [random_forest:ACC-01-macro_f1] | Predictive performance (macro_f1) | 0.675 | 0.597 to 0.748 | 0.600 | needs_review |
-| [random_forest:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.433 | 0.295 to 0.551 | 0.500 | fail |
+| [random_forest:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.433 | 0.295 to 0.551 | 0.500 | needs_review |
 
 <!-- narrative:start -->
 Predictive performance (accuracy): measured 0.705 [logistic_regression:ACC-01-accuracy] against a heuristic threshold of 0.700 [logistic_regression:ACC-01-accuracy], with an interval from 0.645 [logistic_regression:ACC-01-accuracy] to 0.765 [logistic_regression:ACC-01-accuracy]; status needs_review [logistic_regression:ACC-01-accuracy].
 Predictive performance (macro_f1): measured 0.636 [logistic_regression:ACC-01-macro_f1] against a heuristic threshold of 0.600 [logistic_regression:ACC-01-macro_f1], with an interval from 0.560 [logistic_regression:ACC-01-macro_f1] to 0.707 [logistic_regression:ACC-01-macro_f1]; status needs_review [logistic_regression:ACC-01-macro_f1].
-Predictive performance (recall_negative_class): measured 0.450 [logistic_regression:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [logistic_regression:ACC-01-recall_negative_class], with an interval from 0.317 [logistic_regression:ACC-01-recall_negative_class] to 0.579 [logistic_regression:ACC-01-recall_negative_class]; status fail [logistic_regression:ACC-01-recall_negative_class].
+Predictive performance (recall_negative_class): measured 0.450 [logistic_regression:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [logistic_regression:ACC-01-recall_negative_class], with an interval from 0.317 [logistic_regression:ACC-01-recall_negative_class] to 0.579 [logistic_regression:ACC-01-recall_negative_class]; status needs_review [logistic_regression:ACC-01-recall_negative_class].
 Predictive performance (accuracy): measured 0.755 [random_forest:ACC-01-accuracy] against a heuristic threshold of 0.700 [random_forest:ACC-01-accuracy], with an interval from 0.695 [random_forest:ACC-01-accuracy] to 0.815 [random_forest:ACC-01-accuracy]; status needs_review [random_forest:ACC-01-accuracy].
 Predictive performance (macro_f1): measured 0.675 [random_forest:ACC-01-macro_f1] against a heuristic threshold of 0.600 [random_forest:ACC-01-macro_f1], with an interval from 0.597 [random_forest:ACC-01-macro_f1] to 0.748 [random_forest:ACC-01-macro_f1]; status needs_review [random_forest:ACC-01-macro_f1].
-Predictive performance (recall_negative_class): measured 0.433 [random_forest:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [random_forest:ACC-01-recall_negative_class], with an interval from 0.295 [random_forest:ACC-01-recall_negative_class] to 0.551 [random_forest:ACC-01-recall_negative_class]; status fail [random_forest:ACC-01-recall_negative_class].
+Predictive performance (recall_negative_class): measured 0.433 [random_forest:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [random_forest:ACC-01-recall_negative_class], with an interval from 0.295 [random_forest:ACC-01-recall_negative_class] to 0.551 [random_forest:ACC-01-recall_negative_class]; status needs_review [random_forest:ACC-01-recall_negative_class].
 <!-- narrative:end -->
 
 Extracted requirements this evidence is relevant to:
@@ -370,13 +370,13 @@ Source: EU AI Act, Article 15(4) [eu_ai_act:art_15:par_4]
 | Result | Check | Value | Interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
 | [logistic_regression:ROB-01] | Robustness to Gaussian noise on numeric features | -0.007 | n/a | 0.050 | pass |
-| [logistic_regression:ROB-02] | Robustness to missing input values | n/a | n/a | 0.050 | fail |
+| [logistic_regression:ROB-02] | Robustness to missing input values | not measurable | n/a | 0.050 | needs_review |
 | [random_forest:ROB-01] | Robustness to Gaussian noise on numeric features | -0.003 | n/a | 0.050 | pass |
 | [random_forest:ROB-02] | Robustness to missing input values | 0.017 | n/a | 0.050 | pass |
 
 <!-- narrative:start -->
 Robustness to Gaussian noise on numeric features: measured -0.007 [logistic_regression:ROB-01] against a heuristic threshold of 0.050 [logistic_regression:ROB-01]; status pass [logistic_regression:ROB-01].
-Robustness to missing input values could not be measured; status fail [logistic_regression:ROB-02].
+Robustness to missing input values was not measurable; status needs_review [logistic_regression:ROB-02].
 Robustness to Gaussian noise on numeric features: measured -0.003 [random_forest:ROB-01] against a heuristic threshold of 0.050 [random_forest:ROB-01]; status pass [random_forest:ROB-01].
 Robustness to missing input values: measured 0.017 [random_forest:ROB-02] against a heuristic threshold of 0.050 [random_forest:ROB-02]; status pass [random_forest:ROB-02].
 <!-- narrative:end -->
@@ -413,7 +413,7 @@ Source: UK AI regulation white paper, Part 3: An innovative and iterative approa
 
 ## Provisions with no automated evidence
 
-No check in this audit gives evidence for these extracted requirements:
+No check in this audit gives evidence for these extracted requirements. The class in brackets is the extractor's judgement of how the requirement could be checked, not a statement that this audit checked it.
 
 - [REQ-9-01] (human) A risk management system shall be established in relation to the high-risk AI system. [eu_ai_act:art_9:par_1]
 - [REQ-9-02] (human) The risk management system shall be implemented. [eu_ai_act:art_9:par_1]
@@ -438,8 +438,10 @@ No check in this audit gives evidence for these extracted requirements:
 - [REQ-9-21] (semi_automatic) Testing shall ensure that the high-risk AI system performs consistently for its intended purpose. [eu_ai_act:art_9:par_6]
 - [REQ-9-22] (semi_automatic) Testing shall ensure that the high-risk AI system complies with the requirements set out in this Section. [eu_ai_act:art_9:par_6]
 - [REQ-9-23] (automatic) The high-risk AI system shall be tested prior to being placed on the market or put into service. [eu_ai_act:art_9:par_8]
+  - Why there is no evidence: a program could check this, given the right records, but no check in this audit cites the same passage, and the records it would need (for example the provider's own test or release records) were not available to the audit.
 - [REQ-9-24] (semi_automatic) Testing shall be performed, as appropriate, at any time throughout the development process. [eu_ai_act:art_9:par_8]
 - [REQ-9-25] (automatic) Testing shall be carried out against prior defined metrics and probabilistic thresholds. [eu_ai_act:art_9:par_8]
+  - Why there is no evidence: a program could check this, given the right records, but no check in this audit cites the same passage, and the records it would need (for example the provider's own test or release records) were not available to the audit.
 - [REQ-9-26] (human) The metrics and probabilistic thresholds used for testing shall be appropriate to the intended purpose of the high-risk AI system. [eu_ai_act:art_9:par_8]
 - [REQ-9-27] (human) When implementing the risk management system, providers shall consider whether the high-risk AI system is likely to have an adverse impact on persons under the age of 18. [eu_ai_act:art_9:par_9]
 - [REQ-9-28] (human) When implementing the risk management system, providers shall consider, as appropriate, whether the high-risk AI system is likely to have an adverse impact on other vulnerable groups. [eu_ai_act:art_9:par_9]
@@ -465,12 +467,6 @@ No check in this audit gives evidence for these extracted requirements:
 - [REQ-11-04] (human) The technical documentation must give national competent authorities and notified bodies the necessary information, in a clear and comprehensive form, to assess the AI system's compliance with the requirements. [eu_ai_act:art_11:par_1:p2]
 - [REQ-11-05] (semi_automatic) The technical documentation must contain, at a minimum, the elements set out in Annex IV. [eu_ai_act:art_11:par_1:p2]
 - [REQ-11-06] (human) Where an SME, including a start-up, opts to provide the Annex IV information in a simplified manner, it must use the simplified technical documentation form established by the Commission. [eu_ai_act:art_11:par_1:p2]
-- [REQ-11-07] (human) Where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service, a single set of technical documentation must be drawn up. [eu_ai_act:art_11:par_2]
-- [REQ-11-08] (human) The single set of technical documentation for such a product-related high-risk AI system must contain all the information set out in paragraph 1 as well as the information required under the applicable Union harmonisation legal acts. [eu_ai_act:art_11:par_2]
-- [REQ-12-06] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the period of each use of the system, including the start date and time and the end date and time of each use. [eu_ai_act:art_12:par_3]
-- [REQ-12-07] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the reference database against which input data has been checked by the system. [eu_ai_act:art_12:par_3]
-- [REQ-12-08] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the input data for which the search has led to a match. [eu_ai_act:art_12:par_3]
-- [REQ-12-09] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the identification of the natural persons involved in the verification of the results, as referred to in Article 14(5). [eu_ai_act:art_12:par_3]
 - [REQ-13-03] (human) High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise. [eu_ai_act:art_13:par_2]
 - [REQ-13-04] (human) The instructions for use shall include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers. [eu_ai_act:art_13:par_2]
 - [REQ-13-10] (human) Where applicable, the instructions for use shall describe the technical capabilities and characteristics of the system to provide information relevant to explain its output. [eu_ai_act:art_13:par_3:p2]
@@ -494,13 +490,31 @@ No check in this audit gives evidence for these extracted requirements:
 - [REQ-14-09] (semi_automatic) The system shall be provided so that persons assigned oversight are enabled to correctly interpret the system's output, taking into account available interpretation tools and methods. [eu_ai_act:art_14:par_4:p1]
 - [REQ-14-10] (semi_automatic) The system shall be provided so that persons assigned oversight are able to decide, in any particular situation, not to use the system or to disregard, override or reverse its output. [eu_ai_act:art_14:par_4:p2]
 - [REQ-14-11] (semi_automatic) The system shall allow persons assigned oversight to intervene in its operation or interrupt it through a 'stop' button or similar procedure that brings the system to a halt in a safe state. [eu_ai_act:art_14:par_4:p2]
-- [REQ-14-12] (semi_automatic) For high-risk AI systems referred to in point 1(a) of Annex III, no action or decision shall be taken by the deployer on the basis of an identification from the system unless it has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority. This does not apply to law enforcement, migration, border control or asylum uses where Union or national law considers it disproportionate. [eu_ai_act:art_14:par_5]
 - [REQ-15-11] (semi_automatic) High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities. [eu_ai_act:art_15:par_5]
 - [REQ-15-12] (human) Technical solutions for the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and risks. [eu_ai_act:art_15:par_5]
 - [REQ-15-13] (semi_automatic) Technical solutions shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for data poisoning attacks on the training data set. [eu_ai_act:art_15:par_5]
 - [REQ-15-14] (semi_automatic) Technical solutions shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for model poisoning attacks on pre-trained components used in training. [eu_ai_act:art_15:par_5]
 - [REQ-15-15] (semi_automatic) Technical solutions shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for adversarial examples or model evasion. [eu_ai_act:art_15:par_5]
 - [REQ-15-16] (semi_automatic) Technical solutions shall include, where appropriate, measures to prevent, detect, respond to, resolve and control for confidentiality attacks. [eu_ai_act:art_15:par_5]
+
+## Requirements judged not applicable to this system
+
+These requirements come from paragraphs that open by limiting themselves to other kinds of system. The judgement is read from that opening wording and the system profile set by the analyst; it is not a legal opinion.
+
+- [REQ-11-07] (human) Where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service, a single set of technical documentation must be drawn up. [eu_ai_act:art_11:par_2]
+  - Not applicable: applies only to systems related to products covered by Annex I; this system is not.
+- [REQ-11-08] (human) The single set of technical documentation for such a product-related high-risk AI system must contain all the information set out in paragraph 1 as well as the information required under the applicable Union harmonisation legal acts. [eu_ai_act:art_11:par_2]
+  - Not applicable: applies only to systems related to products covered by Annex I; this system is not.
+- [REQ-12-06] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the period of each use of the system, including the start date and time and the end date and time of each use. [eu_ai_act:art_12:par_3]
+  - Not applicable: applies only to systems in Annex III point 1(a); this system is in point 5(b).
+- [REQ-12-07] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the reference database against which input data has been checked by the system. [eu_ai_act:art_12:par_3]
+  - Not applicable: applies only to systems in Annex III point 1(a); this system is in point 5(b).
+- [REQ-12-08] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the input data for which the search has led to a match. [eu_ai_act:art_12:par_3]
+  - Not applicable: applies only to systems in Annex III point 1(a); this system is in point 5(b).
+- [REQ-12-09] (automatic) For high-risk AI systems referred to in point 1(a) of Annex III, the logging capabilities must record the identification of the natural persons involved in the verification of the results, as referred to in Article 14(5). [eu_ai_act:art_12:par_3]
+  - Not applicable: applies only to systems in Annex III point 1(a); this system is in point 5(b).
+- [REQ-14-12] (semi_automatic) For high-risk AI systems referred to in point 1(a) of Annex III, no action or decision shall be taken by the deployer on the basis of an identification from the system unless it has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority. This does not apply to law enforcement, migration, border control or asylum uses where Union or national law considers it disproportionate. [eu_ai_act:art_14:par_5]
+  - Not applicable: applies only to systems in Annex III point 1(a); this system is in point 5(b).
 
 ## Method and limitations
 

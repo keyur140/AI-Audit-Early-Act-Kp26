@@ -1,0 +1,14 @@
+{
+  "n_cases": 10,
+  "n_runs": 5,
+  "accuracy": {
+    "n": 5,
+    "mean": 1.0,
+    "std": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "ungrounded_rate": 0.0,
+  "share_of_cases_stable_across_runs": 1.0,
+  "evidence_retrieved_rate": 0.6
+}

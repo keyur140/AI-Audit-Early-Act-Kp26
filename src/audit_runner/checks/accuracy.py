@@ -15,7 +15,7 @@ from sklearn.metrics import accuracy_score, f1_score, recall_score
 from ..config import AuditConfig
 from ..data import AuditDataset
 from ..requirement_refs import ACCURACY
-from ..result import FAIL, NEEDS_REVIEW, PASS, CheckResult
+from ..result import NEEDS_REVIEW, CheckResult, status_from_interval
 
 # Labels are converted to 1 (positive / favourable) and 0 (negative) first, so
 # every metric function below receives two arrays of 0s and 1s.
@@ -60,11 +60,10 @@ def check_accuracy(
 ) -> CheckResult:
     """Score `model` on `data` with one metric and a bootstrap confidence interval.
 
-    Status rule (a heuristic):
-        fail          the score is below the threshold
-        needs_review  the score meets the threshold but the lower end of the
-                      confidence interval does not, so the evidence is inconclusive
-        pass          the whole confidence interval is at or above the threshold
+    Status rule (see status_from_interval in result.py):
+        fail          the whole confidence interval is below the threshold
+        needs_review  the interval crosses the threshold, so the evidence is inconclusive
+        pass          the whole interval is at or above the threshold
     """
     if metric not in METRICS:
         raise ValueError(f"Unknown metric {metric!r}. Choose from {sorted(METRICS)}")
@@ -89,12 +88,8 @@ def check_accuracy(
     threshold = config.min_performance.get(metric)   # .get returns None if the key is missing
     if threshold is None:
         status = NEEDS_REVIEW
-    elif value < threshold:
-        status = FAIL
-    elif ci_low < threshold:
-        status = NEEDS_REVIEW
     else:
-        status = PASS
+        status = status_from_interval(ci_low, ci_high, threshold, higher_is_better=True)
 
     # What a model that always predicts the larger class would score on accuracy.
     majority_rate = float(max(y_true.mean(), 1 - y_true.mean()))

@@ -1,0 +1,722 @@
+[
+  {
+    "requirement_id": "REQ-9-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-06",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-07",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-08",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-09",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-10",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-11",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-12",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-13",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-14",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-15",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-16",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-17",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-18",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-19",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-20",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-21",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-22",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-23",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-24",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-25",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-26",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-27",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-9-28",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-06",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-07",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-08",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-09",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-10",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-11",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-12",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-13",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-14",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-15",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-16",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-17",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-18",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-19",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-20",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-21",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-22",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-23",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-24",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-25",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-26",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-10-27",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-06",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-11-07",
+    "applicable": false,
+    "reason": "applies only to systems related to products covered by Annex I; this system is not",
+    "scope_chunk_id": "eu_ai_act:art_11:par_2"
+  },
+  {
+    "requirement_id": "REQ-11-08",
+    "applicable": false,
+    "reason": "applies only to systems related to products covered by Annex I; this system is not",
+    "scope_chunk_id": "eu_ai_act:art_11:par_2"
+  },
+  {
+    "requirement_id": "REQ-12-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-12-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-12-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-12-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-12-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-12-06",
+    "applicable": false,
+    "reason": "applies only to systems in Annex III point 1(a); this system is in point 5(b)",
+    "scope_chunk_id": "eu_ai_act:art_12:par_3"
+  },
+  {
+    "requirement_id": "REQ-12-07",
+    "applicable": false,
+    "reason": "applies only to systems in Annex III point 1(a); this system is in point 5(b)",
+    "scope_chunk_id": "eu_ai_act:art_12:par_3"
+  },
+  {
+    "requirement_id": "REQ-12-08",
+    "applicable": false,
+    "reason": "applies only to systems in Annex III point 1(a); this system is in point 5(b)",
+    "scope_chunk_id": "eu_ai_act:art_12:par_3"
+  },
+  {
+    "requirement_id": "REQ-12-09",
+    "applicable": false,
+    "reason": "applies only to systems in Annex III point 1(a); this system is in point 5(b)",
+    "scope_chunk_id": "eu_ai_act:art_12:par_3"
+  },
+  {
+    "requirement_id": "REQ-13-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-06",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-07",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-08",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-09",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-10",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-11",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-12",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-13",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-14",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-15",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-16",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-17",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-18",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-13-19",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-06",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-07",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-08",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-09",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-10",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-11",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-14-12",
+    "applicable": false,
+    "reason": "applies only to systems in Annex III point 1(a); this system is in point 5(b)",
+    "scope_chunk_id": "eu_ai_act:art_14:par_5"
+  },
+  {
+    "requirement_id": "REQ-15-01",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-02",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-03",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-04",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-05",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-06",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-07",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-08",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-09",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-10",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-11",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-12",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-13",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-14",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-15",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-16",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  },
+  {
+    "requirement_id": "REQ-15-17",
+    "applicable": true,
+    "reason": "",
+    "scope_chunk_id": ""
+  }
+]

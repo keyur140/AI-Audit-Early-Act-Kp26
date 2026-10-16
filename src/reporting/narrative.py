@@ -39,6 +39,16 @@ def format_number(value) -> str:
     return "n/a" if value is None else f"{value:.3f}"
 
 
+NOT_MEASURABLE = "not measurable"
+
+
+def value_text(entry: dict) -> str:
+    """How a result's value is shown: a number, "not measurable", or "n/a"."""
+    if entry["value"] is None and entry["evidence"].get("measurable") is False:
+        return NOT_MEASURABLE
+    return format_number(entry["value"])
+
+
 def field_text(entry: dict, field_name: str) -> str:
     """The text a placeholder is replaced with (without the citation)."""
     if field_name == "status":
@@ -73,7 +83,7 @@ def template_sentence(entry: dict) -> str:
     rid = entry["result_id"]
     name = entry["name"]
     if entry["value"] is None:
-        return f"{name} could not be measured; status {{{{{rid}.status}}}}."
+        return f"{name} was not measurable; status {{{{{rid}.status}}}}."
     sentence = f"{name}: measured {{{{{rid}.value}}}}"
     if entry["threshold"] is not None:
         sentence += f" against a heuristic threshold of {{{{{rid}.threshold}}}}"

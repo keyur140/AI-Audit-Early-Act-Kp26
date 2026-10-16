@@ -1,0 +1,7 @@
+scenario,severity,check_id,runs,detection_rate,flag_rate,mean_value,is_target_check
+clean,0.0,LOG-01,10,0.0,0.0,1.0,False
+missing_logging_no_file,1.0,LOG-01,10,1.0,1.0,0.0,True
+missing_logging_dropped_records,0.05,LOG-01,10,1.0,1.0,1.0,True
+missing_logging_dropped_records,0.5,LOG-01,10,1.0,1.0,1.0,True
+missing_logging_blank_version,0.05,LOG-01,10,1.0,1.0,0.9455,True
+missing_logging_blank_version,0.5,LOG-01,10,1.0,1.0,0.48450000000000004,True

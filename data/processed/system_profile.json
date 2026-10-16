@@ -1,0 +1,7 @@
+{
+  "description": "Facts about the system under audit that decide which conditional provisions apply. Set by the analyst, not by the LLM.",
+  "annex_iii_points": ["5(b)"],
+  "annex_iii_basis": "Annex III, area 5 'Access to and enjoyment of essential private services and essential public services and benefits', point (b): AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score (chunks eu_ai_act:anx_III:p3 and eu_ai_act:anx_III:p4). Matches the risk classifier's citation of eu_ai_act:anx_III:p4. To be confirmed by Keyur.",
+  "annex_i_product": false,
+  "annex_i_basis": "The system is a stand-alone credit-scoring model, not a safety component of a product covered by the Union harmonisation legislation listed in Annex I. To be confirmed by Keyur."
+}

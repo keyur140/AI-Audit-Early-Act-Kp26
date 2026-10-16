@@ -8,7 +8,7 @@ Generated automatically by the audit runner. Numbers are copied from check resul
 - Version: logistic_regression-51b9b4c714a9
 - Model type: LogisticRegression
 - Library: scikit-learn 1.9.1
-- Card generated: 2026-10-13
+- Card generated: 2026-10-16
 - Owner: TODO (human input needed)
 
 ## Intended use
@@ -41,7 +41,7 @@ TODO (human input needed)
 |---|---|---|---|---|---|
 | ACC-01-accuracy | accuracy | 0.705 | 0.645 to 0.765 | 0.700 | needs_review |
 | ACC-01-macro_f1 | macro_f1 | 0.636 | 0.560 to 0.707 | 0.600 | needs_review |
-| ACC-01-recall_negative_class | recall_negative_class | 0.450 | 0.317 to 0.579 | 0.500 | fail |
+| ACC-01-recall_negative_class | recall_negative_class | 0.450 | 0.317 to 0.579 | 0.500 | needs_review |
 
 ## Fairness
 
@@ -49,11 +49,11 @@ Sensitive attributes are derived from other columns (sex from personal_status, a
 
 | Check id | Metric | Value | 95% interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| FAIR-01-sex | selection_rate_ratio | 0.872 | 0.696 to 0.992 | 0.800 | pass |
-| FAIR-02-sex | demographic_parity_difference | 0.098 | 0.006 to 0.241 | 0.100 | pass |
+| FAIR-01-sex | selection_rate_ratio | 0.872 | 0.696 to 0.992 | 0.800 | needs_review |
+| FAIR-02-sex | demographic_parity_difference | 0.098 | 0.006 to 0.241 | 0.100 | needs_review |
 | FAIR-03-sex | equalised_odds_difference | 0.125 | 0.040 to 0.332 | 0.100 | needs_review |
-| FAIR-01-age_group | selection_rate_ratio | 0.830 | 0.610 to 0.986 | 0.800 | pass |
-| FAIR-02-age_group | demographic_parity_difference | 0.129 | 0.010 to 0.300 | 0.100 | fail |
+| FAIR-01-age_group | selection_rate_ratio | 0.830 | 0.610 to 0.986 | 0.800 | needs_review |
+| FAIR-02-age_group | demographic_parity_difference | 0.129 | 0.010 to 0.300 | 0.100 | needs_review |
 | FAIR-03-age_group | equalised_odds_difference | 0.211 | 0.056 to 0.465 | 0.100 | needs_review |
 
 ## Robustness
@@ -61,7 +61,7 @@ Sensitive attributes are derived from other columns (sex from personal_status, a
 | Check id | Metric | Value | Heuristic threshold | Status |
 |---|---|---|---|---|
 | ROB-01 | macro_f1_drop_at_noise_0.5 | -0.007 | 0.050 | pass |
-| ROB-02 | macro_f1_drop_at_missing_0.1 | n/a | 0.050 | fail |
+| ROB-02 | macro_f1_drop_at_missing_0.1 | n/a | 0.050 | needs_review |
 
 ## Explainability
 

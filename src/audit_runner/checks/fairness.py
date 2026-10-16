@@ -13,7 +13,8 @@ and summarise the gaps between groups with:
     equalised odds difference       the larger of the TPR gap and the FPR gap
 
 Thresholds come from AuditConfig. They are configurable screening heuristics,
-not legal limits. A gap above a threshold is technical evidence that the model
+not legal limits. A check fails only when the whole bootstrap interval of the
+gap is beyond its threshold; an interval that crosses it gives needs_review. A gap above a threshold is technical evidence that the model
 treats groups differently on this dataset. It is not a finding of unlawful
 discrimination, and a gap below a threshold does not rule discrimination out.
 
@@ -40,7 +41,7 @@ from fairlearn.metrics import (
 from ..config import AuditConfig
 from ..data import AuditDataset, binarise
 from ..requirement_refs import FAIRNESS
-from ..result import NEEDS_REVIEW, CheckResult, status_from_threshold
+from ..result import NEEDS_REVIEW, CheckResult, status_from_interval
 
 
 def _binary_labels(model, data: AuditDataset) -> tuple[np.ndarray, np.ndarray]:
@@ -192,9 +193,10 @@ def _fairness_result(
     table = group_metrics(model, data, sensitive_attribute)
 
     value = float(fairlearn_fn(y_true, y_pred, sensitive_features=groups))
-    status = status_from_threshold(value, threshold, higher_is_better)
-    status, small_note = _apply_small_group_rule(status, table, config, count_columns)
     ci_low, ci_high = bootstrap_gap_ci(y_true, y_pred, groups, config)[metric]
+    # fail only when the whole interval is beyond the threshold (see result.py).
+    status = status_from_interval(ci_low, ci_high, threshold, higher_is_better)
+    status, small_note = _apply_small_group_rule(status, table, config, count_columns)
 
     return CheckResult(
         check_id=f"{check_number}-{sensitive_attribute}",

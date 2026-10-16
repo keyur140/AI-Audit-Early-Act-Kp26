@@ -106,8 +106,27 @@ def generate_report(
     risk_file = root / "results" / "risk_classification.json"
     risk = json.loads(risk_file.read_text(encoding="utf-8")) if risk_file.exists() else None
 
+    applicability_decisions = {}
+    profile_file = root / "data" / "processed" / "system_profile.json"
+    if extraction and profile_file.exists():
+        from regulation_mapper import applicability
+
+        applicability_decisions = applicability.assess(
+            extraction, {chunk.chunk_id: chunk for chunk in chunks}, applicability.load_profile(profile_file)
+        )
+        applicability.save(applicability_decisions, root / "results" / "applicability.json")
+
+    uk_comparison = []
+    comparison_file = root / "results" / "uk_comparison.json"
+    if comparison_file.exists():
+        from regulation_mapper.compare_uk import load_comparison
+
+        uk_comparison = load_comparison(comparison_file)
+
     report_dir = root / "reports"
     inputs = ReportInputs(
+        uk_comparison=uk_comparison,
+        applicability=applicability_decisions,
         audit_output=audit_output,
         chunks=chunks,
         extraction=extraction,
@@ -121,7 +140,7 @@ def generate_report(
 
     # Verify what was actually written to disk, not the in-memory text.
     written = paths["md"].read_text(encoding="utf-8")
-    verification = verify_report(written, audit_output, chunks, extraction)
+    verification = verify_report(written, audit_output, chunks, extraction, uk_comparison)
     verification["build"] = info
     verification["files"] = {ext: path.name for ext, path in paths.items()}
     (report_dir / "audit_report_verification.json").write_text(

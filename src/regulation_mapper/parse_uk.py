@@ -36,6 +36,21 @@ def _slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60]
 
 
+# Page furniture repeated across the ICO pages: a review notice, dated
+# change notes ("15 March 2023 - This is a new chapter ...") and reading-list
+# labels. They are not guidance, so they are left out of the chunks. The review
+# notice is recorded once in regulations/SOURCES.md instead.
+BOILERPLATE = re.compile(
+    r"^(Due to changes made by the Data \(Use and Access\) Act"
+    r"|\d{1,2} [A-Z][a-z]+ \d{4}\s*-"
+    r"|(Further|Supplementary) reading\b[^.]{0,60}$)"
+)
+
+
+def is_boilerplate(line: str) -> bool:
+    return bool(BOILERPLATE.match(line))
+
+
 def _block_text(tag: Tag) -> str:
     """Text of one paragraph-like element, without footnote markers."""
     text = clean_text(tag.get_text(" "))
@@ -67,7 +82,7 @@ def _walk_sections(container: Tag, heading_tags: tuple[str, str]):
         if tag.find(_BLOCK_TAGS):
             continue
         text = _block_text(tag)
-        if text:
+        if text and not is_boilerplate(text):
             lines.append(text)
     if lines:
         yield heading, sub_heading, lines

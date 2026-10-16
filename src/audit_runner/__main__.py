@@ -5,13 +5,16 @@
 Run it from the project root with src on the path, for example in PowerShell:
 
     $env:PYTHONPATH = "src"; python -m audit_runner
+
+To give the record-keeping check a log to inspect, first run
+    python -m audit_runner.simulate_deployment
 """
 
 from pathlib import Path
 
 from .config import AuditConfig
 from .data import load_audit_datasets
-from .runner import RESULTS_FILE_NAME, load_models, run_all
+from .runner import RESULTS_FILE_NAME, find_deployment_logs, load_models, run_all
 
 
 def main() -> None:
@@ -23,7 +26,13 @@ def main() -> None:
         )
 
     config = AuditConfig()
-    output = run_all(models, load_audit_datasets(config), config, versions, project_root)
+    # Logs handed over by the system under audit (see simulate_deployment.py).
+    logs = find_deployment_logs(project_root / "results" / "deployment_logs")
+    if not logs:
+        print("No prediction logs in results/deployment_logs/: record-keeping will be 'not measurable'.")
+    output = run_all(
+        models, load_audit_datasets(config), config, versions, project_root, deployment_logs=logs
+    )
 
     # Print a compact table. The :<28 style codes pad text to a fixed width.
     print(f"{'result_id':<52} {'value':>8} {'threshold':>9}  status")
