@@ -432,3 +432,11 @@ Changes requested by Keyur after run 2 (overcorrection):
 - Finding for the dissertation: the label distribution is highly sensitive to the label definitions in the prompt (align 12 -> 0 -> 27 across three wordings with the same model and nearly the same evidence). The grounding check keeps citations honest under every wording, but it cannot judge whether a label is right; the code flags catch some, not all, inconsistent labels.
 - Spot checks of run 3 (10, shown to Keyur): align examples REQ-14-09, REQ-9-16 and REQ-15-03 are reasonable with the minor difference named; REQ-12-05 (differ) is a stretch, comparing logging traceability with explainability proportionality.
 - Output kept as `results/uk_comparison_haiku-5-5_run3.json`. Waiting for Keyur's approval before the Opus run.
+
+### Phase B: Opus run (claude-opus-5-5), stopped part-way
+
+- Approved by Keyur with a $4.00 cap. The run completed the UK principles and Articles 9 to 12, then stopped at Article 13 with an API error: the account's credit balance was too low. This is an account limit, not the project's spending cap. Estimated spend: $0.747 (84,755 input and 20,380 output tokens). Partial output saved as `results/uk_comparison_opus-5-5.json`; Articles 13 to 15 (34 requirements) are missing.
+- Partial results (Articles 9 to 12, 65 requirements): principles 5 of 5 grounded (the same five as Haiku); mappings 65 of 65 grounded (100%); align 10, differ 39, no counterpart 16; flag 1 (align naming a non-minor difference) 0; flag 2 (differ setting no expectation or citing the glossary) 3 (REQ-9-25, REQ-10-01, REQ-11-01).
+- Label agreement with the Haiku runs on the same requirements: 63% (run 1), 69% (run 2), 64% (run 3). Agreement between models on these labels is moderate, which is a finding in its own right.
+- Spot checks (10, shown to Keyur): Opus labels REQ-9-03 differ where Haiku run 3 wrongly said align, and names the difference precisely; its align items (REQ-9-05, REQ-9-11, REQ-10-12, REQ-10-13) cite closely matching ICO or white paper wording with the minor difference named.
+- To finish: Keyur to add API credit; then run Articles 13 to 15 only and merge them into the Opus file (estimated about $0.90).
