@@ -32,7 +32,7 @@ from .narrative import format_number, value_text
 from .report import NARRATIVE_END, NARRATIVE_START
 
 # A citation: [scope:CHECK-ID], [source:part:part] or [REQ-10-03].
-CITATION = re.compile(r"\[((?:[A-Za-z0-9_\-]+:[^\]\s]+)|(?:(?:REQ|CMP)-[^\]\s]+))\]")
+CITATION = re.compile(r"\[((?:[A-Za-z0-9_\-]+:[^\]\s]+)|(?:(?:REQ|UKP)-[^\]\s]+))\]")
 # A quoted line in the EU-UK comparison:  - EU quote: "..." [chunk_id]
 COMPARISON_QUOTE = re.compile(r'^  - (EU|UK) quote: "(.*)" \[([^\]\s]+)\]$')
 # "0.129 [result_id]" or "pass [result_id]": a rendered placeholder.
@@ -68,7 +68,8 @@ def verify_report(
     audit_output: dict,
     chunks: list[Chunk],
     extraction: list[ExtractionResult] | None = None,
-    uk_comparison: list | None = None,
+    uk_comparison=None,
+    applicability: dict | None = None,
 ) -> dict:
     results = {entry["result_id"]: entry for entry in audit_output["results"]}
     chunks_by_id = {chunk.chunk_id: chunk for chunk in chunks}
@@ -76,10 +77,13 @@ def verify_report(
         r.requirement_id: r for result in (extraction or []) for r in result.requirements
     }
     scopes = {entry["scope"] for entry in audit_output["results"]}
-    comparison_items = {
-        item.item_id: item for article in (uk_comparison or []) for item in article.items
+    principles = {p.principle_id: p for p in (uk_comparison.principles if uk_comparison else [])}
+    mappings = {
+        m.requirement_id: m for a in (uk_comparison.articles if uk_comparison else []) for m in a.mappings
     }
-    comparison_by_article = {f"Article {a.eu_article}": a for a in (uk_comparison or [])}
+    comparison_by_article = {
+        f"Article {a.eu_article}": a for a in (uk_comparison.articles if uk_comparison else [])
+    }
 
     errors: list[str] = []
     counts = {
@@ -92,6 +96,7 @@ def verify_report(
         "requirement_lines": 0,
         "comparison_quotes": 0,
         "comparison_rows": 0,
+        "summary_counts": 0,
     }
     lines = markdown.splitlines()
 
@@ -102,7 +107,7 @@ def verify_report(
             identifier not in results
             and identifier not in chunks_by_id
             and identifier not in requirements
-            and identifier not in comparison_items
+            and identifier not in principles
         ):
             errors.append(f"citation [{identifier}] does not exist")
 
@@ -199,7 +204,7 @@ def verify_report(
 
     # --- 7. Extracted-requirement bullets ---
     for line in lines:
-        match = re.match(r"- \[(REQ-[^\]\s]+)\] \((\w+)\) (.*)$", line)
+        match = re.match(r"- \[(REQ-[^\]\s]+)\] \((automatic|semi_automatic|human)\) (.*)$", line)
         if not match:
             continue
         counts["requirement_lines"] += 1
@@ -214,6 +219,21 @@ def verify_report(
         if not requirement.grounded:
             errors.append(f"requirement [{requirement.requirement_id}] failed the grounding check and must not be reported")
 
+    # --- 9. Executive summary counts match a recount ---
+    from reporting.report import SUMMARY_LABELS, summary_counts
+
+    expected_counts = summary_counts(audit_output, extraction, applicability or {})
+    for line in lines:
+        if not line.startswith("| "):
+            continue
+        cells = _cells(line)
+        if len(cells) == 2 and cells[0] in SUMMARY_LABELS:
+            counts["summary_counts"] += 1
+            if cells[1] != str(expected_counts[cells[0]]):
+                errors.append(
+                    f"summary count '{cells[0]}' shows {cells[1]} but a recount gives {expected_counts[cells[0]]}"
+                )
+
     # --- 8. EU-UK comparison: quotes are verbatim, counts match, only grounded items ---
     from reporting.report import comparison_counts   # imported here to avoid a circular import
 
@@ -226,9 +246,12 @@ def verify_report(
                 continue   # reported by check 1
             if _letters_and_digits(match.group(2)) not in _letters_and_digits(chunk.text):
                 errors.append(f"{match.group(1)} quote cited as [{chunk.chunk_id}] is not in that passage")
-        bullet = re.match(r"- \[(CMP-[^\]\s]+)\]", line)
-        if bullet and bullet.group(1) in comparison_items and not comparison_items[bullet.group(1)].grounded:
-            errors.append(f"comparison item [{bullet.group(1)}] failed the grounding check and must not be reported")
+        bullet = re.match(r"- \[((?:REQ|UKP)-[^\]\s]+)\] \((align|differ|no counterpart)\)", line)
+        if bullet and bullet.group(1) in mappings and not mappings[bullet.group(1)].grounded:
+            errors.append(f"mapping for [{bullet.group(1)}] failed the grounding check and must not be reported")
+        principle_line = re.match(r"- \[(UKP-[^\]\s]+)\] ", line)
+        if principle_line and principle_line.group(1) in principles and not principles[principle_line.group(1)].grounded:
+            errors.append(f"principle [{principle_line.group(1)}] failed the grounding check and must not be reported")
         if line.startswith("| Article ") and comparison_by_article:
             cells = _cells(line)
             article = comparison_by_article.get(cells[0])

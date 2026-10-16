@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 REGULATIONS_DIR = Path("regulations")
@@ -47,6 +48,7 @@ def main() -> None:
     compare.add_argument("--max-cost", type=float, default=2.0, help="spending cap in US dollars")
     compare.add_argument("--output", default=str(RESULTS_DIR / "uk_comparison.json"))
     args = parser.parse_args()
+    started = time.perf_counter()
 
     if args.command == "download":
         from .sources import download_all
@@ -116,42 +118,65 @@ def main() -> None:
         print(f"Saved {output}")
 
     elif args.command == "compare":
-        from .applicability import load_profile, scope_exclusion
+        from .applicability import assess, load_profile
         from .build import load_all_chunks
-        from .compare_uk import compare_article, retrieve_uk_passages, save_comparison
+        from .compare_uk import (
+            UKComparison,
+            extract_principles,
+            map_article,
+            principle_passages,
+            retrieve_ico_passages,
+            save_comparison,
+        )
+        from .extract import load_extraction
         from .index import SentenceTransformerEmbedder, open_index
         from .llm import AnthropicLLM, LLMError
         from .retrieval import Retriever
 
-        profile = load_profile(Path("data") / "processed" / "system_profile.json")
         chunks = load_all_chunks(REGULATIONS_DIR)
+        extraction = load_extraction(RESULTS_DIR / "requirements.json")
+        decisions = assess(
+            extraction,
+            {c.chunk_id: c for c in chunks},
+            load_profile(Path("data") / "processed" / "system_profile.json"),
+        )
         retriever = Retriever(open_index(INDEX_DIR), SentenceTransformerEmbedder())
         llm = AnthropicLLM(model=args.model, max_cost_usd=args.max_cost)
 
-        results = []
-        for article in IN_SCOPE_ARTICLES:
-            # Only the article's passages that apply to this system.
-            eu_passages = [
-                c for c in chunks
-                if c.source == "eu_ai_act" and c.section_type == "article" and c.article == article
-                and not scope_exclusion(c, profile)
-            ]
-            uk_passages = retrieve_uk_passages(retriever, eu_passages)
-            try:
-                result = compare_article(article, eu_passages, uk_passages, llm)
-            except LLMError as error:
-                print(f"Stopped at Article {article}: {error}")
-                break
-            results.append(result)
-            grounded = sum(item.grounded for item in result.items)
-            print(f"Article {article}: {len(result.items)} items, {grounded} grounded, "
-                  f"spent so far about ${llm.cost_usd():.2f}")
-        save_comparison(results, args.output)
+        wp_passages = principle_passages(chunks)
+        articles = []
+        try:
+            principles = extract_principles(wp_passages, llm)
+            grounded = [p for p in principles if p.grounded]
+            print(f"UK principles: {len(principles)} extracted, {len(grounded)} grounded, "
+                  f"spent about ${llm.cost_usd():.2f}")
+            for result in extraction:
+                if result.article not in IN_SCOPE_ARTICLES:
+                    continue
+                requirements = [
+                    r for r in result.requirements
+                    if r.grounded and decisions[r.requirement_id].applicable
+                ]
+                ico_passages = retrieve_ico_passages(retriever, requirements)
+                article = map_article(result.article, requirements, grounded, wp_passages + ico_passages, llm)
+                articles.append(article)
+                ok = sum(m.grounded for m in article.mappings)
+                print(f"Article {result.article}: {len(requirements)} requirements, {len(article.mappings)} "
+                      f"mapped, {ok} grounded, {len(article.unmapped)} unmapped, spent about ${llm.cost_usd():.2f}")
+        except LLMError as error:
+            print(f"Stopped: {error}")
+            principles = locals().get("principles", [])
+        save_comparison(UKComparison(args.model, principles, articles), args.output)
         Path(args.output).with_suffix(".usage.json").write_text(
             json.dumps({"model": args.model, "estimated_cost_usd": llm.cost_usd(), "calls": llm.usage_log}, indent=2),
             encoding="utf-8",
         )
-        print(f"Saved {args.output}")
+        print(f"Saved {args.output} (estimated cost ${llm.cost_usd():.2f})")
+
+    if args.command in ("extract", "classify", "compare"):
+        from evaluation.timings import record_timing
+
+        record_timing(f"regulation_mapper_{args.command}", time.perf_counter() - started)
 
 
 if __name__ == "__main__":

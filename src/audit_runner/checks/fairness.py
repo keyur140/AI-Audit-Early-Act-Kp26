@@ -161,10 +161,10 @@ def _apply_small_group_rule(
     `columns` lists the count columns the metric depends on. Returns the
     (possibly changed) status and a note explaining any change.
     """
-    smallest = int(table[columns].min().min())   # smallest count over those columns
+    smallest = float(table[columns].min().min())   # smallest count over those columns
     if smallest < config.min_group_size:
         note = (
-            f" Smallest relevant group count is {smallest}, below the "
+            f" Smallest relevant group count is {smallest:g}, below the "
             f"min_group_size heuristic of {config.min_group_size}, so the rates "
             "are too noisy for a pass/fail call and the status is needs_review."
         )
@@ -186,17 +186,71 @@ def _fairness_result(
     higher_is_better: bool,
     count_columns: list[str],
     notes: str,
+    cv=None,
 ) -> CheckResult:
-    """Shared body of the three fairness checks."""
+    """Shared body of the three fairness checks.
+
+    With `cv` (a CrossValidation), the value is the mean gap over the folds and
+    the interval is the corrected t-interval; the small-group rule then uses the
+    average group counts PER FOLD, because each fold's gap rests on those.
+    Without `cv`, the saved model's test-set gap and a bootstrap interval are used.
+    The test-set gap and its group table are kept in the evidence either way.
+    """
     y_true, y_pred = _binary_labels(model, data)
     groups = data.sensitive[sensitive_attribute]
     table = group_metrics(model, data, sensitive_attribute)
 
-    value = float(fairlearn_fn(y_true, y_pred, sensitive_features=groups))
-    ci_low, ci_high = bootstrap_gap_ci(y_true, y_pred, groups, config)[metric]
+    test_value = float(fairlearn_fn(y_true, y_pred, sensitive_features=groups))
+    test_low, test_high = bootstrap_gap_ci(y_true, y_pred, groups, config)[metric]
+    extra_evidence = {
+        "held_out_test_value": test_value,
+        "held_out_test_ci_low": test_low,
+        "held_out_test_ci_high": test_high,
+    }
+
+    if cv is not None:
+        fold_gaps = []
+        fold_counts = []
+        for fold in cv.folds:
+            codes, names = pd.factorize(fold.sensitive[sensitive_attribute])
+            fold_gaps.append(gap_metrics(fold.y_true, fold.y_pred, codes, len(names))[metric])
+            truth = pd.Series(fold.y_true)
+            fold_groups = fold.sensitive[sensitive_attribute]
+            fold_counts.append(
+                pd.DataFrame(
+                    {
+                        "n": fold_groups.value_counts(),
+                        "n_actual_positive": truth.groupby(fold_groups).sum(),
+                        "n_actual_negative": (1 - truth).groupby(fold_groups).sum(),
+                    }
+                )
+            )
+        value, ci_low, ci_high = cv.interval(np.array(fold_gaps), config.confidence_level)
+        # Average count per group across folds, for the small-group rule.
+        rule_table = pd.concat(fold_counts).groupby(level=0).mean()
+        extra_evidence.update(
+            {
+                "interval_method": "repeated stratified cross-validation, corrected t-interval",
+                "cv_folds": cv.n_splits,
+                "cv_repeats": cv.n_repeats,
+                "cv_rows": cv.n_rows,
+                "cv_fold_values": [float(v) for v in fold_gaps],
+                "mean_group_counts_per_fold": rule_table.round(1).to_dict(orient="index"),
+            }
+        )
+        notes = (
+            notes + f" Value and interval come from {cv.n_splits * cv.n_repeats} cross-validation "
+            f"folds of all {cv.n_rows} rows (corrected t-interval); gaps computed inside each fold "
+            "run somewhat high on small groups. The group table is the saved model on the test set."
+        )
+    else:
+        value, ci_low, ci_high = test_value, test_low, test_high
+        rule_table = table
+        extra_evidence["interval_method"] = "percentile bootstrap over the test rows"
+
     # fail only when the whole interval is beyond the threshold (see result.py).
     status = status_from_interval(ci_low, ci_high, threshold, higher_is_better)
-    status, small_note = _apply_small_group_rule(status, table, config, count_columns)
+    status, small_note = _apply_small_group_rule(status, rule_table, config, count_columns)
 
     return CheckResult(
         check_id=f"{check_number}-{sensitive_attribute}",
@@ -215,6 +269,7 @@ def _fairness_result(
             "ci_low": ci_low,
             "ci_high": ci_high,
             "confidence_level": config.confidence_level,
+            **extra_evidence,   # ** merges the extra keys into this dict
             "true_positive_rate_difference": float(
                 table["true_positive_rate"].max() - table["true_positive_rate"].min()
             ),
@@ -227,7 +282,7 @@ def _fairness_result(
 
 
 def check_selection_rate_ratio(
-    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
+    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str, cv=None
 ) -> CheckResult:
     """Lowest group selection rate divided by the highest."""
     return _fairness_result(
@@ -235,6 +290,7 @@ def check_selection_rate_ratio(
         data,
         config,
         sensitive_attribute,
+        cv=cv,
         check_number="FAIR-01",
         title="Selection rate ratio",
         metric="selection_rate_ratio",
@@ -250,7 +306,7 @@ def check_selection_rate_ratio(
 
 
 def check_demographic_parity_difference(
-    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
+    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str, cv=None
 ) -> CheckResult:
     """Highest group selection rate minus the lowest."""
     return _fairness_result(
@@ -258,6 +314,7 @@ def check_demographic_parity_difference(
         data,
         config,
         sensitive_attribute,
+        cv=cv,
         check_number="FAIR-02",
         title="Demographic parity difference",
         metric="demographic_parity_difference",
@@ -275,7 +332,7 @@ def check_demographic_parity_difference(
 
 
 def check_equalised_odds_difference(
-    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str
+    model, data: AuditDataset, config: AuditConfig, sensitive_attribute: str, cv=None
 ) -> CheckResult:
     """The larger of the between-group gaps in TPR and FPR."""
     return _fairness_result(
@@ -283,6 +340,7 @@ def check_equalised_odds_difference(
         data,
         config,
         sensitive_attribute,
+        cv=cv,
         check_number="FAIR-03",
         title="Equalised odds difference",
         metric="equalised_odds_difference",

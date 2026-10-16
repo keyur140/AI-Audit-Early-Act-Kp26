@@ -1,0 +1,11 @@
+id,expected,correct_runs,runs,evidence_retrieved
+RC-01,high_risk,5,5,0.0
+RC-02,high_risk,5,5,0.0
+RC-03,high_risk,5,5,0.0
+RC-04,high_risk,5,5,0.0
+RC-05,transparency_obligations,5,5,1.0
+RC-06,transparency_obligations,5,5,1.0
+RC-07,prohibited_practice,5,5,1.0
+RC-08,not_covered_by_retrieved,5,5,1.0
+RC-09,not_covered_by_retrieved,5,5,1.0
+RC-10,insufficient_context,5,5,1.0

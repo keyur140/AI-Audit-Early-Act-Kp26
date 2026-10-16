@@ -1,31 +1,32 @@
-"""EU-UK comparison: how does each EU AI Act article compare with UK expectations?
+"""EU-UK comparison: map each EU requirement to UK principles and ICO guidance.
 
-The EU AI Act (Articles 9 to 15) sets binding obligations. The UK white paper
-sets out a principles-based approach, and the ICO guidance explains data
-protection expectations for AI. This module compares them article by article.
+Two LLM steps, both grounded like the requirement extractor:
 
-Flow for one EU article:
-    1. Code selects the article's applicable passages (requirements judged not
-       applicable to this system are left out; see applicability.py).
-    2. Code retrieves the most similar UK passages (white paper and ICO) by
-       searching with each EU passage.
-    3. The LLM, given ONLY those passages, lists comparison items. Each item
-       names a relation, cites EU and UK chunk ids, and quotes both sides.
-    4. Code checks each item: cited ids must be among the passages shown and
-       each quote must occur word for word in a cited passage. Items that fail
-       are kept with grounded = False and left out of the report.
+1. UK principle extraction. From section 3.2.3 of the UK white paper ("A
+   principles-based approach"), the LLM lists the principles it sets out. Each
+   principle cites chunk ids, and its name and a quote must occur word for
+   word in a cited passage.
 
-Relations:
-    aligned          the UK passages express substantially the same expectation
-    partly_aligned   related, but differing in substance, specificity or who it applies to
-    eu_only          the EU passage has an obligation the UK passages shown do not address
-    uk_only          a UK passage sets an expectation the EU passages shown do not address
+2. Requirement mapping. For each EU article, every applicable grounded
+   requirement is mapped to the UK side, given ONLY the extracted principles,
+   the white paper passages they come from, and the ICO passages most similar
+   to the article's requirements. Each mapping gets one label:
 
-Important limits, also stated in the report:
-- "eu_only" means only that the RETRIEVED UK passages do not address the point.
-  It does not mean UK law or guidance is silent on it.
-- UK white paper principles are not statutory duties. Nothing here says what
-  is legally required in the UK or the EU.
+       align           the UK passages set substantially the same expectation
+       differ          the UK passages address the same matter but differ in
+                       substance, specificity, strength or who it applies to
+       no_counterpart  none of the UK passages shown addresses it
+
+   align and differ must cite a UK passage and quote it word for word.
+
+Code checks every answer: ids must be among those provided and quotes must
+occur in the cited passages. Failing items are kept with grounded = False and
+left out of reports.
+
+Limits (also stated in the report): "no_counterpart" means only that the UK
+passages SHOWN do not address the point, not that UK law or guidance is silent.
+The white paper's principles are not statutory duties. This is a textual
+comparison, not a legal analysis.
 """
 
 from __future__ import annotations
@@ -35,75 +36,169 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .chunk import Chunk
-from .llm import LLMClient, format_passages, quote_problem
+from .extract import Requirement
+from .llm import LLMClient, format_passages, normalise_for_matching, quote_problem
 from .retrieval import Retriever
 
-RELATIONS = ("aligned", "partly_aligned", "eu_only", "uk_only")
-UK_SOURCES = ("uk_ai_white_paper", "ico_ai_guidance")
+LABELS = ("align", "differ", "no_counterpart")
+PRINCIPLES_SECTION = "3.2.3 A principles-based approach"   # the white paper sub-heading
 
-SYSTEM_PROMPT = """You compare two sets of regulatory text for an academic audit study.
+# ---------------------------------------------------------------------------
+# Step 1: UK principles
+# ---------------------------------------------------------------------------
 
-EU passages come from a binding regulation. UK passages come from a government policy paper that
-proposes non-statutory principles, and from a regulator's guidance. Each passage has a chunk_id.
+PRINCIPLES_PROMPT = """You extract principles from a UK government policy paper for an academic study.
 
-Rules:
-1. Use ONLY the passages provided. Do not use any other knowledge of EU or UK law or policy.
-2. List comparison items. Each item covers one expectation and has:
-   - topic: a few plain words naming the expectation.
-   - relation: one of
-       aligned          the UK passages express substantially the same expectation
-       partly_aligned   related, but different in substance, specificity, strength or the party it applies to
-       eu_only          an EU obligation that none of the UK passages shown addresses
-       uk_only          a UK expectation that none of the EU passages shown addresses
-   - eu_chunk_ids and uk_chunk_ids: ids of the passages the item relies on (empty list for the
-     side that is absent in eu_only or uk_only).
-   - eu_quote and uk_quote: a phrase of at least six words copied EXACTLY, word for word, from one
-     of the cited passages on that side ("" for an absent side).
-   - explanation: one or two sentences on the similarity or difference. Do not judge which
-     approach is better. Do not state what the law requires in either jurisdiction.
-3. Cover every distinct obligation in the EU passages. Add uk_only items only for clearly
-   relevant UK expectations.
-4. eu_only means only that the UK passages SHOWN do not address the point. Say nothing about UK law beyond them.
-5. If the passages do not allow a comparison, return status "insufficient_context" and no items.
+You will be given passages, each with a chunk_id. Use ONLY these passages.
+
+List each principle that the passages say regulators should apply. For each give:
+- name: the principle's name copied EXACTLY as it appears in the passages.
+- description: one sentence in plain words, faithful to the passages.
+- chunk_ids: the passages that set it out.
+- quote: a phrase of at least six words copied EXACTLY, word for word, from one of those passages.
+
+If the passages do not set out principles, return status "insufficient_context" and an empty list.
 """
 
-OUTPUT_SCHEMA = {
+PRINCIPLES_SCHEMA = {
     "type": "object",
     "properties": {
         "status": {"type": "string", "enum": ["ok", "insufficient_context"]},
-        "items": {
+        "principles": {
             "type": "array",
             "items": {
                 "type": "object",
                 "properties": {
-                    "topic": {"type": "string"},
-                    "relation": {"type": "string", "enum": list(RELATIONS)},
-                    "eu_chunk_ids": {"type": "array", "items": {"type": "string"}},
-                    "uk_chunk_ids": {"type": "array", "items": {"type": "string"}},
-                    "eu_quote": {"type": "string"},
-                    "uk_quote": {"type": "string"},
-                    "explanation": {"type": "string"},
+                    "name": {"type": "string"},
+                    "description": {"type": "string"},
+                    "chunk_ids": {"type": "array", "items": {"type": "string"}},
+                    "quote": {"type": "string"},
                 },
-                "required": ["topic", "relation", "eu_chunk_ids", "uk_chunk_ids",
-                             "eu_quote", "uk_quote", "explanation"],
+                "required": ["name", "description", "chunk_ids", "quote"],
                 "additionalProperties": False,
             },
         },
     },
-    "required": ["status", "items"],
+    "required": ["status", "principles"],
     "additionalProperties": False,
 }
 
 
 @dataclass
-class ComparisonItem:
-    item_id: str                    # assigned by code, e.g. "CMP-10-03"
+class UKPrinciple:
+    principle_id: str                # assigned by code, e.g. "UKP-01"
+    name: str
+    description: str
+    chunk_ids: list[str]
+    quote: str
+    grounded: bool
+    grounding_problems: list[str] = field(default_factory=list)
+
+
+def principle_passages(chunks: list[Chunk]) -> list[Chunk]:
+    """The white paper passages under the principles sub-heading."""
+    return [c for c in chunks if c.source == "uk_ai_white_paper" and c.title.startswith("3.2.3")]
+
+
+def extract_principles(passages: list[Chunk], llm: LLMClient) -> list[UKPrinciple]:
+    if not passages:
+        return []
+    reply = llm.complete_json(PRINCIPLES_PROMPT, format_passages(passages), PRINCIPLES_SCHEMA)
+    by_id = {c.chunk_id: c for c in passages}
+    principles = []
+    for number, raw in enumerate(reply.get("principles", []), start=1):
+        cited = [by_id[cid] for cid in raw["chunk_ids"] if cid in by_id]
+        problems = []
+        if len(cited) != len(raw["chunk_ids"]):
+            problems.append("cites chunk ids that were not provided")
+        if not cited:
+            problems.append("no valid citation")
+        else:
+            problem = quote_problem(raw["quote"], cited)
+            if problem:
+                problems.append(problem)
+            # The name must appear in a cited passage (short names are allowed here).
+            name = normalise_for_matching(raw["name"])
+            if not name or not any(name in normalise_for_matching(c.text) for c in cited):
+                problems.append("principle name does not occur in the cited passages")
+        principles.append(
+            UKPrinciple(
+                principle_id=f"UKP-{number:02d}",
+                name=raw["name"],
+                description=raw["description"],
+                chunk_ids=[c.chunk_id for c in cited],
+                quote=raw["quote"],
+                grounded=not problems,
+                grounding_problems=problems,
+            )
+        )
+    return principles
+
+
+# ---------------------------------------------------------------------------
+# Step 2: requirement mapping
+# ---------------------------------------------------------------------------
+
+MAPPING_PROMPT = """You compare EU requirements with UK expectations for an academic audit study.
+
+You will be given:
+- EU requirements, each with a requirement_id. They come from a binding EU regulation.
+- UK principles, each with a principle_id. They come from a UK government policy paper that
+  proposes non-statutory principles.
+- UK passages, each with a chunk_id: the policy paper passages the principles come from, and
+  passages from the UK data protection regulator's guidance on AI.
+
+Use ONLY what you are given. Do not use any other knowledge of EU or UK law or policy.
+
+For EVERY EU requirement, give exactly one mapping:
+- requirement_id: as given.
+- label: one of
+    align           the UK passages set substantially the same expectation
+    differ          the UK passages address the same matter but differ in substance,
+                    specificity, strength or the party it applies to
+    no_counterpart  none of the UK passages shown addresses it
+- principle_ids: the UK principles involved (empty if none).
+- uk_chunk_ids: the UK passages your label relies on (empty only for no_counterpart).
+- uk_quote: for align or differ, a phrase of at least six words copied EXACTLY, word for word,
+  from one of those passages; "" for no_counterpart.
+- explanation: one sentence on the similarity or difference. Do not judge which approach is better.
+  Do not state what the law requires in either jurisdiction.
+
+no_counterpart means only that the UK passages SHOWN do not address the point.
+"""
+
+MAPPING_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "mappings": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "requirement_id": {"type": "string"},
+                    "label": {"type": "string", "enum": list(LABELS)},
+                    "principle_ids": {"type": "array", "items": {"type": "string"}},
+                    "uk_chunk_ids": {"type": "array", "items": {"type": "string"}},
+                    "uk_quote": {"type": "string"},
+                    "explanation": {"type": "string"},
+                },
+                "required": ["requirement_id", "label", "principle_ids", "uk_chunk_ids", "uk_quote", "explanation"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["mappings"],
+    "additionalProperties": False,
+}
+
+
+@dataclass
+class RequirementMapping:
+    requirement_id: str
     eu_article: str
-    topic: str
-    relation: str
-    eu_chunk_ids: list[str]
+    label: str
+    principle_ids: list[str]
     uk_chunk_ids: list[str]
-    eu_quote: str
     uk_quote: str
     explanation: str
     grounded: bool
@@ -111,102 +206,127 @@ class ComparisonItem:
 
 
 @dataclass
-class ArticleComparison:
+class ArticleMapping:
     eu_article: str
-    status: str
     model: str
-    eu_passage_ids: list[str]
-    uk_passage_ids: list[str]
-    items: list[ComparisonItem]
+    requirement_ids: list[str]        # requirements sent to the LLM
+    uk_passage_ids: list[str]         # UK passages shown to the LLM
+    mappings: list[RequirementMapping]
+    unmapped: list[str]               # requirement ids the LLM gave no mapping for
 
 
-def retrieve_uk_passages(
-    retriever: Retriever, eu_passages: list[Chunk], per_query: int = 3, limit: int = 10
+def retrieve_ico_passages(
+    retriever: Retriever, requirements: list[Requirement], per_query: int = 2, limit: int = 10
 ) -> list[Chunk]:
-    """UK passages most similar to any of the EU passages, best first, without repeats."""
+    """ICO passages most similar to any of the requirements, best first, without repeats."""
     best: dict[str, tuple[float, Chunk]] = {}
-    for eu in eu_passages:
-        for source in UK_SOURCES:
-            for hit in retriever.search(eu.text, k=per_query, source=source):
-                current = best.get(hit.chunk.chunk_id)
-                if current is None or hit.score > current[0]:
-                    best[hit.chunk.chunk_id] = (hit.score, hit.chunk)
+    for requirement in requirements:
+        for hit in retriever.search(requirement.text, k=per_query, source="ico_ai_guidance"):
+            current = best.get(hit.chunk.chunk_id)
+            if current is None or hit.score > current[0]:
+                best[hit.chunk.chunk_id] = (hit.score, hit.chunk)
     ranked = sorted(best.values(), key=lambda pair: pair[0], reverse=True)   # highest score first
     return [chunk for _, chunk in ranked[:limit]]
 
 
-def _check_side(ids: list[str], quote: str, by_id: dict[str, Chunk], side: str) -> list[str]:
-    """Grounding problems for one side (EU or UK) of an item."""
-    unknown = [cid for cid in ids if cid not in by_id]
-    problems = [f"{side}: cites chunk ids that were not provided: {unknown}"] if unknown else []
-    cited = [by_id[cid] for cid in ids if cid in by_id]
-    if not cited:
-        problems.append(f"{side}: no valid citation")
-    else:
-        problem = quote_problem(quote, cited)
-        if problem:
-            problems.append(f"{side}: {problem}")
-    return problems
+def _format_requirements(requirements: list[Requirement]) -> str:
+    return "\n".join(f'<requirement requirement_id="{r.requirement_id}">{r.text}</requirement>' for r in requirements)
 
 
-def compare_article(
-    article: str, eu_passages: list[Chunk], uk_passages: list[Chunk], llm: LLMClient
-) -> ArticleComparison:
-    """Compare one EU article with the given UK passages, then verify every item."""
-    eu_ids = [c.chunk_id for c in eu_passages]
-    uk_ids = [c.chunk_id for c in uk_passages]
-    if not eu_passages or not uk_passages:
-        return ArticleComparison(article, "insufficient_context", llm.model, eu_ids, uk_ids, [])
+def _format_principles(principles: list[UKPrinciple]) -> str:
+    return "\n".join(
+        f'<principle principle_id="{p.principle_id}" chunk_ids="{" ".join(p.chunk_ids)}">'
+        f"{p.name}: {p.description}</principle>"
+        for p in principles
+    )
 
-    user_prompt = (
-        "EU passages:\n\n" + format_passages(eu_passages)
+
+def map_article(
+    article: str,
+    requirements: list[Requirement],
+    principles: list[UKPrinciple],
+    uk_passages: list[Chunk],
+    llm: LLMClient,
+) -> ArticleMapping:
+    """Map one article's requirements to the UK side, then verify every mapping."""
+    requirement_ids = [r.requirement_id for r in requirements]
+    passage_ids = [c.chunk_id for c in uk_passages]
+    if not requirements:
+        return ArticleMapping(article, llm.model, [], passage_ids, [], [])
+
+    prompt = (
+        "EU requirements:\n" + _format_requirements(requirements)
+        + "\n\nUK principles:\n" + _format_principles(principles)
         + "\n\nUK passages:\n\n" + format_passages(uk_passages)
     )
-    reply = llm.complete_json(SYSTEM_PROMPT, user_prompt, OUTPUT_SCHEMA)
+    reply = llm.complete_json(MAPPING_PROMPT, prompt, MAPPING_SCHEMA)
 
-    eu_by_id = {c.chunk_id: c for c in eu_passages}
-    uk_by_id = {c.chunk_id: c for c in uk_passages}
-    items = []
-    for number, raw in enumerate(reply.get("items", []), start=1):
+    by_chunk = {c.chunk_id: c for c in uk_passages}
+    principle_ids = {p.principle_id for p in principles}
+    wanted = set(requirement_ids)
+    mappings, seen = [], set()
+    for raw in reply.get("mappings", []):
+        rid = raw["requirement_id"]
+        if rid not in wanted or rid in seen:
+            continue   # unknown or repeated requirement ids are ignored
+        seen.add(rid)
         problems = []
-        relation = raw["relation"]
-        if relation not in RELATIONS:
-            problems.append(f"unknown relation {relation!r}")
-        # Each side must be grounded unless the relation says it is absent.
-        if relation != "uk_only":
-            problems += _check_side(raw["eu_chunk_ids"], raw["eu_quote"], eu_by_id, "EU")
-        if relation != "eu_only":
-            problems += _check_side(raw["uk_chunk_ids"], raw["uk_quote"], uk_by_id, "UK")
-        items.append(
-            ComparisonItem(
-                item_id=f"CMP-{article}-{number:02d}",
+        label = raw["label"]
+        if label not in LABELS:
+            problems.append(f"unknown label {label!r}")
+        unknown_principles = [p for p in raw["principle_ids"] if p not in principle_ids]
+        if unknown_principles:
+            problems.append(f"cites principle ids that were not provided: {unknown_principles}")
+        unknown_chunks = [c for c in raw["uk_chunk_ids"] if c not in by_chunk]
+        if unknown_chunks:
+            problems.append(f"cites chunk ids that were not provided: {unknown_chunks}")
+        cited = [by_chunk[c] for c in raw["uk_chunk_ids"] if c in by_chunk]
+        if label in ("align", "differ"):
+            if not cited:
+                problems.append("no valid UK citation")
+            else:
+                problem = quote_problem(raw["uk_quote"], cited)
+                if problem:
+                    problems.append(problem)
+        mappings.append(
+            RequirementMapping(
+                requirement_id=rid,
                 eu_article=article,
-                topic=raw["topic"],
-                relation=relation,
-                eu_chunk_ids=[cid for cid in raw["eu_chunk_ids"] if cid in eu_by_id],
-                uk_chunk_ids=[cid for cid in raw["uk_chunk_ids"] if cid in uk_by_id],
-                eu_quote=raw["eu_quote"],
+                label=label,
+                principle_ids=[p for p in raw["principle_ids"] if p in principle_ids],
+                uk_chunk_ids=[c.chunk_id for c in cited],
                 uk_quote=raw["uk_quote"],
                 explanation=raw["explanation"],
                 grounded=not problems,
                 grounding_problems=problems,
             )
         )
-    status = reply.get("status", "ok")
-    if status == "ok" and not items:
-        status = "insufficient_context"
-    return ArticleComparison(article, status, llm.model, eu_ids, uk_ids, items)
+    unmapped = [rid for rid in requirement_ids if rid not in seen]
+    return ArticleMapping(article, llm.model, requirement_ids, passage_ids, mappings, unmapped)
 
 
-def save_comparison(results: list[ArticleComparison], path: str | Path) -> None:
-    Path(path).write_text(
-        json.dumps([asdict(r) for r in results], indent=2, ensure_ascii=False), encoding="utf-8"
+# ---------------------------------------------------------------------------
+# Saving and loading
+# ---------------------------------------------------------------------------
+
+@dataclass
+class UKComparison:
+    model: str
+    principles: list[UKPrinciple]
+    articles: list[ArticleMapping]
+
+
+def save_comparison(comparison: UKComparison, path: str | Path) -> None:
+    Path(path).write_text(json.dumps(asdict(comparison), indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def load_comparison(path: str | Path) -> UKComparison:
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return UKComparison(
+        model=raw["model"],
+        principles=[UKPrinciple(**p) for p in raw["principles"]],
+        articles=[
+            ArticleMapping(**{**a, "mappings": [RequirementMapping(**m) for m in a["mappings"]]})
+            for a in raw["articles"]
+        ],
     )
-
-
-def load_comparison(path: str | Path) -> list[ArticleComparison]:
-    results = []
-    for raw in json.loads(Path(path).read_text(encoding="utf-8")):
-        items = [ComparisonItem(**item) for item in raw.pop("items")]
-        results.append(ArticleComparison(items=items, **raw))
-    return results

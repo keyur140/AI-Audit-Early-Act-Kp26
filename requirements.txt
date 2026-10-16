@@ -19,3 +19,4 @@ anthropic
 markdown
 xhtml2pdf
 streamlit
+tabulate

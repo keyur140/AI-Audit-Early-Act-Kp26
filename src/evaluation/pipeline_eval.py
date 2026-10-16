@@ -111,11 +111,41 @@ def evaluate_risk_classifier(
 # Requirement extraction
 # ---------------------------------------------------------------------------
 
-def load_gold_checklist(path: str | Path) -> list[dict]:
-    """Read data/gold/requirement_checklist.csv, keeping only rows a person filled in."""
-    with Path(path).open(encoding="utf-8", newline="") as f:
-        rows = list(csv.DictReader(f))   # each row becomes a dict keyed by the header
-    return [row for row in rows if row["contains_requirement"].strip()]
+def load_gold_checklist(gold_dir: str | Path) -> list[dict]:
+    """Passage-level gold rows built from requirement_gold.csv and missed_requirements.csv.
+
+    Returns one dict per judged passage: {"chunk_id", "contains_requirement", "gold_testability"}.
+    A passage contains a requirement if any requirement you judged real, or any
+    requirement you listed as missed, cites it. Its gold testability is that of
+    the first such requirement. Rows you have not judged are ignored.
+    """
+    gold_dir = Path(gold_dir)
+    passages: dict[str, dict] = {}
+
+    def add(chunk_id: str, is_real: bool, testability: str) -> None:
+        entry = passages.setdefault(
+            chunk_id, {"chunk_id": chunk_id, "contains_requirement": "no", "gold_testability": ""}
+        )
+        if is_real:
+            entry["contains_requirement"] = "yes"
+            if not entry["gold_testability"]:
+                entry["gold_testability"] = testability
+
+    for path, is_missed in ((gold_dir / "requirement_gold.csv", False), (gold_dir / "missed_requirements.csv", True)):
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):   # each row becomes a dict keyed by the header
+                if is_missed:
+                    if row.get("requirement_text", "").strip() and row.get("chunk_id", "").strip():
+                        add(row["chunk_id"].strip(), True, row.get("gold_testability", "").strip().lower())
+                    continue
+                verdict = row.get("is_requirement", "").strip().lower()
+                if not verdict:
+                    continue
+                for chunk_id in row.get("chunk_ids", "").split():
+                    add(chunk_id, verdict == "yes", row.get("gold_testability", "").strip().lower())
+    return list(passages.values())
 
 
 def evaluate_extraction(

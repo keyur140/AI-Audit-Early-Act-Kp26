@@ -28,6 +28,7 @@ import joblib
 
 from . import checks
 from .config import AuditConfig
+from .cross_validation import combine, cross_validate
 from .data import AuditDataset
 from .model_card import build_model_card, check_model_card
 from .prediction_logger import model_version_from_file
@@ -79,16 +80,22 @@ def run_model_checks(
     """
     results: list[CheckResult] = []
 
+    # One repeated cross-validation per model, shared by the accuracy and
+    # fairness checks (25 refits of the pipeline on folds of all rows).
+    cv = None
+    if config.interval_method == "repeated_cv":
+        cv = cross_validate(model, combine(train, test, "all_rows"), config)
+
     for metric in config.accuracy_metrics:
-        results.append(checks.check_accuracy(model, test, config, metric))
+        results.append(checks.check_accuracy(model, test, config, metric, cv=cv))
 
     for attribute in config.sensitive_attributes:
-        results.append(checks.check_selection_rate_ratio(model, test, config, attribute))
+        results.append(checks.check_selection_rate_ratio(model, test, config, attribute, cv=cv))
         results.append(
-            checks.check_demographic_parity_difference(model, test, config, attribute)
+            checks.check_demographic_parity_difference(model, test, config, attribute, cv=cv)
         )
         results.append(
-            checks.check_equalised_odds_difference(model, test, config, attribute)
+            checks.check_equalised_odds_difference(model, test, config, attribute, cv=cv)
         )
 
     results.append(checks.check_noise_robustness(model, test, config))

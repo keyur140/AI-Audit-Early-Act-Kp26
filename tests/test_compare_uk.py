@@ -1,106 +1,182 @@
-"""Tests for the EU-UK comparison and the LLM spending cap, using a fake LLM."""
+"""Tests for the EU-UK comparison (principles + per-requirement mapping) and the spending cap.
+
+All LLM answers come from a fake; the passages are placeholder wording.
+"""
 
 import pytest
 
 from regulation_mapper.chunk import Chunk
 from regulation_mapper.compare_uk import (
-    compare_article,
+    UKComparison,
+    extract_principles,
     load_comparison,
-    retrieve_uk_passages,
+    map_article,
+    principle_passages,
+    retrieve_ico_passages,
     save_comparison,
 )
+from regulation_mapper.extract import Requirement
 from regulation_mapper.llm import AnthropicLLM, LLMError
 
 
-def chunk(chunk_id, text, source, jurisdiction):
-    return Chunk(chunk_id, text, source, jurisdiction, "article", "10", "1")
+def chunk(chunk_id, text, source="uk_ai_white_paper", title="3.2.3 A principles-based approach"):
+    return Chunk(chunk_id, text, source, "UK", "section", "Part 3", "", title=title)
 
 
-# Placeholder wording, not real regulation or guidance text.
-EU = [chunk("eu:a", "Sample providers shall examine sample data sets for possible sample biases before use.", "eu_ai_act", "EU")]
-UK = [chunk("uk:a", "Sample organisations should consider whether sample outcomes are fair to all groups of people.", "ico_ai_guidance", "UK")]
+WP = [chunk("wp:1", "Sample fairness: sample systems should not undermine the legal rights of sample individuals.")]
+ICO = [chunk("ico:1", "Sample organisations must make sure sample processing is fair to sample people.", "ico_ai_guidance", "Fairness")]
+
+
+def requirement(rid, text="Sample data sets shall be examined for possible sample biases."):
+    return Requirement(rid, text, "eu_ai_act", "EU", "10", ["2"], ["eu:a"], "q", "human", "r", True)
 
 
 class FakeLLM:
     model = "fake"
 
-    def __init__(self, items):
-        self.items, self.calls = items, []
+    def __init__(self, reply):
+        self.reply, self.calls = reply, []
 
     def complete_json(self, system, user, schema):
         self.calls.append(user)
-        return {"status": "ok", "items": self.items}
+        return self.reply
 
 
-def item(**overrides):
-    base = {
-        "topic": "bias examination",
-        "relation": "partly_aligned",
-        "eu_chunk_ids": ["eu:a"],
-        "uk_chunk_ids": ["uk:a"],
-        "eu_quote": "shall examine sample data sets for possible sample biases",
-        "uk_quote": "consider whether sample outcomes are fair to all groups",
-        "explanation": "The EU text is a specific duty; the UK text is a general expectation.",
-    }
+def principle(**overrides):
+    base = {"name": "Sample fairness", "description": "Be fair.", "chunk_ids": ["wp:1"],
+            "quote": "should not undermine the legal rights of sample individuals"}
     base.update(overrides)
     return base
 
 
-def test_grounded_item_gets_an_id_and_both_sides_are_checked():
-    llm = FakeLLM([item()])
-    result = compare_article("10", EU, UK, llm)
-    assert result.status == "ok"
-    assert result.items[0].item_id == "CMP-10-01"
-    assert result.items[0].grounded
-    assert "EU passages:" in llm.calls[0] and "UK passages:" in llm.calls[0]
+def test_principles_are_grounded_by_name_and_quote():
+    principles = extract_principles(WP, FakeLLM({"status": "ok", "principles": [
+        principle(),
+        principle(name="Sample accountability"),                       # name not in the passage
+        principle(quote="regulators must audit every sample system each year"),   # invented quote
+        principle(chunk_ids=["wp:99"]),                                # unknown id
+    ]}))
+    assert [p.principle_id for p in principles] == ["UKP-01", "UKP-02", "UKP-03", "UKP-04"]
+    assert [p.grounded for p in principles] == [True, False, False, False]
+    assert "name does not occur" in principles[1].grounding_problems[0]
 
 
-def test_invented_uk_quote_or_id_is_flagged():
-    result = compare_article("10", EU, UK, FakeLLM([
-        item(uk_quote="UK law requires annual bias audits by an approved body"),
-        item(uk_chunk_ids=["uk:zzz"]),
-    ]))
-    assert [i.grounded for i in result.items] == [False, False]
-    assert "UK: source_quote does not occur" in result.items[0].grounding_problems[0]
-    assert "not provided" in result.items[1].grounding_problems[0]
+def test_principle_passages_are_the_principles_subsection():
+    other = chunk("wp:2", "x", title="3.3.1 New central functions")
+    assert [c.chunk_id for c in principle_passages(WP + [other] + ICO)] == ["wp:1"]
 
 
-def test_absent_side_needs_no_citation():
-    result = compare_article("10", EU, UK, FakeLLM([
-        item(relation="eu_only", uk_chunk_ids=[], uk_quote=""),
-        item(relation="uk_only", eu_chunk_ids=[], eu_quote=""),
-    ]))
-    assert [i.grounded for i in result.items] == [True, True]
+def mapping(**overrides):
+    base = {"requirement_id": "REQ-10-01", "label": "differ", "principle_ids": ["UKP-01"],
+            "uk_chunk_ids": ["ico:1"], "uk_quote": "make sure sample processing is fair to sample people",
+            "explanation": "The EU text is a specific duty on data sets; the UK text is a general fairness expectation."}
+    base.update(overrides)
+    return base
 
 
-def test_no_passages_means_no_call():
-    llm = FakeLLM([item()])
-    assert compare_article("10", EU, [], llm).status == "insufficient_context"
+@pytest.fixture
+def principles():
+    return extract_principles(WP, FakeLLM({"status": "ok", "principles": [principle()]}))
+
+
+def test_mapping_is_verified_and_unmapped_requirements_are_recorded(principles):
+    reqs = [requirement("REQ-10-01"), requirement("REQ-10-02"), requirement("REQ-10-03")]
+    llm = FakeLLM({"mappings": [
+        mapping(),
+        mapping(requirement_id="REQ-10-02", label="no_counterpart", principle_ids=[], uk_chunk_ids=[], uk_quote=""),
+        mapping(requirement_id="REQ-99-99"),                                  # not a requirement we sent
+        mapping(requirement_id="REQ-10-01", label="align"),                    # repeat: ignored
+    ]})
+    result = map_article("10", reqs, principles, WP + ICO, llm)
+    assert [m.requirement_id for m in result.mappings] == ["REQ-10-01", "REQ-10-02"]
+    assert [m.grounded for m in result.mappings] == [True, True]
+    assert result.unmapped == ["REQ-10-03"]
+    prompt = llm.calls[0]
+    assert 'requirement_id="REQ-10-01"' in prompt and 'principle_id="UKP-01"' in prompt and 'chunk_id="ico:1"' in prompt
+
+
+def test_mapping_with_invented_quote_principle_or_chunk_is_ungrounded(principles):
+    result = map_article("10", [requirement("REQ-10-01"), requirement("REQ-10-02"), requirement("REQ-10-03")],
+                         principles, WP + ICO, FakeLLM({"mappings": [
+                             mapping(uk_quote="UK law requires annual bias audits by a sample regulator"),
+                             mapping(requirement_id="REQ-10-02", principle_ids=["UKP-09"]),
+                             mapping(requirement_id="REQ-10-03", label="align", uk_chunk_ids=[]),
+                         ]}))
+    assert [m.grounded for m in result.mappings] == [False, False, False]
+    assert "does not occur" in result.mappings[0].grounding_problems[0]
+    assert "principle ids that were not provided" in result.mappings[1].grounding_problems[0]
+    assert "no valid UK citation" in result.mappings[2].grounding_problems[0]
+
+
+def test_no_requirements_means_no_call(principles):
+    llm = FakeLLM({"mappings": []})
+    assert map_article("10", [], principles, WP, llm).mappings == []
     assert llm.calls == []
 
 
-def test_round_trip(tmp_path):
-    results = [compare_article("10", EU, UK, FakeLLM([item()]))]
-    save_comparison(results, tmp_path / "c.json")
-    assert load_comparison(tmp_path / "c.json") == results
+def test_round_trip(tmp_path, principles):
+    article = map_article("10", [requirement("REQ-10-01")], principles, WP + ICO, FakeLLM({"mappings": [mapping()]}))
+    comparison = UKComparison("fake", principles, [article])
+    save_comparison(comparison, tmp_path / "c.json")
+    assert load_comparison(tmp_path / "c.json") == comparison
 
 
-def test_uk_passages_are_merged_across_queries_without_repeats():
+def test_ico_passages_are_merged_across_requirements():
     class Hit:
         def __init__(self, c, score):
             self.chunk, self.score = c, score
 
-    uk_b = chunk("uk:b", "Another sample passage.", "uk_ai_white_paper", "UK")
+    other = chunk("ico:2", "Another sample passage.", "ico_ai_guidance", "x")
 
     class FakeRetriever:
         def search(self, query, k=5, source=None, **_):
-            if source == "ico_ai_guidance":
-                return [Hit(UK[0], 0.9 if "first" in query else 0.4)]
-            return [Hit(uk_b, 0.5)]
+            assert source == "ico_ai_guidance"
+            return [Hit(ICO[0], 0.9 if "first" in query else 0.3), Hit(other, 0.5)]
 
-    two_eu = [chunk("eu:1", "first sample", "eu_ai_act", "EU"), chunk("eu:2", "second sample", "eu_ai_act", "EU")]
-    passages = retrieve_uk_passages(FakeRetriever(), two_eu)
-    assert [c.chunk_id for c in passages] == ["uk:a", "uk:b"]     # best score first, each once
+    passages = retrieve_ico_passages(FakeRetriever(), [requirement("R1", "first"), requirement("R2", "second")])
+    assert [c.chunk_id for c in passages] == ["ico:1", "ico:2"]
+
+
+def test_report_section_is_verified(principles):
+    from reporting.report import ReportInputs, build_report
+    from reporting.verify import verify_report
+
+    reqs = [requirement("REQ-10-01"), requirement("REQ-10-02"), requirement("REQ-10-03")]
+    article = map_article("10", reqs, principles, WP + ICO, FakeLLM({"mappings": [
+        mapping(),
+        mapping(requirement_id="REQ-10-02", label="no_counterpart", principle_ids=[], uk_chunk_ids=[], uk_quote=""),
+        mapping(requirement_id="REQ-10-03", uk_quote="UK law requires annual bias audits by a sample regulator"),
+    ]}))
+    comparison = UKComparison("fake", principles, [article])
+    audit = {"run": {"created_at": "2026-01-01T00:00:00+00:00", "models": {"m": "m-1"}},
+             "dataset": {"train": {"name": "train", "n_rows": 8}, "test": {"name": "test", "n_rows": 2}},
+             "results": []}
+    eu = [Chunk("eu:a", "Sample text.", "eu_ai_act", "EU", "article", "10", "2", title="Data and data governance")]
+    from regulation_mapper.extract import ExtractionResult
+
+    extraction = [ExtractionResult("ok", "10", "fake", [], reqs)]
+    markdown, _ = build_report(ReportInputs(audit_output=audit, chunks=WP + ICO + eu, extraction=extraction,
+                                            uk_comparison=comparison))
+
+    assert "| Article 10 | 0 | 1 | 1 | 1 |" in markdown        # align, differ, no counterpart, not mapped
+    assert "- [UKP-01] Sample fairness: Be fair." in markdown
+    assert "- [REQ-10-01] (differ)" in markdown and "Principles: [UKP-01]" in markdown
+    assert "[REQ-10-03] (differ)" not in markdown              # ungrounded mapping left out
+    outcome = verify_report(markdown, audit, WP + ICO + eu, extraction, uk_comparison=comparison)
+    assert outcome["errors"] == []
+    assert outcome["checked"]["comparison_quotes"] == 2       # principle quote + one mapping quote
+    assert outcome["checked"]["comparison_rows"] == 1
+
+    def errors_after(old, new):
+        return verify_report(markdown.replace(old, new, 1), audit, WP + ICO + eu, extraction,
+                             uk_comparison=comparison)["errors"]
+
+    assert any("not in that passage" in e for e in errors_after(
+        "make sure sample processing is fair", "make sure sample processing is lawful"))
+    assert any("recount" in e for e in errors_after("| Article 10 | 0 | 1 | 1 | 1 |", "| Article 10 | 1 | 1 | 1 | 0 |"))
+    tampered = markdown + "\n- [REQ-10-03] (differ) added by hand.\n"
+    assert any("failed the grounding check" in e
+               for e in verify_report(tampered, audit, WP + ICO + eu, extraction, uk_comparison=comparison)["errors"])
 
 
 def test_spending_cap_stops_calls_before_they_are_made():
@@ -111,39 +187,3 @@ def test_spending_cap_stops_calls_before_they_are_made():
     assert llm.cost_usd() == pytest.approx(0.01)       # 5,000 tokens at $2 per million
     with pytest.raises(LLMError, match="Spending cap"):
         llm.complete_json("s", "u", {})
-
-
-def test_comparison_section_is_verified_in_the_report():
-    """Report shows only grounded items; the verifier checks quotes and counts."""
-    from reporting.report import ReportInputs, build_report
-    from reporting.verify import verify_report
-
-    audit = {
-        "run": {"created_at": "2026-01-01T00:00:00+00:00", "models": {"m": "m-1"}},
-        "dataset": {"train": {"name": "train", "n_rows": 8}, "test": {"name": "test", "n_rows": 2}},
-        "results": [],
-    }
-    comparison = [compare_article("10", EU, UK, FakeLLM([
-        item(),
-        item(relation="eu_only", uk_chunk_ids=[], uk_quote=""),
-        item(uk_quote="UK law requires annual bias audits by an approved body"),   # ungrounded
-    ]))]
-    markdown, _ = build_report(ReportInputs(audit_output=audit, chunks=EU + UK, uk_comparison=comparison))
-
-    assert "| Article 10 | 0 | 1 | 1 | 0 |" in markdown          # aligned, partly, EU only, UK only
-    assert "[CMP-10-01]" in markdown and "[CMP-10-02]" in markdown
-    assert "CMP-10-03" not in markdown                          # the ungrounded item is left out
-    outcome = verify_report(markdown, audit, EU + UK, uk_comparison=comparison)
-    assert outcome["errors"] == []
-    assert outcome["checked"]["comparison_quotes"] == 3
-    assert outcome["checked"]["comparison_rows"] == 1
-
-    def errors_after(old, new):
-        return verify_report(markdown.replace(old, new, 1), audit, EU + UK, uk_comparison=comparison)["errors"]
-
-    assert any("not in that passage" in e for e in errors_after(
-        "consider whether sample outcomes are fair", "require that sample outcomes are fair"))
-    assert any("recount" in e for e in errors_after("| Article 10 | 0 | 1 | 1 | 0 |", "| Article 10 | 1 | 1 | 1 | 0 |"))
-    tampered = markdown + "\n- [CMP-10-03] (partly aligned) added by hand.\n"
-    assert any("failed the grounding check" in e
-               for e in verify_report(tampered, audit, EU + UK, uk_comparison=comparison)["errors"])

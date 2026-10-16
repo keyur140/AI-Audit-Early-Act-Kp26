@@ -39,9 +39,9 @@ TODO (human input needed)
 
 | Check id | Metric | Value | 95% interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| ACC-01-accuracy | accuracy | 0.755 | 0.695 to 0.815 | 0.700 | needs_review |
-| ACC-01-macro_f1 | macro_f1 | 0.675 | 0.597 to 0.748 | 0.600 | needs_review |
-| ACC-01-recall_negative_class | recall_negative_class | 0.433 | 0.295 to 0.551 | 0.500 | needs_review |
+| ACC-01-accuracy | accuracy | 0.762 | 0.741 to 0.784 | 0.700 | pass |
+| ACC-01-macro_f1 | macro_f1 | 0.669 | 0.631 to 0.707 | 0.600 | pass |
+| ACC-01-recall_negative_class | recall_negative_class | 0.390 | 0.315 to 0.465 | 0.500 | fail |
 
 ## Fairness
 
@@ -49,12 +49,12 @@ Sensitive attributes are derived from other columns (sex from personal_status, a
 
 | Check id | Metric | Value | 95% interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| FAIR-01-sex | selection_rate_ratio | 0.893 | 0.748 to 0.993 | 0.800 | needs_review |
-| FAIR-02-sex | demographic_parity_difference | 0.088 | 0.005 to 0.214 | 0.100 | needs_review |
-| FAIR-03-sex | equalised_odds_difference | 0.175 | 0.035 to 0.447 | 0.100 | needs_review |
-| FAIR-01-age_group | selection_rate_ratio | 0.838 | 0.640 to 0.986 | 0.800 | needs_review |
-| FAIR-02-age_group | demographic_parity_difference | 0.132 | 0.011 to 0.304 | 0.100 | needs_review |
-| FAIR-03-age_group | equalised_odds_difference | 0.120 | 0.032 to 0.378 | 0.100 | needs_review |
+| FAIR-01-sex | selection_rate_ratio | 0.889 | 0.828 to 0.951 | 0.800 | pass |
+| FAIR-02-sex | demographic_parity_difference | 0.096 | 0.042 to 0.150 | 0.100 | needs_review |
+| FAIR-03-sex | equalised_odds_difference | 0.161 | 0.062 to 0.261 | 0.100 | needs_review |
+| FAIR-01-age_group | selection_rate_ratio | 0.831 | 0.715 to 0.947 | 0.800 | needs_review |
+| FAIR-02-age_group | demographic_parity_difference | 0.147 | 0.043 to 0.251 | 0.100 | needs_review |
+| FAIR-03-age_group | equalised_odds_difference | 0.173 | 0.049 to 0.298 | 0.100 | needs_review |
 
 ## Robustness
 

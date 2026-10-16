@@ -116,7 +116,7 @@ def generate_report(
         )
         applicability.save(applicability_decisions, root / "results" / "applicability.json")
 
-    uk_comparison = []
+    uk_comparison = None
     comparison_file = root / "results" / "uk_comparison.json"
     if comparison_file.exists():
         from regulation_mapper.compare_uk import load_comparison
@@ -140,7 +140,9 @@ def generate_report(
 
     # Verify what was actually written to disk, not the in-memory text.
     written = paths["md"].read_text(encoding="utf-8")
-    verification = verify_report(written, audit_output, chunks, extraction, uk_comparison)
+    verification = verify_report(
+        written, audit_output, chunks, extraction, uk_comparison, applicability_decisions
+    )
     verification["build"] = info
     verification["files"] = {ext: path.name for ext, path in paths.items()}
     (report_dir / "audit_report_verification.json").write_text(

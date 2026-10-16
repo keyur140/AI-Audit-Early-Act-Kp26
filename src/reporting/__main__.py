@@ -6,7 +6,10 @@
 """
 
 import argparse
+import time
 from pathlib import Path
+
+from evaluation.timings import record_timing
 
 from .pipeline import generate_report
 
@@ -31,7 +34,9 @@ def main() -> None:
 
         llm = AnthropicLLM()
 
+    started = time.perf_counter()
     verification = generate_report(".", retriever=retriever, llm=llm)
+    record_timing("reporting", time.perf_counter() - started)
     print("Wrote reports/audit_report.md, .html and .pdf")
     print("Checked:", verification["checked"])
     if verification["ok"]:

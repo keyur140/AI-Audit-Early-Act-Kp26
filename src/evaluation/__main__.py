@@ -99,7 +99,7 @@ def main() -> None:
             load_all_chunks(root / "regulations"),
             llm,
             IN_SCOPE_ARTICLES,
-            load_gold_checklist(gold_dir / "requirement_checklist.csv"),
+            load_gold_checklist(gold_dir),
             n_runs=N_LLM_RUNS,
         )
         extraction_table.to_csv(out_dir / "extraction_runs.csv", index=False)

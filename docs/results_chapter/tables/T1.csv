@@ -1,0 +1,34 @@
+result_id,check,requirement_ref,value,ci_low,ci_high,interval_method,threshold,status,held_out_test_value
+data:DQ-01,Missing values,EU AI Act Art. 10(3),0.0,,,,0.05,pass,
+data:DQ-02,Duplicate rows,EU AI Act Art. 10(3),0.0,,,,0.01,pass,
+data:DQ-03,Class balance,EU AI Act Art. 10(3),0.3,,,,0.2,pass,
+data:DQ-04-sex,Group representation by sex,EU AI Act Art. 10(3),0.3125,,,,0.1,pass,
+data:DQ-04-age_group,Group representation by age_group,EU AI Act Art. 10(3),0.19375,,,,0.1,pass,
+logistic_regression:ACC-01-accuracy,Predictive performance (accuracy),"EU AI Act Art. 15(1), 15(3)",0.7544000000000001,0.7267383048562746,0.7820616951437256,"repeated stratified cross-validation, corrected t-interval",0.7,pass,0.705
+logistic_regression:ACC-01-macro_f1,Predictive performance (macro_f1),"EU AI Act Art. 15(1), 15(3)",0.6860433433658168,0.654094863992838,0.7179918227387957,"repeated stratified cross-validation, corrected t-interval",0.6,pass,0.6361505966513521
+logistic_regression:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),"EU AI Act Art. 15(1), 15(3)",0.48,0.43247096250192074,0.5275290374980792,"repeated stratified cross-validation, corrected t-interval",0.5,needs_review,0.45
+logistic_regression:FAIR-01-sex,Selection rate ratio by sex,EU AI Act Art. 10(2)(f)-(g),0.8553556672579786,0.7790147545982118,0.9316965799177455,"repeated stratified cross-validation, corrected t-interval",0.8,needs_review,0.8722741433021807
+logistic_regression:FAIR-02-sex,Demographic parity difference by sex,EU AI Act Art. 10(2)(f)-(g),0.11685376882232962,0.05392851035957448,0.17977902728508477,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.0976190476190476
+logistic_regression:FAIR-03-sex,Equalised odds difference by sex,EU AI Act Art. 10(2)(f)-(g),0.18367258490574787,0.07688672050600827,0.2904584493054875,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.125
+logistic_regression:FAIR-01-age_group,Selection rate ratio by age_group,EU AI Act Art. 10(2)(f)-(g),0.8146224884461666,0.6756212642479034,0.9536237126444298,"repeated stratified cross-validation, corrected t-interval",0.8,needs_review,0.8297142857142857
+logistic_regression:FAIR-02-age_group,Demographic parity difference by age_group,EU AI Act Art. 10(2)(f)-(g),0.1496205979083302,0.031372633117575766,0.26786856269908466,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.129004329004329
+logistic_regression:FAIR-03-age_group,Equalised odds difference by age_group,EU AI Act Art. 10(2)(f)-(g),0.16762177393076955,0.059017819635252225,0.2762257282262869,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.2113962592431492
+logistic_regression:ROB-01,Robustness to Gaussian noise on numeric features,"EU AI Act Art. 15(1), 15(4)",-0.007068567621880684,,,,0.05,pass,
+logistic_regression:ROB-02,Robustness to missing input values,"EU AI Act Art. 15(1), 15(4)",,,,,0.05,needs_review,
+logistic_regression:EXP-01,Explanation stability (SHAP),EU AI Act Art. 13(1),0.9879699248120299,,,,0.9,pass,
+logistic_regression:LOG-01,Prediction log completeness,EU AI Act Art. 12(1)-(2),1.0,,,,1.0,pass,
+logistic_regression:DOC-01,Model card completeness,"EU AI Act Art. 11(1), 13(3)(b)",0.6666666666666666,,,,1.0,needs_review,
+random_forest:ACC-01-accuracy,Predictive performance (accuracy),"EU AI Act Art. 15(1), 15(3)",0.7622,0.7407920884304717,0.7836079115695282,"repeated stratified cross-validation, corrected t-interval",0.7,pass,0.755
+random_forest:ACC-01-macro_f1,Predictive performance (macro_f1),"EU AI Act Art. 15(1), 15(3)",0.668846439281849,0.6306851980999203,0.7070076804637776,"repeated stratified cross-validation, corrected t-interval",0.6,pass,0.6754859432431537
+random_forest:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),"EU AI Act Art. 15(1), 15(3)",0.39,0.31494518012911044,0.4650548198708896,"repeated stratified cross-validation, corrected t-interval",0.5,fail,0.43333333333333335
+random_forest:FAIR-01-sex,Selection rate ratio by sex,EU AI Act Art. 10(2)(f)-(g),0.8892087647383081,0.8277230614109801,0.9506944680656362,"repeated stratified cross-validation, corrected t-interval",0.8,pass,0.8927536231884058
+random_forest:FAIR-02-sex,Demographic parity difference by sex,EU AI Act Art. 10(2)(f)-(g),0.09580848837572546,0.04164949183848446,0.14996748491296646,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.08809523809523812
+random_forest:FAIR-03-sex,Equalised odds difference by sex,EU AI Act Art. 10(2)(f)-(g),0.1614482361553085,0.06205460474447651,0.26084186756614053,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.175
+random_forest:FAIR-01-age_group,Selection rate ratio by age_group,EU AI Act Art. 10(2)(f)-(g),0.831040020593731,0.7154642458538015,0.9466157953336606,"repeated stratified cross-validation, corrected t-interval",0.8,needs_review,0.838095238095238
+random_forest:FAIR-02-age_group,Demographic parity difference by age_group,EU AI Act Art. 10(2)(f)-(g),0.14675653785413123,0.042850695106760234,0.25066238060150225,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.1324675324675325
+random_forest:FAIR-03-age_group,Equalised odds difference by age_group,EU AI Act Art. 10(2)(f)-(g),0.17323078748099363,0.04868681745126484,0.2977747575107224,"repeated stratified cross-validation, corrected t-interval",0.1,needs_review,0.11961722488038273
+random_forest:ROB-01,Robustness to Gaussian noise on numeric features,"EU AI Act Art. 15(1), 15(4)",-0.0032641216866610145,,,,0.05,pass,
+random_forest:ROB-02,Robustness to missing input values,"EU AI Act Art. 15(1), 15(4)",0.01660949400773115,,,,0.05,pass,
+random_forest:EXP-01,Explanation stability (SHAP),EU AI Act Art. 13(1),0.9849624060150375,,,,0.9,pass,
+random_forest:LOG-01,Prediction log completeness,EU AI Act Art. 12(1)-(2),1.0,,,,1.0,pass,
+random_forest:DOC-01,Model card completeness,"EU AI Act Art. 11(1), 13(3)(b)",0.6666666666666666,,,,1.0,needs_review,

@@ -56,9 +56,17 @@ def bootstrap_ci(
 
 
 def check_accuracy(
-    model, data: AuditDataset, config: AuditConfig, metric: str = "macro_f1"
+    model, data: AuditDataset, config: AuditConfig, metric: str = "macro_f1", cv=None
 ) -> CheckResult:
-    """Score `model` on `data` with one metric and a bootstrap confidence interval.
+    """Score `model` with one metric and a confidence interval.
+
+    Two ways to get the value and interval:
+        cv given      mean of the repeated cross-validation fold scores, with the
+                      corrected resampled t-interval (see cross_validation.py)
+        cv is None    the saved model on `data`, with a percentile bootstrap interval
+
+    In both cases the held-out test value of the saved model and its bootstrap
+    interval are kept in the evidence.
 
     Status rule (see status_from_interval in result.py):
         fail          the whole confidence interval is below the threshold
@@ -75,8 +83,8 @@ def check_accuracy(
         np.asarray(model.predict(data.X)).astype(str) == data.positive_label
     ).astype(int)
 
-    value = float(metric_fn(y_true, y_pred))
-    ci_low, ci_high = bootstrap_ci(
+    test_value = float(metric_fn(y_true, y_pred))
+    test_low, test_high = bootstrap_ci(
         y_true,
         y_pred,
         metric_fn,
@@ -84,15 +92,52 @@ def check_accuracy(
         config.confidence_level,
         config.random_state,
     )
+    evidence = {
+        "dataset": data.name,
+        "n_rows": len(y_true),
+        "held_out_test_value": test_value,
+        "held_out_test_ci_low": test_low,
+        "held_out_test_ci_high": test_high,
+        "confidence_level": config.confidence_level,
+        "n_bootstrap": config.n_bootstrap,
+        # What a model that always predicts the larger class would score on accuracy.
+        "majority_class_accuracy": float(max(y_true.mean(), 1 - y_true.mean())),
+    }
+
+    if cv is not None:
+        fold_scores = cv.scores(metric_fn)
+        value, ci_low, ci_high = cv.interval(fold_scores, config.confidence_level)
+        evidence.update(
+            {
+                "interval_method": "repeated stratified cross-validation, corrected t-interval",
+                "cv_folds": cv.n_splits,
+                "cv_repeats": cv.n_repeats,
+                "cv_rows": cv.n_rows,
+                "cv_fold_scores": fold_scores.tolist(),
+            }
+        )
+        notes = (
+            f"Value is the mean over {cv.n_splits * cv.n_repeats} cross-validation folds of "
+            f"all {cv.n_rows} rows, with the pipeline retrained on each fold; the interval is the "
+            "corrected resampled t-interval. It describes the training procedure, not only the "
+            "saved model; the saved model's held-out test value is in the evidence. The "
+            "threshold is a configurable heuristic."
+        )
+    else:
+        value, ci_low, ci_high = test_value, test_low, test_high
+        evidence["interval_method"] = "percentile bootstrap over the test rows"
+        notes = (
+            "Percentile bootstrap over the evaluation rows. The interval covers "
+            "sampling noise in this dataset only, not changes in the population "
+            "over time. The threshold is a configurable heuristic."
+        )
+    evidence["ci_low"], evidence["ci_high"] = ci_low, ci_high
 
     threshold = config.min_performance.get(metric)   # .get returns None if the key is missing
     if threshold is None:
         status = NEEDS_REVIEW
     else:
         status = status_from_interval(ci_low, ci_high, threshold, higher_is_better=True)
-
-    # What a model that always predicts the larger class would score on accuracy.
-    majority_rate = float(max(y_true.mean(), 1 - y_true.mean()))
 
     return CheckResult(
         check_id=f"ACC-01-{metric}",
@@ -102,18 +147,6 @@ def check_accuracy(
         value=value,
         threshold=threshold,
         status=status,
-        evidence={
-            "dataset": data.name,
-            "n_rows": len(y_true),
-            "ci_low": ci_low,
-            "ci_high": ci_high,
-            "confidence_level": config.confidence_level,
-            "n_bootstrap": config.n_bootstrap,
-            "majority_class_accuracy": majority_rate,
-        },
-        notes=(
-            "Percentile bootstrap over the evaluation rows. The interval covers "
-            "sampling noise in this dataset only, not changes in the population "
-            "over time. The threshold is a configurable heuristic."
-        ),
+        evidence=evidence,
+        notes=notes,
     )

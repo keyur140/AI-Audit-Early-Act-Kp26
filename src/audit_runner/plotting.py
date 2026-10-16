@@ -288,3 +288,35 @@ def plot_local_cases(output: dict, model: str) -> Figure:
 # Public name for the shared axis styling, for charts drawn outside this module
 # (for example in notebook 04).
 apply_style = _style
+
+
+def plot_detection(summary: pd.DataFrame, check_ids: list[str], fault: str, title: str) -> Figure:
+    """Grouped bars: clean false-alarm rate next to the detection rate at each fault strength.
+
+    `summary` is the table from evaluation.seeded_faults.summarise_detection.
+    """
+    import numpy as np
+
+    severities = sorted(summary.loc[summary["scenario"] == fault, "severity"].unique())
+    series = [("clean", 0.0, "clean (false alarms)", INK_MUTED)]
+    # Two blues, light then dark: a stronger fault gets a darker bar.
+    for severity, colour in zip(severities, ["#86b6ef", "#1c5cab"]):
+        series.append((fault, severity, f"fault strength {severity:g}", colour))
+
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    fig.patch.set_facecolor(SURFACE)
+    width = 0.26
+    for position, (scenario, severity, label, colour) in enumerate(series):
+        rows = summary[(summary["scenario"] == scenario) & (summary["severity"] == severity)].set_index("check_id")
+        heights = [rows.loc[check_id, "detection_rate"] for check_id in check_ids]
+        xs = np.arange(len(check_ids)) + (position - 1) * (width + 0.02)
+        bars = ax.bar(xs, heights, width=width, color=colour, label=label)
+        ax.bar_label(bars, fmt="%.2f", fontsize=8, color=INK_SECONDARY, padding=2)
+    ax.set_xticks(np.arange(len(check_ids)), check_ids)
+    ax.set_ylim(0, 1.12)
+    ax.set_ylabel("Share of runs with status fail")
+    ax.set_title(title, loc="left", fontsize=11)
+    ax.legend(frameon=False, fontsize=8, labelcolor=INK_SECONDARY, loc="upper left", ncols=3)
+    _style(ax)
+    fig.tight_layout()
+    return fig

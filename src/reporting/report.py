@@ -61,8 +61,8 @@ class ReportInputs:
     # requirement id -> Applicability (see regulation_mapper/applicability.py).
     # Requirements judged not applicable are listed separately, not as evidence or gaps.
     applicability: dict = field(default_factory=dict)
-    # EU-UK comparison per article (see regulation_mapper/compare_uk.py), if run.
-    uk_comparison: list = field(default_factory=list)
+    # EU-UK comparison (a compare_uk.UKComparison), if run.
+    uk_comparison: object = None
     title: str = "Audit report: German Credit loan approval models"
 
 
@@ -116,61 +116,152 @@ def requirement_line(requirement: Requirement) -> str:
     )
 
 
-RELATION_LABELS = {
-    "aligned": "aligned",
-    "partly_aligned": "partly aligned",
-    "eu_only": "EU only",
-    "uk_only": "UK only",
-}
+HOW_TO_READ = """- **pass**: the measured value, and its whole confidence interval where there is one, is on the acceptable side of the threshold.
+- **fail**: the whole confidence interval is on the wrong side of the threshold. A value beyond the threshold whose interval still crosses it is not a fail.
+- **needs_review**: the evidence is inconclusive (the interval crosses the threshold), the groups are too small to judge, the value could not be measured, or the check needs human input. A person should look at it.
+- **not measurable**: the check could not produce a value, for example because the model raised an error or no prediction log was supplied. It is reported as needs_review.
+- **Heuristic threshold**: a configurable rule of thumb chosen for this project. It is not a legal limit and does not come from the regulation.
+- **Interval**: a 95% confidence interval. For accuracy and fairness it comes from repeated cross-validation (five folds, repeated five times, with the pipeline retrained each time) and a correction for the overlap between training sets. Elsewhere it comes from bootstrapping the test set. A wide interval means the data cannot pin the value down.
+- **Negative values**: a robustness drop below zero means the score went up slightly under disturbance. That is run-to-run noise, not an improvement.
+- **The plus-minus sign**: where it appears (in the charts and the research log) it means mean plus or minus one standard deviation over repeated runs or folds. It is a spread, not a confidence interval.
+- **Testability** (automatic, semi_automatic, human): the extractor's judgement of how a requirement could be checked. It does not mean this audit checked it.
+- **Not applicable**: the requirement comes from a paragraph limited to other kinds of system, judged from its opening wording and the system profile set by the analyst."""
+
+SUMMARY_LABELS = (
+    "Checks run",
+    "Status pass",
+    "Status fail",
+    "Status needs_review",
+    "Not measurable",
+    "Grounded requirements extracted",
+    "Requirements judged not applicable",
+    "Applicable requirements with no automated evidence",
+)
 
 
-def comparison_counts(article_comparison) -> list[int]:
-    """Grounded items per relation, in RELATION_LABELS order."""
-    grounded = [item for item in article_comparison.items if item.grounded]
-    return [sum(item.relation == relation for item in grounded) for relation in RELATION_LABELS]
+def summary_counts(audit_output: dict, extraction, applicability: dict) -> dict[str, int]:
+    """The numbers in the executive summary. The verifier recomputes them with this function."""
+    results = audit_output["results"]
+    grounded = [r for result in (extraction or []) for r in result.grounded()]
+
+    def applicable(requirement) -> bool:
+        decision = applicability.get(requirement.requirement_id)
+        return decision is None or decision.applicable
+
+    linked = set()
+    if extraction:
+        from .linking import group_results
+
+        chunks_needed = {}
+        for group in group_results(audit_output, chunks_needed, extraction):
+            linked |= {r.requirement_id for r in group.requirements}
+    return {
+        "Checks run": len(results),
+        "Status pass": sum(e["status"] == "pass" for e in results),
+        "Status fail": sum(e["status"] == "fail" for e in results),
+        "Status needs_review": sum(e["status"] == "needs_review" for e in results),
+        "Not measurable": sum(e["evidence"].get("measurable") is False for e in results),
+        "Grounded requirements extracted": len(grounded),
+        "Requirements judged not applicable": sum(not applicable(r) for r in grounded),
+        "Applicable requirements with no automated evidence": sum(
+            applicable(r) and r.requirement_id not in linked for r in grounded
+        ),
+    }
 
 
-def comparison_section(comparisons, chunks_by_id: dict[str, Chunk]) -> list[str]:
-    """The EU-UK comparison: a count table, then each grounded item with both quotes."""
-    md = [
-        "## EU and UK expectations compared",
-        "",
-        "For each article, an LLM compared the article's applicable passages with the most "
-        "similar passages from the UK white paper and the ICO guidance, using only those "
-        "passages. Each item quotes both sides, and code checked that every quote occurs word "
-        "for word in the passage it cites. Items that failed the check are left out.",
-        "",
-        "How to read this: EU only means the UK passages that were retrieved do not address "
-        "the point; it does not mean UK law or guidance is silent on it. The UK white paper "
-        "proposes principles that are not statutory duties. This is a textual comparison, "
-        "not a legal analysis.",
-        "",
-        "| Article | " + " | ".join(label[0].upper() + label[1:] for label in RELATION_LABELS.values()) + " |",
-        "|---|" + "---|" * len(RELATION_LABELS),
-    ]
-    for comparison in comparisons:
-        md.append(
-            f"| Article {comparison.eu_article} | "
-            + " | ".join(str(n) for n in comparison_counts(comparison)) + " |"
-        )
+def executive_summary(inputs, results_by_id: dict) -> list[str]:
+    """Counts (verified by recount) and the result ids that need attention."""
+    counts = summary_counts(inputs.audit_output, inputs.extraction, inputs.applicability)
+    md = ["## Executive summary", "", "| Summary item | Count |", "|---|---|"]
+    md += [f"| {label} | {counts[label]} |" for label in SUMMARY_LABELS]
     md.append("")
 
-    for comparison in comparisons:
-        first = next((chunks_by_id[c] for c in comparison.eu_passage_ids if c in chunks_by_id), None)
+    entries = inputs.audit_output["results"]
+    failed = [e for e in entries if e["status"] == "fail"]
+    not_measurable = [e for e in entries if e["evidence"].get("measurable") is False]
+    review = [e for e in entries if e["status"] == "needs_review" and e not in not_measurable]
+    md.append("Results with status fail: " + (", ".join(cite(e["result_id"]) for e in failed) or "none") + ".")
+    md.append("")
+    md.append("Results that could not be measured: " + (", ".join(cite(e["result_id"]) for e in not_measurable) or "none") + ".")
+    md.append("")
+    md.append("Results needing review: " + (", ".join(cite(e["result_id"]) for e in review) or "none") + ".")
+    md.append("")
+    if inputs.risk:
+        md += [
+            f"Risk tier screening: **{inputs.risk['tier']}** (a screening aid to be confirmed by a person "
+            "with legal expertise; see the risk tier section).",
+            "",
+        ]
+    md += [
+        "Every count above is recomputed from the results files by the verifier. Nothing in this "
+        "summary states that a legal requirement is met or breached.",
+        "",
+    ]
+    return md
+
+
+MAPPING_LABELS = {"align": "align", "differ": "differ", "no_counterpart": "no counterpart"}
+COMPARISON_COLUMNS = ("Align", "Differ", "No counterpart", "Not mapped")
+
+
+def comparison_counts(article_mapping) -> list[int]:
+    """Grounded mappings per label, then requirements with no usable mapping."""
+    grounded = [m for m in article_mapping.mappings if m.grounded]
+    counts = [sum(m.label == label for m in grounded) for label in MAPPING_LABELS]
+    not_mapped = len(article_mapping.requirement_ids) - len(grounded)
+    return counts + [not_mapped]
+
+
+def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
+    """EU requirements mapped to UK principles and ICO guidance."""
+    md = [
+        "## EU requirements compared with UK expectations",
+        "",
+        "First, the principles set out in section 3.2.3 of the UK white paper were extracted. Then "
+        "each applicable EU requirement was mapped to those principles and to the most similar "
+        "passages of the ICO guidance, using only those passages. Every UK quote below was checked "
+        "by code to occur word for word in the passage it cites; mappings that failed are counted "
+        "as not mapped.",
+        "",
+        "How to read this: align means the UK passages shown set substantially the same "
+        "expectation; differ means they address the same matter differently; no counterpart means "
+        "the UK passages that were retrieved do not address it, not that UK law or guidance is "
+        "silent. The white paper's principles are not statutory duties. This is a textual "
+        "comparison, not a legal analysis.",
+        "",
+        f"Comparison made by {comparison.model}.",
+        "",
+        "### UK principles extracted",
+        "",
+    ]
+    grounded_principles = [p for p in comparison.principles if p.grounded]
+    if not grounded_principles:
+        md += ["No grounded principles.", ""]
+    for principle in grounded_principles:
+        md.append(f"- {cite(principle.principle_id)} {principle.name}: {principle.description}")
+        md.append(f'  - UK quote: "{principle.quote}" {cite(principle.chunk_ids[0])}')
+    md += ["", "| Article | " + " | ".join(COMPARISON_COLUMNS) + " |", "|---|" + "---|" * len(COMPARISON_COLUMNS)]
+    for article in comparison.articles:
+        md.append(f"| Article {article.eu_article} | " + " | ".join(str(n) for n in comparison_counts(article)) + " |")
+    md.append("")
+
+    for article in comparison.articles:
+        first = next(
+            (c for c in chunks_by_id.values() if c.source == "eu_ai_act" and c.section_type == "article"
+             and c.article == article.eu_article), None,
+        )
         title = f": {first.title}" if first and first.title else ""
-        md += [f"### Article {comparison.eu_article}{title}", ""]
-        grounded = [item for item in comparison.items if item.grounded]
+        md += [f"### Article {article.eu_article}{title}", ""]
+        grounded = [m for m in article.mappings if m.grounded]
         if not grounded:
-            md += ["No grounded comparison items.", ""]
+            md += ["No grounded mappings.", ""]
             continue
-        for item in grounded:
-            md.append(
-                f"- {cite(item.item_id)} ({RELATION_LABELS[item.relation]}) {item.topic}. {item.explanation}"
-            )
-            if item.eu_chunk_ids:
-                md.append(f'  - EU quote: "{item.eu_quote}" {cite(item.eu_chunk_ids[0])}')
-            if item.uk_chunk_ids:
-                md.append(f'  - UK quote: "{item.uk_quote}" {cite(item.uk_chunk_ids[0])}')
+        for mapping in grounded:
+            principles = " ".join(cite(p) for p in mapping.principle_ids)
+            line = f"- {cite(mapping.requirement_id)} ({MAPPING_LABELS[mapping.label]}) {mapping.explanation}"
+            md.append(line + (f" Principles: {principles}" if principles else ""))
+            if mapping.uk_chunk_ids:
+                md.append(f'  - UK quote: "{mapping.uk_quote}" {cite(mapping.uk_chunk_ids[0])}')
         md.append("")
     return md
 
@@ -193,6 +284,8 @@ def build_report(inputs: ReportInputs) -> tuple[str, dict]:
     info = {"narrative": "llm" if inputs.llm else "template", "rejected_sentences": []}
 
     md: list[str] = [f"# {inputs.title}", "", DISCLAIMER, ""]
+    md += executive_summary(inputs, results_by_id)
+    md += ["## How to read this report", "", HOW_TO_READ, ""]
 
     # --- Run details ---
     md += ["## Run details", "", "| Item | Detail |", "|---|---|"]

@@ -3,6 +3,65 @@
 One entry per work session: what you did, what failed, what you decided and why.
 This feeds the methodology chapter of the dissertation.
 
+## Decisions and limitations register
+
+A running list for the methods and limitations sections, kept up to date at every phase. Each entry points to where it is explained in the dated log below. "V2" marks a version 2 change.
+
+### Decisions
+
+| Id | Decision | Why |
+|---|---|---|
+| D1 | Python 3.13 virtual environment (`.venv`); plain Python, no LLM frameworks. | Project rule; the system Python was 3.10. |
+| D2 | German Credit (OpenML `credit-g`), stratified 800/200 train/test split, seed 42. | Small, well-known credit dataset; fixed seed for repeatability. |
+| D3 | Models: logistic regression and random forest (300 trees) in one preprocessing pipeline; majority-class baseline for comparison only. | One linear and one non-linear model to audit. |
+| D4 | Every threshold is a configurable heuristic in `AuditConfig`, documented as not a legal limit. | Project rule; the regulation sets no numeric limits. |
+| D5 | Sex derived from `personal_status`; age group split at 25. | The dataset has no sex column; 25 is a convention in the fairness literature. |
+| D6 | Small-group rule: a fairness check gives `needs_review` when a relevant group count is under 30 (V2: average count per cross-validation fold). | Rates on fewer people are too noisy for a pass or fail. |
+| D7 | V2: a check with an interval fails only if the whole interval is beyond the threshold and passes only if the whole interval is on the right side; otherwise `needs_review`. | Keyur's instruction; version 1 failed on the point value, giving many false alarms. |
+| D8 | V2: accuracy and fairness intervals from repeated stratified cross-validation (5 folds x 5 repeats) over all 1,000 rows, with the corrected resampled t-interval; held-out test values kept in the evidence. Version 1 used a bootstrap of the 200 test rows. | Narrower, more decisive intervals (Keyur's instruction). |
+| D9 | V2: the missing-value robustness result for logistic regression is "not measurable" (`needs_review`); no imputer was added. | Adding an imputer would change the audited model. |
+| D10 | V2: the record-keeping check only reads a log supplied by the system under audit; a separate script simulates the operator. | In version 1 the audit wrote the log it then checked, which proved nothing. |
+| D11 | Requirement references are paragraph-level and chosen by the analyst against the downloaded text. | The text must come from the download, not memory. |
+| D12 | AI Act downloaded from the EU Publications Office repository (CELEX 32024R1689). | EUR-Lex blocks scripted downloads; same Official Journal document. |
+| D13 | One chunk per numbered paragraph, at most 1,000 characters; embeddings `all-MiniLM-L6-v2`; Chroma with cosine similarity. | Follows the document's own structure; fits the model's 256-token window. |
+| D14 | V2: ICO page furniture (review notice, dated change notes, reading-list labels) removed from the chunks. | It is not guidance and appeared in retrieved results. |
+| D15 | LLM: `claude-opus-5-5` via the official `anthropic` SDK, structured JSON output, effort `medium`, no automatic model fallback. | Results must not silently mix models. |
+| D16 | Grounding check: cited ids must be among the passages shown, and the quote must occur word for word (letters and digits) in a cited passage; quotes under 20 letters and digits are "too short to verify", reported separately from false quotes. | Detects invented citations; short genuine quotes are not hallucinations. |
+| D17 | The extractor selects passages by article number, not by similarity search. | Removes retrieval errors from extraction. |
+| D18 | The risk classifier sees the 10 most similar passages from Articles 5, 6, 50 and Annex III; an ungrounded answer becomes `insufficient_context`. | Screening only from the classification provisions. |
+| D19 | Report numbers are inserted by code through placeholders; the LLM narrative is optional and never sees numbers; a verifier re-reads the finished report. | Project rule: numbers by code, every claim cited. |
+| D20 | V2: rule-based applicability filter reading each paragraph's opening scope condition against a system profile (Annex III point 5(b), not an Annex I product). | Exclude requirements for other kinds of system (Keyur's instruction). |
+| D21 | Version 1 outputs kept in `reports/v1/` and `results/v1/`. | For comparison in the dissertation. |
+| D22 | The assistant drafted only the retrieval questions and risk cases; the requirement gold standard and the manual audit are Keyur's. | A gold standard written by one LLM to score another would measure agreement between models. |
+| D23 | Seeded-fault strengths: 50% and 90% of young good applicants removed; 30% and 50% of labels flipped. 10 seeds x 2 model types. | 45% label noise barely hurt a linear model in testing. |
+| D24 | V2: in seeded-fault runs the fault is applied to each cross-validation training fold, and scoring is on clean held-out folds. | Matches how the audit now computes intervals. |
+
+### Limitations
+
+| Id | Limitation |
+|---|---|
+| L1 | One dataset of 1,000 rows; 200-row test set. |
+| L2 | Sex is entangled with marital status in `personal_status`; Groemping (2019) reports coding problems in the original data (to be read and cited by Keyur). |
+| L3 | Fairness gaps computed inside folds rest on about 38 younger applicants per fold and are biased upwards. |
+| L4 | V2 cross-validated values describe the training procedure, not only the saved model file. |
+| L5 | Robustness tests are synthetic; categorical features are not perturbed; no adversarial or cybersecurity testing. |
+| L6 | SHAP describes the model's behaviour, not real-world causes; units differ between model types. |
+| L7 | The model card lacks intended use, out-of-scope use, human oversight and owner (needs Keyur's input). |
+| L8 | No automated check for Article 9 (risk management), Article 14 (human oversight) or the cybersecurity part of Article 15. |
+| L9 | Links between checks and provisions are the analyst's judgement, not a legal determination. |
+| L10 | The UK white paper is a 2023 policy paper; the ICO guidance states it is under review after the Data (Use and Access) Act. |
+| L11 | AI Act text is the Official Journal version of 12.7.2024; later corrigenda are not included. |
+| L12 | Retrieval was evaluated on 15 draft EU questions with a small embedding model. |
+| L13 | LLM output cannot be pinned (no temperature setting); results describe one model at one time, over five runs. |
+| L14 | Gold retrieval questions and risk cases are unreviewed drafts; the risk cases are easy. |
+| L15 | The risk classifier never retrieved Article 6(2) and relied on the Annex III lead-in that refers to it. |
+| L16 | The applicability filter only detects Annex III point and Annex I product scope openings. |
+| L17 | The logging check verifies log structure and counts only, against a simulated operator's log. |
+| L18 | Thresholds were not tuned on separate data, and the same thresholds were used to evaluate the checks. |
+| L19 | No legal validation of any mapping, tier or comparison. |
+| L20 | The PDF converter has a plain layout, and the summary charts are stacked into one image. |
+| L21 | V2: on this data, no status rule both avoids false alarms and catches moderate planted faults; statuses are a coarse summary of the measured values. |
+
 ## 2026-10-13
 
 - Project folder created with the starter baseline notebook.
@@ -289,3 +348,14 @@ Seeded faults re-run under the version 2 rule (same seeds, 20 runs per scenario)
 - Logging faults: unchanged, every fault detected, no false alarms.
 - Retrieval: unchanged (hit rate 0.87 at k = 5).
 - Tests: 144 passing. This includes tests for the step 2 comparison code, which is written but not yet run against the real model.
+
+### Save point (2026-10-16): phases A, G, H and I built; B code ready
+
+Keyur's revised plan (phases A to J, with cost estimates before API use and a $5 cap per phase). Done so far, tests 161 passing:
+
+- **A. Decisiveness.** Accuracy and fairness intervals now come from 5 x 5 repeated stratified cross-validation over all 1,000 rows with the corrected resampled t-interval (`src/audit_runner/cross_validation.py`); held-out test values are kept in the evidence. Before -> after (logistic regression / random forest): accuracy needs_review -> pass / needs_review -> pass (cross-validated 0.754 [0.727, 0.782] / 0.762 [0.741, 0.784]); macro F1 needs_review -> pass / needs_review -> pass; recall on bad needs_review -> needs_review / needs_review -> fail (0.390 [0.315, 0.465]); random forest selection rate ratio by sex needs_review -> pass (0.889 [0.828, 0.951]); all age-group fairness checks remain needs_review (about 38 younger applicants per fold). Report gains an executive summary (every count re-checked by the verifier) and a "How to read this report" section. Report verification: 0 errors.
+- **B. UK comparison (code only).** ICO boilerplate removed (458 -> 441 ICO chunks; index rebuilt, 1,651 chunks). New design: extract the white paper's principles (section 3.2.3) with grounding, then map each applicable EU requirement to the principles and ICO passages as align / differ / no counterpart with a verified verbatim UK quote. Spending cap enforced in the LLM client. Estimate shown to Keyur: Haiku about $0.03, Opus about $1.16 per full run. Approved: Haiku development run first; Opus only after Keyur reviews grounding and spot checks.
+- **G. Harness** (`python -m evaluation.harness`): precision, recall, unsupported rate, per-requirement testability and applicability agreement with kappa, hallucination, manual-audit agreement, retrieval, risk, seeded faults against false alarms, and manual against automated time (step timings in `results/timings.json`).
+- **H. Helpers.** Empty templates `requirement_gold.csv` (120 rows), `missed_requirements.csv` (15 blank rows), `manual_audit.csv` (33 rows); the old passage-level `requirement_checklist.csv` template (empty) was removed. `validate_gold.py` (format only), `timer.py`, and `docs/gold_standard_guide.md`. `data/gold/README.md` was left unedited and is now partly out of date; the guide is current.
+- **I. Writing helpers.** `python -m evaluation.results_chapter` writes tables T1 to T18 and figures F1 to F6 to `docs/results_chapter/` from the results files only. Decisions and limitations register added at the top of this log.
+- Still running: seeded faults with cross-validation intervals; notebooks 02 and 04 to be refreshed after it.

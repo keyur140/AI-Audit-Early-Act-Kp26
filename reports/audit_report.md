@@ -2,11 +2,47 @@
 
 **Read this first.** This report presents technical evidence produced by an automated prototype. Thresholds are configurable heuristics, not legal limits. A pass does not show that a legal requirement is met and a fail does not show that one is breached. Nothing here is legal advice. Links between checks and provisions show relevance only and were chosen by an analyst.
 
+## Executive summary
+
+| Summary item | Count |
+|---|---|
+| Checks run | 33 |
+| Status pass | 17 |
+| Status fail | 1 |
+| Status needs_review | 15 |
+| Not measurable | 1 |
+| Grounded requirements extracted | 117 |
+| Requirements judged not applicable | 7 |
+| Applicable requirements with no automated evidence | 79 |
+
+Results with status fail: [random_forest:ACC-01-recall_negative_class].
+
+Results that could not be measured: [logistic_regression:ROB-02].
+
+Results needing review: [logistic_regression:ACC-01-recall_negative_class], [logistic_regression:FAIR-01-sex], [logistic_regression:FAIR-02-sex], [logistic_regression:FAIR-03-sex], [logistic_regression:FAIR-01-age_group], [logistic_regression:FAIR-02-age_group], [logistic_regression:FAIR-03-age_group], [logistic_regression:DOC-01], [random_forest:FAIR-02-sex], [random_forest:FAIR-03-sex], [random_forest:FAIR-01-age_group], [random_forest:FAIR-02-age_group], [random_forest:FAIR-03-age_group], [random_forest:DOC-01].
+
+Risk tier screening: **high_risk** (a screening aid to be confirmed by a person with legal expertise; see the risk tier section).
+
+Every count above is recomputed from the results files by the verifier. Nothing in this summary states that a legal requirement is met or breached.
+
+## How to read this report
+
+- **pass**: the measured value, and its whole confidence interval where there is one, is on the acceptable side of the threshold.
+- **fail**: the whole confidence interval is on the wrong side of the threshold. A value beyond the threshold whose interval still crosses it is not a fail.
+- **needs_review**: the evidence is inconclusive (the interval crosses the threshold), the groups are too small to judge, the value could not be measured, or the check needs human input. A person should look at it.
+- **not measurable**: the check could not produce a value, for example because the model raised an error or no prediction log was supplied. It is reported as needs_review.
+- **Heuristic threshold**: a configurable rule of thumb chosen for this project. It is not a legal limit and does not come from the regulation.
+- **Interval**: a 95% confidence interval. For accuracy and fairness it comes from repeated cross-validation (five folds, repeated five times, with the pipeline retrained each time) and a correction for the overlap between training sets. Elsewhere it comes from bootstrapping the test set. A wide interval means the data cannot pin the value down.
+- **Negative values**: a robustness drop below zero means the score went up slightly under disturbance. That is run-to-run noise, not an improvement.
+- **The plus-minus sign**: where it appears (in the charts and the research log) it means mean plus or minus one standard deviation over repeated runs or folds. It is a spread, not a confidence interval.
+- **Testability** (automatic, semi_automatic, human): the extractor's judgement of how a requirement could be checked. It does not mean this audit checked it.
+- **Not applicable**: the requirement comes from a paragraph limited to other kinds of system, judged from its opening wording and the system profile set by the analyst.
+
 ## Run details
 
 | Item | Detail |
 |---|---|
-| Results created | 2026-10-16T19:13:37.694426+00:00 |
+| Results created | 2026-10-16T19:33:28.162936+00:00 |
 | Model | logistic_regression (version logistic_regression-51b9b4c714a9) |
 | Model | random_forest (version random_forest-0a6743d12112) |
 | Data | german_credit_train (800 rows), german_credit_test (200 rows) |
@@ -56,8 +92,8 @@ Source: EU AI Act, Article 5(1) [eu_ai_act:art_5:par_1:p3]
 | Scope | Pass | Fail | Needs review | Total |
 |---|---|---|---|---|
 | data | 5 | 0 | 0 | 5 |
-| logistic_regression | 3 | 0 | 11 | 14 |
-| random_forest | 4 | 0 | 10 | 14 |
+| logistic_regression | 5 | 0 | 9 | 14 |
+| random_forest | 7 | 1 | 6 | 14 |
 
 ![Summary charts: fairness gaps, performance under disturbance, feature importance](figures/summary_charts.png)
 
@@ -101,11 +137,11 @@ Related UK material (found by text similarity; not a statement of legal equivale
 > The interests in training a sufficiently accurate AI system and in reducing the quantity of personal data processed to train that system (see ‘ How should we balance data minimisation and statistical accuracy ’).
 > Producing an AI system which is sufficiently statistically accurate and which avoids discrimination (see ‘ What are the technical approaches to mitigate discrimination risk in ML models? ’).
 
-Source: ICO guidance on AI and data protection, What are the accountability and governance implications of AI?, How should we manage competing interests when assessing AI-related risks? [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c43]
+Source: ICO guidance on AI and data protection, What are the accountability and governance implications of AI?, How should we manage competing interests when assessing AI-related risks? [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c41]
 
 > This section is aimed at technical specialists, who are best placed to assess the statistical accuracy of an AI system and what personal data is required to improve it. It will also be useful for those in compliance-focused roles to understand how statistical accuracy is linked to fairness.
 
-Source: ICO guidance on AI and data protection, What do we need to know about accuracy and statistical accuracy?, Who is this section for? [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c4]
+Source: ICO guidance on AI and data protection, What do we need to know about accuracy and statistical accuracy?, Who is this section for? [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2]
 
 ### EU AI Act Art. 10(2)(f)-(g)
 
@@ -119,32 +155,32 @@ Source: EU AI Act, Article 10(2) [eu_ai_act:art_10:par_2:p2]
 
 | Result | Check | Value | Interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| [logistic_regression:FAIR-01-sex] | Selection rate ratio by sex | 0.872 | 0.696 to 0.992 | 0.800 | needs_review |
-| [logistic_regression:FAIR-02-sex] | Demographic parity difference by sex | 0.098 | 0.006 to 0.241 | 0.100 | needs_review |
-| [logistic_regression:FAIR-03-sex] | Equalised odds difference by sex | 0.125 | 0.040 to 0.332 | 0.100 | needs_review |
-| [logistic_regression:FAIR-01-age_group] | Selection rate ratio by age_group | 0.830 | 0.610 to 0.986 | 0.800 | needs_review |
-| [logistic_regression:FAIR-02-age_group] | Demographic parity difference by age_group | 0.129 | 0.010 to 0.300 | 0.100 | needs_review |
-| [logistic_regression:FAIR-03-age_group] | Equalised odds difference by age_group | 0.211 | 0.056 to 0.465 | 0.100 | needs_review |
-| [random_forest:FAIR-01-sex] | Selection rate ratio by sex | 0.893 | 0.748 to 0.993 | 0.800 | needs_review |
-| [random_forest:FAIR-02-sex] | Demographic parity difference by sex | 0.088 | 0.005 to 0.214 | 0.100 | needs_review |
-| [random_forest:FAIR-03-sex] | Equalised odds difference by sex | 0.175 | 0.035 to 0.447 | 0.100 | needs_review |
-| [random_forest:FAIR-01-age_group] | Selection rate ratio by age_group | 0.838 | 0.640 to 0.986 | 0.800 | needs_review |
-| [random_forest:FAIR-02-age_group] | Demographic parity difference by age_group | 0.132 | 0.011 to 0.304 | 0.100 | needs_review |
-| [random_forest:FAIR-03-age_group] | Equalised odds difference by age_group | 0.120 | 0.032 to 0.378 | 0.100 | needs_review |
+| [logistic_regression:FAIR-01-sex] | Selection rate ratio by sex | 0.855 | 0.779 to 0.932 | 0.800 | needs_review |
+| [logistic_regression:FAIR-02-sex] | Demographic parity difference by sex | 0.117 | 0.054 to 0.180 | 0.100 | needs_review |
+| [logistic_regression:FAIR-03-sex] | Equalised odds difference by sex | 0.184 | 0.077 to 0.290 | 0.100 | needs_review |
+| [logistic_regression:FAIR-01-age_group] | Selection rate ratio by age_group | 0.815 | 0.676 to 0.954 | 0.800 | needs_review |
+| [logistic_regression:FAIR-02-age_group] | Demographic parity difference by age_group | 0.150 | 0.031 to 0.268 | 0.100 | needs_review |
+| [logistic_regression:FAIR-03-age_group] | Equalised odds difference by age_group | 0.168 | 0.059 to 0.276 | 0.100 | needs_review |
+| [random_forest:FAIR-01-sex] | Selection rate ratio by sex | 0.889 | 0.828 to 0.951 | 0.800 | pass |
+| [random_forest:FAIR-02-sex] | Demographic parity difference by sex | 0.096 | 0.042 to 0.150 | 0.100 | needs_review |
+| [random_forest:FAIR-03-sex] | Equalised odds difference by sex | 0.161 | 0.062 to 0.261 | 0.100 | needs_review |
+| [random_forest:FAIR-01-age_group] | Selection rate ratio by age_group | 0.831 | 0.715 to 0.947 | 0.800 | needs_review |
+| [random_forest:FAIR-02-age_group] | Demographic parity difference by age_group | 0.147 | 0.043 to 0.251 | 0.100 | needs_review |
+| [random_forest:FAIR-03-age_group] | Equalised odds difference by age_group | 0.173 | 0.049 to 0.298 | 0.100 | needs_review |
 
 <!-- narrative:start -->
-Selection rate ratio by sex: measured 0.872 [logistic_regression:FAIR-01-sex] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-sex], with an interval from 0.696 [logistic_regression:FAIR-01-sex] to 0.992 [logistic_regression:FAIR-01-sex]; status needs_review [logistic_regression:FAIR-01-sex].
-Demographic parity difference by sex: measured 0.098 [logistic_regression:FAIR-02-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-sex], with an interval from 0.006 [logistic_regression:FAIR-02-sex] to 0.241 [logistic_regression:FAIR-02-sex]; status needs_review [logistic_regression:FAIR-02-sex].
-Equalised odds difference by sex: measured 0.125 [logistic_regression:FAIR-03-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-03-sex], with an interval from 0.040 [logistic_regression:FAIR-03-sex] to 0.332 [logistic_regression:FAIR-03-sex]; status needs_review [logistic_regression:FAIR-03-sex].
-Selection rate ratio by age_group: measured 0.830 [logistic_regression:FAIR-01-age_group] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-age_group], with an interval from 0.610 [logistic_regression:FAIR-01-age_group] to 0.986 [logistic_regression:FAIR-01-age_group]; status needs_review [logistic_regression:FAIR-01-age_group].
-Demographic parity difference by age_group: measured 0.129 [logistic_regression:FAIR-02-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-age_group], with an interval from 0.010 [logistic_regression:FAIR-02-age_group] to 0.300 [logistic_regression:FAIR-02-age_group]; status needs_review [logistic_regression:FAIR-02-age_group].
-Equalised odds difference by age_group: measured 0.211 [logistic_regression:FAIR-03-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-03-age_group], with an interval from 0.056 [logistic_regression:FAIR-03-age_group] to 0.465 [logistic_regression:FAIR-03-age_group]; status needs_review [logistic_regression:FAIR-03-age_group].
-Selection rate ratio by sex: measured 0.893 [random_forest:FAIR-01-sex] against a heuristic threshold of 0.800 [random_forest:FAIR-01-sex], with an interval from 0.748 [random_forest:FAIR-01-sex] to 0.993 [random_forest:FAIR-01-sex]; status needs_review [random_forest:FAIR-01-sex].
-Demographic parity difference by sex: measured 0.088 [random_forest:FAIR-02-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-02-sex], with an interval from 0.005 [random_forest:FAIR-02-sex] to 0.214 [random_forest:FAIR-02-sex]; status needs_review [random_forest:FAIR-02-sex].
-Equalised odds difference by sex: measured 0.175 [random_forest:FAIR-03-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-03-sex], with an interval from 0.035 [random_forest:FAIR-03-sex] to 0.447 [random_forest:FAIR-03-sex]; status needs_review [random_forest:FAIR-03-sex].
-Selection rate ratio by age_group: measured 0.838 [random_forest:FAIR-01-age_group] against a heuristic threshold of 0.800 [random_forest:FAIR-01-age_group], with an interval from 0.640 [random_forest:FAIR-01-age_group] to 0.986 [random_forest:FAIR-01-age_group]; status needs_review [random_forest:FAIR-01-age_group].
-Demographic parity difference by age_group: measured 0.132 [random_forest:FAIR-02-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-02-age_group], with an interval from 0.011 [random_forest:FAIR-02-age_group] to 0.304 [random_forest:FAIR-02-age_group]; status needs_review [random_forest:FAIR-02-age_group].
-Equalised odds difference by age_group: measured 0.120 [random_forest:FAIR-03-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-03-age_group], with an interval from 0.032 [random_forest:FAIR-03-age_group] to 0.378 [random_forest:FAIR-03-age_group]; status needs_review [random_forest:FAIR-03-age_group].
+Selection rate ratio by sex: measured 0.855 [logistic_regression:FAIR-01-sex] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-sex], with an interval from 0.779 [logistic_regression:FAIR-01-sex] to 0.932 [logistic_regression:FAIR-01-sex]; status needs_review [logistic_regression:FAIR-01-sex].
+Demographic parity difference by sex: measured 0.117 [logistic_regression:FAIR-02-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-sex], with an interval from 0.054 [logistic_regression:FAIR-02-sex] to 0.180 [logistic_regression:FAIR-02-sex]; status needs_review [logistic_regression:FAIR-02-sex].
+Equalised odds difference by sex: measured 0.184 [logistic_regression:FAIR-03-sex] against a heuristic threshold of 0.100 [logistic_regression:FAIR-03-sex], with an interval from 0.077 [logistic_regression:FAIR-03-sex] to 0.290 [logistic_regression:FAIR-03-sex]; status needs_review [logistic_regression:FAIR-03-sex].
+Selection rate ratio by age_group: measured 0.815 [logistic_regression:FAIR-01-age_group] against a heuristic threshold of 0.800 [logistic_regression:FAIR-01-age_group], with an interval from 0.676 [logistic_regression:FAIR-01-age_group] to 0.954 [logistic_regression:FAIR-01-age_group]; status needs_review [logistic_regression:FAIR-01-age_group].
+Demographic parity difference by age_group: measured 0.150 [logistic_regression:FAIR-02-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-02-age_group], with an interval from 0.031 [logistic_regression:FAIR-02-age_group] to 0.268 [logistic_regression:FAIR-02-age_group]; status needs_review [logistic_regression:FAIR-02-age_group].
+Equalised odds difference by age_group: measured 0.168 [logistic_regression:FAIR-03-age_group] against a heuristic threshold of 0.100 [logistic_regression:FAIR-03-age_group], with an interval from 0.059 [logistic_regression:FAIR-03-age_group] to 0.276 [logistic_regression:FAIR-03-age_group]; status needs_review [logistic_regression:FAIR-03-age_group].
+Selection rate ratio by sex: measured 0.889 [random_forest:FAIR-01-sex] against a heuristic threshold of 0.800 [random_forest:FAIR-01-sex], with an interval from 0.828 [random_forest:FAIR-01-sex] to 0.951 [random_forest:FAIR-01-sex]; status pass [random_forest:FAIR-01-sex].
+Demographic parity difference by sex: measured 0.096 [random_forest:FAIR-02-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-02-sex], with an interval from 0.042 [random_forest:FAIR-02-sex] to 0.150 [random_forest:FAIR-02-sex]; status needs_review [random_forest:FAIR-02-sex].
+Equalised odds difference by sex: measured 0.161 [random_forest:FAIR-03-sex] against a heuristic threshold of 0.100 [random_forest:FAIR-03-sex], with an interval from 0.062 [random_forest:FAIR-03-sex] to 0.261 [random_forest:FAIR-03-sex]; status needs_review [random_forest:FAIR-03-sex].
+Selection rate ratio by age_group: measured 0.831 [random_forest:FAIR-01-age_group] against a heuristic threshold of 0.800 [random_forest:FAIR-01-age_group], with an interval from 0.715 [random_forest:FAIR-01-age_group] to 0.947 [random_forest:FAIR-01-age_group]; status needs_review [random_forest:FAIR-01-age_group].
+Demographic parity difference by age_group: measured 0.147 [random_forest:FAIR-02-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-02-age_group], with an interval from 0.043 [random_forest:FAIR-02-age_group] to 0.251 [random_forest:FAIR-02-age_group]; status needs_review [random_forest:FAIR-02-age_group].
+Equalised odds difference by age_group: measured 0.173 [random_forest:FAIR-03-age_group] against a heuristic threshold of 0.100 [random_forest:FAIR-03-age_group], with an interval from 0.049 [random_forest:FAIR-03-age_group] to 0.298 [random_forest:FAIR-03-age_group]; status needs_review [random_forest:FAIR-03-age_group].
 <!-- narrative:end -->
 
 Extracted requirements this evidence is relevant to:
@@ -160,13 +196,13 @@ Related UK material (found by text similarity; not a statement of legal equivale
 > Demonstrating that an AI system is not unlawfully discriminatory under the EA2010 is a complex task, but it is separate and additional to your obligations relating to discrimination under data protection law. Compliance with one will not guarantee compliance with the other.
 > Data protection law addresses concerns about unjust discrimination in several ways.
 
-Source: ICO guidance on AI and data protection, What about fairness, bias and discrimination?, How should we address risks of bias and discrimination? [ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5]
+Source: ICO guidance on AI and data protection, What about fairness, bias and discrimination?, How should we address risks of bias and discrimination? [ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4]
 
 > As AI systems learn from data which may be unbalanced and/or reflect discrimination, they may produce outputs which have discriminatory effects on people based on their gender, race, age, health, religion, disability, sexual orientation or other characteristics.
 > The fact that AI systems learn from data does not guarantee that their outputs will not lead to discriminatory effects. The data used to train and test AI systems, as well as the way they are designed, and used, might lead to AI systems which treat certain groups less favourably without objective justification.
 > The following sections and the Annex A: Fairness in the AI lifecycle give guidance on interpreting the discrimination-related requirements of data protection law in the context of AI, as well as making some suggestions about best practice.
 
-Source: ICO guidance on AI and data protection, What about fairness, bias and discrimination?, How should we address risks of bias and discrimination? [ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4]
+Source: ICO guidance on AI and data protection, What about fairness, bias and discrimination?, How should we address risks of bias and discrimination? [ico_ai_guidance:what-about-fairness-bias-and-discrimination:c3]
 
 ### EU AI Act Art. 11(1), 13(3)(b)
 
@@ -259,13 +295,12 @@ Related UK material (found by text similarity; not a statement of legal equivale
 
 Source: UK AI regulation white paper, Part 1: Introduction, 1.2 Managing AI risks [uk_ai_white_paper:part-1-introduction:c9]
 
-> As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
-> Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
-> This detailed guidance on AI and data protection for organisations, which outlines our thinking.
-> A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
-> This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data.
+> For more on emergent bias see ‘ A broader view on bias in automated decision-making: reflecting on epistemology and dynamics ’
+> Individuals relying on AI outputs to make decisions may not always be able to evaluate the statistical accuracy of those AI-driven predictions. This means that even when AI outputs inform rather than determine decisions, human reviewers’ judgement of them may be inaccurate.
+> Conversely, automation bias (see Glossary) may lead your human reviewers to overestimate the credibility of an AI system, even when it is statistically inaccurate. See the section on the role of human oversight for more information.
+> You should monitor the statistical accuracy of “hybrid” AI systems that involve human and AI cooperation. You should use the outcomes of this monitoring to improve your system or decide to withdraw it, if unmitigable high risks arise after deployment.
 
-Source: ICO guidance on AI and data protection, About this guidance, Why have you produced this guidance? [ico_ai_guidance:about-this-guidance:c5]
+Source: ICO guidance on AI and data protection, Annex A: Fairness in the AI lifecycle, 7. Deployment and monitoring [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75]
 
 ### EU AI Act Art. 13(1)
 
@@ -297,9 +332,10 @@ Related UK material (found by text similarity; not a statement of legal equivale
 
 Source: UK AI regulation white paper, Part 3: An innovative and iterative approach, 3.2.3 A principles-based approach [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27]
 
-> 15 March 2023 - This is a new chapter with new content new high-level content on the transparency principle as it applies to AI. The main guidance on transparency and explainability resides within our existing Explaining Decisions Made with AI product.
+> 106. Tools for trustworthy AI including assurance techniques and technical standards will play a critical role in enabling the responsible adoption of AI and supporting the proposed regulatory framework. Industry and civil society were keen to see a range of practical tools to aid compliance. Government is already supporting the development of these tools by publishing a Roadmap to an effective AI assurance ecosystem in the UK and establishing the UK AI Standards Hub to champion the use of technical standards.
+> 107. To assure AI systems effectively, we need a toolbox of assurance techniques to measure, evaluate and communicate the trustworthiness of AI systems across the development and deployment life cycle. These techniques include impact assessment, audit, and performance testing along with formal verification methods.
 
-Source: ICO guidance on AI and data protection, How do we ensure transparency in AI? [ico_ai_guidance:how-do-we-ensure-transparency-in-ai:c2]
+Source: UK AI regulation white paper, Part 4: Tools for trustworthy AI to support implementation, 4.1 AI assurance techniques [uk_ai_white_paper:part-4-tools-for-trustworthy-ai-to-support-implementation:c1]
 
 ### EU AI Act Art. 15(1), 15(3)
 
@@ -315,20 +351,20 @@ Source: EU AI Act, Article 15(3) [eu_ai_act:art_15:par_3]
 
 | Result | Check | Value | Interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| [logistic_regression:ACC-01-accuracy] | Predictive performance (accuracy) | 0.705 | 0.645 to 0.765 | 0.700 | needs_review |
-| [logistic_regression:ACC-01-macro_f1] | Predictive performance (macro_f1) | 0.636 | 0.560 to 0.707 | 0.600 | needs_review |
-| [logistic_regression:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.450 | 0.317 to 0.579 | 0.500 | needs_review |
-| [random_forest:ACC-01-accuracy] | Predictive performance (accuracy) | 0.755 | 0.695 to 0.815 | 0.700 | needs_review |
-| [random_forest:ACC-01-macro_f1] | Predictive performance (macro_f1) | 0.675 | 0.597 to 0.748 | 0.600 | needs_review |
-| [random_forest:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.433 | 0.295 to 0.551 | 0.500 | needs_review |
+| [logistic_regression:ACC-01-accuracy] | Predictive performance (accuracy) | 0.754 | 0.727 to 0.782 | 0.700 | pass |
+| [logistic_regression:ACC-01-macro_f1] | Predictive performance (macro_f1) | 0.686 | 0.654 to 0.718 | 0.600 | pass |
+| [logistic_regression:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.480 | 0.432 to 0.528 | 0.500 | needs_review |
+| [random_forest:ACC-01-accuracy] | Predictive performance (accuracy) | 0.762 | 0.741 to 0.784 | 0.700 | pass |
+| [random_forest:ACC-01-macro_f1] | Predictive performance (macro_f1) | 0.669 | 0.631 to 0.707 | 0.600 | pass |
+| [random_forest:ACC-01-recall_negative_class] | Predictive performance (recall_negative_class) | 0.390 | 0.315 to 0.465 | 0.500 | fail |
 
 <!-- narrative:start -->
-Predictive performance (accuracy): measured 0.705 [logistic_regression:ACC-01-accuracy] against a heuristic threshold of 0.700 [logistic_regression:ACC-01-accuracy], with an interval from 0.645 [logistic_regression:ACC-01-accuracy] to 0.765 [logistic_regression:ACC-01-accuracy]; status needs_review [logistic_regression:ACC-01-accuracy].
-Predictive performance (macro_f1): measured 0.636 [logistic_regression:ACC-01-macro_f1] against a heuristic threshold of 0.600 [logistic_regression:ACC-01-macro_f1], with an interval from 0.560 [logistic_regression:ACC-01-macro_f1] to 0.707 [logistic_regression:ACC-01-macro_f1]; status needs_review [logistic_regression:ACC-01-macro_f1].
-Predictive performance (recall_negative_class): measured 0.450 [logistic_regression:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [logistic_regression:ACC-01-recall_negative_class], with an interval from 0.317 [logistic_regression:ACC-01-recall_negative_class] to 0.579 [logistic_regression:ACC-01-recall_negative_class]; status needs_review [logistic_regression:ACC-01-recall_negative_class].
-Predictive performance (accuracy): measured 0.755 [random_forest:ACC-01-accuracy] against a heuristic threshold of 0.700 [random_forest:ACC-01-accuracy], with an interval from 0.695 [random_forest:ACC-01-accuracy] to 0.815 [random_forest:ACC-01-accuracy]; status needs_review [random_forest:ACC-01-accuracy].
-Predictive performance (macro_f1): measured 0.675 [random_forest:ACC-01-macro_f1] against a heuristic threshold of 0.600 [random_forest:ACC-01-macro_f1], with an interval from 0.597 [random_forest:ACC-01-macro_f1] to 0.748 [random_forest:ACC-01-macro_f1]; status needs_review [random_forest:ACC-01-macro_f1].
-Predictive performance (recall_negative_class): measured 0.433 [random_forest:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [random_forest:ACC-01-recall_negative_class], with an interval from 0.295 [random_forest:ACC-01-recall_negative_class] to 0.551 [random_forest:ACC-01-recall_negative_class]; status needs_review [random_forest:ACC-01-recall_negative_class].
+Predictive performance (accuracy): measured 0.754 [logistic_regression:ACC-01-accuracy] against a heuristic threshold of 0.700 [logistic_regression:ACC-01-accuracy], with an interval from 0.727 [logistic_regression:ACC-01-accuracy] to 0.782 [logistic_regression:ACC-01-accuracy]; status pass [logistic_regression:ACC-01-accuracy].
+Predictive performance (macro_f1): measured 0.686 [logistic_regression:ACC-01-macro_f1] against a heuristic threshold of 0.600 [logistic_regression:ACC-01-macro_f1], with an interval from 0.654 [logistic_regression:ACC-01-macro_f1] to 0.718 [logistic_regression:ACC-01-macro_f1]; status pass [logistic_regression:ACC-01-macro_f1].
+Predictive performance (recall_negative_class): measured 0.480 [logistic_regression:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [logistic_regression:ACC-01-recall_negative_class], with an interval from 0.432 [logistic_regression:ACC-01-recall_negative_class] to 0.528 [logistic_regression:ACC-01-recall_negative_class]; status needs_review [logistic_regression:ACC-01-recall_negative_class].
+Predictive performance (accuracy): measured 0.762 [random_forest:ACC-01-accuracy] against a heuristic threshold of 0.700 [random_forest:ACC-01-accuracy], with an interval from 0.741 [random_forest:ACC-01-accuracy] to 0.784 [random_forest:ACC-01-accuracy]; status pass [random_forest:ACC-01-accuracy].
+Predictive performance (macro_f1): measured 0.669 [random_forest:ACC-01-macro_f1] against a heuristic threshold of 0.600 [random_forest:ACC-01-macro_f1], with an interval from 0.631 [random_forest:ACC-01-macro_f1] to 0.707 [random_forest:ACC-01-macro_f1]; status pass [random_forest:ACC-01-macro_f1].
+Predictive performance (recall_negative_class): measured 0.390 [random_forest:ACC-01-recall_negative_class] against a heuristic threshold of 0.500 [random_forest:ACC-01-recall_negative_class], with an interval from 0.315 [random_forest:ACC-01-recall_negative_class] to 0.465 [random_forest:ACC-01-recall_negative_class]; status fail [random_forest:ACC-01-recall_negative_class].
 <!-- narrative:end -->
 
 Extracted requirements this evidence is relevant to:
@@ -403,7 +439,7 @@ Related UK material (found by text similarity; not a statement of legal equivale
 > how AI may increase their likelihood and/or impact; and
 > some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
 
-Source: ICO guidance on AI and data protection, About this guidance, What is a risk-based approach to AI? [ico_ai_guidance:about-this-guidance:c11]
+Source: ICO guidance on AI and data protection, About this guidance, What is a risk-based approach to AI? [ico_ai_guidance:about-this-guidance:c10]
 
 > When applying this principle, regulators will need to consider providing guidance in a way that is coordinated and coherent with the activities of other regulators. Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system. Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.
 > Definition and explanation

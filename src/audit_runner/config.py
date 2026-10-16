@@ -36,6 +36,14 @@ class AuditConfig:
     min_minority_class_fraction: float = 0.20   # smaller class should be at least 20%
     min_group_fraction: float = 0.10        # each sensitive group should be at least 10%
 
+    # --- Intervals ---
+    # "repeated_cv": accuracy and fairness intervals from repeated stratified
+    # cross-validation over all rows (see cross_validation.py).
+    # "bootstrap": intervals from bootstrapping the saved model's test-set results.
+    interval_method: str = "repeated_cv"
+    cv_folds: int = 5
+    cv_repeats: int = 5
+
     # --- Accuracy (heuristics, not legal limits) ---
     accuracy_metrics: tuple[str, ...] = ("accuracy", "macro_f1", "recall_negative_class")
     n_bootstrap: int = 1000                 # bootstrap resamples for confidence intervals

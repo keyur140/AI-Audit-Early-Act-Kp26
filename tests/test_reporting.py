@@ -289,7 +289,7 @@ def test_not_measurable_values_and_applicability_in_the_report():
     gaps = markdown.split("## Provisions with no automated evidence")[1].split("## Requirements judged")[0]
     assert "- [REQ-9-01] (automatic)" in gaps
     assert gaps.count("Why there is no evidence") == 1    # only the automatic one is explained
-    assert verify_report(markdown, audit, CHUNKS, extraction)["errors"] == []
+    assert verify_report(markdown, audit, CHUNKS, extraction, applicability=decisions)["errors"] == []
 
 
 def test_results_table_layout_for_pdf(report):
@@ -298,3 +298,14 @@ def test_results_table_layout_for_pdf(report):
     assert "<td>[model_a:<br/>ACC-01-macro_f1]</td>" in html          # id wraps after the colon
     # The layout change is display-only: the Markdown still verifies.
     assert verify_report(report, AUDIT, CHUNKS, EXTRACTION)["ok"]
+
+
+def test_executive_summary_counts_are_verified(report):
+    assert "## Executive summary" in report and "## How to read this report" in report
+    assert "| Checks run | 3 |" in report
+    assert "| Status needs_review | 1 |" in report
+    assert "| Grounded requirements extracted | 2 |" in report       # REQ-10-02 is ungrounded
+    assert "| Applicable requirements with no automated evidence | 1 |" in report   # REQ-9-01
+    assert "Results with status fail: [model_a:ACC-01-accuracy]." in report
+    errors = errors_after(report, "| Status pass | 1 |", "| Status pass | 2 |")
+    assert any("recount gives 1" in e for e in errors)

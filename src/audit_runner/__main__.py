@@ -10,7 +10,10 @@ To give the record-keeping check a log to inspect, first run
     python -m audit_runner.simulate_deployment
 """
 
+import time
 from pathlib import Path
+
+from evaluation.timings import record_timing
 
 from .config import AuditConfig
 from .data import load_audit_datasets
@@ -25,6 +28,7 @@ def main() -> None:
             "No models found in results/models/. Run notebooks/01_baseline_model.ipynb first."
         )
 
+    started = time.perf_counter()   # a clock for measuring durations
     config = AuditConfig()
     # Logs handed over by the system under audit (see simulate_deployment.py).
     logs = find_deployment_logs(project_root / "results" / "deployment_logs")
@@ -40,6 +44,7 @@ def main() -> None:
         value = "n/a" if entry["value"] is None else f"{entry['value']:.3f}"
         threshold = "n/a" if entry["threshold"] is None else f"{entry['threshold']:.2f}"
         print(f"{entry['result_id']:<52} {value:>8} {threshold:>9}  {entry['status']}")
+    record_timing("audit_runner", time.perf_counter() - started, project_root)
     print(f"\nSaved results/{RESULTS_FILE_NAME} and reports/model_cards/*.md")
 
 

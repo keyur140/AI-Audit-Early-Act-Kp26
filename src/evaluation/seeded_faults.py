@@ -17,9 +17,12 @@ For each run the target checks are recorded with their value and status.
 "Detected" means the status is "fail". "Flagged" means it is not "pass"
 (fail or needs_review).
 
-Every clean and faulty model is trained on a bootstrap resample of the
-training data (rows drawn with replacement), so repeated runs differ and the
-rates have something to average over. All runs are scored on the same test set.
+With config.interval_method = "repeated_cv" (the default since version 2),
+each run cross-validates the pipeline 5 x 5 over all rows: the fault is
+applied to every training fold, every held-out fold stays clean, and the
+status comes from the corrected cross-validation interval. A model trained on
+a faulty bootstrap resample of the training data is also scored on the test
+set, and that value is kept in the evidence.
 
 Thresholds are the audit runner's configurable heuristics, not legal limits.
 """
@@ -38,6 +41,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from audit_runner import AuditConfig, AuditDataset, PredictionLogger, checks
+from audit_runner.cross_validation import combine, cross_validate
 
 
 def build_pipeline(model_kind: str, X: pd.DataFrame, seed: int) -> Pipeline:
@@ -171,12 +175,24 @@ def run_model_fault_experiment(
                 model = build_pipeline(model_kind, training_data.X, seed)
                 model.fit(training_data.X, training_data.y.astype(str))
 
+                # With repeated cross-validation the fault is planted in every
+                # TRAINING fold and the model is always scored on clean held-out folds.
+                cv = None
+                if config.interval_method == "repeated_cv":
+                    cv = cross_validate(
+                        build_pipeline(model_kind, train.X, seed),
+                        combine(train, test, "all_rows"),
+                        config,
+                        train_transform=inject_fault,
+                        seed_offset=seed,
+                    )
+
                 for check in fairness_checks:
-                    result = check(model, test, config, bias_attribute)
+                    result = check(model, test, config, bias_attribute, cv=cv)
                     rows.append(_record(scenario, severity, seed, model_kind, result,
                                         target=scenario == "biased_sample"))
                 for metric in config.accuracy_metrics:
-                    result = checks.check_accuracy(model, test, config, metric)
+                    result = checks.check_accuracy(model, test, config, metric, cv=cv)
                     rows.append(_record(scenario, severity, seed, model_kind, result,
                                         target=scenario == "degraded_accuracy"))
     return pd.DataFrame(rows)
