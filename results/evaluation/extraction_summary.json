@@ -1,0 +1,30 @@
+{
+  "n_runs": 5,
+  "requirements_per_run": {
+    "n": 5,
+    "mean": 118.8,
+    "std": 1.3266499161421599,
+    "min": 117.0,
+    "max": 121.0
+  },
+  "hallucination_rate": {
+    "n": 5,
+    "mean": 0.0,
+    "std": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  },
+  "unverifiable_rate": {
+    "n": 5,
+    "mean": 0.02188007466716793,
+    "std": 0.004093262878976737,
+    "min": 0.01680672268907563,
+    "max": 0.02564102564102564
+  },
+  "testability_share": {
+    "human": 0.5185185185185185,
+    "semi_automatic": 0.4377104377104377,
+    "automatic": 0.04377104377104377
+  },
+  "note": "gold checklist not filled in yet: coverage and testability agreement not computed"
+}

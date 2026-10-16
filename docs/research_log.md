@@ -236,3 +236,19 @@ Retrieval on the 15 draft questions (AI Act articles and annexes only): hit rate
 - Observation: only 6 of 120 requirements (5%) were classed `automatic`. Most of Articles 9 to 15 concerns processes and documentation that need human review, which bounds how far an automated audit can go. This is a central finding for the research question. To check against the gold checklist once it is filled in.
 - Risk tier for the German Credit system description: `high_risk`, grounding check passed. Citations include Annex III part 4 (creditworthiness entry) and Article 6(2). Caveats the model raised: the system is an undeployed prototype and the passages do not say whether that is in scope; "profiling" is not defined in the passages it was given; the Article 6(3) derogation depends on facts not in the description. These caveats are appropriate, and the result is still a screening aid, not a legal classification.
 - Report regenerated with the risk tier and extracted requirements: verification passed with 0 errors (443 citations, 133 number pairs, 31 quotes, 121 requirement lines).
+
+### Five-run LLM evaluation (`python -m evaluation --llm`)
+
+120 API calls, 301,865 input and 135,332 output tokens, about 3.91 US dollars at list price.
+
+| Stage | Result over five runs |
+|---|---|
+| Risk classifier, 10 draft cases | accuracy 1.0 in every run; every case stable; 0% ungrounded |
+| Requirement extractor, Articles 9 to 15 | 117 to 121 requirements per run (mean 118.8); hallucination rate 0.0 in every run; unverifiable (genuine but too-short quote) 2.2%; testability 52% human, 44% semi_automatic, 4% automatic |
+| Report narrative | 17% of LLM sentences rejected, all for containing a number the model wrote itself |
+
+- The perfect risk accuracy mostly shows the pipeline works: the 10 cases are easy and were drafted by the assistant. Harder cases are needed, especially ones that depend on the Article 6(3) exemption.
+- Finding: for the four high-risk cases the retriever found the right Annex III entry every time but never Article 6(2). The model answered correctly because each Annex III passage carries the lead-in "High-risk AI systems pursuant to Article 6(2) are the AI systems listed in any of the following areas". Better design: always give the classifier Article 6(2) and 6(3) as fixed context. Not changed, so that the evaluated system stays the one described; noted as future work.
+- Finding: the model wrote numbers into 17% of narrative sentences despite an explicit instruction not to. Instructions alone do not enforce "numbers by code"; the code guard does. Good evidence for the design choice.
+- Finding: zero invented citations or quotes across about 594 extracted requirements. The grounding check is strict (verbatim quote in a provided passage), so this is a meaningful result. It does not show the requirements are complete or correctly worded; that needs the gold checklist.
+- Notebook 04 updated with these results and their interpretation.

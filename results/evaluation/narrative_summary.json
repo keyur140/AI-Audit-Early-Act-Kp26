@@ -1,0 +1,13 @@
+{
+  "n_runs": 5,
+  "sentence_rejection_rate": {
+    "n": 5,
+    "mean": 0.1681159420289855,
+    "std": 0.002898550724637683,
+    "min": 0.16666666666666666,
+    "max": 0.17391304347826086
+  },
+  "rejection_reasons": {
+    "contains a number written by the model": 20
+  }
+}
