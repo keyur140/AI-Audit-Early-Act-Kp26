@@ -138,9 +138,26 @@ def normalise_for_matching(text: str) -> str:
     return "".join(character for character in text.lower() if character.isalnum())
 
 
-def quote_is_in_chunks(quote: str, chunks) -> bool:
-    """True if `quote` occurs, word for word, in at least one of the chunks."""
+# A quote shorter than this (counting letters and digits only) is too short to
+# show which part of a passage a claim rests on, so it is not accepted as evidence.
+MIN_QUOTE_CHARS = 20
+
+# The two ways a quote can fail. They are kept apart because only the first is
+# a hallucination: a short quote may be perfectly genuine.
+QUOTE_NOT_FOUND = "source_quote does not occur in the cited passages"
+QUOTE_TOO_SHORT = "source_quote too short to verify"
+
+
+def quote_problem(quote: str, chunks) -> str | None:
+    """Why the quote fails as evidence, or None if it is acceptable."""
     needle = normalise_for_matching(quote)
-    if len(needle) < 20:
-        return False   # too short to be meaningful evidence
-    return any(needle in normalise_for_matching(chunk.text) for chunk in chunks)
+    if not any(needle in normalise_for_matching(chunk.text) for chunk in chunks):
+        return QUOTE_NOT_FOUND
+    if len(needle) < MIN_QUOTE_CHARS:
+        return QUOTE_TOO_SHORT
+    return None
+
+
+def quote_is_in_chunks(quote: str, chunks) -> bool:
+    """True if `quote` occurs word for word in a chunk and is long enough to count."""
+    return quote_problem(quote, chunks) is None

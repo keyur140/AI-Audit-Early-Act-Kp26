@@ -237,7 +237,8 @@ def test_evaluate_extraction_measures_hallucination_and_gold_coverage():
     ]
     table, summary = evaluate_extraction(chunks, FakeLLM(), ["7"], gold, n_runs=2)
     assert len(table) == 4                                        # 2 requirements x 2 runs
-    assert summary["hallucination_rate"]["mean"] == 0.5           # one of two fails grounding
+    assert summary["hallucination_rate"]["mean"] == 0.5           # one of two quotes is invented
+    assert summary["unverifiable_rate"]["mean"] == 0.0
     assert summary["requirements_per_run"]["std"] == 0.0          # identical runs
     assert summary["gold_passage_coverage"]["mean"] == 1.0
     assert summary["extraction_from_non_requirement_passages"]["mean"] == 0.0

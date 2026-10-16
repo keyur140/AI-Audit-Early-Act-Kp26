@@ -26,7 +26,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from .chunk import Chunk
-from .llm import LLMClient, format_passages, quote_is_in_chunks
+from .llm import LLMClient, format_passages, quote_problem
 
 # How a requirement can be checked.
 TESTABILITY_CLASSES = ("automatic", "semi_automatic", "human")
@@ -157,8 +157,10 @@ def extract_requirements(passages: list[Chunk], llm: LLMClient, label: str) -> E
             problems.append(f"cites chunk ids that were not provided: {unknown}")
         if not cited:
             problems.append("no valid citation")
-        elif not quote_is_in_chunks(item["source_quote"], [by_id[cid] for cid in cited]):
-            problems.append("source_quote does not occur in the cited passages")
+        else:
+            problem = quote_problem(item["source_quote"], [by_id[cid] for cid in cited])
+            if problem:
+                problems.append(problem)
         if item["testability"] not in TESTABILITY_CLASSES:
             problems.append(f"unknown testability class {item['testability']!r}")
 

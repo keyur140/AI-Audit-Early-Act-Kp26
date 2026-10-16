@@ -2,13 +2,13 @@
   "ok": true,
   "errors": [],
   "checked": {
-    "citations": 193,
+    "citations": 443,
     "table_rows": 33,
     "summary_rows": 3,
     "number_pairs": 133,
-    "quotes": 27,
+    "quotes": 31,
     "narrative_sentences": 33,
-    "requirement_lines": 0
+    "requirement_lines": 121
   },
   "build": {
     "narrative": "template",

@@ -225,3 +225,14 @@ Retrieval on the 15 draft questions (AI Act articles and annexes only): hit rate
 - Outstanding, needs the API key: risk-classifier accuracy, extraction hallucination rate and stability, narrative rejection rate, five runs each (`python -m evaluation --llm`).
 - Outstanding, needs Keyur: review the two draft gold files, fill in the requirement checklist and the manual audit, then re-run notebook 04 for the manual comparison (agreement and Cohen's kappa are implemented).
 - Tests: 122 passing.
+
+## 2026-10-16
+
+### First real LLM runs (model claude-opus-5-5)
+
+- API key added in `.env` (git-ignored).
+- Requirement extraction, Articles 9 to 15 (one run, 7 calls, about 3 minutes): 120 requirements, 117 pass the grounding check. By article: 9: 28, 10: 27, 11: 8, 12: 9, 13: 19, 14: 12, 15: 17. Testability: 63 human, 51 semi_automatic, 6 automatic.
+- The 3 failures were NOT hallucinations. Each quote ("shall be kept up-to date", "its intended purpose", "or model flaws") occurs word for word in the cited passage but is shorter than the 20-character minimum. Fix: the grounding check now reports "source_quote too short to verify" separately from "source_quote does not occur in the cited passages", and the evaluation reports a hallucination rate and an unverifiable rate separately. The saved results were relabelled offline by re-running the check (no new API calls). Short-quote requirements are still left out of reports.
+- Observation: only 6 of 120 requirements (5%) were classed `automatic`. Most of Articles 9 to 15 concerns processes and documentation that need human review, which bounds how far an automated audit can go. This is a central finding for the research question. To check against the gold checklist once it is filled in.
+- Risk tier for the German Credit system description: `high_risk`, grounding check passed. Citations include Annex III part 4 (creditworthiness entry) and Article 6(2). Caveats the model raised: the system is an undeployed prototype and the passages do not say whether that is in scope; "profiling" is not defined in the passages it was given; the Article 6(3) derogation depends on facts not in the description. These caveats are appropriate, and the result is still a screening aid, not a legal classification.
+- Report regenerated with the risk tier and extracted requirements: verification passed with 0 errors (443 citations, 133 number pairs, 31 quotes, 121 requirement lines).

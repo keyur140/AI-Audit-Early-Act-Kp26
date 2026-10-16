@@ -28,7 +28,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .chunk import Chunk
-from .llm import LLMClient, format_passages, quote_is_in_chunks
+from .llm import LLMClient, format_passages, quote_problem
 from .retrieval import Retriever
 
 TIERS = (
@@ -143,8 +143,10 @@ def classify_risk(
     if needs_citation:
         if not cited:
             problems.append("no valid citation")
-        elif not quote_is_in_chunks(reply["source_quote"], [by_id[cid] for cid in cited]):
-            problems.append("source_quote does not occur in the cited passages")
+        else:
+            problem = quote_problem(reply["source_quote"], [by_id[cid] for cid in cited])
+            if problem:
+                problems.append(problem)
 
     return RiskClassification(
         tier=llm_tier if not problems else "insufficient_context",

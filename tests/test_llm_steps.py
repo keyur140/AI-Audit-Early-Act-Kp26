@@ -64,6 +64,15 @@ def test_quote_matching_ignores_spacing_case_and_punctuation():
     assert not quote_is_in_chunks("shall", PASSAGES)          # too short to count as evidence
 
 
+def test_quote_problem_separates_false_quotes_from_short_genuine_ones():
+    from regulation_mapper.llm import QUOTE_NOT_FOUND, QUOTE_TOO_SHORT, quote_problem
+
+    assert quote_problem("keep a written record of every sample event", PASSAGES) is None
+    assert quote_problem("sample period", PASSAGES) == QUOTE_TOO_SHORT          # genuine but short
+    assert quote_problem("an encrypted sample archive", PASSAGES) == QUOTE_NOT_FOUND
+    assert quote_problem("zz", PASSAGES) == QUOTE_NOT_FOUND                     # absent beats short
+
+
 def test_prompt_contains_only_the_passages_with_their_ids():
     llm = FakeLLM({"status": "ok", "requirements": [requirement()]})
     extract_requirements(PASSAGES, llm, "7")

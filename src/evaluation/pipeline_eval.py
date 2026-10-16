@@ -21,7 +21,7 @@ import pandas as pd
 
 from regulation_mapper.chunk import Chunk
 from regulation_mapper.extract import extract_for_articles
-from regulation_mapper.llm import LLMClient
+from regulation_mapper.llm import QUOTE_TOO_SHORT, LLMClient
 from regulation_mapper.retrieval import Retriever
 from regulation_mapper.risk import classify_risk, retrieve_classification_passages
 from reporting.narrative import llm_narrative
@@ -127,9 +127,13 @@ def evaluate_extraction(
 ) -> tuple[pd.DataFrame, dict]:
     """Run the extractor n_runs times and measure grounding, stability and coverage.
 
-    Hallucination rate here means: the share of extracted requirements that
-    fail the grounding check (cite a passage that was not shown, or quote
-    words that are not in the cited passage).
+    Two failure rates are reported separately:
+        hallucination_rate   share of requirements whose citation or quote is
+                             false (cites a passage that was not shown, or
+                             quotes words that are not in the cited passage)
+        unverifiable_rate    share whose quote is genuine but too short to
+                             count as evidence
+    Both kinds are left out of reports, but only the first is a hallucination.
     """
     rows = []
     for run in range(1, n_runs + 1):
@@ -142,6 +146,9 @@ def evaluate_extraction(
                         "requirement_id": requirement.requirement_id,
                         "testability": requirement.testability,
                         "grounded": requirement.grounded,
+                        # Failed only because the (genuine) quote is too short?
+                        "only_too_short": bool(requirement.grounding_problems)
+                        and set(requirement.grounding_problems) == {QUOTE_TOO_SHORT},
                         "chunk_ids": requirement.chunk_ids,
                     }
                 )
@@ -150,11 +157,14 @@ def evaluate_extraction(
         return table, {"n_runs": n_runs, "note": "no requirements were extracted"}
 
     counts = table.groupby("run").size().tolist()
-    hallucination = (1 - table.groupby("run")["grounded"].mean()).tolist()
+    table["hallucinated"] = ~table["grounded"] & ~table["only_too_short"]   # ~ is "not"
+    hallucination = table.groupby("run")["hallucinated"].mean().tolist()
+    unverifiable = table.groupby("run")["only_too_short"].mean().tolist()
     summary = {
         "n_runs": n_runs,
         "requirements_per_run": summarise([float(c) for c in counts]),
         "hallucination_rate": summarise(hallucination),
+        "unverifiable_rate": summarise(unverifiable),
         "testability_share": table["testability"].value_counts(normalize=True).to_dict(),
     }
 
