@@ -1,0 +1,54 @@
+{
+  "model": "claude-haiku-5-5",
+  "estimated_cost_usd": 0.03439740000000001,
+  "calls": [
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 8010,
+      "output_tokens": 1483,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 20644,
+      "output_tokens": 9659,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 29663,
+      "output_tokens": 9769,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 12594,
+      "output_tokens": 1573,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 12028,
+      "output_tokens": 1885,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 21202,
+      "output_tokens": 6105,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 15653,
+      "output_tokens": 4183,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "input_tokens": 19200,
+      "output_tokens": 6339,
+      "stop_reason": "end_turn"
+    }
+  ]
+}

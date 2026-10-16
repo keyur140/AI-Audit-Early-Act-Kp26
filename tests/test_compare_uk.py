@@ -12,7 +12,8 @@ from regulation_mapper.compare_uk import (
     load_comparison,
     map_article,
     principle_passages,
-    retrieve_ico_passages,
+    explanation_mentions_difference,
+    retrieve_ico_candidates,
     save_comparison,
 )
 from regulation_mapper.extract import Requirement
@@ -121,7 +122,7 @@ def test_round_trip(tmp_path, principles):
     assert load_comparison(tmp_path / "c.json") == comparison
 
 
-def test_ico_passages_are_merged_across_requirements():
+def test_ico_candidates_are_retrieved_per_requirement_and_merged():
     class Hit:
         def __init__(self, c, score):
             self.chunk, self.score = c, score
@@ -129,12 +130,40 @@ def test_ico_passages_are_merged_across_requirements():
     other = chunk("ico:2", "Another sample passage.", "ico_ai_guidance", "x")
 
     class FakeRetriever:
+        def __init__(self):
+            self.ks = []
+
         def search(self, query, k=5, source=None, **_):
             assert source == "ico_ai_guidance"
+            self.ks.append(k)
             return [Hit(ICO[0], 0.9 if "first" in query else 0.3), Hit(other, 0.5)]
 
-    passages = retrieve_ico_passages(FakeRetriever(), [requirement("R1", "first"), requirement("R2", "second")])
-    assert [c.chunk_id for c in passages] == ["ico:1", "ico:2"]
+    retriever = FakeRetriever()
+    passages, candidates = retrieve_ico_candidates(retriever, [requirement("R1", "first"), requirement("R2", "second")])
+    assert retriever.ks == [3, 3]                                  # three per requirement by default
+    assert [c.chunk_id for c in passages] == ["ico:1", "ico:2"]    # merged, best score first, no repeats
+    assert candidates == {"R1": ["ico:1", "ico:2"], "R2": ["ico:1", "ico:2"]}
+
+
+def test_candidates_appear_next_to_each_requirement_in_the_prompt(principles):
+    llm = FakeLLM({"mappings": [mapping()]})
+    map_article("10", [requirement("REQ-10-01")], principles, WP + ICO, llm, {"REQ-10-01": ["ico:1"]})
+    assert 'requirement_id="REQ-10-01" candidate_chunk_ids="ico:1"' in llm.calls[0]
+
+
+def test_consistency_flag_for_align_with_a_stated_difference(principles):
+    assert explanation_mentions_difference("Both expect review, though the UK text does not mention health.")
+    assert not explanation_mentions_difference("Both require logs to be kept for traceability.")
+    result = map_article("10", [requirement("REQ-10-01"), requirement("REQ-10-02"), requirement("REQ-10-03")],
+                         principles, WP + ICO, FakeLLM({"mappings": [
+                             mapping(label="align", explanation="Both expect fair processing."),
+                             mapping(requirement_id="REQ-10-02", label="align",
+                                     explanation="Both expect fairness, but the UK text is not tied to data sets."),
+                             mapping(requirement_id="REQ-10-03", label="differ",
+                                     explanation="The UK text is general rather than specific."),
+                         ]}))
+    assert [m.consistency_flag for m in result.mappings] == [False, True, False]   # only align is flagged
+    assert all(m.grounded for m in result.mappings)                                # a flag does not make it ungrounded
 
 
 def test_report_section_is_verified(principles):
@@ -158,7 +187,7 @@ def test_report_section_is_verified(principles):
     markdown, _ = build_report(ReportInputs(audit_output=audit, chunks=WP + ICO + eu, extraction=extraction,
                                             uk_comparison=comparison))
 
-    assert "| Article 10 | 0 | 1 | 1 | 1 |" in markdown        # align, differ, no counterpart, not mapped
+    assert "| Article 10 | 0 | 1 | 1 | 1 | 0 |" in markdown    # align, differ, no counterpart, not mapped, flagged
     assert "- [UKP-01] Sample fairness: Be fair." in markdown
     assert "- [REQ-10-01] (differ)" in markdown and "Principles: [UKP-01]" in markdown
     assert "[REQ-10-03] (differ)" not in markdown              # ungrounded mapping left out
@@ -173,7 +202,7 @@ def test_report_section_is_verified(principles):
 
     assert any("not in that passage" in e for e in errors_after(
         "make sure sample processing is fair", "make sure sample processing is lawful"))
-    assert any("recount" in e for e in errors_after("| Article 10 | 0 | 1 | 1 | 1 |", "| Article 10 | 1 | 1 | 1 | 0 |"))
+    assert any("recount" in e for e in errors_after("| Article 10 | 0 | 1 | 1 | 1 | 0 |", "| Article 10 | 1 | 1 | 1 | 0 | 0 |"))
     tampered = markdown + "\n- [REQ-10-03] (differ) added by hand.\n"
     assert any("failed the grounding check" in e
                for e in verify_report(tampered, audit, WP + ICO + eu, extraction, uk_comparison=comparison)["errors"])

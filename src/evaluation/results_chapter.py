@@ -258,6 +258,7 @@ def build(project_root: str | Path = ".") -> Chapter:
                 "differ": sum(m["label"] == "differ" for m in grounded),
                 "no_counterpart": sum(m["label"] == "no_counterpart" for m in grounded),
                 "not_mapped": len(article["requirement_ids"]) - len(grounded),
+                "align_flagged": sum(m.get("consistency_flag", False) for m in grounded),
             })
         ch.table("15", f"EU requirements mapped to UK expectations, by article (model: {data['model']}).",
                  pd.DataFrame(rows), src)

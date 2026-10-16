@@ -32,6 +32,7 @@ comparison, not a legal analysis.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -142,7 +143,8 @@ def extract_principles(passages: list[Chunk], llm: LLMClient) -> list[UKPrincipl
 MAPPING_PROMPT = """You compare EU requirements with UK expectations for an academic audit study.
 
 You will be given:
-- EU requirements, each with a requirement_id. They come from a binding EU regulation.
+- EU requirements, each with a requirement_id and a list of candidate_chunk_ids: the UK regulator
+  guidance passages retrieved as most similar to that requirement. They come from a binding EU regulation.
 - UK principles, each with a principle_id. They come from a UK government policy paper that
   proposes non-statutory principles.
 - UK passages, each with a chunk_id: the policy paper passages the principles come from, and
@@ -152,17 +154,20 @@ Use ONLY what you are given. Do not use any other knowledge of EU or UK law or p
 
 For EVERY EU requirement, give exactly one mapping:
 - requirement_id: as given.
-- label: one of
-    align           the UK passages set substantially the same expectation
-    differ          the UK passages address the same matter but differ in substance,
-                    specificity, strength or the party it applies to
-    no_counterpart  none of the UK passages shown addresses it
+- label: one of the following. The label MUST follow from your explanation.
+    align           the UK text imposes a comparable obligation, with NO stated difference in
+                    scope or force. If your explanation mentions any difference, do not use align.
+    differ          the UK text covers the topic but with a different scope, strength or mechanism.
+    no_counterpart  ONLY if nothing relevant was retrieved or found in the UK passages shown.
+                    Check the requirement's candidate passages and the principles before using it.
 - principle_ids: the UK principles involved (empty if none).
-- uk_chunk_ids: the UK passages your label relies on (empty only for no_counterpart).
+- uk_chunk_ids: the UK passages your label relies on (empty only for no_counterpart). Any passage
+  shown may be used, not only the candidates.
 - uk_quote: for align or differ, a phrase of at least six words copied EXACTLY, word for word,
   from one of those passages; "" for no_counterpart.
-- explanation: one sentence on the similarity or difference. Do not judge which approach is better.
-  Do not state what the law requires in either jurisdiction.
+- explanation: one sentence on the similarity or difference. For differ, name the difference
+  (scope, strength or mechanism). Do not judge which approach is better. Do not state what the
+  law requires in either jurisdiction.
 
 no_counterpart means only that the UK passages SHOWN do not address the point.
 """
@@ -203,6 +208,8 @@ class RequirementMapping:
     explanation: str
     grounded: bool
     grounding_problems: list[str] = field(default_factory=list)
+    # True if labelled align while the explanation mentions a difference.
+    consistency_flag: bool = False
 
 
 @dataclass
@@ -215,22 +222,52 @@ class ArticleMapping:
     unmapped: list[str]               # requirement ids the LLM gave no mapping for
 
 
-def retrieve_ico_passages(
-    retriever: Retriever, requirements: list[Requirement], per_query: int = 2, limit: int = 10
-) -> list[Chunk]:
-    """ICO passages most similar to any of the requirements, best first, without repeats."""
+def retrieve_ico_candidates(
+    retriever: Retriever, requirements: list[Requirement], per_requirement: int = 3
+) -> tuple[list[Chunk], dict[str, list[str]]]:
+    """The top ICO passages for EACH requirement.
+
+    Returns (all distinct passages, best first; {requirement id: its candidate chunk ids}).
+    Retrieving per requirement, instead of sharing a few passages across a
+    whole article, stops one topic crowding out another (version 1 of this
+    step gave each article only 10 shared passages).
+    """
     best: dict[str, tuple[float, Chunk]] = {}
+    candidates: dict[str, list[str]] = {}
     for requirement in requirements:
-        for hit in retriever.search(requirement.text, k=per_query, source="ico_ai_guidance"):
+        hits = retriever.search(requirement.text, k=per_requirement, source="ico_ai_guidance")
+        candidates[requirement.requirement_id] = [hit.chunk.chunk_id for hit in hits]
+        for hit in hits:
             current = best.get(hit.chunk.chunk_id)
             if current is None or hit.score > current[0]:
                 best[hit.chunk.chunk_id] = (hit.score, hit.chunk)
     ranked = sorted(best.values(), key=lambda pair: pair[0], reverse=True)   # highest score first
-    return [chunk for _, chunk in ranked[:limit]]
+    return [chunk for _, chunk in ranked], candidates
 
 
-def _format_requirements(requirements: list[Requirement]) -> str:
-    return "\n".join(f'<requirement requirement_id="{r.requirement_id}">{r.text}</requirement>' for r in requirements)
+# Words that signal the explanation describes a difference. Used to flag an
+# "align" label that contradicts its own explanation.
+DIFFERENCE_MARKERS = re.compile(
+    r"\b(but|though|although|however|whereas|while|rather than|instead|unlike|differ\w*|"
+    r"does not|do not|doesn't|don't|not mention\w*|not address\w*|not specif\w*|not require\w*|"
+    r"without|only|narrower|broader|less|more specific|more general|general(ly)?|weaker|stronger|"
+    r"not tied|no mention|silent|lacks?|omits?)\b",
+    re.IGNORECASE,
+)
+
+
+def explanation_mentions_difference(explanation: str) -> bool:
+    """True if the explanation contains wording that signals a difference."""
+    return bool(DIFFERENCE_MARKERS.search(explanation))
+
+
+def _format_requirements(requirements: list[Requirement], candidates: dict[str, list[str]] | None = None) -> str:
+    candidates = candidates or {}
+    return "\n".join(
+        f'<requirement requirement_id="{r.requirement_id}" '
+        f'candidate_chunk_ids="{" ".join(candidates.get(r.requirement_id, []))}">{r.text}</requirement>'
+        for r in requirements
+    )
 
 
 def _format_principles(principles: list[UKPrinciple]) -> str:
@@ -247,15 +284,20 @@ def map_article(
     principles: list[UKPrinciple],
     uk_passages: list[Chunk],
     llm: LLMClient,
+    candidates: dict[str, list[str]] | None = None,
 ) -> ArticleMapping:
-    """Map one article's requirements to the UK side, then verify every mapping."""
+    """Map one article's requirements to the UK side, then verify every mapping.
+
+    `candidates` gives each requirement's own retrieved ICO passages, which the
+    prompt lists next to the requirement.
+    """
     requirement_ids = [r.requirement_id for r in requirements]
     passage_ids = [c.chunk_id for c in uk_passages]
     if not requirements:
         return ArticleMapping(article, llm.model, [], passage_ids, [], [])
 
     prompt = (
-        "EU requirements:\n" + _format_requirements(requirements)
+        "EU requirements:\n" + _format_requirements(requirements, candidates)
         + "\n\nUK principles:\n" + _format_principles(principles)
         + "\n\nUK passages:\n\n" + format_passages(uk_passages)
     )
@@ -299,6 +341,7 @@ def map_article(
                 explanation=raw["explanation"],
                 grounded=not problems,
                 grounding_problems=problems,
+                consistency_flag=label == "align" and explanation_mentions_difference(raw["explanation"]),
             )
         )
     unmapped = [rid for rid in requirement_ids if rid not in seen]

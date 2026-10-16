@@ -201,7 +201,7 @@ def executive_summary(inputs, results_by_id: dict) -> list[str]:
 
 
 MAPPING_LABELS = {"align": "align", "differ": "differ", "no_counterpart": "no counterpart"}
-COMPARISON_COLUMNS = ("Align", "Differ", "No counterpart", "Not mapped")
+COMPARISON_COLUMNS = ("Align", "Differ", "No counterpart", "Not mapped", "Align flagged")
 
 
 def comparison_counts(article_mapping) -> list[int]:
@@ -209,7 +209,8 @@ def comparison_counts(article_mapping) -> list[int]:
     grounded = [m for m in article_mapping.mappings if m.grounded]
     counts = [sum(m.label == label for m in grounded) for label in MAPPING_LABELS]
     not_mapped = len(article_mapping.requirement_ids) - len(grounded)
-    return counts + [not_mapped]
+    flagged = sum(getattr(m, "consistency_flag", False) for m in grounded)
+    return counts + [not_mapped, flagged]
 
 
 def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
@@ -227,7 +228,8 @@ def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
         "expectation; differ means they address the same matter differently; no counterpart means "
         "the UK passages that were retrieved do not address it, not that UK law or guidance is "
         "silent. The white paper's principles are not statutory duties. This is a textual "
-        "comparison, not a legal analysis.",
+        "comparison, not a legal analysis. Align flagged counts align labels whose explanation "
+        "mentions a difference; code flags these by wording, and they need a person's check.",
         "",
         f"Comparison made by {comparison.model}.",
         "",
@@ -260,6 +262,8 @@ def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
             principles = " ".join(cite(p) for p in mapping.principle_ids)
             line = f"- {cite(mapping.requirement_id)} ({MAPPING_LABELS[mapping.label]}) {mapping.explanation}"
             md.append(line + (f" Principles: {principles}" if principles else ""))
+            if getattr(mapping, "consistency_flag", False):
+                md.append("  - Consistency flag: labelled align, but the explanation mentions a difference.")
             if mapping.uk_chunk_ids:
                 md.append(f'  - UK quote: "{mapping.uk_quote}" {cite(mapping.uk_chunk_ids[0])}')
         md.append("")

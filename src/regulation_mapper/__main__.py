@@ -124,7 +124,7 @@ def main() -> None:
             extract_principles,
             map_article,
             principle_passages,
-            retrieve_ico_passages,
+            retrieve_ico_candidates,
             save_comparison,
         )
         from .extract import load_extraction
@@ -156,12 +156,16 @@ def main() -> None:
                     r for r in result.requirements
                     if r.grounded and decisions[r.requirement_id].applicable
                 ]
-                ico_passages = retrieve_ico_passages(retriever, requirements)
-                article = map_article(result.article, requirements, grounded, wp_passages + ico_passages, llm)
+                ico_passages, candidates = retrieve_ico_candidates(retriever, requirements)
+                article = map_article(
+                    result.article, requirements, grounded, wp_passages + ico_passages, llm, candidates
+                )
                 articles.append(article)
                 ok = sum(m.grounded for m in article.mappings)
-                print(f"Article {result.article}: {len(requirements)} requirements, {len(article.mappings)} "
-                      f"mapped, {ok} grounded, {len(article.unmapped)} unmapped, spent about ${llm.cost_usd():.2f}")
+                flagged = sum(m.consistency_flag for m in article.mappings)
+                print(f"Article {result.article}: {len(requirements)} requirements, {len(ico_passages)} ICO "
+                      f"passages, {len(article.mappings)} mapped, {ok} grounded, {flagged} flagged, "
+                      f"{len(article.unmapped)} unmapped, spent about ${llm.cost_usd():.2f}")
         except LLMError as error:
             print(f"Stopped: {error}")
             principles = locals().get("principles", [])

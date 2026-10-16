@@ -386,3 +386,26 @@ Seeded faults re-run with the fault planted in each cross-validation training fo
 - Bug found and fixed: the run's usage file was not written because of a local `import json` in the command-line code; the comparison output itself was saved. Token counts for this run are therefore not recorded; the printed running estimate was about $0.03.
 - Output kept as `results/uk_comparison_haiku-5-5.json` (development version). Waiting for Keyur's decision on retrieval before the Opus run.
 - Tests: 161 passing.
+
+### Phase B: Haiku development run 2 (per-requirement retrieval, tighter labels)
+
+Changes requested by Keyur after run 1:
+- Retrieval: the top 3 ICO passages per requirement (instead of 10 shared per article), listed next to each requirement in the prompt as candidates. ICO passages shown per article rose from 7-10 to 7-52 (Article 10: 52).
+- Labelling rule in the prompt: align only for a comparable obligation with no stated difference in scope or force; differ for the same topic with a different scope, strength or mechanism; no counterpart only if nothing relevant was retrieved or found.
+- Consistency check in code: an align whose explanation contains wording that signals a difference (for example "though", "but", "does not", "rather than") is flagged. Applied read-only to run 1, it flags 3 of 12 align labels (REQ-9-07, REQ-14-01, REQ-15-02).
+
+Run 2 (claude-haiku-5-5, 8 calls, 138,994 input and 40,996 output tokens, about $0.034):
+
+| | Run 1 | Run 2 |
+|---|---|---|
+| UK principles grounded | 5 of 5 | 5 of 5 (same five) |
+| Mappings grounded | 110 of 110 | 109 of 110 (REQ-10-19: quote not in the cited passage) |
+| align | 12 | 0 |
+| differ | 54 | 100 |
+| no counterpart | 44 | 9 |
+| align flagged by the consistency check | 3 (retroactive) | 0 |
+
+- Label changes run 1 -> run 2: all 12 align -> differ; 36 no counterpart -> differ; 1 differ -> no counterpart; 61 unchanged.
+- Retrieval fix worked: the Article 10(5) special-category requirements now find the ICO section on processing special category data to address discrimination (for example REQ-10-18).
+- New problem, overcorrection: Haiku no longer uses align at all, and differ now absorbs weak matches. In 10 of 100 differ mappings the explanation itself says the UK text sets no comparable expectation, or the cited passage is a glossary definition (for example REQ-15-06 cites the glossary's definition of precision; REQ-15-15 cites the glossary's definition of a black box attack). Under the agreed definitions these are no counterpart.
+- Output kept as `results/uk_comparison_haiku-5-5_run2.json` (with its usage file). Run 1 kept unchanged.
