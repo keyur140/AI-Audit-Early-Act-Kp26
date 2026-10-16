@@ -35,6 +35,11 @@ A running list for the methods and limitations sections, kept up to date at ever
 | D22 | The assistant drafted only the retrieval questions and risk cases; the requirement gold standard and the manual audit are Keyur's. | A gold standard written by one LLM to score another would measure agreement between models. |
 | D23 | Seeded-fault strengths: 50% and 90% of young good applicants removed; 30% and 50% of labels flipped. 10 seeds x 2 model types. | 45% label noise barely hurt a linear model in testing. |
 | D24 | V2: in seeded-fault runs the fault is applied to each cross-validation training fold, and scoring is on clean held-out folds. | Matches how the audit now computes intervals. |
+| D25 | V2: the EU-UK comparison maps each applicable requirement (not each article) to UK principles extracted from white paper section 3.2.3 and to ICO passages, as align, differ or no counterpart, each with a verified verbatim UK quote. | Keyur's instruction; a requirement-level map is what the research question compares. |
+| D26 | V2: the top 3 ICO passages are retrieved per requirement and listed beside it in the prompt. | With 10 passages shared per article, whole topics (Article 10(5) special-category data) were never shown to the model. |
+| D27 | V2: label rules calibrated over three Haiku development runs: align for a comparable expectation with only minor, named differences; differ for a more-than-minor, named difference; no counterpart when no shown passage sets an expectation (definitions do not count). | Run 1 labels contradicted their explanations; run 2 overcorrected to no align at all. |
+| D28 | V2: two code flags on mapping labels: align naming a non-minor difference; differ that sets no expectation or cites only a glossary definition. Flags are reported, not acted on. | Grounding cannot judge a label; the flags surface likely inconsistencies for a person. |
+| D29 | V2: Haiku 5.5 for development runs, Opus 5.5 for the final comparison used in the report; all four outputs kept. | Keyur's instruction: cheapest acceptable model for development, Opus only for final runs. |
 
 ### Limitations
 
@@ -61,6 +66,10 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L19 | No legal validation of any mapping, tier or comparison. |
 | L20 | The PDF converter has a plain layout, and the summary charts are stacked into one image. |
 | L21 | V2: on this data, no status rule both avoids false alarms and catches moderate planted faults; statuses are a coarse summary of the measured values. |
+| L22 | V2: comparison labels are highly sensitive to the wording of the label definitions (Haiku align 12 -> 0 -> 27 across three prompt versions). |
+| L23 | V2: two models given the same rules and evidence agree on only 65% to 76% of comparison labels (Opus against the three Haiku runs). |
+| L24 | V2: the two label flags work from wording and can misfire (for example REQ-13-04 is flagged although the UK passage does set an expectation). |
+| L25 | V2: no counterpart means only that the retrieved UK passages do not address a point; ICO retrieval uses the same small embedding model. |
 
 ## 2026-10-13
 
@@ -440,3 +449,26 @@ Changes requested by Keyur after run 2 (overcorrection):
 - Label agreement with the Haiku runs on the same requirements: 63% (run 1), 69% (run 2), 64% (run 3). Agreement between models on these labels is moderate, which is a finding in its own right.
 - Spot checks (10, shown to Keyur): Opus labels REQ-9-03 differ where Haiku run 3 wrongly said align, and names the difference precisely; its align items (REQ-9-05, REQ-9-11, REQ-10-12, REQ-10-13) cite closely matching ICO or white paper wording with the minor difference named.
 - To finish: Keyur to add API credit; then run Articles 13 to 15 only and merge them into the Opus file (estimated about $0.90).
+
+
+### Phase B completed: Opus run finished and used in the report
+
+- The Opus run was resumed after Keyur added API credit. A new `--resume` option keeps the principles and articles already in the output file and maps only the missing articles; the usage file accumulates every call. Articles 13 to 15 cost about $0.52; the whole Opus file about $1.26 (8 calls, 142,172 input and 34,694 output tokens). Phase B total across all four runs: about $1.36, within the $5 phase cap.
+
+Final comparison of the four runs (110 applicable requirements):
+
+| | Haiku run 1 | Haiku run 2 | Haiku run 3 | Opus |
+|---|---|---|---|---|
+| UK principles grounded | 5 | 5 | 5 | 5 |
+| Mappings grounded | 110 | 109 | 107 | 110 |
+| align | 12 | 0 | 27 | 10 |
+| differ | 54 | 100 | 52 | 74 |
+| no counterpart | 44 | 9 | 28 | 26 |
+| Flag 1 (align naming a non-minor difference) | 3 | 0 | 1 | 0 |
+| Flag 2 (differ setting no expectation, or citing the glossary) | 5 | 11 | 2 | 4 |
+| Label agreement with Opus | 68% | 76% | 65% | n/a |
+
+- Opus per article (align / differ / no counterpart): Article 9 5/19/4, Article 10 5/14/8, Article 11 0/3/2, Article 12 0/3/2, Article 13 0/12/6, Article 14 0/10/1, Article 15 0/13/3. Flag 2 items: REQ-9-25, REQ-10-01, REQ-11-01, REQ-13-04.
+- Opus output copied to `results/uk_comparison.json`, which the report uses. All four run files are kept under their own names.
+- Bug found by the verifier: the report printed the first cited UK passage beside each quote, but a mapping may cite several passages and the quote may come from a later one. 8 of 89 quotes were attributed to the wrong passage. Fix: the report now names the cited passage that actually contains the quote (`quote_source` in `report.py`), with a test. After the fix the report verifies with 0 errors (709 citations, 89 comparison quotes, 7 comparison rows).
+- Results-chapter tables regenerated (T15 and T15b now present).

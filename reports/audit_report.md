@@ -552,6 +552,256 @@ These requirements come from paragraphs that open by limiting themselves to othe
 - [REQ-14-12] (semi_automatic) For high-risk AI systems referred to in point 1(a) of Annex III, no action or decision shall be taken by the deployer on the basis of an identification from the system unless it has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority. This does not apply to law enforcement, migration, border control or asylum uses where Union or national law considers it disproportionate. [eu_ai_act:art_14:par_5]
   - Not applicable: applies only to systems in Annex III point 1(a); this system is in point 5(b).
 
+## EU requirements compared with UK expectations
+
+First, the principles set out in section 3.2.3 of the UK white paper were extracted. Then each applicable EU requirement was mapped to those principles and to the most similar passages of the ICO guidance, using only those passages. Every UK quote below was checked by code to occur word for word in the passage it cites; mappings that failed are counted as not mapped.
+
+How to read this: align means the UK passages shown set substantially the same expectation; differ means they address the same matter differently; no counterpart means the UK passages that were retrieved do not address it, not that UK law or guidance is silent. The white paper's principles are not statutory duties. This is a textual comparison, not a legal analysis. Align flagged counts align labels whose explanation names a difference not called minor; differ flagged counts differ labels whose explanation says the UK text sets no expectation, or that cite only a glossary definition. Code flags these by wording, and they need a person's check.
+
+Comparison made by claude-opus-5-5.
+
+### UK principles extracted
+
+- [UKP-01] Safety, security and robustness: AI systems should work in a robust, secure and safe way throughout their life cycle, with risks continually identified, assessed and managed.
+  - UK quote: "AI systems should function in a robust, secure and safe way throughout the AI life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [UKP-02] Appropriate transparency and explainability: AI systems should share suitable information about how they are used and allow their decision-making to be understood, to a degree proportionate to the risks they present.
+  - UK quote: "AI systems should be appropriately transparent and explainable." [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26]
+- [UKP-03] Fairness: AI systems should not undermine people's or organisations' legal rights, discriminate unfairly, or create unfair market outcomes, and regulators should describe what fairness means in their domains.
+  - UK quote: "AI systems should not undermine the legal rights of individuals or organisations" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30]
+- [UKP-04] Accountability and governance: Governance measures should ensure effective oversight of how AI systems are supplied and used, with clear lines of accountability across the AI life cycle.
+  - UK quote: "with clear lines of accountability established across the AI life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32]
+- [UKP-05] Contestability and redress: Where appropriate, users, affected third parties and AI life cycle actors should be able to challenge harmful or risky AI decisions or outcomes through clear and accessible routes.
+  - UK quote: "should be able to contest an AI decision or outcome that is harmful or creates material risk of harm" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35]
+
+| Article | Align | Differ | No counterpart | Not mapped | Align flagged | Differ flagged |
+|---|---|---|---|---|---|---|
+| Article 9 | 5 | 19 | 4 | 0 | 0 | 1 |
+| Article 10 | 5 | 14 | 8 | 0 | 0 | 1 |
+| Article 11 | 0 | 3 | 2 | 0 | 0 | 1 |
+| Article 12 | 0 | 3 | 2 | 0 | 0 | 0 |
+| Article 13 | 0 | 12 | 6 | 0 | 0 | 1 |
+| Article 14 | 0 | 10 | 1 | 0 | 0 | 0 |
+| Article 15 | 0 | 13 | 3 | 0 | 0 | 0 |
+
+### Article 9: Risk management system
+
+- [REQ-9-01] (differ) Both expect risk management to be set up for AI systems, but the ICO speaks of risk management policies within data protection guidance rather than a dedicated risk management system per high-risk AI system, a difference in scope and mechanism. Principles: [UKP-04]
+  - UK quote: "ensure clear lines of accountability and effective risk management policies are in place from the outset" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47]
+- [REQ-9-02] (differ) The ICO expects risk mitigation measures to be implemented, but this concerns measures for data protection risks rather than implementing a defined risk management system, a difference in scope and mechanism. Principles: [UKP-01]
+  - UK quote: "implementing appropriate and proportionate technical and organisational measures to mitigate these risks" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-9-03] (differ) The white paper expects regulator guidance to reflect documentation of key life cycle decisions, which differs in scope from documenting the risk management system itself and in mechanism, since it is channelled through regulator guidance. Principles: [UKP-04]
+  - UK quote: "providing documentation on key decisions throughout the AI system life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35]
+- [REQ-9-04] (differ) The ICO suggests re-assessing risk management practices when adopting AI, which differs in mechanism from an ongoing duty to maintain a risk management system.
+  - UK quote: "may require you to re-assess your existing governance and risk management practices" [ico_ai_guidance:about-this-guidance:c11]
+- [REQ-9-05] (align) Both expect continuous risk management throughout the AI life cycle; the minor difference is that the UK principle does not specify a planned, iterative system. Principles: [UKP-01]
+  - UK quote: "risks should be continually identified, assessed and managed" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [REQ-9-06] (differ) The UK passages expect continual risk assessment and re-assessment of practices when adopting AI, but not regular systematic review and updating of a risk management system, a difference in mechanism. Principles: [UKP-01]
+  - UK quote: "may require you to re-assess your existing governance and risk management practices" [ico_ai_guidance:about-this-guidance:c11]
+- [REQ-9-07] (differ) Both expect risks to be identified and assessed, but the UK passages focus on rights and freedoms in a data protection context or risks generally, without reference to known and foreseeable risks to health, safety and fundamental rights under intended purpose, a difference in scope. Principles: [UKP-01]
+  - UK quote: "assessing the risks to the rights and freedoms of individuals that may arise when you use AI" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-9-08] (differ) The ICO describes possible measures to evaluate risks, but as optional good practice for data protection risks rather than a requirement to estimate and evaluate risks under intended use, a difference in strength and scope. Principles: [UKP-01]
+  - UK quote: "some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-9-09] (no counterpart) None of the UK passages shown sets an expectation on evaluating risks arising from reasonably foreseeable misuse.
+- [REQ-9-10] (differ) The ICO expects post-deployment monitoring outcomes to inform action, but only for statistical accuracy of hybrid systems rather than evaluating arising risks from a post-market monitoring system, a difference in scope.
+  - UK quote: "You should use the outcomes of this monitoring to improve your system or decide to withdraw it" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75]
+- [REQ-9-11] (align) Both expect appropriate measures to address identified risks; the minor difference is that the ICO frames the risks as those to individuals' rights and freedoms. Principles: [UKP-01]
+  - UK quote: "implementing appropriate and proportionate technical and organisational measures to mitigate these risks" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-9-12] (differ) The ICO expects balancing of trade-offs between competing interests, which differs in scope from considering the interaction of combined requirements when designing risk measures.
+  - UK quote: "You need to make significant judgement calls when determining the appropriate trade-offs" [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c47]
+- [REQ-9-13] (differ) The ICO links proceeding to sufficient mitigation of risks, but has no judgement of acceptable residual risk for each hazard, a difference in mechanism.
+  - UK quote: "they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-9-14] (differ) The ICO expects senior management sign-off of AI use against the organisation's risk appetite, which differs in mechanism from judging the overall residual risk of the system to be acceptable.
+  - UK quote: "making sure that it is in line with your organisation’s risk appetite" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47]
+- [REQ-9-15] (differ) The white paper expects developers to build resilience into systems by design, but only against security threats rather than eliminating or reducing all identified risks, a difference in scope. Principles: [UKP-01]
+  - UK quote: "embed resilience to these threats into their systems" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25]
+- [REQ-9-16] (align) Both expect mitigation measures to be implemented for risks; the minor difference is that the ICO does not distinguish risks that cannot be eliminated. Principles: [UKP-01]
+  - UK quote: "implementing appropriate and proportionate technical and organisational measures to mitigate these risks" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-9-17] (differ) Both concern provision of information about AI systems, but the UK expects information for regulators and affected parties as regulators may require, not specified information to deployers, a difference in scope and mechanism. Principles: [UKP-02]
+  - UK quote: "relevant life cycle actors may be asked to provide this information in the form and manner required by regulators" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28]
+- [REQ-9-18] (no counterpart) The UK passages shown mention internal training requirements but set no expectation on providing training to deployers.
+- [REQ-9-19] (no counterpart) None of the UK passages shown sets an expectation to consider deployers' knowledge, experience and context of use when reducing risks.
+- [REQ-9-20] (differ) The white paper anticipates regulators may require testing of functioning and security, but not testing to identify the most appropriate risk measures, a difference in scope and strength. Principles: [UKP-01]
+  - UK quote: "regularly test or carry out due diligence on the functioning, resilience and security of a system" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26]
+- [REQ-9-21] (align) Both expect AI systems to perform reliably for their intended purpose, supported by testing; the minor difference is that the UK links testing to this aim only through regulators' implementation of the principle. Principles: [UKP-01]
+  - UK quote: "should reliably function as intended and described" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25]
+- [REQ-9-22] (differ) The ICO expects testing and validation before sign-off against the organisation's own risk management policy, which differs in scope from testing compliance with a set of specified requirements.
+  - UK quote: "only provide sign-off if AI systems are in line with the adopted risk management policy" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54]
+- [REQ-9-23] (align) Both expect testing before the system is deployed; the minor difference is that the ICO frames it as setting out responsibility for pre-deployment testing in risk management policies.
+  - UK quote: "who is responsible for the testing and final validation of the system before it is deployed" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54]
+- [REQ-9-24] (differ) The ICO expects testing at all stages, but limited to validating assumptions rather than testing the system throughout development, a difference in scope.
+  - UK quote: "it is important to test and validate your assumptions at all stages" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c14]
+- [REQ-9-25] (differ) The ICO expects prioritisation of error types in statistical accuracy measures, but does not set an expectation of testing against prior defined metrics and probabilistic thresholds, a difference in mechanism.
+  - Consistency flag: labelled differ, but the explanation or citation suggests the UK text sets no expectation.
+  - UK quote: "You should prioritise avoiding certain kinds of error based on the severity and nature of the risks" [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14]
+- [REQ-9-26] (differ) Both concern choosing appropriate measures, but the ICO ties accuracy measure priorities to the severity of risks rather than to the system's intended purpose, a difference in scope.
+  - UK quote: "You should prioritise avoiding certain kinds of error based on the severity and nature of the risks" [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14]
+- [REQ-9-27] (no counterpart) None of the UK passages shown sets an expectation to consider adverse impacts on persons under 18.
+- [REQ-9-28] (differ) The white paper expects regulators' interpretations of fairness to include rules protecting vulnerable people, which differs in mechanism from providers considering impacts on vulnerable groups within risk management. Principles: [UKP-03]
+  - UK quote: "Consumer and competition law, including rules protecting vulnerable consumers and individuals." [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32]
+
+### Article 10: Data and data governance
+
+- [REQ-10-01] (differ) Both set quality expectations for data sets used in AI, but the UK passage differs in scope: it is a good-practice expectation tied to fair processing of personal data and does not set out a full set of quality criteria for training, validation and testing data.
+  - Consistency flag: labelled differ, but the explanation or citation suggests the UK text sets no expectation.
+  - UK quote: "your datasets should be accurate, complete and representative of the purpose of the processing" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32]
+- [REQ-10-02] (differ) Both expect data governance practices fit for purpose, but the UK scope is narrower, focusing on identifying and rectifying inaccurate personal data rather than on governance of data sets appropriate to a system's intended purpose.
+  - UK quote: "you need to review your data governance practices and systems to ensure they remain fit for purpose" [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22]
+- [REQ-10-03] (differ) Both address recording key design decisions, but the UK mechanism differs: it is an example that regulator guidance may reflect under a general accountability principle, not a data-governance practice that must cover design choices. Principles: [UKP-04]
+  - UK quote: "providing documentation on key decisions throughout the AI system life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35]
+- [REQ-10-04] (differ) Both concern data collection processes and origin, but the UK passage differs in strength and scope: it calls asking suppliers about collection methodologies 'useful' in a fairness context rather than requiring governance practices to cover them.
+  - UK quote: "ask your dataset suppliers for information on data collection methodologies" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c34]
+- [REQ-10-05] (differ) Both attend to the original purpose of personal data collection, but the UK scope is narrower, since it asks for a compatibility check only where data are reused to assess and improve potentially discriminatory AI, rather than requiring governance practices to cover the original purpose generally.
+  - UK quote: "whether your new purpose is compatible with the original purpose" [ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47]
+- [REQ-10-06] (differ) Both address data-preparation steps such as labelling, but the UK scope is narrower, limited to mitigating societal bias in labelling protocols rather than covering annotation, cleaning, updating, enrichment and aggregation.
+  - UK quote: "help you identify and mitigate risks resulting from the inappropriate labelling of training data" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38]
+- [REQ-10-07] (differ) Both concern what the data are meant to represent, but the UK mechanism differs: it asks for an examination of which environmental dynamics to retain, not the formulation of assumptions about what the data measure and represent.
+  - UK quote: "you should examine which of the underlying dynamics of the observed environment you want to retain" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32]
+- [REQ-10-08] (differ) Both call for assessing what data are needed, but the UK scope differs: it is framed by purpose limitation and data minimisation and does not address the availability, quantity and suitability of data sets.
+  - UK quote: "you should examine what data you need to collect in relation to your purposes" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31]
+- [REQ-10-09] (differ) Both expect biases in data sets to be identified, but the UK scope and strength differ: it is good-practice fairness guidance on statistical and societal bias and does not specifically address health and safety effects or feedback loops in which outputs influence future inputs. Principles: [UKP-03]
+  - UK quote: "Domain expertise can help you identify statistical or societal biases that your datasets may include" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c34]
+- [REQ-10-10] (align) Both expect measures to mitigate identified biases; the minor difference is that the UK frames this within data protection fairness and DPIA measures against discrimination risk. Principles: [UKP-03]
+  - UK quote: "identifying the potential sources of bias at an early stage will help you design more effective mitigation approaches" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c34]
+- [REQ-10-11] (differ) Both address identifying and correcting data shortcomings, but the UK scope is narrower, limited to factors causing inaccuracies in personal data rather than any data gaps that prevent compliance.
+  - UK quote: "You should ensure any factors that may result in inaccuracies in personal data are corrected and the risk of errors is minimised" [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c7]
+- [REQ-10-12] (align) Both expect data to fit the intended purpose; the minor differences are wording ('adequate' rather than 'relevant') and the UK's personal-data scope.
+  - UK quote: "Your data should be adequate for your intended purpose." [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31]
+- [REQ-10-13] (align) Both expect data sets to be representative in view of the purpose; the minor difference is that the UK frames this within fair processing of personal data.
+  - UK quote: "your datasets should be accurate, complete and representative of the purpose of the processing" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32]
+- [REQ-10-14] (align) Both expect data sets to be accurate and free of errors relative to purpose; the minor difference is wording, as the UK says 'accurate' with errors minimised rather than 'free of errors to the best extent possible'.
+  - UK quote: "your datasets should be accurate, complete and representative of the purpose of the processing" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32]
+- [REQ-10-15] (align) Both expect data sets to be complete in view of the purpose; the minor difference is that the UK frames this within fair processing of personal data.
+  - UK quote: "your datasets should be accurate, complete and representative of the purpose of the processing" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32]
+- [REQ-10-16] (differ) Both concern statistical soundness regarding persons, but the UK mechanism differs: it refers to appropriate statistical procedures for profiling rather than to statistical properties of the data sets themselves.
+  - UK quote: "for the profiling of individuals as part of their technical measures" [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c7]
+- [REQ-10-17] (differ) Both address fitting the system to its deployment setting, but the UK mechanism differs: it relies on post-deployment reviews against population change rather than requiring data sets to reflect the specific geographical, contextual, behavioural or functional setting.
+  - UK quote: "you should agree regular updates and reviews of statistical accuracy to guard against changing population data" [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22]
+- [REQ-10-18] (differ) Both permit special category data processing for addressing discrimination under conditions, but the UK mechanism differs: it relies on general Article 6 and Article 9 conditions, noting none is specific to bias assessment, rather than a dedicated strict-necessity and safeguards test.
+  - UK quote: "In order to process it you need a lawful basis under Article 6, as well as a separate condition under Article 9" [ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c26]
+- [REQ-10-19] (no counterpart) No UK passage shown makes the processing of special category data for bias detection conditional on other data, such as synthetic or anonymised data, being insufficient.
+- [REQ-10-20] (no counterpart) No UK passage shown sets technical limitations on re-use of special category data processed for bias detection.
+- [REQ-10-21] (differ) Both expect security measures, but the UK scope is broader and less specific: it is a general system-security expectation that does not single out special category data or require state-of-the-art privacy-preserving measures such as pseudonymisation. Principles: [UKP-01]
+  - UK quote: "AI systems should be technically secure and should reliably function as intended and described" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25]
+- [REQ-10-22] (no counterpart) No UK passage shown sets access controls, access documentation or confidentiality obligations for special category data.
+- [REQ-10-23] (no counterpart) No UK passage shown prohibits transmitting or transferring special category data to other parties, or giving them access.
+- [REQ-10-24] (no counterpart) No UK passage shown requires deleting special category data once bias is corrected or its retention period ends; the erasure passages concern individual requests.
+- [REQ-10-25] (no counterpart) No UK passage shown requires records explaining why processing special category data was strictly necessary for bias detection and correction.
+- [REQ-10-26] (no counterpart) No UK passage shown requires records explaining why bias detection could not be achieved with other data.
+- [REQ-10-27] (no counterpart) No UK passage shown sets expectations specifically for the testing data of systems that do not use model training.
+
+### Article 11: Technical documentation
+
+- [REQ-11-01] (differ) The UK accountability principle cites documentation of key decisions across the life cycle as an example that regulator guidance should reflect, but it sets no timing such as drawing it up before market placement or putting into service, which is a difference of strength and mechanism. Principles: [UKP-04]
+  - Consistency flag: labelled differ, but the explanation or citation suggests the UK text sets no expectation.
+  - UK quote: "by providing documentation on key decisions throughout the AI system life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35]
+- [REQ-11-03] (differ) Both link documentation to demonstrating proper conduct, but the UK passage offers documentation only as one example of demonstrating accountability and governance through regulator guidance, rather than a document drawn up to demonstrate compliance with defined requirements, a difference of scope and strength. Principles: [UKP-04]
+  - UK quote: "responsibilities such life cycle actors have for demonstrating proper accountability and governance" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35]
+- [REQ-11-04] (differ) Both aim for regulators to have enough information about AI systems to assess them, but the UK expectation comes through a transparency principle proportionate to risk, with information provided in the form regulators require, rather than through technical documentation for competent authorities and notified bodies, a difference of mechanism and scope. Principles: [UKP-02]
+  - UK quote: "regulators have sufficient information about AI systems and their associated inputs and outputs" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27]
+- [REQ-11-05] (no counterpart) None of the UK passages shown sets out a minimum list of required contents for technical documentation.
+- [REQ-11-06] (no counterpart) None of the UK passages shown addresses a simplified documentation form for SMEs or start-ups.
+
+### Article 12: Record-keeping
+
+- [REQ-12-01] (differ) Both concern keeping records across the AI system's life cycle, but the UK passage frames documentation of key decisions as an example for regulator guidance on accountability, not a technical capability for automatic event logging, which is a difference in mechanism and strength. Principles: [UKP-04]
+  - UK quote: "providing documentation on key decisions throughout the AI system life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35]
+- [REQ-12-02] (differ) Both aim at identifying risks arising from an AI system, but the UK principle sets a general expectation of continual risk identification without specifying logging capabilities as the means, which is a difference in mechanism. Principles: [UKP-01]
+  - UK quote: "risks should be continually identified, assessed and managed" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [REQ-12-03] (no counterpart) None of the UK passages shown set an expectation that logs record events to facilitate post-market monitoring; the candidate ICO passages only describe the guidance's audit purpose, audience and structure.
+- [REQ-12-04] (no counterpart) None of the UK passages shown set an expectation that logs record events for monitoring the system's operation; the candidate passages only describe the scope and structure of the ICO guidance.
+- [REQ-12-05] (differ) Both call for a calibrated level of insight into an AI system, but the UK principle ties transparency and explainability to the risk presented rather than tying logging-based traceability to the intended purpose, which is a difference in scope and mechanism. Principles: [UKP-02]
+  - UK quote: "An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system." [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27]
+
+### Article 13: Transparency and provision of information to deployers
+
+- [REQ-13-01] (differ) Both address making AI operation interpretable, but the UK sets a non-statutory principle scaled to risk and the state of the art for 'relevant parties' generally, rather than a design obligation aimed at enabling deployers to interpret output (difference in strength and scope). Principles: [UKP-02]
+  - UK quote: "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system." [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27]
+- [REQ-13-02] (differ) Both call for an appropriate degree of transparency, but the UK ties it to risk and to giving regulators information to give effect to the other principles rather than to meeting specified provider and deployer obligations (difference in mechanism and strength). Principles: [UKP-02]
+  - UK quote: "An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system." [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27]
+- [REQ-13-03] (differ) Both contemplate accompanying information about an AI system, but the UK leaves it to regulators whether and in what form (e.g. product labelling) to request it rather than requiring instructions for use with every system (difference in strength and mechanism). Principles: [UKP-02]
+  - UK quote: "relevant life cycle actors may be asked to provide this information in the form and manner required by regulators, including through product labelling" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28]
+- [REQ-13-04] (differ) Both consider that information should suit its audience, but the UK does not set quality criteria such as concise, complete, correct and clear for deployer-facing instructions and instead leaves information tailoring to context and standards (difference in scope and strength). Principles: [UKP-02]
+  - Consistency flag: labelled differ, but the explanation or citation suggests the UK text sets no expectation.
+  - UK quote: "recognising that consumers, users and regulators will require different information" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28]
+- [REQ-13-05] (no counterpart) No UK passage shown sets an expectation that provider identity and contact details be supplied with an AI system.
+- [REQ-13-07] (differ) Both concern accuracy metrics and testing, but the UK passages expect organisations to measure appropriate accuracy measures and test robustness and security internally rather than to state tested accuracy, robustness and cybersecurity levels in instructions (difference in mechanism). Principles: [UKP-01]
+  - UK quote: "It is important to measure and prioritise the right ones." [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c9]
+- [REQ-13-08] (differ) Both concern circumstances that may undermine robustness and security, but the UK expects developers to be aware of threats and embed resilience rather than to disclose such circumstances in instructions for use (difference in mechanism). Principles: [UKP-01]
+  - UK quote: "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25]
+- [REQ-13-09] (differ) Both concern foreseeable risks to safety and rights, but the UK principle expects risks to be identified, assessed and managed rather than disclosed to deployers in instructions, and does not mention reasonably foreseeable misuse (difference in mechanism and scope). Principles: [UKP-01]
+  - UK quote: "risks should be continually identified, assessed and managed" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [REQ-13-10] (differ) Both involve describing how a system produces its outputs, but the ICO places this in the controller's DPIA for personal data processing rather than in provider instructions to deployers (difference in mechanism and scope). Principles: [UKP-02]
+  - UK quote: "explaining the logic of how the personal data inputs relate to the outputs affecting individuals" [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c20]
+- [REQ-13-11] (no counterpart) No UK passage shown sets an expectation to state a system's performance for specific persons or groups; bias measures are only mentioned as possible future guidance content.
+- [REQ-13-12] (differ) Both concern information about system inputs, but the UK frames it as information available to regulators under a transparency principle rather than input and training data specifications given to deployers in instructions (difference in scope and mechanism). Principles: [UKP-02]
+  - UK quote: "regulators have sufficient information about AI systems and their associated inputs and outputs" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27]
+- [REQ-13-13] (differ) Both recognise that users need information to use a system appropriately, but the UK treats this as context-dependent explainability under a non-statutory principle and possible guidance rather than required content of instructions for use (difference in strength and mechanism). Principles: [UKP-02]
+  - UK quote: "a lay person may need to understand the decision-making process only in order to use the vehicle safely" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39]
+- [REQ-13-14] (no counterpart) No UK passage shown addresses describing pre-determined changes to a system and its performance.
+- [REQ-13-15] (differ) Both address technical measures supporting human interpretation and oversight, but the ICO expects organisations to design for meaningful human review in the automated decision-making context rather than to describe oversight measures in instructions for deployers (difference in mechanism and scope). Principles: [UKP-04]
+  - UK quote: "consider the system requirements necessary to support a meaningful human review from the design phase" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34]
+- [REQ-13-16] (no counterpart) No UK passage shown addresses stating computational and hardware resources needed.
+- [REQ-13-17] (no counterpart) No UK passage shown sets an expectation to state a system's expected lifetime; the decommissioning passage only points to external advice.
+- [REQ-13-18] (differ) Both concern measures to keep a system functioning properly, but the UK expects actors to adopt such measures under an accountability principle rather than to describe maintenance, frequency and updates in instructions for use (difference in mechanism). Principles: [UKP-04]
+  - UK quote: "adopt appropriate measures to ensure the proper functioning, throughout their life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33]
+- [REQ-13-19] (no counterpart) No UK passage shown addresses mechanisms for deployers to collect, store and interpret system logs.
+
+### Article 14: Human oversight
+
+- [REQ-14-01] (differ) Both address designing AI systems so that humans can meaningfully oversee or review them, but the ICO asks organisations to 'consider' design requirements for human review of decisions about individuals, and the white paper speaks of governance oversight of supply and use, which differs in strength and scope from a design obligation for oversight during use. Principles: [UKP-04]
+  - UK quote: "consider the system requirements necessary to support a meaningful human review from the design phase" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34]
+- [REQ-14-02] (differ) Both point to interface design that supports human oversight, but the ICO frames it as something organisations should consider from the design phase for human review of decisions, a difference in strength and scope from an obligation that systems include such tools.
+  - UK quote: "effective user-interface design to support human reviews and interventions" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34]
+- [REQ-14-03] (differ) Both aim at managing risks from AI, but the UK principle sets a general risk-management expectation, and the ICO links human input to ensuring systems are used as intended, rather than making human oversight itself the means of preventing health, safety and fundamental-rights risks, including under foreseeable misuse; this is a difference of mechanism and scope. Principles: [UKP-01]
+  - UK quote: "risks should be continually identified, assessed and managed" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [REQ-14-04] (differ) Both call for measures proportionate to risk and context, but the UK passages apply proportionality to principles and risk management generally, addressed to regulators and organisations, rather than specifically to oversight measures scaled to autonomy; this is a difference in scope.
+  - UK quote: "You should ensure your approach fits both your organisation and the circumstances of your processing" [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c9]
+- [REQ-14-05] (differ) Both concern allocating oversight-related responsibilities across the supply chain and building measures into the system at design, but the UK passages do not assign built-in or deployer-implemented oversight measures to a provider before market placement; this is a difference of mechanism. Principles: [UKP-04]
+  - UK quote: "clear expectations for regulatory compliance and good practice are placed on appropriate actors in the AI supply chain" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33]
+- [REQ-14-06] (differ) Both aim for overseers to understand the system, but the ICO relies on the using organisation's training and on senior management's understanding of risks, rather than on the system being provided so that overseers understand its capacities and limitations; this is a difference of mechanism. Principles: [UKP-02]
+  - UK quote: "design and deliver appropriate training and support for human reviewers" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34]
+- [REQ-14-07] (differ) Both involve monitoring in the context of human oversight, but the ICO focuses on organisations monitoring reviewers and their acceptance or override rates, rather than enabling overseers to monitor operation and detect anomalies, dysfunctions and unexpected performance; this is a difference of scope and mechanism.
+  - UK quote: "You should also monitor the impact human reviewers have on the performance of your AI model" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76]
+- [REQ-14-08] (differ) Both address automation bias among human overseers, but the ICO addresses it through organisational risk policies for decision-support systems rather than through the system being provided so that overseers remain aware of it; this is a difference of mechanism.
+  - UK quote: "your policies should specifically address additional risk factors such as automation bias and lack of interpretability" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47]
+- [REQ-14-09] (differ) Both support correct interpretation of outputs through interpretation and explanation tools, but the ICO makes developing such tools conditional ('if required') and frames it within human review of decisions, a difference in strength and scope. Principles: [UKP-02]
+  - UK quote: "Assessing the interpretability requirements should be part of the design phase, allowing you to develop explanation tools as part of the system, if required" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54]
+- [REQ-14-10] (differ) Both expect overseers to be able to override AI outputs, but the ICO achieves this through the organisation giving staff authority and a supportive culture rather than through how the system is provided, and it does not address deciding not to use the system; this is a difference of mechanism and scope.
+  - UK quote: "if necessary, override the AI system’s decision" [ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34]
+- [REQ-14-11] (no counterpart) None of the UK passages shown sets an expectation that overseers can interrupt or halt a system in a safe state through a stop button or similar procedure.
+
+### Article 15: Accuracy, robustness and cybersecurity
+
+- [REQ-15-01] (differ) Both expect AI systems to reach a sufficient level of accuracy, but the ICO frames statistical accuracy as guidance for fair processing of personal data, not as a design obligation for high-risk systems, which is a difference in scope and mechanism.
+  - UK quote: "Not all AI systems demonstrate a sufficient level of statistical accuracy to justify their use." [ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c19]
+- [REQ-15-02] (differ) Both expect AI systems to be robust, but the UK sets this as a non-statutory cross-sectoral principle for all AI that regulators implement, not a design obligation for high-risk systems, which is a difference in strength and mechanism. Principles: [UKP-01]
+  - UK quote: "AI systems should function in a robust, secure and safe way throughout the AI life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [REQ-15-03] (differ) Both expect AI systems to be technically secure, but the UK expectation is a non-statutory principle applied by regulators across all AI rather than a design obligation for high-risk systems, which is a difference in strength and mechanism. Principles: [UKP-01]
+  - UK quote: "AI systems should be technically secure and should reliably function as intended and described" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25]
+- [REQ-15-04] (differ) Both address reliable and secure performance across the life cycle, but the UK states only that regulators may need to introduce such measures and does not name accuracy, which is a difference in mechanism and scope. Principles: [UKP-01]
+  - UK quote: "ensure that AI systems are technically secure and function reliably as intended throughout their entire life cycle" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23]
+- [REQ-15-05] (differ) Both involve recording a system's accuracy, but the ICO expects internal documentation in a DPIA rather than declaration of accuracy levels in instructions of use, which is a difference in mechanism.
+  - UK quote: "document in the DPIA how the project might compare human and algorithmic accuracy side-by-side" [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c24]
+- [REQ-15-06] (differ) Both involve documenting how accuracy is assessed, but the ICO expects documentation of accuracy trade-offs and methodology in a DPIA rather than declaring accuracy metrics in instructions of use, which is a difference in mechanism.
+  - UK quote: "document the methodology and rationale for these" [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c24]
+- [REQ-15-07] (differ) Both concern system resilience, but the UK frames it as testing and due diligence that regulators may require and as resilience to security threats, not resilience to errors, faults or interaction inconsistencies, which is a difference in scope and mechanism. Principles: [UKP-01]
+  - UK quote: "regularly test or carry out due diligence on the functioning, resilience and security of a system" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26]
+- [REQ-15-08] (differ) Both expect technical and organisational measures against risks such as human error, but the ICO focuses on documenting measures for the security and accuracy of personal data rather than resilience against system errors and faults generally, which is a difference in scope.
+  - UK quote: "document any technical measures designed to reduce risks to the security and accuracy of personal data" [ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c27]
+- [REQ-15-09] (differ) Both address biases from feedback loops in systems that keep learning, but the ICO expects ongoing monitoring during deployment rather than development designed to eliminate or reduce such risks, which is a difference in mechanism.
+  - UK quote: "you need to monitor your AI system on an ongoing basis and track its performance throughout its deployment" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73]
+- [REQ-15-10] (differ) Both expect feedback-loop biases to be acted on after deployment, but the ICO relies on monitoring followed by improvement or withdrawal as guidance rather than requiring appropriate mitigation measures, which is a difference in mechanism and strength.
+  - UK quote: "use the outcomes of this monitoring to improve your system or decide to withdraw it" [ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75]
+- [REQ-15-11] (differ) Both expect resilience against security threats exploiting system vulnerabilities, but the UK expresses this as a non-statutory principle and as guidance to assess security risks rather than a binding resilience obligation for high-risk systems, which is a difference in strength and mechanism. Principles: [UKP-01]
+  - UK quote: "embed resilience to these threats into their systems" [uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25]
+- [REQ-15-12] (differ) Both expect measures proportionate to circumstances and risks, but the ICO ties them to risks to individuals' rights and freedoms under data protection rather than to the cybersecurity of high-risk AI systems, which is a difference in scope.
+  - UK quote: "implementing appropriate and proportionate technical and organisational measures to mitigate these risks" [ico_ai_guidance:about-this-guidance:c10]
+- [REQ-15-13] (no counterpart) No UK passage shown sets an expectation on measures against data poisoning attacks on training data; the passages only describe a code vulnerability example and general security assessment.
+- [REQ-15-14] (no counterpart) No UK passage shown sets an expectation on measures against model poisoning of pre-trained components; the candidate passages only define terms or describe model inversion attacks.
+- [REQ-15-15] (no counterpart) No UK passage shown sets an expectation on measures against adversarial examples or model evasion; the glossary passages only define related terms.
+- [REQ-15-16] (differ) Both address attacks that reveal confidential information from models, but the ICO limits this to personal data and expects assessment and mitigation rather than measures to prevent, detect, respond to, resolve and control such attacks, which is a difference in scope and mechanism.
+  - UK quote: "assess whether those models may contain personal data or are at risk of revealing it if attacked" [ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c25]
+
 ## Method and limitations
 
 Technical checks were run by the audit runner on a held-out test set and saved to the results file. This report was generated from that file by code.

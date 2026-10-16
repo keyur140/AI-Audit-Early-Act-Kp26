@@ -2,15 +2,15 @@
   "ok": true,
   "errors": [],
   "checked": {
-    "citations": 459,
+    "citations": 709,
     "table_rows": 33,
     "summary_rows": 3,
     "number_pairs": 133,
     "quotes": 31,
     "narrative_sentences": 33,
     "requirement_lines": 121,
-    "comparison_quotes": 0,
-    "comparison_rows": 0,
+    "comparison_quotes": 89,
+    "comparison_rows": 7,
     "summary_counts": 8
   },
   "build": {

@@ -1,6 +1,6 @@
 {
   "model": "claude-opus-5-5",
-  "estimated_cost_usd": 0.7466200000000001,
+  "estimated_cost_usd": 1.2625680000000001,
   "calls": [
     {
       "model": "claude-opus-5-5",
@@ -30,6 +30,24 @@
       "model": "claude-opus-5-5",
       "input_tokens": 12482,
       "output_tokens": 1310,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 21656,
+      "output_tokens": 5128,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 16107,
+      "output_tokens": 3853,
+      "stop_reason": "end_turn"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "input_tokens": 19654,
+      "output_tokens": 5333,
       "stop_reason": "end_turn"
     }
   ]

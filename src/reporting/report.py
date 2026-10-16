@@ -214,6 +214,20 @@ def comparison_counts(article_mapping) -> list[int]:
     return counts + [not_mapped, align_flagged, differ_flagged]
 
 
+def quote_source(quote: str, chunk_ids: list[str], chunks_by_id: dict[str, Chunk]) -> str:
+    """The cited chunk that actually contains the quote.
+
+    An item may cite several passages, and the grounding check accepts a quote
+    from any of them, so the report must name the one the quote comes from.
+    """
+    needle = "".join(ch for ch in quote.lower() if ch.isalnum())
+    for chunk_id in chunk_ids:
+        chunk = chunks_by_id.get(chunk_id)
+        if chunk and needle in "".join(ch for ch in chunk.text.lower() if ch.isalnum()):
+            return chunk_id
+    return chunk_ids[0]
+
+
 def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
     """EU requirements mapped to UK principles and ICO guidance."""
     md = [
@@ -244,7 +258,7 @@ def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
         md += ["No grounded principles.", ""]
     for principle in grounded_principles:
         md.append(f"- {cite(principle.principle_id)} {principle.name}: {principle.description}")
-        md.append(f'  - UK quote: "{principle.quote}" {cite(principle.chunk_ids[0])}')
+        md.append(f'  - UK quote: "{principle.quote}" {cite(quote_source(principle.quote, principle.chunk_ids, chunks_by_id))}')
     md += ["", "| Article | " + " | ".join(COMPARISON_COLUMNS) + " |", "|---|" + "---|" * len(COMPARISON_COLUMNS)]
     for article in comparison.articles:
         md.append(f"| Article {article.eu_article} | " + " | ".join(str(n) for n in comparison_counts(article)) + " |")
@@ -270,7 +284,7 @@ def comparison_section(comparison, chunks_by_id: dict[str, Chunk]) -> list[str]:
             if getattr(mapping, "weak_differ_flag", False):
                 md.append("  - Consistency flag: labelled differ, but the explanation or citation suggests the UK text sets no expectation.")
             if mapping.uk_chunk_ids:
-                md.append(f'  - UK quote: "{mapping.uk_quote}" {cite(mapping.uk_chunk_ids[0])}')
+                md.append(f'  - UK quote: "{mapping.uk_quote}" {cite(quote_source(mapping.uk_quote, mapping.uk_chunk_ids, chunks_by_id))}')
         md.append("")
     return md
 

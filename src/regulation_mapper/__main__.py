@@ -47,6 +47,10 @@ def main() -> None:
     compare.add_argument("--model", default="claude-sonnet-5-5")
     compare.add_argument("--max-cost", type=float, default=2.0, help="spending cap in US dollars")
     compare.add_argument("--output", default=str(RESULTS_DIR / "uk_comparison.json"))
+    compare.add_argument(
+        "--resume", action="store_true",
+        help="keep the principles and articles already in --output; map only the missing articles",
+    )
     args = parser.parse_args()
     started = time.perf_counter()
 
@@ -122,6 +126,7 @@ def main() -> None:
         from .compare_uk import (
             UKComparison,
             extract_principles,
+            load_comparison,
             map_article,
             principle_passages,
             retrieve_ico_candidates,
@@ -144,13 +149,28 @@ def main() -> None:
 
         wp_passages = principle_passages(chunks)
         articles = []
+        principles = []
+        done = set()
+        previous_usage = []
+        if args.resume and Path(args.output).exists():
+            # Keep what an earlier, interrupted run already produced.
+            earlier = load_comparison(args.output)
+            if earlier.model != args.model:
+                raise SystemExit(f"{args.output} was made with {earlier.model}, not {args.model}.")
+            principles, articles = earlier.principles, earlier.articles
+            done = {a.eu_article for a in articles}
+            usage_file = Path(args.output).with_suffix(".usage.json")
+            if usage_file.exists():
+                previous_usage = json.loads(usage_file.read_text(encoding="utf-8"))["calls"]
+            print(f"Resuming: keeping {len(principles)} principles and Articles {sorted(done, key=int)}")
         try:
-            principles = extract_principles(wp_passages, llm)
+            if not principles:
+                principles = extract_principles(wp_passages, llm)
             grounded = [p for p in principles if p.grounded]
-            print(f"UK principles: {len(principles)} extracted, {len(grounded)} grounded, "
+            print(f"UK principles: {len(principles)} total, {len(grounded)} grounded, "
                   f"spent about ${llm.cost_usd():.2f}")
             for result in extraction:
-                if result.article not in IN_SCOPE_ARTICLES:
+                if result.article not in IN_SCOPE_ARTICLES or result.article in done:
                     continue
                 requirements = [
                     r for r in result.requirements
@@ -168,13 +188,19 @@ def main() -> None:
                       f"{len(article.unmapped)} unmapped, spent about ${llm.cost_usd():.2f}")
         except LLMError as error:
             print(f"Stopped: {error}")
-            principles = locals().get("principles", [])
+        articles.sort(key=lambda a: int(a.eu_article))   # keep article order after a resume
         save_comparison(UKComparison(args.model, principles, articles), args.output)
+        # The usage file covers every call made for this output, across resumed runs.
+        all_calls = previous_usage + llm.usage_log
+        previous_cost = AnthropicLLM.__new__(AnthropicLLM)   # reuse the price calculation only
+        previous_cost.usage_log = all_calls
         Path(args.output).with_suffix(".usage.json").write_text(
-            json.dumps({"model": args.model, "estimated_cost_usd": llm.cost_usd(), "calls": llm.usage_log}, indent=2),
+            json.dumps({"model": args.model, "estimated_cost_usd": previous_cost.cost_usd(),
+                        "calls": all_calls}, indent=2),
             encoding="utf-8",
         )
-        print(f"Saved {args.output} (estimated cost ${llm.cost_usd():.2f})")
+        print(f"Saved {args.output} (this run about ${llm.cost_usd():.2f}, "
+              f"all runs for this file about ${previous_cost.cost_usd():.2f})")
 
     if args.command in ("extract", "classify", "compare"):
         from evaluation.timings import record_timing

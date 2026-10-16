@@ -231,3 +231,14 @@ def test_spending_cap_stops_calls_before_they_are_made():
     assert llm.cost_usd() == pytest.approx(0.01)       # 5,000 tokens at $2 per million
     with pytest.raises(LLMError, match="Spending cap"):
         llm.complete_json("s", "u", {})
+
+
+
+def test_report_cites_the_passage_that_contains_the_quote():
+    from reporting.report import quote_source
+
+    first = chunk("wp:a", "Sample text without the phrase.")
+    second = chunk("wp:b", "Here the sample quoted phrase does appear in full.")
+    by_id = {"wp:a": first, "wp:b": second}
+    assert quote_source("the sample quoted phrase does appear", ["wp:a", "wp:b"], by_id) == "wp:b"
+    assert quote_source("not anywhere", ["wp:a", "wp:b"], by_id) == "wp:a"   # falls back to the first
