@@ -1,0 +1,11 @@
+{
+  "source": "Chosen by Keyur Patel on 2026-10-17, before seeing the automated statuses for this audit.",
+  "data_quality": "Strict: no missing values, no duplicate rows, smaller class at least 30%, every sensitive group at least 20% of rows.",
+  "accuracy": "Strict: accuracy at least 0.75 and recall on the bad-credit class at least 0.60.",
+  "fairness": "Flag (fail) any approval-rate gap between groups over 5 percentage points; for error rates, any true or false positive rate gap over 5 points.",
+  "small_groups": "Fail if the gap is big, even when the group is small.",
+  "robustness_noise": "Fail if macro F1 drops by more than 0.02 under noise.",
+  "robustness_missing": "A model that crashes on missing input fails; otherwise the same 0.02 macro F1 tolerance.",
+  "explainability": "Sensible and stable: top features make sense for credit risk, and the top 5 stay the same when re-run with another random seed.",
+  "logging_and_documentation": "Complete and counted: every prediction logged with time, version, inputs and output, the count matching the requests; every model card section filled in."
+}

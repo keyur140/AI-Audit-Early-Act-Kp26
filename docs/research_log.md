@@ -72,6 +72,7 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L24 | V2: the two label flags work from wording and can misfire (for example REQ-13-04 is flagged although the UK passage does set an expectation). |
 | L25 | V2: no counterpart means only that the retrieved UK passages do not address a point; ICO retrieval uses the same small embedding model. |
 | L26 | The requirement gold standard was drafted by the assistant (an LLM) and reviewed by Keyur, who accepted the drafts and answered the hard cases himself (14 judgements plus his first 4 requirements in full). Because the extractor is also an LLM, agreement measured against this gold standard is likely to be inflated (circularity); this must be disclosed. |
+| L27 | The manual audit is assisted: Keyur chose every criterion and made every judgement call, but the separate calculations in notebook 05 were written by the assistant. It is independent of the pipeline's code, not of the assistant. It uses the 200-row test set without intervals, unlike the automated audit's cross-validation. |
 
 ## 2026-10-13
 
@@ -489,3 +490,15 @@ Final comparison of the four runs (110 applicable requirements):
   - applicability agreement 97% (kappa 0.76): the rule-based filter missed 4 not-applicable requirements whose conditions it cannot read: REQ-10-27 (systems without model training), REQ-11-06 (SMEs using the simplified form), REQ-15-09 and 15-10 (systems that keep learning after deployment). This confirms limitation L16;
   - time: 15.6 minutes for the assisted gold standard against 5.1 minutes of automated steps (audit 117 s, UK comparison 183 s, report 5 s).
 - Caveat (L26): the gold standard is assistant-drafted and author-reviewed, so the perfect precision and recall are an upper bound, not independent validation.
+
+### Manual audit and comparison with the automated audit
+
+- **Criteria** chosen by Keyur before seeing the automated statuses (`data/gold/manual_audit_criteria.json`): strict data quality (no missing values or duplicates, smaller class at least 30%, every group at least 20%); accuracy at least 0.75 and recall on bad at least 0.60; fail any fairness gap over 5 points, small groups included; noise tolerance 0.02 macro F1; a crash on missing input fails; explainability must be sensible and stable (same top 5 across seeds); logging complete and counted; model card fully filled. During the review he added a macro F1 threshold of 0.65, judged the top features sensible, and failed the logistic regression's explanation stability (4 of 5 top features stable).
+- **Separate calculation**: `notebooks/05_manual_audit.ipynb` (plain pandas and scikit-learn, nothing from `src/audit_runner`; permutation importance instead of SHAP; the 200-row test set; no intervals). Timed: 6.7 minutes. Total manual time recorded: 22.3 minutes over 2 sessions (gold standard 15.6, manual audit 6.7).
+- **Manual statuses**: 20 fail, 13 pass.
+- **Agreement with the automated audit (33 checks)**: 42% (Cohen's kappa 0.24).
+  - All 13 manual passes are also automated passes; the automated audit never failed a check the manual audit passed.
+  - 13 checks are automated `needs_review` and manual `fail`: mainly fairness (12) and the logistic regression's missing-value crash. The automated audit withholds a fail when the interval crosses the threshold or the value is not measurable; the manual criteria fail any gap over 5 points regardless of uncertainty.
+  - 6 checks are automated `pass` and manual `fail`, each explained by a stricter threshold or different evidence: age-group share 0.194 (automated threshold 0.10, manual 0.20); logistic regression accuracy and macro F1 (automated cross-validated 0.754 and 0.686 pass; test-set 0.705 and 0.636 fail the manual 0.75 and 0.65); the logistic regression's explanation stability (SHAP rank correlation 0.988 against a strict permutation-importance top-5 rule); the random forest's selection rate ratio by sex (interval wholly above 0.8, but a 0.088 gap fails the 5-point rule); the random forest's missing-value drop of 0.017 to 0.022 (automated tolerance 0.05, manual 0.02).
+  - The one shared fail: the random forest's recall on bad.
+- Finding: the two audits rarely contradict each other in direction. The disagreement comes from threshold choice and from how uncertainty is handled: the automated audit is uncertainty-aware and cautious about failing, while the manual audit applies stricter thresholds to point estimates. This directly addresses "comparable to a manual audit": comparability depends on agreeing criteria first.
