@@ -55,7 +55,8 @@ def write(path, rows):
 
 def test_templates_have_one_row_per_id_and_empty_judgements(project):
     written = templates.generate(project)
-    assert written == {"requirement_gold.csv": 3, "missed_requirements.csv": 15, "manual_audit.csv": 2}
+    assert written == {"requirement_gold.csv": 3, "missed_requirements.csv": 15, "manual_audit.csv": 2,
+                       "retrieval_questions.json": 15, "risk_cases.json": 10}
     gold = read(project / "data" / "gold" / "requirement_gold.csv")
     assert [r["requirement_id"] for r in gold] == ["REQ-10-01", "REQ-10-02", "REQ-10-03"]
     assert gold[0]["extracted_text"] == "text of REQ-10-01"
@@ -95,7 +96,8 @@ def test_validator_reports_invalid_values_and_unknown_ids(project):
     assert "REQ-99-99 is not in results/requirements.json" in joined
     assert "manual_status = 'ok'" in joined
     assert "manual_value 'high' is not a number" in joined
-    assert any("is empty" in w for w in report.warnings)       # unfilled cells are only warnings
+    # A row nobody has started is counted as not done, not reported as an error.
+    assert report.not_done["requirement_gold.csv"] == 1
 
 
 def test_validator_accepts_a_correct_file(project):
@@ -171,3 +173,114 @@ def test_passage_level_gold_from_the_new_files(project):
     assert passages["eu_ai_act:art_10:par_1"] == {"chunk_id": "eu_ai_act:art_10:par_1", "contains_requirement": "yes", "gold_testability": "automatic"}
     assert passages["eu_ai_act:art_10:par_2"]["contains_requirement"] == "no"
     assert "eu_ai_act:art_10:par_3" not in passages               # not judged yet
+
+
+
+# --- version 2 of the gold tools: blank JSON templates, samples, conflicts ---------
+
+def test_json_templates_are_blank_and_validate_without_errors(project):
+    templates.generate(project)
+    questions = json.loads((project / "data" / "gold" / "retrieval_questions.json").read_text(encoding="utf-8"))
+    cases = json.loads((project / "data" / "gold" / "risk_cases.json").read_text(encoding="utf-8"))
+    assert all(q["question"] == "" and q["expected_chunk_ids"] == [] for q in questions["questions"])
+    assert all(c["description"] == "" and c["expected_tier"] == "" for c in cases["cases"])
+    report = validate_gold.validate(project)
+    assert report.errors == []
+    assert report.not_done["retrieval_questions.json"] == 15 and report.not_done["risk_cases.json"] == 10
+    assert any("TEMPLATE" in w for w in report.warnings)
+
+
+def test_partly_filled_json_entries_are_errors(project):
+    templates.generate(project)
+    path = project / "data" / "gold" / "retrieval_questions.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["questions"][0]["question"] = "A question with no expected passage?"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    path = project / "data" / "gold" / "risk_cases.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["cases"][0]["description"] = "A sample system."
+    data["cases"][0]["expected_tier"] = "very_risky"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    errors = " | ".join(validate_gold.validate(project).errors)
+    assert "RQ-01: no expected_chunk_ids" in errors
+    assert "RC-01: expected_tier 'very_risky'" in errors
+
+
+def test_samples_are_reproducible_label_free_subsets(project):
+    first = templates.generate_samples(project, seed=7, n_requirements=2, n_checks=1)
+    again = templates.generate_samples(project, seed=7, n_requirements=2, n_checks=1)
+    assert first == again                                            # the seed fixes the draw
+    req_ids = first[templates.REQUIREMENT_SAMPLE_FILE]
+    assert len(req_ids) == 2 and set(req_ids) <= {"REQ-10-01", "REQ-10-02", "REQ-10-03"}
+    sample = read(project / "data" / "gold" / templates.REQUIREMENT_SAMPLE_FILE)
+    assert list(sample[0]) == templates.REQUIREMENT_GOLD_COLUMNS
+    assert all(not r[c] for r in sample for c in templates.REQUIREMENT_GOLD_JUDGEMENTS)
+    text = (project / "data" / "gold" / templates.REQUIREMENT_SAMPLE_FILE).read_text(encoding="utf-8")
+    assert "automatic" not in text and "human" not in text           # no extractor testability
+    checks = read(project / "data" / "gold" / templates.MANUAL_SAMPLE_FILE)
+    assert list(checks[0]) == templates.MANUAL_SAMPLE_COLUMNS
+    assert "requirement_ref" not in checks[0]                        # the pipeline's provision link is hidden
+    assert len(checks) == 1 and not checks[0]["manual_status"]
+
+
+def test_samples_never_overwrite_labels_without_force(project):
+    templates.generate_samples(project, seed=7, n_requirements=2, n_checks=1)
+    path = project / "data" / "gold" / templates.MANUAL_SAMPLE_FILE
+    rows = read(path)
+    rows[0]["manual_status"] = "pass"
+    write(path, rows)
+    rewritten = templates.generate_samples(project, seed=8, n_requirements=2, n_checks=1)
+    assert templates.MANUAL_SAMPLE_FILE not in rewritten
+    assert read(path)[0]["manual_status"] == "pass"
+
+
+def test_conflicting_labels_in_template_and_sample_are_errors(project):
+    templates.generate(project)
+    templates.generate_samples(project, seed=7, n_requirements=3, n_checks=2)
+    full_path = project / "data" / "gold" / "requirement_gold.csv"
+    sample_path = project / "data" / "gold" / templates.REQUIREMENT_SAMPLE_FILE
+    full, sample = read(full_path), read(sample_path)
+    full[0].update(is_requirement="yes", correctly_stated="yes", gold_testability="human", applies_to_system="yes")
+    match = next(r for r in sample if r["requirement_id"] == full[0]["requirement_id"])
+    match.update(is_requirement="no")
+    write(full_path, full)
+    write(sample_path, sample)
+    assert any("judged differently" in e for e in validate_gold.validate(project).errors)
+
+
+def test_harness_uses_the_sample_and_estimates_recall(project):
+    templates.generate(project)
+    templates.generate_samples(project, seed=7, n_requirements=2, n_checks=1)
+    path = project / "data" / "gold" / templates.REQUIREMENT_SAMPLE_FILE
+    sample = read(path)
+    sample[0].update(is_requirement="yes", correctly_stated="yes", gold_testability="human", applies_to_system="yes")
+    sample[1].update(is_requirement="no")
+    write(path, sample)
+    missed_path = project / "data" / "gold" / "missed_requirements.csv"
+    missed = read(missed_path)
+    missed[0].update(chunk_id="eu_ai_act:art_10:par_5", requirement_text="A missed duty.",
+                     gold_testability="human", applies_to_system="yes")
+    write(missed_path, missed)
+
+    req = harness.run_harness(project)["requirements_vs_gold"]
+    assert req["n_judged"] == 2 and req["judged_from"] == {templates.REQUIREMENT_SAMPLE_FILE: 2}
+    assert req["precision"] == pytest.approx(0.5)
+    low, high = req["precision_ci95"]
+    assert low < 0.5 < high                                       # a wide interval for n = 2
+    assert "recall" not in req                                    # not a full count...
+    # ...so recall is estimated: 0.5 x 3 extracted = 1.5 real, plus 1 missed.
+    assert req["recall_estimated"] == pytest.approx(1.5 / 2.5)
+
+
+def test_manual_comparison_reads_the_template_and_the_sample(project):
+    from evaluation.pipeline_eval import compare_with_manual_audit
+
+    templates.generate(project)
+    templates.generate_samples(project, seed=7, n_requirements=2, n_checks=1)
+    sample_path = project / "data" / "gold" / templates.MANUAL_SAMPLE_FILE
+    sample = read(sample_path)
+    sample[0]["manual_status"] = "Pass"                                 # case does not matter
+    write(sample_path, sample)
+    audit = json.loads((project / "results" / "audit_results.json").read_text(encoding="utf-8"))
+    outcome = compare_with_manual_audit(audit, [project / "data" / "gold" / "manual_audit.csv", sample_path])
+    assert outcome["n_compared"] == 1 and outcome["n_checks_total"] == 2

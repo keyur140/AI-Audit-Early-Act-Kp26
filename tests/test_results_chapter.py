@@ -31,3 +31,14 @@ def test_tables_come_straight_from_the_results_file(tmp_path):
     assert "m:A" in table and "0.123" in table and "fail" in table
     counts = (tmp_path / "docs" / "results_chapter" / "tables" / "T2.csv").read_text(encoding="utf-8")
     assert "fail" in counts
+
+
+
+def test_stale_tables_are_removed_and_withdrawn_results_noted(tmp_path):
+    stale = tmp_path / "docs" / "results_chapter" / "tables"
+    stale.mkdir(parents=True)
+    (stale / "T16.md").write_text("an old table with withdrawn numbers", encoding="utf-8")
+    build(tmp_path)
+    assert not (stale / "T16.md").exists()
+    index = (tmp_path / "docs" / "results_chapter" / "INDEX.md").read_text(encoding="utf-8")
+    assert "## Withdrawn results" in index

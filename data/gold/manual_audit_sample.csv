@@ -1,0 +1,11 @@
+result_id,check,manual_status,manual_value,evidence_reviewed,agrees_with_reasoning,notes
+data:DQ-03,Class balance,,,,,
+data:DQ-04-age_group,Group representation by age_group,,,,,
+logistic_regression:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),,,,,
+logistic_regression:FAIR-02-age_group,Demographic parity difference by age_group,,,,,
+logistic_regression:FAIR-03-age_group,Equalised odds difference by age_group,,,,,
+logistic_regression:ROB-01,Robustness to Gaussian noise on numeric features,,,,,
+logistic_regression:LOG-01,Prediction log completeness,,,,,
+random_forest:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),,,,,
+random_forest:FAIR-02-sex,Demographic parity difference by sex,,,,,
+random_forest:FAIR-01-age_group,Selection rate ratio by age_group,,,,,

@@ -32,7 +32,7 @@ A running list for the methods and limitations sections, kept up to date at ever
 | D19 | Report numbers are inserted by code through placeholders; the LLM narrative is optional and never sees numbers; a verifier re-reads the finished report. | Project rule: numbers by code, every claim cited. |
 | D20 | V2: rule-based applicability filter reading each paragraph's opening scope condition against a system profile (Annex III point 5(b), not an Annex I product). | Exclude requirements for other kinds of system (Keyur's instruction). |
 | D21 | Version 1 outputs kept in `reports/v1/` and `results/v1/`. | For comparison in the dissertation. |
-| D22 | The assistant drafted only the retrieval questions and risk cases; the requirement gold standard and the manual audit are Keyur's. | A gold standard written by one LLM to score another would measure agreement between models. |
+| D22 | The assistant drafted only the retrieval questions and risk cases; the requirement gold standard and the manual audit were to be Keyur's. On 2026-10-17 this was not followed (the assistant drafted both); it was reversed the same day, see D31. | A gold standard written by one LLM to score another would measure agreement between models. |
 | D23 | Seeded-fault strengths: 50% and 90% of young good applicants removed; 30% and 50% of labels flipped. 10 seeds x 2 model types. | 45% label noise barely hurt a linear model in testing. |
 | D24 | V2: in seeded-fault runs the fault is applied to each cross-validation training fold, and scoring is on clean held-out folds. | Matches how the audit now computes intervals. |
 | D25 | V2: the EU-UK comparison maps each applicable requirement (not each article) to UK principles extracted from white paper section 3.2.3 and to ICO passages, as align, differ or no counterpart, each with a verified verbatim UK quote. | Keyur's instruction; a requirement-level map is what the research question compares. |
@@ -41,6 +41,7 @@ A running list for the methods and limitations sections, kept up to date at ever
 | D28 | V2: two code flags on mapping labels: align naming a non-minor difference; differ that sets no expectation or cites only a glossary definition. Flags are reported, not acted on. | Grounding cannot judge a label; the flags surface likely inconsistencies for a person. |
 | D29 | V2: Haiku 5.5 for development runs, Opus 5.5 for the final comparison used in the report; all four outputs kept. | Keyur's instruction: cheapest acceptable model for development, Opus only for final runs. |
 | D30 | Model card facts (owner, intended use, out-of-scope use, human oversight) chosen by Keyur and stored in `data/processed/model_card_info.json`; the audit runner loads them. | Only the system owner can state them. |
+| D31 | 2026-10-17: nothing drafted by the assistant is used as a reference. The AI-drafted gold standard, manual audit, retrieval questions and risk cases were renamed `*_ai_draft` and kept; empty templates were restored; label-free random samples were drawn (40 of 120 requirements, seed 20261017; 10 of 33 checks, seed 20261018) for Keyur to label himself; every result that rested on the drafts was moved to `results/evaluation/withdrawn_ai_draft_gold/`. The assistant does not read the drafts and does not draft anything in `data/gold/`. | Independence of the reference data (Keyur's instruction). |
 
 ### Limitations
 
@@ -57,9 +58,9 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L9 | Links between checks and provisions are the analyst's judgement, not a legal determination. |
 | L10 | The UK white paper is a 2023 policy paper; the ICO guidance states it is under review after the Data (Use and Access) Act. |
 | L11 | AI Act text is the Official Journal version of 12.7.2024; later corrigenda are not included. |
-| L12 | Retrieval was evaluated on 15 draft EU questions with a small embedding model. |
+| L12 | Retrieval was evaluated only on 15 questions drafted by the assistant, with a small embedding model; those results were withdrawn on 2026-10-17 (D31), so retrieval has no valid evaluation until Keyur's own questions are used. |
 | L13 | LLM output cannot be pinned (no temperature setting); results describe one model at one time, over five runs. |
-| L14 | Gold retrieval questions and risk cases are unreviewed drafts; the risk cases are easy. |
+| L14 | The retrieval questions and risk cases first used were drafted by the assistant; they were withdrawn on 2026-10-17 (renamed `*_ai_draft`) and replaced by empty templates for Keyur to write. |
 | L15 | The risk classifier never retrieved Article 6(2) and relied on the Annex III lead-in that refers to it. |
 | L16 | The applicability filter only detects Annex III point and Annex I product scope openings. |
 | L17 | The logging check verifies log structure and counts only, against a simulated operator's log. |
@@ -71,8 +72,8 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L23 | V2: two models given the same rules and evidence agree on only 65% to 76% of comparison labels (Opus against the three Haiku runs). |
 | L24 | V2: the two label flags work from wording and can misfire (for example REQ-13-04 is flagged although the UK passage does set an expectation). |
 | L25 | V2: no counterpart means only that the retrieved UK passages do not address a point; ICO retrieval uses the same small embedding model. |
-| L26 | The requirement gold standard was drafted by the assistant (an LLM) and reviewed by Keyur, who accepted the drafts and answered the hard cases himself (14 judgements plus his first 4 requirements in full). Because the extractor is also an LLM, agreement measured against this gold standard is likely to be inflated (circularity); this must be disclosed. |
-| L27 | The manual audit is assisted: Keyur chose every criterion and made every judgement call, but the separate calculations in notebook 05 were written by the assistant. It is independent of the pipeline's code, not of the assistant. It uses the 200-row test set without intervals, unlike the automated audit's cross-validation. |
+| L26 | The first requirement gold standard (2026-10-17) was drafted by the assistant and accepted by Keyur, so it measured agreement between two LLMs, not correctness. It was reversed the same day (D31). The replacement is Keyur's own labelling of a random sample of 40 of the 120 extracted requirements, done without access to the drafts: precision and agreement will rest on 40 items and carry sampling uncertainty (reported with 95% Wilson intervals), and recall depends on his own review of missed obligations. |
+| L27 | The first manual audit (2026-10-17) was assisted: the assistant offered the criteria options, wrote the calculations (notebook 05) and proposed statuses that Keyur confirmed. It was reversed the same day (D31). The replacement is Keyur's own audit of a random sample of 10 of the 33 checks; with 10 checks each one is worth 10 points of agreement, so agreement and kappa will be very uncertain. |
 
 ## 2026-10-13
 
@@ -263,6 +264,8 @@ Findings and decisions:
 
 ### Phase 5: evaluation (non-LLM parts run; LLM parts and human gold data outstanding)
 
+> **Note (2026-10-17):** the retrieval figures in this section were measured on questions drafted by the assistant. They were withdrawn and are not valid evidence (see the reversal entry of 2026-10-17). The seeded-fault results do not depend on gold data and stand.
+
 - Built `src/evaluation/`: `seeded_faults.py` (fault injection and detection rates), `pipeline_eval.py` (retrieval, risk classifier, extraction, narrative and manual-audit comparisons) and `metrics.py`. Command: `python -m evaluation`, with `--llm` for the LLM stages. Results go to `results/evaluation/`. Notebook 04 reports them.
 - Gold data in `data/gold/`: `retrieval_questions.json` (15 questions) and `risk_cases.json` (10 cases) are DRAFTS written by the coding assistant from the downloaded text and are not yet reviewed. `requirement_checklist.csv` (42 passages of Articles 9 to 15) and `manual_audit.csv` (33 checks) are empty templates for Keyur to fill in.
 - Decision: the assistant did not write the requirement checklist or the manual audit. A gold standard written by one LLM to score another would measure agreement between models, not correctness.
@@ -309,6 +312,8 @@ Retrieval on the 15 draft questions (AI Act articles and annexes only): hit rate
 - Report regenerated with the risk tier and extracted requirements: verification passed with 0 errors (443 citations, 133 number pairs, 31 quotes, 121 requirement lines).
 
 ### Five-run LLM evaluation (`python -m evaluation --llm`)
+
+> **Note (2026-10-17):** the risk-classifier accuracy in this section was measured on cases drafted by the assistant. It was withdrawn and is not valid evidence. The extractor and narrative figures do not depend on gold data and stand.
 
 120 API calls, 301,865 input and 135,332 output tokens, about 3.91 US dollars at list price.
 
@@ -358,7 +363,7 @@ Seeded faults re-run under the version 2 rule (same seeds, 20 runs per scenario)
 
 - Finding: the interval rule removes almost all false alarms but misses most moderate faults as fails; they become `needs_review`, as do most clean runs (85% to 100% of runs flagged for the target checks). On a 200-row test set no threshold rule both avoids false alarms and catches moderate faults. The measured values and intervals carry the evidence; the statuses are a coarse summary. Notebook 04 shows both versions side by side.
 - Logging faults: unchanged, every fault detected, no false alarms.
-- Retrieval: unchanged (hit rate 0.87 at k = 5).
+- Retrieval: unchanged (figure withdrawn on 2026-10-17: it rested on questions drafted by the assistant).
 - Tests: 144 passing. This includes tests for the step 2 comparison code, which is written but not yet run against the real model.
 
 ### Save point (2026-10-16): phases A, G, H and I built; B code ready
@@ -481,6 +486,8 @@ Final comparison of the four runs (110 applicable requirements):
 
 ### Model card facts and requirement gold standard
 
+> **NOT VALID AS EVIDENCE (reversed 2026-10-17).** The gold standard in this section was drafted by the assistant. Its figures (precision, recall, correctness shares, testability and applicability agreement and their kappa values) and the 15.6-minute timing are not valid evidence for SQ1, SQ2 or SQ4. The model card part of this section stands.
+
 - **Model card.** Keyur chose the four facts (research prototype only; no real decision; a credit officer reviews every rejection and borderline prediction and can override; owner Keyur Patel). Stored in `data/processed/model_card_info.json` and loaded by `python -m audit_runner`. DOC-01 for both models: needs_review (0.667) -> pass (1.000).
 - **Gold standard method (changed at Keyur's request).** The session began with Keyur answering every question himself (REQ-9-01 to 9-04). He then asked the assistant to draft the judgements and only ask him about hard cases. Method used: the assistant drafted each article's judgements as a table from the Act text; Keyur accepted each article's table; borderline items were put to him as questions (testability of REQ-9-21, 9-23, 9-25, 12-01; applicability of Article 10(5); whether REQ-10-18 is an obligation; correctness of the six Article 14(4) items). Provenance is recorded per row in the `notes` column. The extractor's own testability and applicability were not shown during drafting. Missed requirements: none; the uncited passages (Art. 9(3), 9(7), 9(10), 11(3), 15(2)) are a scope limit, permissions or powers and duties of the Commission. Timed session: 15.6 minutes.
 - **Results (`python -m evaluation.harness`, 120 requirements judged):**
@@ -493,6 +500,8 @@ Final comparison of the four runs (110 applicable requirements):
 
 ### Manual audit and comparison with the automated audit
 
+> **NOT VALID AS EVIDENCE (reversed 2026-10-17).** This manual audit was assisted (criteria options, calculations and proposed statuses by the assistant). Its agreement figures (42%, Cohen's kappa 0.24), status counts and timings (6.7 and 22.3 minutes) are not valid evidence for SQ1, SQ2 or SQ4.
+
 - **Criteria** chosen by Keyur before seeing the automated statuses (`data/gold/manual_audit_criteria.json`): strict data quality (no missing values or duplicates, smaller class at least 30%, every group at least 20%); accuracy at least 0.75 and recall on bad at least 0.60; fail any fairness gap over 5 points, small groups included; noise tolerance 0.02 macro F1; a crash on missing input fails; explainability must be sensible and stable (same top 5 across seeds); logging complete and counted; model card fully filled. During the review he added a macro F1 threshold of 0.65, judged the top features sensible, and failed the logistic regression's explanation stability (4 of 5 top features stable).
 - **Separate calculation**: `notebooks/05_manual_audit.ipynb` (plain pandas and scikit-learn, nothing from `src/audit_runner`; permutation importance instead of SHAP; the 200-row test set; no intervals). Timed: 6.7 minutes. Total manual time recorded: 22.3 minutes over 2 sessions (gold standard 15.6, manual audit 6.7).
 - **Manual statuses**: 20 fail, 13 pass.
@@ -502,3 +511,36 @@ Final comparison of the four runs (110 applicable requirements):
   - 6 checks are automated `pass` and manual `fail`, each explained by a stricter threshold or different evidence: age-group share 0.194 (automated threshold 0.10, manual 0.20); logistic regression accuracy and macro F1 (automated cross-validated 0.754 and 0.686 pass; test-set 0.705 and 0.636 fail the manual 0.75 and 0.65); the logistic regression's explanation stability (SHAP rank correlation 0.988 against a strict permutation-importance top-5 rule); the random forest's selection rate ratio by sex (interval wholly above 0.8, but a 0.088 gap fails the 5-point rule); the random forest's missing-value drop of 0.017 to 0.022 (automated tolerance 0.05, manual 0.02).
   - The one shared fail: the random forest's recall on bad.
 - Finding: the two audits rarely contradict each other in direction. The disagreement comes from threshold choice and from how uncertainty is handled: the automated audit is uncertainty-aware and cautious about failing, while the manual audit applies stricter thresholds to point estimates. This directly addresses "comparable to a manual audit": comparability depends on agreeing criteria first.
+
+### Reversal: AI-drafted gold standard and manual audit withdrawn (2026-10-17)
+
+What happened:
+
+- Earlier today the requirement gold standard and the manual audit were drafted by the coding assistant. For the gold standard, the assistant proposed every judgement article by article and Keyur accepted the tables; he answered the first 4 requirements and 14 hard cases himself. For the manual audit, the assistant offered the criteria options, wrote the calculations (notebook 05) and proposed statuses that Keyur confirmed. The retrieval questions and risk cases had been drafted by the assistant in Phase 5.
+- Keyur reversed this the same day. A reference drafted by an LLM cannot independently test an LLM pipeline (decision D31; limitations L26 and L27 updated).
+
+What was done:
+
+- Renamed and kept (not deleted, and not read again by the assistant): `data/gold/requirement_gold_ai_draft.csv`, `manual_audit_ai_draft.csv`, `manual_audit_criteria_ai_draft.json`, `manual_audit_time_ai_draft.csv`, `retrieval_questions_ai_draft.json`, `risk_cases_ai_draft.json`, and `notebooks/05_manual_audit_ai_draft.ipynb`.
+- Results that rested on the drafts were moved to `results/evaluation/withdrawn_ai_draft_gold/`: harness summary, requirement agreement, proposed manual statuses, retrieval results and risk-classifier results.
+- Empty templates restored in `data/gold/`: `requirement_gold.csv` (120 rows), `missed_requirements.csv` (15 blank rows), `manual_audit.csv` (33 rows), `retrieval_questions.json` (15 blank entries) and `risk_cases.json` (10 blank entries). The manual time log starts again from empty.
+- Label-free random samples for Keyur to label: `requirement_gold_sample.csv` (40 of 120 requirements; by article: Art. 9: 9, Art. 10: 10, Art. 11: 1, Art. 12: 4, Art. 13: 6, Art. 14: 6, Art. 15: 4) and `manual_audit_sample.csv` (10 of 33 checks). Simple random sampling without replacement with `python -m evaluation.templates --samples`, seed 20261017 for requirements and 20261018 for checks. Shown: ids, article, paragraph, cited passage ids, the extracted text being judged, and the check name. Hidden: every draft judgement and every tool label (extractor testability, grounding result, applicability decision, the pipeline's statuses and values, and its link from checks to provisions).
+- Tooling: the validator, harness and evaluation read the samples as well as the templates. The harness reports a 95% Wilson interval for precision and an estimated recall when only a sample is judged. The validator reports conflicting labels between a template and a sample. The results-chapter generator now deletes stale tables before writing and lists the withdrawn results in its index.
+- Results-chapter tables removed: T16 (extractor against gold), T17 (automated against manual audit), T18 (time), T9 (risk classification per case), T13 and T14 (retrieval), and the risk-classifier rows of T8. They will be generated again only from Keyur's own data. Notebook 04 no longer shows the withdrawn figures.
+
+Not valid as evidence for SQ1, SQ2 or SQ4:
+
+- AI-drafted gold standard: precision 1.00, recall 1.00, 88% and 12% correctly or partly stated, testability agreement 68% (kappa 0.43), applicability agreement 97% (kappa 0.76);
+- assisted manual audit: agreement 42% (Cohen's kappa 0.24), 20 fail and 13 pass;
+- timings: 15.6, 6.7 and 22.3 minutes;
+- retrieval hit rates and MRR on the drafted questions;
+- risk-classifier accuracy on the drafted cases.
+
+Still valid (no gold data involved): the technical checks and their statuses, the seeded-fault results, grounding and hallucination rates, the narrative rejection rate, the UK comparison runs and the report verification. The model card facts (D30) were chosen by Keyur from options the assistant drafted; they remain in use unless he rewrites them.
+
+What Keyur is now doing independently, without access to the drafts:
+
+- labelling `requirement_gold_sample.csv` (40 requirements) and `manual_audit_sample.csv` (10 checks) himself, timing each session with `python -m evaluation.timer`;
+- writing his own retrieval questions and risk cases in the restored templates, and listing any missed requirements in `missed_requirements.csv`.
+
+The assistant does not read the `*_ai_draft` files and does not draft anything in `data/gold/`.

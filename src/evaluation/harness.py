@@ -4,9 +4,11 @@
 
 Reads (all optional; whatever is missing is reported as "not available"):
 
-    data/gold/requirement_gold.csv       your judgement of each extracted requirement
+    data/gold/requirement_gold.csv       your judgement of extracted requirements (full template)
+    data/gold/requirement_gold_sample.csv  your judgement of the random sample of 40
     data/gold/missed_requirements.csv    requirements the extractor missed
-    data/gold/manual_audit.csv           your manual audit statuses
+    data/gold/manual_audit.csv           your manual audit statuses (full template)
+    data/gold/manual_audit_sample.csv    your manual audit of the random sample of 10
     data/gold/manual_audit_time.csv      your timed sessions (timer.py)
     results/requirements.json            the extractor's output
     results/applicability.json           the applicability filter's decisions
@@ -21,15 +23,20 @@ Writes:
 
 Definitions (for the methods chapter):
 
-    precision        extracted requirements you judged real / extracted requirements you judged
+    precision        extracted requirements you judged real / extracted requirements you judged,
+                     with a 95% Wilson interval (important when only a sample is judged)
     recall           extracted requirements you judged real /
-                     (those + requirements you listed as missed)
+                     (those + requirements you listed as missed). When only a sample is
+                     judged, the number of real extracted requirements is estimated as
+                     precision x all extracted, and recall is reported as an estimate.
+                     Recall assumes missed_requirements.csv lists every missed obligation.
     unsupported rate extracted requirements you judged not real / judged (a content-level
                      hallucination measure, complementing the citation-level grounding check)
     agreement        share of requirements where your class equals the pipeline's, with
                      Cohen's kappa correcting for chance agreement
 
-The harness only reads your files. Run validate_gold.py first to catch format problems.
+The harness only reads your files, never the *_ai_draft files. Run validate_gold.py first
+to catch format problems.
 """
 
 from __future__ import annotations
@@ -42,8 +49,9 @@ import pandas as pd
 
 from regulation_mapper.extract import load_extraction
 
-from .metrics import accuracy, cohen_kappa
+from .metrics import accuracy, cohen_kappa, wilson_interval
 from .pipeline_eval import compare_with_manual_audit
+from .templates import MANUAL_SAMPLE_FILE, REQUIREMENT_SAMPLE_FILE
 from .timer import total_minutes
 from .timings import load_timings
 
@@ -72,9 +80,25 @@ def _agreement(predicted: list[str], gold: list[str]) -> dict:
     return result
 
 
+def judged_requirement_rows(root: Path) -> tuple[dict[str, dict], dict[str, str]]:
+    """Judged rows from the full template and the sample: ({id: row}, {id: file name}).
+
+    A row counts as judged once is_requirement is filled in. If the same id is
+    judged in both files, the full template wins (validate_gold.py reports it).
+    """
+    rows: dict[str, dict] = {}
+    source: dict[str, str] = {}
+    for name in ("requirement_gold.csv", REQUIREMENT_SAMPLE_FILE):
+        for row in _read_csv(root / "data" / "gold" / name):
+            rid = row["requirement_id"].strip()
+            if _norm(row.get("is_requirement")) and rid not in rows:
+                rows[rid], source[rid] = row, name
+    return rows, source
+
+
 def requirement_metrics(root: Path) -> tuple[dict, pd.DataFrame]:
     """Precision, recall, correctness and per-requirement agreement for the extractor."""
-    gold_rows = {r["requirement_id"].strip(): r for r in _read_csv(root / "data" / "gold" / "requirement_gold.csv")}
+    gold_rows, gold_source = judged_requirement_rows(root)
     missed = [r for r in _read_csv(root / "data" / "gold" / "missed_requirements.csv") if r.get("requirement_text", "").strip()]
     requirements_file = root / "results" / "requirements.json"
     if not requirements_file.exists():
@@ -105,15 +129,33 @@ def requirement_metrics(root: Path) -> tuple[dict, pd.DataFrame]:
             }
         )
     table = pd.DataFrame(rows)
-    summary: dict = {"n_extracted": len(extracted), "n_judged": len(table), "n_missed_listed": len(missed)}
+    summary: dict = {
+        "n_extracted": len(extracted),
+        "n_judged": len(table),
+        "judged_from": pd.Series(list(gold_source.values()), dtype=str).value_counts().to_dict(),
+        "n_missed_listed": len(missed),
+    }
     if table.empty:
-        summary["note"] = "no requirement has been judged yet in requirement_gold.csv"
+        summary["note"] = "no requirement has been judged yet (template or sample)"
         return summary, table
 
     real = table[table["is_requirement"] == "yes"]
     summary["precision"] = len(real) / len(table)
+    summary["precision_ci95"] = wilson_interval(len(real), len(table))
     summary["unsupported_rate"] = 1 - summary["precision"]
-    summary["recall"] = len(real) / (len(real) + len(missed)) if (len(real) + len(missed)) else None
+    if len(table) == len(extracted):
+        summary["recall"] = len(real) / (len(real) + len(missed)) if (len(real) + len(missed)) else None
+    else:
+        # Only a sample is judged: scale the share of real requirements to all extracted ones.
+        estimated_real = summary["precision"] * len(extracted)
+        summary["recall_estimated"] = (
+            estimated_real / (estimated_real + len(missed)) if (estimated_real + len(missed)) else None
+        )
+        summary["note"] = (
+            f"Judged a sample of {len(table)} of {len(extracted)} extracted requirements: precision and "
+            "agreement describe the sample (see precision_ci95); recall is an estimate and assumes "
+            "missed_requirements.csv lists every obligation missed in Articles 9 to 15."
+        )
     # Precision among only the requirements that passed the grounding check (those a report would show).
     grounded = table[table["grounded"]]
     summary["precision_grounded_only"] = (grounded["is_requirement"] == "yes").mean() if len(grounded) else None
@@ -213,12 +255,12 @@ def run_harness(project_root: str | Path = ".") -> dict:
     manual = {"note": "results/audit_results.json not found"}
     reasoning = {}
     manual_file = root / "data" / "gold" / "manual_audit.csv"
-    if not manual_file.exists():
-        manual = {"note": "data/gold/manual_audit.csv not found"}
+    if not manual_file.exists() and not (root / "data" / "gold" / MANUAL_SAMPLE_FILE).exists():
+        manual = {"note": "no manual audit file found"}
     elif audit_file.exists():
         audit = json.loads(audit_file.read_text(encoding="utf-8"))
-        manual = compare_with_manual_audit(audit, manual_file)
-        rows = _read_csv(root / "data" / "gold" / "manual_audit.csv")
+        manual = compare_with_manual_audit(audit, [manual_file, root / "data" / "gold" / MANUAL_SAMPLE_FILE])
+        rows = _read_csv(manual_file) + _read_csv(root / "data" / "gold" / MANUAL_SAMPLE_FILE)
         answers = [_norm(r.get("agrees_with_reasoning")) for r in rows if _norm(r.get("agrees_with_reasoning"))]
         reasoning = pd.Series(answers).value_counts().to_dict() if answers else {}
 

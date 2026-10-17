@@ -243,3 +243,23 @@ def test_evaluate_extraction_measures_hallucination_and_gold_coverage():
     assert summary["gold_passage_coverage"]["mean"] == 1.0
     assert summary["extraction_from_non_requirement_passages"]["mean"] == 0.0
     assert summary["testability_agreement_with_gold"]["mean"] == 1.0
+
+
+
+def test_blank_gold_entries_are_skipped_by_retrieval_evaluation():
+    gold = {"questions": [
+        {"id": "Q1", "question": "", "expected_chunk_ids": []},          # blank template slot
+        {"id": "Q2", "question": "second?", "expected_chunk_ids": ["c"]},
+    ]}
+    table, summary = evaluate_retrieval(FakeRetriever(["a", "b", "c"]), gold, ks=(1, 3))
+    assert summary["n_questions"] == 1 and table["id"].tolist() == ["Q2"]
+    table, summary = evaluate_retrieval(FakeRetriever(["a"]), {"questions": [gold["questions"][0]]})
+    assert summary["n_questions"] == 0 and table.empty
+
+
+def test_wilson_interval_known_value():
+    from evaluation.metrics import wilson_interval
+
+    low, high = wilson_interval(8, 10)
+    assert low == pytest.approx(0.490, abs=0.001) and high == pytest.approx(0.943, abs=0.001)
+    assert wilson_interval(0, 0) == (0.0, 0.0)

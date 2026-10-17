@@ -34,6 +34,10 @@ class Chapter:
         self.out = root / "docs" / "results_chapter"
         (self.out / "tables").mkdir(parents=True, exist_ok=True)
         (self.out / "figures").mkdir(parents=True, exist_ok=True)
+        # Delete the previous outputs first, so a table whose source has gone
+        # (for example withdrawn results) cannot linger as a stale file.
+        for old_file in [*(self.out / "tables").glob("T*"), *(self.out / "figures").glob("F*")]:
+            old_file.unlink()
         self.index: list[str] = []
         self.skipped: list[str] = []
 
@@ -70,6 +74,16 @@ class Chapter:
         ]
         if self.skipped:
             lines += ["Not generated yet (source missing):", "", *self.skipped, ""]
+        lines += [
+            "## Withdrawn results",
+            "",
+            "On 2026-10-17 every result computed against AI-drafted gold data was withdrawn: the requirement "
+            "gold standard, the manual audit, the retrieval questions and the risk cases had been drafted by "
+            "the coding assistant. The affected files were moved to `results/evaluation/withdrawn_ai_draft_gold/` "
+            "and are not valid evidence. Tables on gold-standard agreement, manual-audit agreement, time, "
+            "retrieval and risk classification are generated again only from Keyur's own gold data.",
+            "",
+        ]
         (self.out / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -207,7 +221,9 @@ def build(project_root: str | Path = ".") -> Chapter:
                                           correct_runs=("correct", "sum"),
                                           runs=("correct", "size"),
                                           evidence_retrieved=("evidence_retrieved", "mean")).reset_index()
-        ch.table("9", "Risk classification per draft case over five runs.", per_case, src)
+        ch.table("9", "Risk classification per gold case over five runs.", per_case, src)
+    else:
+        ch.skip("T9", src)
 
     # --- Seeded faults ----------------------------------------------------------------
     src = "results/evaluation/seeded_faults_model_summary.csv"
@@ -240,9 +256,11 @@ def build(project_root: str | Path = ".") -> Chapter:
     # --- Retrieval ----------------------------------------------------------------------
     src = "results/evaluation/retrieval_per_question.csv"
     if ch.path(src).exists():
-        ch.table("13", "Retrieval per draft question.", pd.read_csv(ch.path(src)), src)
+        ch.table("13", "Retrieval per gold question.", pd.read_csv(ch.path(src)), src)
         summary = _json(ch.path("results/evaluation/retrieval_summary.json"))
         ch.table("14", "Retrieval summary.", pd.DataFrame([summary]), "results/evaluation/retrieval_summary.json")
+    else:
+        ch.skip("T13 and T14", src)
 
     # --- EU-UK comparison -----------------------------------------------------------------
     src = "results/uk_comparison.json"
@@ -285,9 +303,12 @@ def build(project_root: str | Path = ".") -> Chapter:
             ch.table("17", "Automated against manual audit statuses.",
                      pd.DataFrame([{k: manual.get(k) for k in ("n_compared", "agreement", "cohen_kappa")}]), src)
         t = h.get("time", {})
-        ch.table("18", "Time: manual audit against automated steps (minutes).",
-                 pd.DataFrame([{"manual_minutes": t.get("manual_minutes"),
-                                "automated_minutes": t.get("automated_minutes_total")}]), src)
+        if t.get("manual_minutes"):   # only once manual time has been recorded with the timer
+            ch.table("18", "Time: manual audit against automated steps (minutes).",
+                     pd.DataFrame([{"manual_minutes": t.get("manual_minutes"),
+                                    "automated_minutes": t.get("automated_minutes_total")}]), src)
+        else:
+            ch.skip("T18", "data/gold/manual_audit_time.csv (no manual time recorded yet)")
     else:
         ch.skip("T16 to T18", src)
 

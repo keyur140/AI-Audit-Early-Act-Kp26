@@ -45,8 +45,12 @@ def evaluate_retrieval(
     Returns (one row per question, summary dict with the mean of each metric).
     """
     filters = gold.get("filters", {})
+    # Blank template entries (no question yet) are skipped.
+    questions = [q for q in gold.get("questions", []) if (q.get("question") or "").strip() and q.get("expected_chunk_ids")]
+    if not questions:
+        return pd.DataFrame(), {"n_questions": 0, "note": "no gold questions written yet"}
     rows = []
-    for item in gold["questions"]:
+    for item in questions:
         hits = retriever.search(item["question"], k=max(ks), **filters)
         retrieved = [hit.chunk.chunk_id for hit in hits]
         expected = item["expected_chunk_ids"]
@@ -73,9 +77,13 @@ def evaluate_risk_classifier(
     retriever: Retriever, llm: LLMClient, gold: dict, n_runs: int = 5
 ) -> tuple[pd.DataFrame, dict]:
     """Classify every gold case n_runs times and score against the expected tier."""
+    # Blank template entries (no description yet) are skipped.
+    cases = [c for c in gold.get("cases", []) if (c.get("description") or "").strip() and c.get("expected_tier")]
+    if not cases:
+        return pd.DataFrame(), {"n_cases": 0, "note": "no gold risk cases written yet"}
     rows = []
     for run in range(1, n_runs + 1):
-        for case in gold["cases"]:
+        for case in cases:
             passages = retrieve_classification_passages(retriever, case["description"])
             answer = classify_risk(case["description"], passages, llm)
             passage_ids = [p.chunk_id for p in passages]
@@ -97,7 +105,7 @@ def evaluate_risk_classifier(
     # A case is stable when every run gave it the same tier.
     stable = table.groupby("id")["predicted"].nunique().eq(1)
     summary = {
-        "n_cases": len(gold["cases"]),
+        "n_cases": len(cases),
         "n_runs": n_runs,
         "accuracy": summarise(per_run),
         "ungrounded_rate": float(1 - table["grounded"].mean()),
@@ -264,26 +272,50 @@ def evaluate_report_narrative(audit_output: dict, llm: LLMClient, n_runs: int = 
 # Manual audit comparison
 # ---------------------------------------------------------------------------
 
-def compare_with_manual_audit(audit_output: dict, manual_csv: str | Path) -> dict:
+def read_manual_statuses(manual_csvs) -> dict[str, str]:
+    """{result_id: manual status} from one or more manual-audit files (template and/or sample).
+
+    Rows with no status are ignored. If an id has a status in more than one
+    file, the first file wins; validate_gold.py reports such conflicts.
+    """
+    if isinstance(manual_csvs, (str, Path)):
+        manual_csvs = [manual_csvs]
+    statuses: dict[str, str] = {}
+    for path in manual_csvs:
+        path = Path(path)
+        if not path.exists():
+            continue
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                status = (row.get("manual_status") or "").strip().lower()
+                if status and row["result_id"] not in statuses:
+                    statuses[row["result_id"]] = status
+    return statuses
+
+
+def compare_with_manual_audit(audit_output: dict, manual_csvs) -> dict:
     """Agreement between the automated statuses and the manual audit.
 
-    Rows where manual_status is empty are ignored, so this works on a
-    partly filled-in file.
+    `manual_csvs` is one path or a list of paths (the full template and the
+    sample). Rows where manual_status is empty are ignored, so this works on
+    partly filled-in files.
     """
-    with Path(manual_csv).open(encoding="utf-8", newline="") as f:
-        manual = {row["result_id"]: row["manual_status"].strip() for row in csv.DictReader(f)}
+    manual = read_manual_statuses(manual_csvs)
     automated = {entry["result_id"]: entry["status"] for entry in audit_output["results"]}
 
-    pairs = [(automated[rid], status) for rid, status in manual.items() if status and rid in automated]
+    pairs = [(automated[rid], status) for rid, status in manual.items() if rid in automated]
     if not pairs:
-        return {"n_compared": 0, "note": "manual_audit.csv has no statuses filled in yet"}
+        return {"n_compared": 0, "note": "no manual statuses filled in yet"}
     auto, human = [p[0] for p in pairs], [p[1] for p in pairs]
-    return {
+    result = {
         "n_compared": len(pairs),
+        "n_checks_total": len(automated),
         "agreement": accuracy(auto, human),
-        "cohen_kappa": cohen_kappa(auto, human),
         # crosstab: rows = automated status, columns = manual status.
         "confusion": pd.crosstab(
             pd.Series(auto, name="automated"), pd.Series(human, name="manual")
         ).to_dict(),
     }
+    if len(set(auto) | set(human)) > 1:
+        result["cohen_kappa"] = cohen_kappa(auto, human)
+    return result

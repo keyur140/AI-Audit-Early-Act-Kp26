@@ -74,12 +74,17 @@ def main() -> None:
     # --- Retrieval ---
     retriever = Retriever(open_index(root / "data" / "processed" / "chroma"), SentenceTransformerEmbedder())
     table, summary = evaluate_retrieval(retriever, load_json(gold_dir / "retrieval_questions.json"))
-    table.to_csv(out_dir / "retrieval_per_question.csv", index=False)
-    save_json(summary, out_dir / "retrieval_summary.json")
-    print("Retrieval:", summary)
+    if summary["n_questions"]:
+        table.to_csv(out_dir / "retrieval_per_question.csv", index=False)
+        save_json(summary, out_dir / "retrieval_summary.json")
+        print("Retrieval:", summary)
+    else:
+        print("Retrieval: skipped, no gold questions written yet in data/gold/retrieval_questions.json")
 
     # --- Manual audit comparison ---
-    manual = compare_with_manual_audit(audit_output, gold_dir / "manual_audit.csv")
+    manual = compare_with_manual_audit(
+        audit_output, [gold_dir / "manual_audit.csv", gold_dir / "manual_audit_sample.csv"]
+    )
     save_json(manual, out_dir / "manual_audit_comparison.json")
     print("Manual audit comparison:", manual)
 
@@ -91,9 +96,12 @@ def main() -> None:
         risk_table, risk_summary = evaluate_risk_classifier(
             retriever, llm, load_json(gold_dir / "risk_cases.json"), n_runs=N_LLM_RUNS
         )
-        risk_table.to_csv(out_dir / "risk_classifier_runs.csv", index=False)
-        save_json(risk_summary, out_dir / "risk_classifier_summary.json")
-        print("Risk classifier:", risk_summary)
+        if risk_summary["n_cases"]:
+            risk_table.to_csv(out_dir / "risk_classifier_runs.csv", index=False)
+            save_json(risk_summary, out_dir / "risk_classifier_summary.json")
+            print("Risk classifier:", risk_summary)
+        else:
+            print("Risk classifier: skipped, no gold cases written yet in data/gold/risk_cases.json")
 
         extraction_table, extraction_summary = evaluate_extraction(
             load_all_chunks(root / "regulations"),

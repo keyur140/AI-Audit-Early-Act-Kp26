@@ -1,0 +1,118 @@
+{
+  "status": "DRAFT - written by the coding assistant from the downloaded text. Keyur must review every question and expected chunk before using results as evidence.",
+  "notes": "expected_chunk_ids lists the passage(s) that answer the question. Questions are paraphrased so they do not copy the regulation's wording. Add UK questions (white paper, ICO) by hand.",
+  "filters": {
+    "source": "eu_ai_act",
+    "section_type": [
+      "article",
+      "annex"
+    ]
+  },
+  "questions": [
+    {
+      "id": "RQ-01",
+      "question": "What must a provider set up and keep running to manage risks of a high-risk AI system?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_9:par_1"
+      ]
+    },
+    {
+      "id": "RQ-02",
+      "question": "Do training datasets have to be examined for bias that could lead to discrimination?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_10:par_2:p2"
+      ]
+    },
+    {
+      "id": "RQ-03",
+      "question": "How representative and error-free must training, validation and testing data be?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_10:par_3"
+      ]
+    },
+    {
+      "id": "RQ-04",
+      "question": "When does the technical documentation have to be prepared?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_11:par_1:p1"
+      ]
+    },
+    {
+      "id": "RQ-05",
+      "question": "Must a high-risk AI system be able to record events automatically while it operates?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_12:par_1"
+      ]
+    },
+    {
+      "id": "RQ-06",
+      "question": "What should the logging capabilities of a high-risk system make it possible to trace?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_12:par_2"
+      ]
+    },
+    {
+      "id": "RQ-07",
+      "question": "How transparent must a high-risk system be so that deployers can interpret its output?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_13:par_1"
+      ]
+    },
+    {
+      "id": "RQ-08",
+      "question": "What information about accuracy and limitations must the instructions for use contain?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_13:par_3:p1"
+      ]
+    },
+    {
+      "id": "RQ-09",
+      "question": "Must people be able to oversee a high-risk AI system while it is in use?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_14:par_1"
+      ]
+    },
+    {
+      "id": "RQ-10",
+      "question": "What level of accuracy, robustness and cybersecurity is expected over the lifecycle?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_15:par_1"
+      ]
+    },
+    {
+      "id": "RQ-11",
+      "question": "Where must accuracy levels and accuracy metrics be stated?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_15:par_3"
+      ]
+    },
+    {
+      "id": "RQ-12",
+      "question": "How resilient must a high-risk system be to errors, faults and inconsistencies?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_15:par_4"
+      ]
+    },
+    {
+      "id": "RQ-13",
+      "question": "Are systems listed in the annex of high-risk use cases treated as high-risk?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_6:par_2"
+      ]
+    },
+    {
+      "id": "RQ-14",
+      "question": "Is a system that assesses whether a person can repay a loan listed as high-risk?",
+      "expected_chunk_ids": [
+        "eu_ai_act:anx_III:p4"
+      ]
+    },
+    {
+      "id": "RQ-15",
+      "question": "When is a listed use case exempt from being high-risk because it poses no significant risk?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_6:par_3:p1"
+      ]
+    }
+  ]
+}

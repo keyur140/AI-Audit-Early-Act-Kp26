@@ -7,6 +7,7 @@ test by hand.
 from __future__ import annotations
 
 from collections import Counter
+from math import sqrt
 from statistics import mean, pstdev
 
 
@@ -70,3 +71,16 @@ def summarise(values: list[float]) -> dict[str, float]:
         "min": min(values),
         "max": max(values),
     }
+
+
+def wilson_interval(successes: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for a proportion (better than the plain formula for small n).
+
+    Used for precision estimated from a labelled sample.
+    """
+    if n == 0:
+        return (0.0, 0.0)
+    p = successes / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return (max(0.0, centre - half), min(1.0, centre + half))

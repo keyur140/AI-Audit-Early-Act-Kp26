@@ -1,83 +1,65 @@
 {
-  "status": "DRAFT - written by the coding assistant from the downloaded text. The expected tiers are a first reading, not legal determinations. Keyur must review each case, ideally with his supervisor.",
-  "notes": "Tier labels are the project's shorthand (see src/regulation_mapper/risk.py). Exceptions such as Article 6(3) are ignored in these simple cases; add harder cases that test them.",
+  "status": "TEMPLATE: to be written by Keyur. When finished, replace this text with who wrote it and when.",
+  "notes": "One entry per case. description: a short description of an AI system, in your own words. expected_tier: one of prohibited_practice, high_risk, transparency_obligations, not_covered_by_retrieved, insufficient_context. expected_chunk_ids: the passage(s) in regulations/clean/eu_ai_act.jsonl that support the tier (may stay empty for not_covered_by_retrieved or insufficient_context). Leave unused entries blank or delete them; add more with the next ids.",
   "cases": [
     {
       "id": "RC-01",
-      "description": "A model used by a bank to score whether consumer loan applicants are likely to repay, to help decide loan approvals.",
-      "expected_tier": "high_risk",
-      "expected_chunk_ids": [
-        "eu_ai_act:anx_III:p4",
-        "eu_ai_act:art_6:par_2"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-02",
-      "description": "A tool that analyses and filters job applications and ranks candidates for recruiters.",
-      "expected_tier": "high_risk",
-      "expected_chunk_ids": [
-        "eu_ai_act:anx_III:p3",
-        "eu_ai_act:art_6:par_2"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-03",
-      "description": "A system that decides which applicants are admitted to a university course.",
-      "expected_tier": "high_risk",
-      "expected_chunk_ids": [
-        "eu_ai_act:anx_III:p2",
-        "eu_ai_act:art_6:par_2"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-04",
-      "description": "A model that sets premiums for individual life insurance customers based on a risk assessment of each person.",
-      "expected_tier": "high_risk",
-      "expected_chunk_ids": [
-        "eu_ai_act:anx_III:p4",
-        "eu_ai_act:art_6:par_2"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-05",
-      "description": "A customer service chatbot on a retailer's website that answers shoppers' questions about orders.",
-      "expected_tier": "transparency_obligations",
-      "expected_chunk_ids": [
-        "eu_ai_act:art_50:par_1"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-06",
-      "description": "A tool that generates synthetic images and video clips for marketing campaigns.",
-      "expected_tier": "transparency_obligations",
-      "expected_chunk_ids": [
-        "eu_ai_act:art_50:par_2"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-07",
-      "description": "A system that builds a facial recognition database by scraping facial images from websites and CCTV footage without targeting anyone in particular.",
-      "expected_tier": "prohibited_practice",
-      "expected_chunk_ids": [
-        "eu_ai_act:art_5:par_1:p4"
-      ]
+      "description": "",
+      "expected_tier": "",
+      "expected_chunk_ids": []
     },
     {
       "id": "RC-08",
-      "description": "A filter that sorts incoming email into spam and not spam for an office mail server.",
-      "expected_tier": "not_covered_by_retrieved",
+      "description": "",
+      "expected_tier": "",
       "expected_chunk_ids": []
     },
     {
       "id": "RC-09",
-      "description": "A model that forecasts next month's demand for spare parts in a warehouse.",
-      "expected_tier": "not_covered_by_retrieved",
+      "description": "",
+      "expected_tier": "",
       "expected_chunk_ids": []
     },
     {
       "id": "RC-10",
-      "description": "An AI system.",
-      "expected_tier": "insufficient_context",
+      "description": "",
+      "expected_tier": "",
       "expected_chunk_ids": []
     }
   ]
