@@ -1,0 +1,298 @@
+{
+  "requirements_vs_gold": {
+    "n_extracted": 120,
+    "n_judged": 120,
+    "n_missed_listed": 0,
+    "precision": 1.0,
+    "unsupported_rate": 0.0,
+    "recall": 1.0,
+    "precision_grounded_only": 1.0,
+    "correctly_stated_share": {
+      "yes": 0.8833333333333333,
+      "partly": 0.11666666666666667
+    },
+    "testability": {
+      "n": 120,
+      "agreement": 0.6833333333333333,
+      "cohen_kappa": 0.4311377245508982,
+      "confusion": {
+        "automatic": {
+          "automatic": 4,
+          "human": 0,
+          "semi_automatic": 0
+        },
+        "human": {
+          "automatic": 0,
+          "human": 32,
+          "semi_automatic": 5
+        },
+        "semi_automatic": {
+          "automatic": 2,
+          "human": 31,
+          "semi_automatic": 46
+        }
+      }
+    },
+    "applicability": {
+      "n": 120,
+      "agreement": 0.9666666666666667,
+      "cohen_kappa": 0.7607178464606185,
+      "confusion": {
+        "no": {
+          "no": 7,
+          "yes": 4
+        },
+        "yes": {
+          "no": 0,
+          "yes": 109
+        }
+      }
+    }
+  },
+  "hallucination": {
+    "single_run": {
+      "n": 120,
+      "hallucination_rate": 0.0
+    },
+    "five_runs": {
+      "hallucination_rate": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "unverifiable_rate": {
+        "n": 5,
+        "mean": 0.02188007466716793,
+        "std": 0.004093262878976737,
+        "min": 0.01680672268907563,
+        "max": 0.02564102564102564
+      },
+      "requirements_per_run": {
+        "n": 5,
+        "mean": 118.8,
+        "std": 1.3266499161421599,
+        "min": 117.0,
+        "max": 121.0
+      }
+    }
+  },
+  "manual_audit_agreement": {
+    "n_compared": 0,
+    "note": "manual_audit.csv has no statuses filled in yet"
+  },
+  "manual_agrees_with_pipeline_reasoning": {},
+  "retrieval": {
+    "n_questions": 15,
+    "mrr": 0.611111111111111,
+    "hit@1": 0.4666666666666667,
+    "recall@1": 0.4666666666666667,
+    "hit@3": 0.7333333333333333,
+    "recall@3": 0.7333333333333333,
+    "hit@5": 0.8666666666666667,
+    "recall@5": 0.8666666666666667,
+    "hit@10": 0.8666666666666667,
+    "recall@10": 0.8666666666666667
+  },
+  "risk_classification": {
+    "n_cases": 10,
+    "n_runs": 5,
+    "accuracy": {
+      "n": 5,
+      "mean": 1.0,
+      "std": 0.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "ungrounded_rate": 0.0,
+    "share_of_cases_stable_across_runs": 1.0,
+    "evidence_retrieved_rate": 0.6
+  },
+  "narrative_five_runs": {
+    "n_runs": 5,
+    "sentence_rejection_rate": {
+      "n": 5,
+      "mean": 0.1681159420289855,
+      "std": 0.002898550724637683,
+      "min": 0.16666666666666666,
+      "max": 0.17391304347826086
+    },
+    "rejection_reasons": {
+      "contains a number written by the model": 20
+    }
+  },
+  "seeded_faults": {
+    "model_checks": [
+      {
+        "scenario": "biased_sample",
+        "severity": 0.5,
+        "check_id": "FAIR-01-age_group",
+        "detection_rate": 0.5,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "biased_sample",
+        "severity": 0.5,
+        "check_id": "FAIR-02-age_group",
+        "detection_rate": 0.85,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "biased_sample",
+        "severity": 0.5,
+        "check_id": "FAIR-03-age_group",
+        "detection_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "biased_sample",
+        "severity": 0.9,
+        "check_id": "FAIR-01-age_group",
+        "detection_rate": 0.9,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "biased_sample",
+        "severity": 0.9,
+        "check_id": "FAIR-02-age_group",
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "biased_sample",
+        "severity": 0.9,
+        "check_id": "FAIR-03-age_group",
+        "detection_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "degraded_accuracy",
+        "severity": 0.3,
+        "check_id": "ACC-01-accuracy",
+        "detection_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "degraded_accuracy",
+        "severity": 0.3,
+        "check_id": "ACC-01-macro_f1",
+        "detection_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 0.9
+      },
+      {
+        "scenario": "degraded_accuracy",
+        "severity": 0.3,
+        "check_id": "ACC-01-recall_negative_class",
+        "detection_rate": 0.1,
+        "false_alarm_rate": 0.5,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "degraded_accuracy",
+        "severity": 0.5,
+        "check_id": "ACC-01-accuracy",
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "degraded_accuracy",
+        "severity": 0.5,
+        "check_id": "ACC-01-macro_f1",
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.0,
+        "flag_rate": 1.0
+      },
+      {
+        "scenario": "degraded_accuracy",
+        "severity": 0.5,
+        "check_id": "ACC-01-recall_negative_class",
+        "detection_rate": 0.0,
+        "false_alarm_rate": 0.5,
+        "flag_rate": 1.0
+      }
+    ],
+    "logging_check": [
+      {
+        "scenario": "clean",
+        "severity": 0.0,
+        "check_id": "LOG-01",
+        "runs": 10,
+        "detection_rate": 0.0,
+        "flag_rate": 0.0,
+        "mean_value": 1.0,
+        "is_target_check": false
+      },
+      {
+        "scenario": "missing_logging_no_file",
+        "severity": 1.0,
+        "check_id": "LOG-01",
+        "runs": 10,
+        "detection_rate": 1.0,
+        "flag_rate": 1.0,
+        "mean_value": 0.0,
+        "is_target_check": true
+      },
+      {
+        "scenario": "missing_logging_dropped_records",
+        "severity": 0.05,
+        "check_id": "LOG-01",
+        "runs": 10,
+        "detection_rate": 1.0,
+        "flag_rate": 1.0,
+        "mean_value": 1.0,
+        "is_target_check": true
+      },
+      {
+        "scenario": "missing_logging_dropped_records",
+        "severity": 0.5,
+        "check_id": "LOG-01",
+        "runs": 10,
+        "detection_rate": 1.0,
+        "flag_rate": 1.0,
+        "mean_value": 1.0,
+        "is_target_check": true
+      },
+      {
+        "scenario": "missing_logging_blank_version",
+        "severity": 0.05,
+        "check_id": "LOG-01",
+        "runs": 10,
+        "detection_rate": 1.0,
+        "flag_rate": 1.0,
+        "mean_value": 0.9455,
+        "is_target_check": true
+      },
+      {
+        "scenario": "missing_logging_blank_version",
+        "severity": 0.5,
+        "check_id": "LOG-01",
+        "runs": 10,
+        "detection_rate": 1.0,
+        "flag_rate": 1.0,
+        "mean_value": 0.4845,
+        "is_target_check": true
+      }
+    ]
+  },
+  "time": {
+    "manual_minutes": 15.6,
+    "manual_sessions": 1,
+    "automated_seconds_by_step": {
+      "reporting": 4.8,
+      "regulation_mapper_compare": 182.8,
+      "audit_runner": 117.1
+    },
+    "automated_minutes_total": 5.078333333333333,
+    "note": "Automated time excludes your time reviewing its output, which the timer can also record."
+  }
+}

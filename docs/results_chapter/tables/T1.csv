@@ -17,7 +17,7 @@ logistic_regression:ROB-01,Robustness to Gaussian noise on numeric features,"EU 
 logistic_regression:ROB-02,Robustness to missing input values,"EU AI Act Art. 15(1), 15(4)",,,,,0.05,needs_review,
 logistic_regression:EXP-01,Explanation stability (SHAP),EU AI Act Art. 13(1),0.9879699248120299,,,,0.9,pass,
 logistic_regression:LOG-01,Prediction log completeness,EU AI Act Art. 12(1)-(2),1.0,,,,1.0,pass,
-logistic_regression:DOC-01,Model card completeness,"EU AI Act Art. 11(1), 13(3)(b)",0.6666666666666666,,,,1.0,needs_review,
+logistic_regression:DOC-01,Model card completeness,"EU AI Act Art. 11(1), 13(3)(b)",1.0,,,,1.0,pass,
 random_forest:ACC-01-accuracy,Predictive performance (accuracy),"EU AI Act Art. 15(1), 15(3)",0.7622,0.7407920884304717,0.7836079115695282,"repeated stratified cross-validation, corrected t-interval",0.7,pass,0.755
 random_forest:ACC-01-macro_f1,Predictive performance (macro_f1),"EU AI Act Art. 15(1), 15(3)",0.668846439281849,0.6306851980999203,0.7070076804637776,"repeated stratified cross-validation, corrected t-interval",0.6,pass,0.6754859432431537
 random_forest:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),"EU AI Act Art. 15(1), 15(3)",0.39,0.31494518012911044,0.4650548198708896,"repeated stratified cross-validation, corrected t-interval",0.5,fail,0.43333333333333335
@@ -31,4 +31,4 @@ random_forest:ROB-01,Robustness to Gaussian noise on numeric features,"EU AI Act
 random_forest:ROB-02,Robustness to missing input values,"EU AI Act Art. 15(1), 15(4)",0.01660949400773115,,,,0.05,pass,
 random_forest:EXP-01,Explanation stability (SHAP),EU AI Act Art. 13(1),0.9849624060150375,,,,0.9,pass,
 random_forest:LOG-01,Prediction log completeness,EU AI Act Art. 12(1)-(2),1.0,,,,1.0,pass,
-random_forest:DOC-01,Model card completeness,"EU AI Act Art. 11(1), 13(3)(b)",0.6666666666666666,,,,1.0,needs_review,
+random_forest:DOC-01,Model card completeness,"EU AI Act Art. 11(1), 13(3)(b)",1.0,,,,1.0,pass,

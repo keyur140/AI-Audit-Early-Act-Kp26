@@ -40,6 +40,7 @@ A running list for the methods and limitations sections, kept up to date at ever
 | D27 | V2: label rules calibrated over three Haiku development runs: align for a comparable expectation with only minor, named differences; differ for a more-than-minor, named difference; no counterpart when no shown passage sets an expectation (definitions do not count). | Run 1 labels contradicted their explanations; run 2 overcorrected to no align at all. |
 | D28 | V2: two code flags on mapping labels: align naming a non-minor difference; differ that sets no expectation or cites only a glossary definition. Flags are reported, not acted on. | Grounding cannot judge a label; the flags surface likely inconsistencies for a person. |
 | D29 | V2: Haiku 5.5 for development runs, Opus 5.5 for the final comparison used in the report; all four outputs kept. | Keyur's instruction: cheapest acceptable model for development, Opus only for final runs. |
+| D30 | Model card facts (owner, intended use, out-of-scope use, human oversight) chosen by Keyur and stored in `data/processed/model_card_info.json`; the audit runner loads them. | Only the system owner can state them. |
 
 ### Limitations
 
@@ -70,6 +71,7 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L23 | V2: two models given the same rules and evidence agree on only 65% to 76% of comparison labels (Opus against the three Haiku runs). |
 | L24 | V2: the two label flags work from wording and can misfire (for example REQ-13-04 is flagged although the UK passage does set an expectation). |
 | L25 | V2: no counterpart means only that the retrieved UK passages do not address a point; ICO retrieval uses the same small embedding model. |
+| L26 | The requirement gold standard was drafted by the assistant (an LLM) and reviewed by Keyur, who accepted the drafts and answered the hard cases himself (14 judgements plus his first 4 requirements in full). Because the extractor is also an LLM, agreement measured against this gold standard is likely to be inflated (circularity); this must be disclosed. |
 
 ## 2026-10-13
 
@@ -472,3 +474,18 @@ Final comparison of the four runs (110 applicable requirements):
 - Opus output copied to `results/uk_comparison.json`, which the report uses. All four run files are kept under their own names.
 - Bug found by the verifier: the report printed the first cited UK passage beside each quote, but a mapping may cite several passages and the quote may come from a later one. 8 of 89 quotes were attributed to the wrong passage. Fix: the report now names the cited passage that actually contains the quote (`quote_source` in `report.py`), with a test. After the fix the report verifies with 0 errors (709 citations, 89 comparison quotes, 7 comparison rows).
 - Results-chapter tables regenerated (T15 and T15b now present).
+
+
+## 2026-10-17
+
+### Model card facts and requirement gold standard
+
+- **Model card.** Keyur chose the four facts (research prototype only; no real decision; a credit officer reviews every rejection and borderline prediction and can override; owner Keyur Patel). Stored in `data/processed/model_card_info.json` and loaded by `python -m audit_runner`. DOC-01 for both models: needs_review (0.667) -> pass (1.000).
+- **Gold standard method (changed at Keyur's request).** The session began with Keyur answering every question himself (REQ-9-01 to 9-04). He then asked the assistant to draft the judgements and only ask him about hard cases. Method used: the assistant drafted each article's judgements as a table from the Act text; Keyur accepted each article's table; borderline items were put to him as questions (testability of REQ-9-21, 9-23, 9-25, 12-01; applicability of Article 10(5); whether REQ-10-18 is an obligation; correctness of the six Article 14(4) items). Provenance is recorded per row in the `notes` column. The extractor's own testability and applicability were not shown during drafting. Missed requirements: none; the uncited passages (Art. 9(3), 9(7), 9(10), 11(3), 15(2)) are a scope limit, permissions or powers and duties of the Commission. Timed session: 15.6 minutes.
+- **Results (`python -m evaluation.harness`, 120 requirements judged):**
+  - precision 1.00, recall 1.00 (0 missed), unsupported rate 0.00, citation-level hallucination 0.00;
+  - correctly stated: 88% yes, 12% partly (dropped qualifiers or context, e.g. the "as appropriate and proportionate" qualifier in Art. 14(4)), 0% no;
+  - testability agreement 68% (Cohen's kappa 0.43). Main disagreement: 31 requirements the extractor called `human` are `semi_automatic` in the gold standard (records exist that code can check, a person judges them); 5 the other way; the extractor's 2 `automatic` labels for Art. 9(8) (REQ-9-23, 9-25) are `semi_automatic` in the gold standard;
+  - applicability agreement 97% (kappa 0.76): the rule-based filter missed 4 not-applicable requirements whose conditions it cannot read: REQ-10-27 (systems without model training), REQ-11-06 (SMEs using the simplified form), REQ-15-09 and 15-10 (systems that keep learning after deployment). This confirms limitation L16;
+  - time: 15.6 minutes for the assisted gold standard against 5.1 minutes of automated steps (audit 117 s, UK comparison 183 s, report 5 s).
+- Caveat (L26): the gold standard is assistant-drafted and author-reviewed, so the perfect precision and recall are an upper bound, not independent validation.

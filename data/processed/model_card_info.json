@@ -1,0 +1,7 @@
+{
+  "source": "Answers given by Keyur Patel on 2026-10-17, recorded verbatim.",
+  "owner": "Keyur Patel, MSc AI student, Brunel University London (developer and auditor of this prototype).",
+  "intended_use": "Research prototype built to demonstrate an automated audit of a credit-risk classifier for an MSc dissertation. Not intended for real lending decisions.",
+  "out_of_scope_use": "Any real lending, credit or eligibility decision; use on people outside the German Credit data population; any fully automated decision without human review.",
+  "human_oversight": "In the hypothetical deployment, a credit officer reviews every rejection and every borderline prediction before a decision is made, and can override the model."
+}

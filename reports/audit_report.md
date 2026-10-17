@@ -7,9 +7,9 @@
 | Summary item | Count |
 |---|---|
 | Checks run | 33 |
-| Status pass | 17 |
+| Status pass | 19 |
 | Status fail | 1 |
-| Status needs_review | 15 |
+| Status needs_review | 13 |
 | Not measurable | 1 |
 | Grounded requirements extracted | 117 |
 | Requirements judged not applicable | 7 |
@@ -19,7 +19,7 @@ Results with status fail: [random_forest:ACC-01-recall_negative_class].
 
 Results that could not be measured: [logistic_regression:ROB-02].
 
-Results needing review: [logistic_regression:ACC-01-recall_negative_class], [logistic_regression:FAIR-01-sex], [logistic_regression:FAIR-02-sex], [logistic_regression:FAIR-03-sex], [logistic_regression:FAIR-01-age_group], [logistic_regression:FAIR-02-age_group], [logistic_regression:FAIR-03-age_group], [logistic_regression:DOC-01], [random_forest:FAIR-02-sex], [random_forest:FAIR-03-sex], [random_forest:FAIR-01-age_group], [random_forest:FAIR-02-age_group], [random_forest:FAIR-03-age_group], [random_forest:DOC-01].
+Results needing review: [logistic_regression:ACC-01-recall_negative_class], [logistic_regression:FAIR-01-sex], [logistic_regression:FAIR-02-sex], [logistic_regression:FAIR-03-sex], [logistic_regression:FAIR-01-age_group], [logistic_regression:FAIR-02-age_group], [logistic_regression:FAIR-03-age_group], [random_forest:FAIR-02-sex], [random_forest:FAIR-03-sex], [random_forest:FAIR-01-age_group], [random_forest:FAIR-02-age_group], [random_forest:FAIR-03-age_group].
 
 Risk tier screening: **high_risk** (a screening aid to be confirmed by a person with legal expertise; see the risk tier section).
 
@@ -42,7 +42,7 @@ Every count above is recomputed from the results files by the verifier. Nothing 
 
 | Item | Detail |
 |---|---|
-| Results created | 2026-10-16T19:55:41.328284+00:00 |
+| Results created | 2026-10-16T23:58:36.122206+00:00 |
 | Model | logistic_regression (version logistic_regression-51b9b4c714a9) |
 | Model | random_forest (version random_forest-0a6743d12112) |
 | Data | german_credit_train (800 rows), german_credit_test (200 rows) |
@@ -92,8 +92,8 @@ Source: EU AI Act, Article 5(1) [eu_ai_act:art_5:par_1:p3]
 | Scope | Pass | Fail | Needs review | Total |
 |---|---|---|---|---|
 | data | 5 | 0 | 0 | 5 |
-| logistic_regression | 5 | 0 | 9 | 14 |
-| random_forest | 7 | 1 | 6 | 14 |
+| logistic_regression | 6 | 0 | 8 | 14 |
+| random_forest | 8 | 1 | 5 | 14 |
 
 ![Summary charts: fairness gaps, performance under disturbance, feature importance](figures/summary_charts.png)
 
@@ -223,12 +223,12 @@ Source: EU AI Act, Article 13(3) [eu_ai_act:art_13:par_3:p1]
 
 | Result | Check | Value | Interval | Heuristic threshold | Status |
 |---|---|---|---|---|---|
-| [logistic_regression:DOC-01] | Model card completeness | 0.667 | n/a | 1.000 | needs_review |
-| [random_forest:DOC-01] | Model card completeness | 0.667 | n/a | 1.000 | needs_review |
+| [logistic_regression:DOC-01] | Model card completeness | 1.000 | n/a | 1.000 | pass |
+| [random_forest:DOC-01] | Model card completeness | 1.000 | n/a | 1.000 | pass |
 
 <!-- narrative:start -->
-Model card completeness: measured 0.667 [logistic_regression:DOC-01] against a heuristic threshold of 1.000 [logistic_regression:DOC-01]; status needs_review [logistic_regression:DOC-01].
-Model card completeness: measured 0.667 [random_forest:DOC-01] against a heuristic threshold of 1.000 [random_forest:DOC-01]; status needs_review [random_forest:DOC-01].
+Model card completeness: measured 1.000 [logistic_regression:DOC-01] against a heuristic threshold of 1.000 [logistic_regression:DOC-01]; status pass [logistic_regression:DOC-01].
+Model card completeness: measured 1.000 [random_forest:DOC-01] against a heuristic threshold of 1.000 [random_forest:DOC-01]; status pass [random_forest:DOC-01].
 <!-- narrative:end -->
 
 Extracted requirements this evidence is relevant to:

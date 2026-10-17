@@ -1,6 +1,6 @@
 {
   "run": {
-    "created_at": "2026-10-16T19:55:41.328284+00:00",
+    "created_at": "2026-10-16T23:58:36.122206+00:00",
     "python_version": "3.13.2",
     "library_versions": {
       "scikit-learn": "1.9.1",
@@ -75,7 +75,12 @@
       "prediction"
     ],
     "min_log_completeness": 1.0,
-    "model_card_info": {}
+    "model_card_info": {
+      "owner": "Keyur Patel, MSc AI student, Brunel University London (developer and auditor of this prototype).",
+      "intended_use": "Research prototype built to demonstrate an automated audit of a credit-risk classifier for an MSc dissertation. Not intended for real lending decisions.",
+      "out_of_scope_use": "Any real lending, credit or eligibility decision; use on people outside the German Credit data population; any fully automated decision without human review.",
+      "human_oversight": "In the hypothetical deployment, a credit officer reviews every rejection and every borderline prediction before a decision is made, and can override the model."
+    }
   },
   "dataset": {
     "train": {
@@ -1176,9 +1181,9 @@
       "requirement_ref": "EU AI Act Art. 11(1), 13(3)(b)",
       "name": "Model card completeness",
       "metric": "complete_section_fraction",
-      "value": 0.6666666666666666,
+      "value": 1.0,
       "threshold": 1.0,
-      "status": "needs_review",
+      "status": "pass",
       "evidence": {
         "required_sections": [
           "Model details",
@@ -1195,12 +1200,7 @@
           "Limitations"
         ],
         "missing_sections": [],
-        "sections_needing_human_input": [
-          "Model details",
-          "Intended use",
-          "Out-of-scope use",
-          "Human oversight"
-        ]
+        "sections_needing_human_input": []
       },
       "notes": "Checks that each section exists and has no placeholder. It does not judge whether the content is accurate or sufficient; that needs human review."
     },
@@ -2188,9 +2188,9 @@
       "requirement_ref": "EU AI Act Art. 11(1), 13(3)(b)",
       "name": "Model card completeness",
       "metric": "complete_section_fraction",
-      "value": 0.6666666666666666,
+      "value": 1.0,
       "threshold": 1.0,
-      "status": "needs_review",
+      "status": "pass",
       "evidence": {
         "required_sections": [
           "Model details",
@@ -2207,12 +2207,7 @@
           "Limitations"
         ],
         "missing_sections": [],
-        "sections_needing_human_input": [
-          "Model details",
-          "Intended use",
-          "Out-of-scope use",
-          "Human oversight"
-        ]
+        "sections_needing_human_input": []
       },
       "notes": "Checks that each section exists and has no placeholder. It does not judge whether the content is accurate or sufficient; that needs human review."
     }

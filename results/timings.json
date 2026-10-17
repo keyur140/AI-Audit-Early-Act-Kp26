@@ -1,10 +1,14 @@
 {
   "reporting": {
-    "seconds": 3.8,
-    "recorded_at": "2026-10-16T23:41:54+00:00"
+    "seconds": 4.8,
+    "recorded_at": "2026-10-16T23:59:31+00:00"
   },
   "regulation_mapper_compare": {
     "seconds": 182.8,
     "recorded_at": "2026-10-16T20:32:37+00:00"
+  },
+  "audit_runner": {
+    "seconds": 117.1,
+    "recorded_at": "2026-10-16T23:58:36+00:00"
   }
 }

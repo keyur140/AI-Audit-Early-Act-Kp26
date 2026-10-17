@@ -10,6 +10,7 @@ To give the record-keeping check a log to inspect, first run
     python -m audit_runner.simulate_deployment
 """
 
+import json
 import time
 from pathlib import Path
 
@@ -30,6 +31,11 @@ def main() -> None:
 
     started = time.perf_counter()   # a clock for measuring durations
     config = AuditConfig()
+    # Facts for the model card that only the system owner can give (see model_card.py).
+    card_file = project_root / "data" / "processed" / "model_card_info.json"
+    if card_file.exists():
+        info = json.loads(card_file.read_text(encoding="utf-8"))
+        config.model_card_info = {k: v for k, v in info.items() if k != "source"}
     # Logs handed over by the system under audit (see simulate_deployment.py).
     logs = find_deployment_logs(project_root / "results" / "deployment_logs")
     if not logs:

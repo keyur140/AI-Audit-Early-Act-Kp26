@@ -29,7 +29,7 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>Status pass</td>
-<td>17</td>
+<td>19</td>
 </tr>
 <tr>
 <td>Status fail</td>
@@ -37,7 +37,7 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>Status needs_review</td>
-<td>15</td>
+<td>13</td>
 </tr>
 <tr>
 <td>Not measurable</td>
@@ -59,7 +59,7 @@ img { width: 17cm; }
 </table>
 <p>Results with status fail: [random_forest:ACC-01-recall_negative_class].</p>
 <p>Results that could not be measured: [logistic_regression:ROB-02].</p>
-<p>Results needing review: [logistic_regression:ACC-01-recall_negative_class], [logistic_regression:FAIR-01-sex], [logistic_regression:FAIR-02-sex], [logistic_regression:FAIR-03-sex], [logistic_regression:FAIR-01-age_group], [logistic_regression:FAIR-02-age_group], [logistic_regression:FAIR-03-age_group], [logistic_regression:DOC-01], [random_forest:FAIR-02-sex], [random_forest:FAIR-03-sex], [random_forest:FAIR-01-age_group], [random_forest:FAIR-02-age_group], [random_forest:FAIR-03-age_group], [random_forest:DOC-01].</p>
+<p>Results needing review: [logistic_regression:ACC-01-recall_negative_class], [logistic_regression:FAIR-01-sex], [logistic_regression:FAIR-02-sex], [logistic_regression:FAIR-03-sex], [logistic_regression:FAIR-01-age_group], [logistic_regression:FAIR-02-age_group], [logistic_regression:FAIR-03-age_group], [random_forest:FAIR-02-sex], [random_forest:FAIR-03-sex], [random_forest:FAIR-01-age_group], [random_forest:FAIR-02-age_group], [random_forest:FAIR-03-age_group].</p>
 <p>Risk tier screening: <strong>high_risk</strong> (a screening aid to be confirmed by a person with legal expertise; see the risk tier section).</p>
 <p>Every count above is recomputed from the results files by the verifier. Nothing in this summary states that a legal requirement is met or breached.</p>
 <h2>How to read this report</h2>
@@ -86,7 +86,7 @@ img { width: 17cm; }
 <tbody>
 <tr>
 <td>Results created</td>
-<td>2026-10-16T19:55:41.328284+00:00</td>
+<td>2026-10-16T23:58:36.122206+00:00</td>
 </tr>
 <tr>
 <td>Model</td>
@@ -163,16 +163,16 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>logistic_regression</td>
-<td>5</td>
+<td>6</td>
 <td>0</td>
-<td>9</td>
+<td>8</td>
 <td>14</td>
 </tr>
 <tr>
 <td>random_forest</td>
-<td>7</td>
+<td>8</td>
 <td>1</td>
-<td>6</td>
+<td>5</td>
 <td>14</td>
 </tr>
 </tbody>
@@ -449,24 +449,24 @@ The following sections and the Annex A: Fairness in the AI lifecycle give guidan
 <tr>
 <td>[logistic_regression:<br/>DOC-01]</td>
 <td>Model card completeness</td>
-<td>0.667</td>
+<td>1.000</td>
 <td>n/a</td>
 <td>1.000</td>
-<td>needs_review</td>
+<td>pass</td>
 </tr>
 <tr>
 <td>[random_forest:<br/>DOC-01]</td>
 <td>Model card completeness</td>
-<td>0.667</td>
+<td>1.000</td>
 <td>n/a</td>
 <td>1.000</td>
-<td>needs_review</td>
+<td>pass</td>
 </tr>
 </tbody>
 </table>
 <!-- narrative:start -->
-<p>Model card completeness: measured 0.667 [logistic_regression:DOC-01] against a heuristic threshold of 1.000 [logistic_regression:DOC-01]; status needs_review [logistic_regression:DOC-01].
-Model card completeness: measured 0.667 [random_forest:DOC-01] against a heuristic threshold of 1.000 [random_forest:DOC-01]; status needs_review [random_forest:DOC-01].</p>
+<p>Model card completeness: measured 1.000 [logistic_regression:DOC-01] against a heuristic threshold of 1.000 [logistic_regression:DOC-01]; status pass [logistic_regression:DOC-01].
+Model card completeness: measured 1.000 [random_forest:DOC-01] against a heuristic threshold of 1.000 [random_forest:DOC-01]; status pass [random_forest:DOC-01].</p>
 <!-- narrative:end -->
 
 <p>Extracted requirements this evidence is relevant to:</p>

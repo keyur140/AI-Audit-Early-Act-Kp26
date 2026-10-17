@@ -9,15 +9,15 @@ Generated automatically by the audit runner. Numbers are copied from check resul
 - Model type: LogisticRegression
 - Library: scikit-learn 1.9.1
 - Card generated: 2026-10-16
-- Owner: TODO (human input needed)
+- Owner: Keyur Patel, MSc AI student, Brunel University London (developer and auditor of this prototype).
 
 ## Intended use
 
-TODO (human input needed)
+Research prototype built to demonstrate an automated audit of a credit-risk classifier for an MSc dissertation. Not intended for real lending decisions.
 
 ## Out-of-scope use
 
-TODO (human input needed)
+Any real lending, credit or eligibility decision; use on people outside the German Credit data population; any fully automated decision without human review.
 
 ## Training data
 
@@ -83,7 +83,7 @@ Lowest rank correlation between reruns: 0.988 (status: pass).
 
 ## Human oversight
 
-TODO (human input needed)
+In the hypothetical deployment, a credit officer reviews every rejection and every borderline prediction before a decision is made, and can override the model.
 
 ## Limitations
 
