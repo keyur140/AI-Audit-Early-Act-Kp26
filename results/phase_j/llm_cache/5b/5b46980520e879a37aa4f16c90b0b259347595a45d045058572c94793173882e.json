@@ -1,0 +1,171 @@
+{
+ "key": "5b46980520e879a37aa4f16c90b0b259347595a45d045058572c94793173882e",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "426e4b17dc156993",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:16:09.169979+00:00",
+ "seconds": 26.2,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 1492,
+  "output_tokens": 1667,
+  "stop_reason": "stop",
+  "cost_usd": 0.000988876
+ },
+ "usd": 0.000988876,
+ "raw_response": {
+  "id": "gen-1792797346-9bED3GsqCFB8ZxMP4pFs",
+  "object": "chat.completion",
+  "created": 1792797346,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"requirements\": [\n    {\n      \"text\": \"High-risk AI systems shall be designed and developed so that they can be effectively overseen by natural persons during use.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_1\"],\n      \"source_quote\": \"High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It requires a review of design and development processes to ensure effective oversight capability.\"\n    },\n    {\n      \"text\": \"Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_2\"],\n      \"source_quote\": \"Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used in accordance with its intended purpose or under conditions of reasonably foreseeable misuse\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It concerns the intended purpose of an organisational oversight process, which requires human judgement.\"\n    },\n    {\n      \"text\": \"The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_3\"],\n      \"source_quote\": \"The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"Assessing commensurability involves judgement of risk, autonomy, and context, which is not fully automatable.\"\n    },\n    {\n      \"text\": \"When technically feasible, measures for oversight shall be identified and built into the high-risk AI system by the provider before it is placed on the market or put into service.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_3\"],\n      \"source_quote\": \"measures identified and built, when technically feasible, into the high-risk AI system by the provider before it is placed on the market or put into service\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It requires checking provider documentation and system design for built-in measures, which involves human review.\"\n    },\n    {\n      \"text\": \"Measures for oversight shall be identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_3\"],\n      \"source_quote\": \"measures identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It requires verifying that the provider has identified appropriate deployer-implementable measures, which is a documentation review task.\"\n    },\n    {\n      \"text\": \"The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to properly understand the relevant capacities and limitations of the system and be able to duly monitor its operation.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_4:p1\"],\n      \"source_quote\": \"to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It concerns whether the system enables human understanding and monitoring, which requires assessment of training materials and interfaces.\"\n    },\n    {\n      \"text\": \"The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to remain aware of the possible tendency of automatically relying or over-relying on the output (automation bias).\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_4:p1\"],\n      \"source_quote\": \"to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias)\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"Enabling awareness of automation bias involves reviewing provided guidance or training, which is a human judgement.\"\n    },\n    {\n      \"text\": \"The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to correctly interpret the system’s output, taking into account the interpretation tools and methods available.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_4:p1\"],\n      \"source_quote\": \"to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It requires checking if tools and methods for correct interpretation are provided, which is a documentation and interface review.\"\n    },\n    {\n      \"text\": \"The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to decide, in any particular situation, not to use the system or to otherwise disregard, override or reverse its output.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_4:p2\"],\n      \"source_quote\": \"to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check if the system interface provides functions for disregard, override, or reversal, but human judgement is needed to assess if they are effectively enabled.\"\n    },\n    {\n      \"text\": \"The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to intervene in the operation of the system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_4:p2\"],\n      \"source_quote\": \"to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can test for the presence of a stop function, but a person must judge if the procedure leads to a safe state as required.\"\n    },\n    {\n      \"text\": \"For high-risk AI systems referred to in point 1(a) of Annex III, measures shall ensure that no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority.\",\n      \"chunk_ids\": [\"eu_ai_act:art_14:par_5\"],\n      \"source_quote\": \"no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"It mandates a specific organisational process (two-person verification) that must be reviewed in deployment procedures and records.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1492,
+   "completion_tokens": 1667,
+   "total_tokens": 3159,
+   "cost": 0.000988876,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000988876,
+    "upstream_inference_prompt_cost": 0.000288736,
+    "upstream_inference_completions_cost": 0.00070014
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "High-risk AI systems shall be designed and developed so that they can be effectively overseen by natural persons during use.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_1"
+    ],
+    "source_quote": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use.",
+    "testability": "human",
+    "testability_rationale": "It requires a review of design and development processes to ensure effective oversight capability."
+   },
+   {
+    "text": "Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_2"
+    ],
+    "source_quote": "Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used in accordance with its intended purpose or under conditions of reasonably foreseeable misuse",
+    "testability": "human",
+    "testability_rationale": "It concerns the intended purpose of an organisational oversight process, which requires human judgement."
+   },
+   {
+    "text": "The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_3"
+    ],
+    "source_quote": "The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system",
+    "testability": "human",
+    "testability_rationale": "Assessing commensurability involves judgement of risk, autonomy, and context, which is not fully automatable."
+   },
+   {
+    "text": "When technically feasible, measures for oversight shall be identified and built into the high-risk AI system by the provider before it is placed on the market or put into service.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_3"
+    ],
+    "source_quote": "measures identified and built, when technically feasible, into the high-risk AI system by the provider before it is placed on the market or put into service",
+    "testability": "human",
+    "testability_rationale": "It requires checking provider documentation and system design for built-in measures, which involves human review."
+   },
+   {
+    "text": "Measures for oversight shall be identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_3"
+    ],
+    "source_quote": "measures identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer",
+    "testability": "human",
+    "testability_rationale": "It requires verifying that the provider has identified appropriate deployer-implementable measures, which is a documentation review task."
+   },
+   {
+    "text": "The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to properly understand the relevant capacities and limitations of the system and be able to duly monitor its operation.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_4:p1"
+    ],
+    "source_quote": "to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation",
+    "testability": "human",
+    "testability_rationale": "It concerns whether the system enables human understanding and monitoring, which requires assessment of training materials and interfaces."
+   },
+   {
+    "text": "The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to remain aware of the possible tendency of automatically relying or over-relying on the output (automation bias).",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_4:p1"
+    ],
+    "source_quote": "to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias)",
+    "testability": "human",
+    "testability_rationale": "Enabling awareness of automation bias involves reviewing provided guidance or training, which is a human judgement."
+   },
+   {
+    "text": "The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to correctly interpret the system’s output, taking into account the interpretation tools and methods available.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_4:p1"
+    ],
+    "source_quote": "to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available",
+    "testability": "human",
+    "testability_rationale": "It requires checking if tools and methods for correct interpretation are provided, which is a documentation and interface review."
+   },
+   {
+    "text": "The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to decide, in any particular situation, not to use the system or to otherwise disregard, override or reverse its output.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_4:p2"
+    ],
+    "source_quote": "to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check if the system interface provides functions for disregard, override, or reversal, but human judgement is needed to assess if they are effectively enabled."
+   },
+   {
+    "text": "The high-risk AI system shall be provided to the deployer in such a way that overseers are enabled to intervene in the operation of the system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_4:p2"
+    ],
+    "source_quote": "to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can test for the presence of a stop function, but a person must judge if the procedure leads to a safe state as required."
+   },
+   {
+    "text": "For high-risk AI systems referred to in point 1(a) of Annex III, measures shall ensure that no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority.",
+    "chunk_ids": [
+     "eu_ai_act:art_14:par_5"
+    ],
+    "source_quote": "no action or decision is taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons with the necessary competence, training and authority",
+    "testability": "human",
+    "testability_rationale": "It mandates a specific organisational process (two-person verification) that must be reviewed in deployment procedures and records."
+   }
+  ]
+ }
+}

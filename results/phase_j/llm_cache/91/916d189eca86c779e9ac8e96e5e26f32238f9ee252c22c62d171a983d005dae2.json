@@ -1,0 +1,234 @@
+{
+ "key": "916d189eca86c779e9ac8e96e5e26f32238f9ee252c22c62d171a983d005dae2",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "fa5c6da67388e614",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:12:15.808189+00:00",
+ "seconds": 32.05,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 1433,
+  "output_tokens": 2422,
+  "stop_reason": "stop",
+  "cost_usd": 0.001289456
+ },
+ "usd": 0.001289456,
+ "raw_response": {
+  "id": "gen-1792797107-NU8Av0Kb7W7DIP0TCyGc",
+  "object": "chat.completion",
+  "created": 1792797107,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"requirements\": [\n    {\n      \"text\": \"High-risk AI systems shall be designed and developed to ensure their operation is sufficiently transparent to enable deployers to interpret the system's output and use it appropriately.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_1\"],\n      \"source_quote\": \"High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a judgement on whether the design and development process achieves sufficient transparency for deployers.\"\n    },\n    {\n      \"text\": \"High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_2\"],\n      \"source_quote\": \"High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check for the presence of instructions, but a person must judge if the format is appropriate.\"\n    },\n    {\n      \"text\": \"The instructions for use shall include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_2\"],\n      \"source_quote\": \"include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to review the instructions for qualities like conciseness, completeness, correctness, clarity, relevance, accessibility, and comprehensibility.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the identity and the contact details of the provider and, where applicable, of its authorised representative.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p1\"],\n      \"source_quote\": \"the identity and the contact details of the provider and, where applicable, of its authorised representative;\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check the presence of identity and contact details fields in the instructions document.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the intended purpose of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p1\"],\n      \"source_quote\": \"its intended purpose;\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check the presence of a statement describing the intended purpose in the instructions document.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the level of accuracy, including its metrics, robustness and cybersecurity against which the high-risk AI system has been tested and validated and which can be expected.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p1\"],\n      \"source_quote\": \"the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the high-risk AI system has been tested and validated and which can be expected,\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check for the presence of this information, but a person must judge if the described level is accurate and complete.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p1\"],\n      \"source_quote\": \"any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity;\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to review the instructions for completeness regarding known and foreseeable circumstances.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p1\"],\n      \"source_quote\": \"any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights referred to in Article 9(2);\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to judge if all relevant circumstances leading to risks are identified and described.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain, where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p2\"],\n      \"source_quote\": \"where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output;\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check for the presence of this information, but a person must judge its relevance and applicability.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain, when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p2\"],\n      \"source_quote\": \"when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used;\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to judge appropriateness and review the described performance information.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain, when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p2\"],\n      \"source_quote\": \"when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system;\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to judge appropriateness and review the completeness and relevance of the data specifications.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain, where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p2\"],\n      \"source_quote\": \"where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately;\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to judge applicability and whether the provided information is sufficient for deployers.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p2\"],\n      \"source_quote\": \"the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any;\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check for the presence of this information, but a person must verify its accuracy against the conformity assessment.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p3\"],\n      \"source_quote\": \"the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers;\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to review the description of oversight measures and technical measures for completeness.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the computational and hardware resources needed.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p3\"],\n      \"source_quote\": \"the computational and hardware resources needed,\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check the presence of a specification for computational and hardware resources in the instructions.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain the expected lifetime of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p3\"],\n      \"source_quote\": \"the expected lifetime of the high-risk AI system\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check the presence of a statement about the expected lifetime in the instructions.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p3\"],\n      \"source_quote\": \"any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates;\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requires a person to review the described maintenance measures for necessity and completeness.\"\n    },\n    {\n      \"text\": \"The instructions for use shall contain, where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.\",\n      \"chunk_ids\": [\"eu_ai_act:art_13:par_3:p3\"],\n      \"source_quote\": \"where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check for the presence of a description, but a person must judge its relevance and completeness regarding log handling.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1433,
+   "completion_tokens": 2422,
+   "total_tokens": 3855,
+   "cost": 0.001289456,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001289456,
+    "upstream_inference_prompt_cost": 0.000272216,
+    "upstream_inference_completions_cost": 0.00101724
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "High-risk AI systems shall be designed and developed to ensure their operation is sufficiently transparent to enable deployers to interpret the system's output and use it appropriately.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_1"
+    ],
+    "source_quote": "High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.",
+    "testability": "human",
+    "testability_rationale": "This requires a judgement on whether the design and development process achieves sufficient transparency for deployers."
+   },
+   {
+    "text": "High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_2"
+    ],
+    "source_quote": "High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check for the presence of instructions, but a person must judge if the format is appropriate."
+   },
+   {
+    "text": "The instructions for use shall include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_2"
+    ],
+    "source_quote": "include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the instructions for qualities like conciseness, completeness, correctness, clarity, relevance, accessibility, and comprehensibility."
+   },
+   {
+    "text": "The instructions for use shall contain the identity and the contact details of the provider and, where applicable, of its authorised representative.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p1"
+    ],
+    "source_quote": "the identity and the contact details of the provider and, where applicable, of its authorised representative;",
+    "testability": "automatic",
+    "testability_rationale": "A program can check the presence of identity and contact details fields in the instructions document."
+   },
+   {
+    "text": "The instructions for use shall contain the intended purpose of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p1"
+    ],
+    "source_quote": "its intended purpose;",
+    "testability": "automatic",
+    "testability_rationale": "A program can check the presence of a statement describing the intended purpose in the instructions document."
+   },
+   {
+    "text": "The instructions for use shall contain the level of accuracy, including its metrics, robustness and cybersecurity against which the high-risk AI system has been tested and validated and which can be expected.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p1"
+    ],
+    "source_quote": "the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the high-risk AI system has been tested and validated and which can be expected,",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check for the presence of this information, but a person must judge if the described level is accurate and complete."
+   },
+   {
+    "text": "The instructions for use shall contain any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p1"
+    ],
+    "source_quote": "any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the instructions for completeness regarding known and foreseeable circumstances."
+   },
+   {
+    "text": "The instructions for use shall contain any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p1"
+    ],
+    "source_quote": "any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights referred to in Article 9(2);",
+    "testability": "human",
+    "testability_rationale": "This requires a person to judge if all relevant circumstances leading to risks are identified and described."
+   },
+   {
+    "text": "The instructions for use shall contain, where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p2"
+    ],
+    "source_quote": "where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output;",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check for the presence of this information, but a person must judge its relevance and applicability."
+   },
+   {
+    "text": "The instructions for use shall contain, when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p2"
+    ],
+    "source_quote": "when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to judge appropriateness and review the described performance information."
+   },
+   {
+    "text": "The instructions for use shall contain, when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p2"
+    ],
+    "source_quote": "when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to judge appropriateness and review the completeness and relevance of the data specifications."
+   },
+   {
+    "text": "The instructions for use shall contain, where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p2"
+    ],
+    "source_quote": "where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to judge applicability and whether the provided information is sufficient for deployers."
+   },
+   {
+    "text": "The instructions for use shall contain the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p2"
+    ],
+    "source_quote": "the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any;",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check for the presence of this information, but a person must verify its accuracy against the conformity assessment."
+   },
+   {
+    "text": "The instructions for use shall contain the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p3"
+    ],
+    "source_quote": "the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the description of oversight measures and technical measures for completeness."
+   },
+   {
+    "text": "The instructions for use shall contain the computational and hardware resources needed.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p3"
+    ],
+    "source_quote": "the computational and hardware resources needed,",
+    "testability": "automatic",
+    "testability_rationale": "A program can check the presence of a specification for computational and hardware resources in the instructions."
+   },
+   {
+    "text": "The instructions for use shall contain the expected lifetime of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p3"
+    ],
+    "source_quote": "the expected lifetime of the high-risk AI system",
+    "testability": "automatic",
+    "testability_rationale": "A program can check the presence of a statement about the expected lifetime in the instructions."
+   },
+   {
+    "text": "The instructions for use shall contain any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p3"
+    ],
+    "source_quote": "any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the described maintenance measures for necessity and completeness."
+   },
+   {
+    "text": "The instructions for use shall contain, where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.",
+    "chunk_ids": [
+     "eu_ai_act:art_13:par_3:p3"
+    ],
+    "source_quote": "where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check for the presence of a description, but a person must judge its relevance and completeness regarding log handling."
+   }
+  ]
+ }
+}

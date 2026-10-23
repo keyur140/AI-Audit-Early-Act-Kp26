@@ -1,0 +1,80 @@
+{
+ "key": "49e45cb10afc7ae4a82cb288f9566eb115ebf260bbf7f619f13e5ae06f455bee",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "9f67dc37728bb622",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:16:33.949227+00:00",
+ "seconds": 6.39,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 2482,
+  "output_tokens": 276,
+  "stop_reason": "stop",
+  "cost_usd": 0.0007502
+ },
+ "usd": 0.0007502,
+ "raw_response": {
+  "id": "gen-1792797390-0pTp5D7Htx5cLvdPl6hu",
+  "object": "chat.completion",
+  "created": 1792797390,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"tier\": \"high_risk\",\n  \"rationale\": \"The system description matches Annex III, point 4(a), which lists as high-risk 'AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates.' The described software reads CVs and decides which applicants get invited to an interview, which falls under 'analyse and filter job applications' and 'evaluate candidates.' No prohibited practice is described, and the transparency obligations passage is about synthetic content generation, which does not apply here.\",\n  \"chunk_ids\": [\"eu_ai_act:anx_III:p3\"],\n  \"source_quote\": \"AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates\",\n  \"caveats\": [\n    \"The description does not specify if the system is 'intended' for recruitment/selection, but reading CVs to decide on interviews strongly implies that intent.\",\n    \"We must assume the system is an AI system as defined by the Act (not provided in passages).\",\n    \"No exceptions or exclusions that might remove it from high-risk status are mentioned in the retrieved passages.\"\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2482,
+   "completion_tokens": 276,
+   "total_tokens": 2758,
+   "cost": 0.0007502,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0007502,
+    "upstream_inference_prompt_cost": 0.00064532,
+    "upstream_inference_completions_cost": 0.00010488
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "high_risk",
+  "rationale": "The system description matches Annex III, point 4(a), which lists as high-risk 'AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates.' The described software reads CVs and decides which applicants get invited to an interview, which falls under 'analyse and filter job applications' and 'evaluate candidates.' No prohibited practice is described, and the transparency obligations passage is about synthetic content generation, which does not apply here.",
+  "chunk_ids": [
+   "eu_ai_act:anx_III:p3"
+  ],
+  "source_quote": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates",
+  "caveats": [
+   "The description does not specify if the system is 'intended' for recruitment/selection, but reading CVs to decide on interviews strongly implies that intent.",
+   "We must assume the system is an AI system as defined by the Act (not provided in passages).",
+   "No exceptions or exclusions that might remove it from high-risk status are mentioned in the retrieved passages."
+  ]
+ }
+}

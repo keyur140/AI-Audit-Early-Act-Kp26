@@ -1,0 +1,119 @@
+{
+ "key": "1afec72f7ea48294b4d108cf6cca75719780b51e4fa85b2a7d9c312d24379548",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "671fb753970b02e6",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:21:57.847900+00:00",
+ "seconds": 11.66,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 7690,
+  "output_tokens": 631,
+  "stop_reason": "stop",
+  "cost_usd": 0.002240812
+ },
+ "usd": 0.002240812,
+ "raw_response": {
+  "id": "gen-1792797709-TmsK2YMYxcOiuUf1MVAo",
+  "object": "chat.completion",
+  "created": 1792797709,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The EU requirement mandates technical documentation be drawn up before a high-risk AI system is placed on the market or put into service, but none of the UK passages shown set an expectation on the timing of documentation creation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Regulatory guidance should also reflect the responsibilities such life cycle actors have for demonstrating proper accountability and governance (for example, by providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate).\",\n      \"explanation\": \"Both address documentation to demonstrate compliance, but the difference is in mechanism: the EU sets a specific requirement for technical documentation, while the UK suggests documentation as an example measure within a broader, non-statutory principle of accountability and governance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems and their associated inputs and outputs to give meaningful effect to the other principles (for example, to identify accountability).\",\n      \"explanation\": \"Both address providing information to authorities, but the difference is in scope: the EU specifically requires technical documentation for compliance assessment, while the UK principle of transparency and explainability is broader and not limited to a formal documentation requirement.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The EU requirement specifies that technical documentation must contain at minimum the elements set out in a particular annex, but none of the UK passages shown set an expectation for documentation with a prescribed minimum content list.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The EU requirement provides a simplified documentation form option for SMEs, but none of the UK passages shown set any expectation for differentiated documentation requirements based on entity size.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7690,
+   "completion_tokens": 631,
+   "total_tokens": 8321,
+   "cost": 0.002240812,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 704,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002240812,
+    "upstream_inference_prompt_cost": 0.001975792,
+    "upstream_inference_completions_cost": 0.00026502
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates technical documentation be drawn up before a high-risk AI system is placed on the market or put into service, but none of the UK passages shown set an expectation on the timing of documentation creation."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Regulatory guidance should also reflect the responsibilities such life cycle actors have for demonstrating proper accountability and governance (for example, by providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate).",
+    "explanation": "Both address documentation to demonstrate compliance, but the difference is in mechanism: the EU sets a specific requirement for technical documentation, while the UK suggests documentation as an example measure within a broader, non-statutory principle of accountability and governance."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems and their associated inputs and outputs to give meaningful effect to the other principles (for example, to identify accountability).",
+    "explanation": "Both address providing information to authorities, but the difference is in scope: the EU specifically requires technical documentation for compliance assessment, while the UK principle of transparency and explainability is broader and not limited to a formal documentation requirement."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that technical documentation must contain at minimum the elements set out in a particular annex, but none of the UK passages shown set an expectation for documentation with a prescribed minimum content list."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement provides a simplified documentation form option for SMEs, but none of the UK passages shown set any expectation for differentiated documentation requirements based on entity size."
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "model": "openrouter/deepseek/deepseek-v3.2",
+  "steps": {
+    "extraction": "done",
+    "risk_classifier": "done",
+    "uk_mapping": "done"
+  },
+  "seconds": 1044.6,
+  "verification": {
+    "ok": true,
+    "errors": 0,
+    "checked": {
+      "citations": 587,
+      "table_rows": 33,
+      "summary_rows": 3,
+      "number_pairs": 133,
+      "quotes": 26,
+      "narrative_sentences": 33,
+      "requirement_lines": 88,
+      "comparison_quotes": 62,
+      "comparison_rows": 7,
+      "summary_counts": 8
+    }
+  }
+}

@@ -1,11 +1,12 @@
 {
-  "usd": 0.7408393659399997,
+  "usd": 0.8018567057699999,
   "by": {
     "smoke|openrouter/meta-llama/llama-3.3-70b-instruct": 0.00025884,
     "smoke|openrouter/deepseek/deepseek-v3.2": 0.00078106,
     "smoke|openrouter/openai/gpt-5-mini": 0.00313125,
     "J1|openrouter/meta-llama/llama-3.3-70b-instruct": 0.32854296999999993,
     "J5|openrouter/meta-llama/llama-3.3-70b-instruct": 0.04232682,
-    "J1|openrouter/deepseek/deepseek-v3.2": 0.36579842594000006
+    "J1|openrouter/deepseek/deepseek-v3.2": 0.36579842594000006,
+    "J5|openrouter/deepseek/deepseek-v3.2": 0.06101733983
   }
 }

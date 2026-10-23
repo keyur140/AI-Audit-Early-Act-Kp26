@@ -1,0 +1,128 @@
+{
+ "key": "5c3500c17556c0333dc67d3c74e73e2e2783da8defb9b9cb35ef22c296101e30",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "b8c17a310705d1b0",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:20:39.300907+00:00",
+ "seconds": 20.05,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 4745,
+  "output_tokens": 891,
+  "stop_reason": "stop",
+  "cost_usd": 0.00162073989
+ },
+ "usd": 0.00162073989,
+ "raw_response": {
+  "id": "gen-1792797622-R9nBrtzETbMXPyFNHdTm",
+  "object": "chat.completion",
+  "created": 1792797622,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Venice",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"principles\": [\n    {\n      \"name\": \"Safety, security and robustness\",\n      \"description\": \"AI systems should function in a robust, secure, and safe way throughout their life cycle, with risks continually identified, assessed, and managed.\",\n      \"chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle\"\n    },\n    {\n      \"name\": \"Appropriate transparency and explainability\",\n      \"description\": \"AI systems should be appropriately transparent and explainable, with the level of information communicated being proportionate to the risks posed.\",\n      \"chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29\"],\n      \"quote\": \"AI systems should be appropriately transparent and explainable\"\n    },\n    {\n      \"name\": \"Fairness\",\n      \"description\": \"AI systems should not undermine legal rights, discriminate unfairly, or create unfair market outcomes.\",\n      \"chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32\"],\n      \"quote\": \"AI systems should not undermine the legal rights of individuals or organisations\"\n    },\n    {\n      \"name\": \"Accountability and governance\",\n      \"description\": \"Governance measures should ensure effective oversight of AI systems, with clear lines of accountability across the AI life cycle.\",\n      \"chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34\"],\n      \"quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems\"\n    },\n    {\n      \"name\": \"Contestability and redress\",\n      \"description\": \"Users, impacted parties, and AI life cycle actors should be able to contest harmful AI decisions or outcomes.\",\n      \"chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36\"],\n      \"quote\": \"users, impacted third parties and actors in the AI life cycle should be able to contest an AI decision or outcome\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 4745,
+   "completion_tokens": 891,
+   "total_tokens": 5636,
+   "cost": 0.00162073989,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00162073989,
+    "upstream_inference_prompt_cost": 0.00127303605,
+    "upstream_inference_completions_cost": 0.00034770384
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "principles": [
+   {
+    "name": "Safety, security and robustness",
+    "description": "AI systems should function in a robust, secure, and safe way throughout their life cycle, with risks continually identified, assessed, and managed.",
+    "chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle"
+   },
+   {
+    "name": "Appropriate transparency and explainability",
+    "description": "AI systems should be appropriately transparent and explainable, with the level of information communicated being proportionate to the risks posed.",
+    "chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29"
+    ],
+    "quote": "AI systems should be appropriately transparent and explainable"
+   },
+   {
+    "name": "Fairness",
+    "description": "AI systems should not undermine legal rights, discriminate unfairly, or create unfair market outcomes.",
+    "chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32"
+    ],
+    "quote": "AI systems should not undermine the legal rights of individuals or organisations"
+   },
+   {
+    "name": "Accountability and governance",
+    "description": "Governance measures should ensure effective oversight of AI systems, with clear lines of accountability across the AI life cycle.",
+    "chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34"
+    ],
+    "quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems"
+   },
+   {
+    "name": "Contestability and redress",
+    "description": "Users, impacted parties, and AI life cycle actors should be able to contest harmful AI decisions or outcomes.",
+    "chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36"
+    ],
+    "quote": "users, impacted third parties and actors in the AI life cycle should be able to contest an AI decision or outcome"
+   }
+  ]
+ }
+}

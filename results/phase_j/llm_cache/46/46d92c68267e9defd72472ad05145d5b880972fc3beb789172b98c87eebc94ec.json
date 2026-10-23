@@ -1,0 +1,253 @@
+{
+ "key": "46d92c68267e9defd72472ad05145d5b880972fc3beb789172b98c87eebc94ec",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "de4c3f27d8ce34d4",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:14:27.607408+00:00",
+ "seconds": 41.11,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 1812,
+  "output_tokens": 2881,
+  "stop_reason": "stop",
+  "cost_usd": 0.001281924
+ },
+ "usd": 0.001281924,
+ "raw_response": {
+  "id": "gen-1792797229-tTP7LSnfV4nfsWcidbWj",
+  "object": "chat.completion",
+  "created": 1792797229,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n    \"status\": \"ok\",\n    \"requirements\": [\n        {\n            \"text\": \"High-risk AI systems that use techniques involving training of AI models with data must be developed using training, validation, and testing data sets that meet the quality criteria in paragraphs 2 to 5 whenever such data sets are used.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_1\"],\n            \"source_quote\": \"High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5 whenever such data sets are used.\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review whether the development process used data sets meeting the specified criteria.\"\n        },\n        {\n            \"text\": \"Training, validation, and testing data sets must be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\", \"eu_ai_act:art_10:par_2:p2\"],\n            \"source_quote\": \"Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This concerns the existence of organizational practices and documentation that a person must review.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern the relevant design choices.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n            \"source_quote\": \"the relevant design choices;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to judge whether practices cover design choices.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n            \"source_quote\": \"data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review documentation about data collection processes and origins.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n            \"source_quote\": \"relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review documentation about data preparation operations.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n            \"source_quote\": \"the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review documented assumptions about the data.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern an assessment of the availability, quantity and suitability of the data sets that are needed.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n            \"source_quote\": \"an assessment of the availability, quantity and suitability of the data sets that are needed;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review an assessment document.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p2\"],\n            \"source_quote\": \"examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations;\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can produce bias analysis reports, but a person must judge if the examination is adequate.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern appropriate measures to detect, prevent and mitigate possible biases identified according to point (f).\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p2\"],\n            \"source_quote\": \"appropriate measures to detect, prevent and mitigate possible biases identified according to point (f);\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review the existence and adequacy of documented measures.\"\n        },\n        {\n            \"text\": \"The data governance and management practices must concern the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p2\"],\n            \"source_quote\": \"the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review documentation identifying gaps and proposed remedies.\"\n        },\n        {\n            \"text\": \"Training, validation, and testing data sets must be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_3\"],\n            \"source_quote\": \"Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose.\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can compute metrics on relevance, representativeness, errors, and completeness, but a person must judge if they are sufficient.\"\n        },\n        {\n            \"text\": \"Training, validation, and testing data sets must have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_3\"],\n            \"source_quote\": \"They shall have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used.\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can compute statistical properties, but a person must judge their appropriateness for the intended use.\"\n        },\n        {\n            \"text\": \"Data sets must take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_4\"],\n            \"source_quote\": \"Data sets shall take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review whether the data set design considered the specific usage setting.\"\n        },\n        {\n            \"text\": \"If processing special categories of personal data for bias detection and correction, the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p1\"],\n            \"source_quote\": \"the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review the justification for why other data was insufficient.\"\n        },\n        {\n            \"text\": \"If processing special categories of personal data for bias detection and correction, the special categories of personal data are subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p1\"],\n            \"source_quote\": \"the special categories of personal data are subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review technical and organizational measures documented.\"\n        },\n        {\n            \"text\": \"If processing special categories of personal data for bias detection and correction, the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n            \"source_quote\": \"the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review documented access controls and security measures.\"\n        },\n        {\n            \"text\": \"If processing special categories of personal data for bias detection and correction, the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n            \"source_quote\": \"the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can log data transfers, but a person must review the logs and policies to confirm compliance.\"\n        },\n        {\n            \"text\": \"If processing special categories of personal data for bias detection and correction, the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n            \"source_quote\": \"the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can check deletion logs, but a person must verify the trigger conditions were met.\"\n        },\n        {\n            \"text\": \"If processing special categories of personal data for bias detection and correction, the records of processing activities must include the reasons why the processing was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n            \"source_quote\": \"the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to review the content of the processing activity records.\"\n        },\n        {\n            \"text\": \"For the development of high-risk AI systems not using techniques involving the training of AI models, the requirements of paragraphs 2 to 5 apply only to the testing data sets.\",\n            \"chunk_ids\": [\"eu_ai_act:art_10:par_6\"],\n            \"source_quote\": \"For the development of high-risk AI systems not using techniques involving the training of AI models, paragraphs 2 to 5 apply only to the testing data sets.\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"This requires a person to determine the system type and which data sets are in scope for the requirements.\"\n        }\n    ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1812,
+   "completion_tokens": 2881,
+   "total_tokens": 4693,
+   "cost": 0.001281924,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1728,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001281924,
+    "upstream_inference_prompt_cost": 7.1904e-05,
+    "upstream_inference_completions_cost": 0.00121002
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "High-risk AI systems that use techniques involving training of AI models with data must be developed using training, validation, and testing data sets that meet the quality criteria in paragraphs 2 to 5 whenever such data sets are used.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_1"
+    ],
+    "source_quote": "High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2 to 5 whenever such data sets are used.",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review whether the development process used data sets meeting the specified criteria."
+   },
+   {
+    "text": "Training, validation, and testing data sets must be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1",
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+    "testability": "human",
+    "testability_rationale": "This concerns the existence of organizational practices and documentation that a person must review."
+   },
+   {
+    "text": "The data governance and management practices must concern the relevant design choices.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "the relevant design choices;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to judge whether practices cover design choices."
+   },
+   {
+    "text": "The data governance and management practices must concern data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review documentation about data collection processes and origins."
+   },
+   {
+    "text": "The data governance and management practices must concern relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review documentation about data preparation operations."
+   },
+   {
+    "text": "The data governance and management practices must concern the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review documented assumptions about the data."
+   },
+   {
+    "text": "The data governance and management practices must concern an assessment of the availability, quantity and suitability of the data sets that are needed.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "an assessment of the availability, quantity and suitability of the data sets that are needed;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review an assessment document."
+   },
+   {
+    "text": "The data governance and management practices must concern examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations;",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can produce bias analysis reports, but a person must judge if the examination is adequate."
+   },
+   {
+    "text": "The data governance and management practices must concern appropriate measures to detect, prevent and mitigate possible biases identified according to point (f).",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "appropriate measures to detect, prevent and mitigate possible biases identified according to point (f);",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the existence and adequacy of documented measures."
+   },
+   {
+    "text": "The data governance and management practices must concern the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review documentation identifying gaps and proposed remedies."
+   },
+   {
+    "text": "Training, validation, and testing data sets must be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_3"
+    ],
+    "source_quote": "Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose.",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can compute metrics on relevance, representativeness, errors, and completeness, but a person must judge if they are sufficient."
+   },
+   {
+    "text": "Training, validation, and testing data sets must have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_3"
+    ],
+    "source_quote": "They shall have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used.",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can compute statistical properties, but a person must judge their appropriateness for the intended use."
+   },
+   {
+    "text": "Data sets must take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_4"
+    ],
+    "source_quote": "Data sets shall take into account, to the extent required by the intended purpose, the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review whether the data set design considered the specific usage setting."
+   },
+   {
+    "text": "If processing special categories of personal data for bias detection and correction, the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p1"
+    ],
+    "source_quote": "the bias detection and correction cannot be effectively fulfilled by processing other data, including synthetic or anonymised data;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the justification for why other data was insufficient."
+   },
+   {
+    "text": "If processing special categories of personal data for bias detection and correction, the special categories of personal data are subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p1"
+    ],
+    "source_quote": "the special categories of personal data are subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review technical and organizational measures documented."
+   },
+   {
+    "text": "If processing special categories of personal data for bias detection and correction, the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review documented access controls and security measures."
+   },
+   {
+    "text": "If processing special categories of personal data for bias detection and correction, the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can log data transfers, but a person must review the logs and policies to confirm compliance."
+   },
+   {
+    "text": "If processing special categories of personal data for bias detection and correction, the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check deletion logs, but a person must verify the trigger conditions were met."
+   },
+   {
+    "text": "If processing special categories of personal data for bias detection and correction, the records of processing activities must include the reasons why the processing was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.",
+    "testability": "human",
+    "testability_rationale": "This requires a person to review the content of the processing activity records."
+   },
+   {
+    "text": "For the development of high-risk AI systems not using techniques involving the training of AI models, the requirements of paragraphs 2 to 5 apply only to the testing data sets.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_6"
+    ],
+    "source_quote": "For the development of high-risk AI systems not using techniques involving the training of AI models, paragraphs 2 to 5 apply only to the testing data sets.",
+    "testability": "human",
+    "testability_rationale": "This requires a person to determine the system type and which data sets are in scope for the requirements."
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "key": "ae919da96147801206cb0b2d5b3fee3e8b57382f332e20da4cd909c1761c47a3",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "9f67dc37728bb622",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:17:52.070623+00:00",
+ "seconds": 5.92,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 2482,
+  "output_tokens": 243,
+  "stop_reason": "stop",
+  "cost_usd": 0.00042982
+ },
+ "usd": 0.00042982,
+ "raw_response": {
+  "id": "gen-1792797469-97TFzb7n9LkbBjg9ugmZ",
+  "object": "chat.completion",
+  "created": 1792797469,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"tier\": \"high_risk\",\n  \"rationale\": \"The system description matches a specific use case listed in Annex III for high-risk AI systems: 'AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates.' The system reads CVs and decides which applicants get invited to an interview, which falls under 'analyse and filter job applications' and 'evaluate candidates'.\",\n  \"chunk_ids\": [\"eu_ai_act:anx_III:p3\"],\n  \"source_quote\": \"AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates\",\n  \"caveats\": [\n    \"The description does not specify if the system is used solely for recruitment/selection, but the function described strongly implies that intent.\",\n    \"The passages do not provide exceptions or conditions that might exclude this system from being high-risk, but the description lacks details about the system's specific operation or whether it falls under any excluded categories.\"\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2482,
+   "completion_tokens": 243,
+   "total_tokens": 2725,
+   "cost": 0.00042982,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 2368,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00042982,
+    "upstream_inference_prompt_cost": 0.00033748,
+    "upstream_inference_completions_cost": 9.234e-05
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "high_risk",
+  "rationale": "The system description matches a specific use case listed in Annex III for high-risk AI systems: 'AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates.' The system reads CVs and decides which applicants get invited to an interview, which falls under 'analyse and filter job applications' and 'evaluate candidates'.",
+  "chunk_ids": [
+   "eu_ai_act:anx_III:p3"
+  ],
+  "source_quote": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates",
+  "caveats": [
+   "The description does not specify if the system is used solely for recruitment/selection, but the function described strongly implies that intent.",
+   "The passages do not provide exceptions or conditions that might exclude this system from being high-risk, but the description lacks details about the system's specific operation or whether it falls under any excluded categories."
+  ]
+ }
+}

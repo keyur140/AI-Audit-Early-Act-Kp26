@@ -1,0 +1,1788 @@
+{
+  "model": "openrouter/deepseek/deepseek-v3.2",
+  "principles": [
+    {
+      "principle_id": "UKP-01",
+      "name": "Safety, security and robustness",
+      "description": "AI systems should function in a robust, secure, and safe way throughout their life cycle, with risks continually identified, assessed, and managed.",
+      "chunk_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+      ],
+      "quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+      "grounded": true,
+      "grounding_problems": []
+    },
+    {
+      "principle_id": "UKP-02",
+      "name": "Appropriate transparency and explainability",
+      "description": "AI systems should be appropriately transparent and explainable, with the level of information communicated being proportionate to the risks posed.",
+      "chunk_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29"
+      ],
+      "quote": "AI systems should be appropriately transparent and explainable",
+      "grounded": true,
+      "grounding_problems": []
+    },
+    {
+      "principle_id": "UKP-03",
+      "name": "Fairness",
+      "description": "AI systems should not undermine legal rights, discriminate unfairly, or create unfair market outcomes.",
+      "chunk_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32"
+      ],
+      "quote": "AI systems should not undermine the legal rights of individuals or organisations",
+      "grounded": true,
+      "grounding_problems": []
+    },
+    {
+      "principle_id": "UKP-04",
+      "name": "Accountability and governance",
+      "description": "Governance measures should ensure effective oversight of AI systems, with clear lines of accountability across the AI life cycle.",
+      "chunk_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34"
+      ],
+      "quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems",
+      "grounded": true,
+      "grounding_problems": []
+    },
+    {
+      "principle_id": "UKP-05",
+      "name": "Contestability and redress",
+      "description": "Users, impacted parties, and AI life cycle actors should be able to contest harmful AI decisions or outcomes.",
+      "chunk_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36"
+      ],
+      "quote": "users, impacted third parties and actors in the AI life cycle should be able to contest an AI decision or outcome",
+      "grounded": true,
+      "grounding_problems": []
+    }
+  ],
+  "articles": [
+    {
+      "eu_article": "9",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-9-01",
+        "REQ-9-05",
+        "REQ-9-06",
+        "REQ-9-07",
+        "REQ-9-08",
+        "REQ-9-09",
+        "REQ-9-10",
+        "REQ-9-11",
+        "REQ-9-12",
+        "REQ-9-13",
+        "REQ-9-14",
+        "REQ-9-15",
+        "REQ-9-16",
+        "REQ-9-17",
+        "REQ-9-18",
+        "REQ-9-19",
+        "REQ-9-21",
+        "REQ-9-22",
+        "REQ-9-23",
+        "REQ-9-24",
+        "REQ-9-25"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:about-this-guidance:c10",
+        "ico_ai_guidance:about-this-guidance:c11",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c43",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c47",
+        "ico_ai_guidance:about-this-guidance:c19",
+        "ico_ai_guidance:how-do-we-ensure-fairness-in-ai:c16",
+        "ico_ai_guidance:what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness:c1",
+        "ico_ai_guidance:what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness:c5"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-9-01",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+          "explanation": "The UK passage sets a comparable expectation to establish a risk-based approach for AI, with a minor difference in scope as it is framed within data protection law rather than specifically for high-risk AI systems.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-05",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle sets a comparable expectation for a continuous, iterative risk management process throughout the AI lifecycle, with a minor difference in wording as it uses 'should' rather than 'shall'.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-06",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle sets a comparable expectation for continual risk management, which implies regular review, with a minor difference in wording as it does not explicitly mention 'systematic updating'.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-07",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI",
+          "explanation": "The UK passage sets a comparable expectation to identify and analyze risks to rights and freedoms, with a minor difference in scope as it does not explicitly mention health and safety risks.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-08",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI",
+          "explanation": "The UK passage sets a comparable expectation to estimate and evaluate risks from AI use, with a minor difference as it does not explicitly mention conditions of reasonably foreseeable misuse.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-09",
+          "eu_article": "9",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation to evaluate risks based on data from a post-market monitoring system.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-10",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+          "explanation": "The UK passage sets a comparable expectation to adopt appropriate measures to address identified risks, with a minor difference in wording as it uses 'mitigate' rather than 'address'.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-11",
+          "eu_article": "9",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation to consider the combined effects of multiple requirements to minimise risks more effectively.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-12",
+          "eu_article": "9",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation that residual risk associated with each hazard must be judged acceptable.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-13",
+          "eu_article": "9",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation that the overall residual risk of AI systems must be judged acceptable.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-14",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+          "explanation": "The UK passage sets a comparable expectation to implement measures to reduce risks, with a minor difference as it does not explicitly mention elimination of risks through design where technically feasible.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-15",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+          "explanation": "The UK passage sets a comparable expectation to implement mitigation and control measures for risks, with a minor difference as it does not explicitly distinguish risks that cannot be eliminated.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-16",
+          "eu_article": "9",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+          "explanation": "The UK principle sets an expectation on providing information, but with a difference in mechanism as it is a principle of transparency and explainability rather than a specific risk management measure linked to training deployers.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-17",
+          "eu_article": "9",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation to give due consideration to the deployer's technical knowledge, experience, and context to reduce risks.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-18",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+          ],
+          "uk_quote": "Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system.",
+          "explanation": "The UK passage sets a comparable expectation for testing AI systems, with a minor difference in wording as it is framed as what regulators may require rather than a direct obligation.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-19",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle sets a comparable expectation for AI systems to function reliably, which implies consistent performance, with a minor difference as it does not explicitly link testing to intended purpose.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-21",
+          "eu_article": "9",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation that testing procedures may include testing in real-world conditions.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-22",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+          ],
+          "uk_quote": "Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system.",
+          "explanation": "The UK passage sets a comparable expectation for testing throughout the development process, with a minor difference in mechanism as it is framed as a potential regulatory requirement.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-23",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54"
+          ],
+          "uk_quote": "Those individuals should be accountable for any negative impact on interpretability and the effectiveness of human reviews and only provide sign-off if AI systems are in line with the adopted risk management policy.",
+          "explanation": "The UK passage sets a comparable expectation for final validation before deployment, with a minor difference in wording as it mentions 'sign-off' rather than testing prior to placement on the market.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-24",
+          "eu_article": "9",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14"
+          ],
+          "uk_quote": "You should prioritise avoiding certain kinds of error based on the severity and nature of the risks.",
+          "explanation": "The UK passage sets a comparable expectation to use defined metrics for evaluation, with a minor difference as it focuses on error prioritisation rather than predefined metrics and thresholds.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-9-25",
+          "eu_article": "9",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-03"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+          ],
+          "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+          "explanation": "The UK principle sets an expectation on fairness and non-discrimination, but with a difference in scope as it is a general principle and does not specifically mention considering adverse impacts on children and vulnerable groups in risk management.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "eu_article": "10",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-10-01",
+        "REQ-10-02",
+        "REQ-10-03",
+        "REQ-10-04",
+        "REQ-10-05",
+        "REQ-10-06",
+        "REQ-10-07",
+        "REQ-10-08",
+        "REQ-10-09",
+        "REQ-10-10",
+        "REQ-10-11",
+        "REQ-10-12",
+        "REQ-10-13",
+        "REQ-10-14"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c41",
+        "ico_ai_guidance:about-this-guidance:c11",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:about-this-guidance:c10",
+        "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31",
+        "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4",
+        "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c6",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c34",
+        "ico_ai_guidance:how-do-we-ensure-fairness-in-ai:c12",
+        "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c24",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c7",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c4",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c25",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c26",
+        "ico_ai_guidance:glossary:c8",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c30"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-10-01",
+          "eu_article": "10",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c10"
+          ],
+          "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+          "explanation": "The UK passage sets a general expectation for risk assessment and mitigation when using AI, but the EU requirement specifically mandates that high-risk AI systems using training data be developed on data sets meeting quality criteria, which is a difference in scope and specificity.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-02",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+          ],
+          "uk_quote": "Your senior management, including DPOs, are also accountable for understanding and addressing them appropriately and promptly.",
+          "explanation": "The UK passage sets an expectation for accountability and governance in AI, aligning with the EU requirement for data governance and management practices, with only a minor difference in wording regarding the specific focus on data sets.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-03",
+          "eu_article": "10",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+          ],
+          "uk_quote": "Your senior management, including DPOs, are also accountable for understanding and addressing them appropriately and promptly.",
+          "explanation": "The UK passage sets a general expectation for accountability in AI governance, but the EU requirement specifically mandates that data governance practices concern relevant design choices, which is a difference in scope.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-04",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31"
+          ],
+          "uk_quote": "When you use AI to process personal data, you take decisions about what data to include and why.",
+          "explanation": "The UK passage sets an expectation for examining data collection and purpose, aligning with the EU requirement for data governance practices concerning data collection processes and origin, with only a minor difference in wording.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-05",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22"
+          ],
+          "uk_quote": "Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.",
+          "explanation": "The UK passage sets an expectation for reviewing data governance practices, aligning with the EU requirement for data governance practices concerning data-preparation operations, with only a minor difference in specificity.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-06",
+          "eu_article": "10",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c24"
+          ],
+          "uk_quote": "It can best achieve this by properly defining all of its purposes and justifying the use of each type of data collected.",
+          "explanation": "The UK passage sets an expectation for defining purposes and justifying data use, but the EU requirement specifically mandates that data governance practices concern the formulation of assumptions about what data measure and represent, which is a difference in mechanism.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-07",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c7"
+          ],
+          "uk_quote": "That is to say, you need to identify the risks to people’s data protection rights associated with your processing activities.",
+          "explanation": "The UK passage sets an expectation for risk identification in processing, aligning with the EU requirement for data governance practices concerning assessment of data set availability, quantity, and suitability, with only a minor difference in focus.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-08",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-03"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+          ],
+          "uk_quote": "Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.",
+          "explanation": "The UK passage sets an expectation against unjust discrimination in AI processing, aligning with the EU requirement for data governance practices to examine possible biases affecting rights or leading to discrimination, with only a minor difference in wording.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-09",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-03"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38"
+          ],
+          "uk_quote": "Consulting domain experts and people with lived experience will enable you to identify societal bias, explore its root causes and design appropriate mitigation measures.",
+          "explanation": "The UK passage sets an expectation for identifying and mitigating bias through consultation, aligning with the EU requirement for data governance practices to include measures to detect, prevent, and mitigate biases, with only a minor difference in mechanism.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-10",
+          "eu_article": "10",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c7"
+          ],
+          "uk_quote": "That is to say, you need to identify the risks to people’s data protection rights associated with your processing activities.",
+          "explanation": "The UK passage sets a general expectation for risk identification, but the EU requirement specifically mandates that data governance practices identify data gaps preventing compliance with the regulation, which is a difference in scope.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-11",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1"
+          ],
+          "uk_quote": "This section explains the controls you can implement so that your AI systems are sufficiently statistically accurate.",
+          "explanation": "The UK passage sets an expectation for implementing controls for statistical accuracy in AI systems, aligning with the EU requirement for data sets to be relevant, representative, and free of errors, with only a minor difference in wording.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-12",
+          "eu_article": "10",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1"
+          ],
+          "uk_quote": "This section explains the controls you can implement so that your AI systems are sufficiently statistically accurate.",
+          "explanation": "The UK passage sets an expectation for statistical accuracy controls in AI systems, aligning with the EU requirement for data sets to have appropriate statistical properties, with only a minor difference in specificity.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-13",
+          "eu_article": "10",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:about-this-guidance:c12"
+          ],
+          "uk_quote": "Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.",
+          "explanation": "The UK passage describes the guidance structure without setting a specific expectation, while the EU requirement mandates that data sets consider characteristics of the specific setting, which is a difference in mechanism.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-10-14",
+          "eu_article": "10",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation regarding the application of data set quality criteria only to testing data sets for high-risk AI systems not using training techniques.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "eu_article": "11",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-11-01",
+        "REQ-11-03",
+        "REQ-11-04",
+        "REQ-11-05",
+        "REQ-11-06"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:about-this-guidance:c2",
+        "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c20",
+        "ico_ai_guidance:about-this-guidance:c17",
+        "ico_ai_guidance:about-this-guidance:c10",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2",
+        "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c3",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c3",
+        "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c16"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-11-01",
+          "eu_article": "11",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "The EU requirement mandates technical documentation be drawn up before a high-risk AI system is placed on the market or put into service, but none of the UK passages shown set an expectation on the timing of documentation creation.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-11-03",
+          "eu_article": "11",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+          ],
+          "uk_quote": "Regulatory guidance should also reflect the responsibilities such life cycle actors have for demonstrating proper accountability and governance (for example, by providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate).",
+          "explanation": "Both address documentation to demonstrate compliance, but the difference is in mechanism: the EU sets a specific requirement for technical documentation, while the UK suggests documentation as an example measure within a broader, non-statutory principle of accountability and governance.",
+          "grounded": false,
+          "grounding_problems": [
+            "source_quote does not occur in the cited passages"
+          ],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-11-04",
+          "eu_article": "11",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems and their associated inputs and outputs to give meaningful effect to the other principles (for example, to identify accountability).",
+          "explanation": "Both address providing information to authorities, but the difference is in scope: the EU specifically requires technical documentation for compliance assessment, while the UK principle of transparency and explainability is broader and not limited to a formal documentation requirement.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-11-05",
+          "eu_article": "11",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "The EU requirement specifies that technical documentation must contain at minimum the elements set out in a particular annex, but none of the UK passages shown set an expectation for documentation with a prescribed minimum content list.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-11-06",
+          "eu_article": "11",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "The EU requirement provides a simplified documentation form option for SMEs, but none of the UK passages shown set any expectation for differentiated documentation requirements based on entity size.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "eu_article": "12",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-12-01",
+        "REQ-12-02",
+        "REQ-12-03",
+        "REQ-12-04"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:about-this-guidance:c10",
+        "ico_ai_guidance:about-this-guidance:c11",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c35",
+        "ico_ai_guidance:about-this-guidance:c4",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c74",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-12-01",
+          "eu_article": "12",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for AI systems to be designed with automatic logging of events over their lifetime.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-12-02",
+          "eu_article": "12",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "Regulators may need to introduce measures for regulated entities to ensure that AI systems are technically secure and function reliably as intended throughout their entire life cycle.",
+          "explanation": "The UK principle expects measures for security and reliability over the life cycle, which is a related governance concept, but differs in mechanism as it does not specify logging capabilities for identifying risks or modifications.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-12-03",
+          "eu_article": "12",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "Regulators may need to introduce measures for regulated entities to ensure that AI systems are technically secure and function reliably as intended throughout their entire life cycle.",
+          "explanation": "The UK principle expects measures for security and reliability over the life cycle, which could support monitoring, but differs in scope as it does not specify logging capabilities for post-market monitoring.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-12-04",
+          "eu_article": "12",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "Regulators may need to introduce measures for regulated entities to ensure that AI systems are technically secure and function reliably as intended throughout their entire life cycle.",
+          "explanation": "The UK principle expects measures for security and reliability over the life cycle, which could support monitoring, but differs in mechanism as it does not specify logging capabilities for monitoring system operation.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "eu_article": "13",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-13-01",
+        "REQ-13-02",
+        "REQ-13-03",
+        "REQ-13-04",
+        "REQ-13-06",
+        "REQ-13-07",
+        "REQ-13-08",
+        "REQ-13-09",
+        "REQ-13-10",
+        "REQ-13-11",
+        "REQ-13-12",
+        "REQ-13-13",
+        "REQ-13-14",
+        "REQ-13-15",
+        "REQ-13-16",
+        "REQ-13-17",
+        "REQ-13-18",
+        "REQ-13-19"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:about-this-guidance:c19",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c10",
+        "ico_ai_guidance:about-this-guidance:c10",
+        "ico_ai_guidance:about-this-guidance:c2",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75",
+        "ico_ai_guidance:about-this-guidance:c6",
+        "ico_ai_guidance:about-this-guidance:c20",
+        "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2",
+        "ico_ai_guidance:about-this-guidance:c1",
+        "ico_ai_guidance:about-this-guidance:c17",
+        "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c2",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c82",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42",
+        "ico_ai_guidance:what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness:c3",
+        "ico_ai_guidance:what-is-the-impact-of-article-22-of-the-uk-gdpr-on-fairness:c1",
+        "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c3",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2",
+        "ico_ai_guidance:how-do-we-ensure-fairness-in-ai:c26",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c8",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c9",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c18",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-13-01",
+          "eu_article": "13",
+          "label": "align",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+          "explanation": "The UK principle on appropriate transparency and explainability sets a comparable expectation for AI systems to be interpretable, with a minor difference in that the EU requirement specifies high-risk systems and deployers, while the UK principle is general.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-02",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for AI systems to be accompanied by instructions for use in a specific format.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-03",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to include concise, complete, correct, clear, relevant, accessible, and comprehensible information.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-04",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to contain the identity and contact details of the provider or its representative.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-06",
+          "eu_article": "13",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle on safety, security and robustness sets an expectation on the same matter of system robustness and security, but with a difference in mechanism as it is a high-level principle rather than a specific instruction content requirement.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-07",
+          "eu_article": "13",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle on safety, security and robustness sets an expectation on risk management, but with a difference in scope as it does not specifically require disclosure of known circumstances affecting accuracy in instructions for use.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-08",
+          "eu_article": "13",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle on safety, security and robustness sets an expectation on managing risks to health and safety, but with a difference in mechanism as it does not specifically require listing foreseeable risks in instructions for use.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-09",
+          "eu_article": "13",
+          "label": "align",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+          "explanation": "The UK principle on appropriate transparency and explainability sets a comparable expectation for AI systems to provide information to explain outputs, with a minor difference in that the EU requirement specifies technical capabilities in instructions for use.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-10",
+          "eu_article": "13",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-03"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+          ],
+          "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+          "explanation": "The UK principle on fairness sets an expectation against unfair discrimination, but with a difference in scope as it does not specifically require disclosing system performance regarding specific persons or groups in instructions for use.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-11",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to contain specifications for input data or information on training, validation, and testing data sets.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-12",
+          "eu_article": "13",
+          "label": "align",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+          "explanation": "The UK principle on appropriate transparency and explainability sets a comparable expectation for enabling interpretation of AI system outputs, with a minor difference in that the EU requirement specifies this information be in instructions for use for deployers.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-13",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to contain pre-determined changes to the AI system and its performance from the initial conformity assessment.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-14",
+          "eu_article": "13",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+          ],
+          "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle.",
+          "explanation": "The UK principle on accountability and governance sets an expectation on oversight, but with a difference in mechanism as it does not specifically require human oversight measures to be detailed in instructions for use.",
+          "grounded": false,
+          "grounding_problems": [
+            "source_quote does not occur in the cited passages"
+          ],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-15",
+          "eu_article": "13",
+          "label": "align",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+          "explanation": "The UK principle on appropriate transparency and explainability sets a comparable expectation for technical measures to facilitate interpretation of outputs, with a minor difference in that the EU requirement specifies these be in instructions for use.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-16",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to contain the computational and hardware resources needed.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-17",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to contain the expected lifetime of the AI system.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-18",
+          "eu_article": "13",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle on safety, security and robustness sets an expectation on ensuring proper functioning, but with a difference in mechanism as it does not specifically require maintenance and care measures to be listed in instructions for use.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-13-19",
+          "eu_article": "13",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for instructions for use to contain a description of mechanisms for collecting, storing, and interpreting logs.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "eu_article": "14",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-14-02",
+        "REQ-14-03",
+        "REQ-14-04",
+        "REQ-14-05",
+        "REQ-14-06",
+        "REQ-14-07",
+        "REQ-14-08",
+        "REQ-14-09",
+        "REQ-14-10"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c5",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c56",
+        "ico_ai_guidance:about-this-guidance:c11",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c9",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c10",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c48",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c43",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c2",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54",
+        "ico_ai_guidance:glossary:c3",
+        "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47",
+        "ico_ai_guidance:about-this-guidance:c10"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-14-02",
+          "eu_article": "14",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle sets a comparable expectation for AI systems to function safely and for risks to be managed, aligning with the EU requirement's aim to prevent or minimize risks to health, safety, or fundamental rights, with a minor difference in that the EU specifies human oversight as the mechanism.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-03",
+          "eu_article": "14",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22"
+          ],
+          "uk_quote": "Regulators will be expected to apply the principles proportionately to address the risks posed by AI within their remits.",
+          "explanation": "The UK expectation for proportionate application based on risk aligns with the EU requirement for oversight measures to be commensurate with the risks, level of autonomy, and context of use, with a minor difference in that the EU specifies the measures are for oversight.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-04",
+          "eu_article": "14",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+          ],
+          "uk_quote": "AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.",
+          "explanation": "The UK principle sets a general expectation for governance measures throughout the life cycle, but differs in mechanism as it does not specify a provider obligation to build oversight measures into the system before market placement when technically feasible.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-05",
+          "eu_article": "14",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+          ],
+          "uk_quote": "Regulators will need to look for ways to ensure that clear expectations for regulatory compliance and good practice are placed on appropriate actors in the AI supply chain.",
+          "explanation": "The UK principle expects regulators to guide supply chain actors, but differs in mechanism from the EU's specific requirement for the provider to identify oversight measures for the deployer before placing the system on the market.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-06",
+          "eu_article": "14",
+          "label": "align",
+          "principle_ids": [
+            "UKP-02",
+            "UKP-04"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+          "explanation": "The UK principle on explainability aligns with the EU requirement to enable understanding of the system's capacities and limitations for monitoring, with a minor difference that the EU specifies this is for assigned persons to monitor operation and detect anomalies.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-07",
+          "eu_article": "14",
+          "label": "align",
+          "principle_ids": [],
+          "uk_chunk_ids": [
+            "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45"
+          ],
+          "uk_quote": "The terms automation bias or automation-induced complacency describe how human users routinely rely on the output generated by a decision-support system and stop using their own judgement.",
+          "explanation": "The UK guidance describes automation bias, aligning with the EU requirement to enable awareness of it, with a minor difference in that the EU specifies this is for assigned persons provided with the system.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-08",
+          "eu_article": "14",
+          "label": "align",
+          "principle_ids": [
+            "UKP-02"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+          ],
+          "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+          "explanation": "The UK principle on explainability aligns with the EU requirement to enable correct interpretation of the system's output, with a minor difference that the EU specifies the use of available interpretation tools and methods.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-09",
+          "eu_article": "14",
+          "label": "align",
+          "principle_ids": [
+            "UKP-05"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+          ],
+          "uk_quote": "Where appropriate, users, impacted third parties and actors in the AI life cycle should be able to contest an AI decision or outcome that is harmful or creates material risk of harm.",
+          "explanation": "The UK principle on contestability aligns with the EU requirement to enable assigned persons to decide not to use or override the system's output, with a minor difference in that the UK focuses on contesting outcomes while the EU focuses on operational decisions.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-14-10",
+          "eu_article": "14",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for AI systems to be provided in a way that enables a 'stop' button or similar procedure to interrupt operation in a safe state.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    },
+    {
+      "eu_article": "15",
+      "model": "openrouter/deepseek/deepseek-v3.2",
+      "requirement_ids": [
+        "REQ-15-01",
+        "REQ-15-04",
+        "REQ-15-05",
+        "REQ-15-06",
+        "REQ-15-07",
+        "REQ-15-08",
+        "REQ-15-09",
+        "REQ-15-10",
+        "REQ-15-11"
+      ],
+      "uk_passage_ids": [
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c21",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c22",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c29",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c31",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c34",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c36",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c37",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c38",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c40",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c41",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c42",
+        "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c43",
+        "ico_ai_guidance:about-this-guidance:c12",
+        "ico_ai_guidance:about-this-guidance:c10",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2",
+        "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c6",
+        "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c1",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1",
+        "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c13",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c10",
+        "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c11",
+        "ico_ai_guidance:about-this-guidance:c11",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c24",
+        "ico_ai_guidance:glossary:c11",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75",
+        "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c19",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73",
+        "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c27",
+        "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c81"
+      ],
+      "mappings": [
+        {
+          "requirement_id": "REQ-15-01",
+          "eu_article": "15",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+          "explanation": "The UK principle sets a general expectation for AI systems to function robustly and safely, but differs in mechanism as it is a non-statutory principle rather than a binding requirement for high-risk systems to achieve an appropriate level of accuracy.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-04",
+          "eu_article": "15",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+          "explanation": "The UK principle sets a comparable expectation for AI systems to function robustly and securely throughout their lifecycle, but differs in scope as it applies to AI systems generally and does not specifically mandate consistent performance in terms of accuracy.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-05",
+          "eu_article": "15",
+          "label": "no_counterpart",
+          "principle_ids": [],
+          "uk_chunk_ids": [],
+          "uk_quote": "",
+          "explanation": "No UK passage shown sets an expectation for declaring levels of accuracy and relevant metrics in the instructions of use for AI systems.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-06",
+          "eu_article": "15",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+          ],
+          "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+          "explanation": "The UK principle sets a comparable expectation for AI systems to be robust and secure, but differs in scope as it is a general principle and does not specifically address resilience regarding errors, faults, or inconsistencies in the system or its environment.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-07",
+          "eu_article": "15",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+          ],
+          "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.",
+          "explanation": "The UK passage sets a comparable expectation for taking measures to embed resilience against threats, with only a minor difference in wording as it mentions 'security threats' rather than 'errors, faults or inconsistencies'.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-08",
+          "eu_article": "15",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-03"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+          ],
+          "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+          "explanation": "The UK principle sets an expectation for AI systems not to discriminate unfairly, but differs in mechanism as it is a general fairness principle and does not specifically address the technical development of systems to eliminate or reduce feedback loops for biased outputs.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-09",
+          "eu_article": "15",
+          "label": "differ",
+          "principle_ids": [
+            "UKP-03"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+          ],
+          "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+          "explanation": "The UK principle sets an expectation for AI systems not to discriminate unfairly, but differs in mechanism as it is a general fairness principle and does not specifically require that feedback loops in continuously learning systems are addressed with mitigation measures.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-10",
+          "eu_article": "15",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+          ],
+          "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.",
+          "explanation": "The UK passage sets a comparable expectation for AI systems to be resilient against security threats, with only a minor difference in wording as it uses 'security threats' rather than 'attempts by unauthorised third parties to alter their use, outputs or performance'.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        },
+        {
+          "requirement_id": "REQ-15-11",
+          "eu_article": "15",
+          "label": "align",
+          "principle_ids": [
+            "UKP-01"
+          ],
+          "uk_chunk_ids": [
+            "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+          ],
+          "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.",
+          "explanation": "The UK passage sets a comparable expectation for technical solutions to be appropriate to the circumstances and risks, with only a minor difference in wording as it mentions 'embed resilience to these threats' rather than 'ensure cybersecurity'.",
+          "grounded": true,
+          "grounding_problems": [],
+          "consistency_flag": false,
+          "weak_differ_flag": false
+        }
+      ],
+      "unmapped": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "errors": [],
+  "checked": {
+    "citations": 587,
+    "table_rows": 33,
+    "summary_rows": 3,
+    "number_pairs": 133,
+    "quotes": 26,
+    "narrative_sentences": 33,
+    "requirement_lines": 88,
+    "comparison_quotes": 62,
+    "comparison_rows": 7,
+    "summary_counts": 8
+  },
+  "build": {
+    "narrative": "template",
+    "rejected_sentences": []
+  }
+}

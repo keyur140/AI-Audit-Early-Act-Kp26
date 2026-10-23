@@ -1,0 +1,80 @@
+{
+ "key": "8baf962fd8aace24f075caf148ff55391da76f7bd8c1b3c3737580680a072ff4",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "1d930af985822c47",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:19:50.974098+00:00",
+ "seconds": 8.76,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 2051,
+  "output_tokens": 291,
+  "stop_reason": "stop",
+  "cost_usd": 0.00038961399
+ },
+ "usd": 0.00038961399,
+ "raw_response": {
+  "id": "gen-1792797585-8SMZLB8bQCo00f38RE50",
+  "object": "chat.completion",
+  "created": 1792797585,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Venice",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"tier\": \"transparency_obligations\",\n  \"rationale\": \"The system description matches the definition of a deep fake system in Article 50(4), which triggers specific transparency obligations for deployers. The description does not mention any of the exceptions (e.g., law enforcement use or artistic work) that would negate the obligation, nor does it describe practices that clearly fall under the prohibited practices listed in Article 5, such as subliminal manipulation or exploitation of vulnerabilities, as the description lacks details about the intent or effect required for those prohibitions.\",\n  \"chunk_ids\": [\"eu_ai_act:art_50:par_4:p1\"],\n  \"source_quote\": \"Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.\",\n  \"caveats\": [\n    \"Whether the use is authorised by law for criminal offence purposes (which would exempt it from transparency obligations).\",\n    \"Whether the content forms part of an evidently artistic, creative, satirical, fictional or analogous work (which would limit the transparency obligations).\",\n    \"Whether the system is intended to be used in a way that constitutes a prohibited practice under Article 5, such as using subliminal or manipulative techniques with the objective of materially distorting behaviour causing significant harm.\"\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2051,
+   "completion_tokens": 291,
+   "total_tokens": 2342,
+   "cost": 0.00038961399,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1984,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00038961399,
+    "upstream_inference_prompt_cost": 0.00027605415,
+    "upstream_inference_completions_cost": 0.00011355984
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "transparency_obligations",
+  "rationale": "The system description matches the definition of a deep fake system in Article 50(4), which triggers specific transparency obligations for deployers. The description does not mention any of the exceptions (e.g., law enforcement use or artistic work) that would negate the obligation, nor does it describe practices that clearly fall under the prohibited practices listed in Article 5, such as subliminal manipulation or exploitation of vulnerabilities, as the description lacks details about the intent or effect required for those prohibitions.",
+  "chunk_ids": [
+   "eu_ai_act:art_50:par_4:p1"
+  ],
+  "source_quote": "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.",
+  "caveats": [
+   "Whether the use is authorised by law for criminal offence purposes (which would exempt it from transparency obligations).",
+   "Whether the content forms part of an evidently artistic, creative, satirical, fictional or analogous work (which would limit the transparency obligations).",
+   "Whether the system is intended to be used in a way that constitutes a prohibited practice under Article 5, such as using subliminal or manipulative techniques with the objective of materially distorting behaviour causing significant harm."
+  ]
+ }
+}

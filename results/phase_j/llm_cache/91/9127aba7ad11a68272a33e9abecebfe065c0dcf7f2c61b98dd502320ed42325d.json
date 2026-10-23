@@ -1,0 +1,297 @@
+{
+ "key": "9127aba7ad11a68272a33e9abecebfe065c0dcf7f2c61b98dd502320ed42325d",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "14b21ce9dc22ea59",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:10:24.398837+00:00",
+ "seconds": 45.6,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 1836,
+  "output_tokens": 3195,
+  "stop_reason": "stop",
+  "cost_usd": 0.001420524
+ },
+ "usd": 0.001420524,
+ "raw_response": {
+  "id": "gen-1792796982-p5FXkcia7eoOpGl5UDOF",
+  "object": "chat.completion",
+  "created": 1792796982,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n    \"status\": \"ok\",\n    \"requirements\": [\n        {\n            \"text\": \"A risk management system shall be established in relation to high-risk AI systems.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_1\"],\n            \"source_quote\": \"A risk management system shall be established\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Establishing a system is an organizational process that requires human review of documentation and procedures.\"\n        },\n        {\n            \"text\": \"A risk management system shall be implemented in relation to high-risk AI systems.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_1\"],\n            \"source_quote\": \"implemented\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Implementation of a system is an organizational process that requires human review of evidence of execution.\"\n        },\n        {\n            \"text\": \"A risk management system shall be documented in relation to high-risk AI systems.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_1\"],\n            \"source_quote\": \"documented\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Documentation is a deliverable that requires human review for completeness and accuracy.\"\n        },\n        {\n            \"text\": \"A risk management system shall be maintained in relation to high-risk AI systems.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_1\"],\n            \"source_quote\": \"maintained\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Maintaining a system is an ongoing organizational process that requires human review of update records.\"\n        },\n        {\n            \"text\": \"The risk management system shall be a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n            \"source_quote\": \"The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Planning and running a lifecycle process is an organizational activity that requires human review of plans and logs.\"\n        },\n        {\n            \"text\": \"The risk management system shall require regular systematic review and updating.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n            \"source_quote\": \"requiring regular systematic review and updating\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Regular review and updating are organizational processes that require human review of schedules and change records.\"\n        },\n        {\n            \"text\": \"The risk management system shall comprise the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n            \"source_quote\": \"the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Identification and analysis of risks is a judgement-based activity that requires human review of risk assessment documents.\"\n        },\n        {\n            \"text\": \"The risk management system shall comprise the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n            \"source_quote\": \"the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Estimation and evaluation of risks under misuse scenarios involves human judgement and review of assessment reports.\"\n        },\n        {\n            \"text\": \"The risk management system shall comprise the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n            \"source_quote\": \"the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can analyze post-market data, but a human must judge the evaluation of risks based on that analysis.\"\n        },\n        {\n            \"text\": \"The risk management system shall comprise the adoption of appropriate and targeted risk management measures designed to address the risks identified.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n            \"source_quote\": \"the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a)\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Adoption of measures is a decision-making process that requires human review of decision records and action plans.\"\n        },\n        {\n            \"text\": \"The risk management measures shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements set out in this Section, with a view to minimising risks more effectively while achieving an appropriate balance in implementing the measures to fulfil those requirements.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_4\"],\n            \"source_quote\": \"The risk management measures referred to in paragraph 2, point (d), shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements set out in this Section, with a view to minimising risks more effectively while achieving an appropriate balance in implementing the measures to fulfil those requirements\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Giving due consideration to interactions and balance is a qualitative judgement that requires human review of design rationale documents.\"\n        },\n        {\n            \"text\": \"The risk management measures shall be such that the relevant residual risk associated with each hazard is judged to be acceptable.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n            \"source_quote\": \"The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Judging residual risk as acceptable is a qualitative assessment that requires human review of risk acceptance criteria and decisions.\"\n        },\n        {\n            \"text\": \"The risk management measures shall be such that the overall residual risk of the high-risk AI systems is judged to be acceptable.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n            \"source_quote\": \"the overall residual risk of the high-risk AI systems is judged to be acceptable\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Judging overall residual risk as acceptable is a qualitative assessment that requires human review of risk acceptance criteria and decisions.\"\n        },\n        {\n            \"text\": \"In identifying the most appropriate risk management measures, it shall be ensured that risks identified and evaluated are eliminated or reduced in as far as technically feasible through adequate design and development of the high-risk AI system.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n            \"source_quote\": \"elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Ensuring elimination or reduction to the extent technically feasible requires human review of design decisions and feasibility assessments.\"\n        },\n        {\n            \"text\": \"In identifying the most appropriate risk management measures, where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated shall be ensured.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n            \"source_quote\": \"where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Ensuring implementation of mitigation measures where appropriate requires human review of risk treatment plans and their execution.\"\n        },\n        {\n            \"text\": \"In identifying the most appropriate risk management measures, provision of information required pursuant to Article 13 and, where appropriate, training to deployers shall be ensured.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n            \"source_quote\": \"provision of information required pursuant to Article 13 and, where appropriate, training to deployers\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Ensuring provision of information and training is an organizational process that requires human review of deliverables and records.\"\n        },\n        {\n            \"text\": \"With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p2\"],\n            \"source_quote\": \"With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Giving due consideration to deployer characteristics and context is a qualitative judgement that requires human review of design and risk assessment documents.\"\n        },\n        {\n            \"text\": \"High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_6\"],\n            \"source_quote\": \"High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Testing for the purpose of identifying measures is a process that requires human review of test plans and results linkage to risk management.\"\n        },\n        {\n            \"text\": \"Testing shall ensure that high-risk AI systems perform consistently for their intended purpose.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_6\"],\n            \"source_quote\": \"Testing shall ensure that high-risk AI systems perform consistently for their intended purpose\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can run tests for consistency, but a human must judge whether the testing ensures the performance meets the intended purpose.\"\n        },\n        {\n            \"text\": \"Testing shall ensure that high-risk AI systems are in compliance with the requirements set out in this Section.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_6\"],\n            \"source_quote\": \"Testing shall ensure that high-risk AI systems are in compliance with the requirements set out in this Section\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can run compliance tests, but a human must judge whether the testing ensures overall compliance with all relevant requirements.\"\n        },\n        {\n            \"text\": \"The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_8\"],\n            \"source_quote\": \"The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Performing testing throughout development is an organizational process that requires human review of test schedules and records.\"\n        },\n        {\n            \"text\": \"The testing of high-risk AI systems shall be performed, in any event, prior to their being placed on the market or put into service.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_8\"],\n            \"source_quote\": \"and, in any event, prior to their being placed on the market or put into service\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Performing testing prior to market placement is a procedural step that requires human review of release gates and test completion evidence.\"\n        },\n        {\n            \"text\": \"Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_8\"],\n            \"source_quote\": \"Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system\",\n            \"testability\": \"semi_automatic\",\n            \"testability_rationale\": \"A program can check tests against defined metrics, but a human must judge the appropriateness of those metrics to the intended purpose.\"\n        },\n        {\n            \"text\": \"When implementing the risk management system, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_9\"],\n            \"source_quote\": \"providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Giving consideration to potential adverse impact on minors is a judgement-based activity that requires human review of impact assessment documents.\"\n        },\n        {\n            \"text\": \"When implementing the risk management system, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on, as appropriate, other vulnerable groups.\",\n            \"chunk_ids\": [\"eu_ai_act:art_9:par_9\"],\n            \"source_quote\": \"and, as appropriate, other vulnerable groups\",\n            \"testability\": \"human\",\n            \"testability_rationale\": \"Giving consideration to potential adverse impact on vulnerable groups is a judgement-based activity that requires human review of impact assessment documents.\"\n        }\n    ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1836,
+   "completion_tokens": 3195,
+   "total_tokens": 5031,
+   "cost": 0.001420524,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 1728,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001420524,
+    "upstream_inference_prompt_cost": 7.8624e-05,
+    "upstream_inference_completions_cost": 0.0013419
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "A risk management system shall be established in relation to high-risk AI systems.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_1"
+    ],
+    "source_quote": "A risk management system shall be established",
+    "testability": "human",
+    "testability_rationale": "Establishing a system is an organizational process that requires human review of documentation and procedures."
+   },
+   {
+    "text": "A risk management system shall be implemented in relation to high-risk AI systems.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_1"
+    ],
+    "source_quote": "implemented",
+    "testability": "human",
+    "testability_rationale": "Implementation of a system is an organizational process that requires human review of evidence of execution."
+   },
+   {
+    "text": "A risk management system shall be documented in relation to high-risk AI systems.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_1"
+    ],
+    "source_quote": "documented",
+    "testability": "human",
+    "testability_rationale": "Documentation is a deliverable that requires human review for completeness and accuracy."
+   },
+   {
+    "text": "A risk management system shall be maintained in relation to high-risk AI systems.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_1"
+    ],
+    "source_quote": "maintained",
+    "testability": "human",
+    "testability_rationale": "Maintaining a system is an ongoing organizational process that requires human review of update records."
+   },
+   {
+    "text": "The risk management system shall be a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system",
+    "testability": "human",
+    "testability_rationale": "Planning and running a lifecycle process is an organizational activity that requires human review of plans and logs."
+   },
+   {
+    "text": "The risk management system shall require regular systematic review and updating.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "requiring regular systematic review and updating",
+    "testability": "human",
+    "testability_rationale": "Regular review and updating are organizational processes that require human review of schedules and change records."
+   },
+   {
+    "text": "The risk management system shall comprise the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when used in accordance with its intended purpose.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose",
+    "testability": "human",
+    "testability_rationale": "Identification and analysis of risks is a judgement-based activity that requires human review of risk assessment documents."
+   },
+   {
+    "text": "The risk management system shall comprise the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse",
+    "testability": "human",
+    "testability_rationale": "Estimation and evaluation of risks under misuse scenarios involves human judgement and review of assessment reports."
+   },
+   {
+    "text": "The risk management system shall comprise the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can analyze post-market data, but a human must judge the evaluation of risks based on that analysis."
+   },
+   {
+    "text": "The risk management system shall comprise the adoption of appropriate and targeted risk management measures designed to address the risks identified.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a)",
+    "testability": "human",
+    "testability_rationale": "Adoption of measures is a decision-making process that requires human review of decision records and action plans."
+   },
+   {
+    "text": "The risk management measures shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements set out in this Section, with a view to minimising risks more effectively while achieving an appropriate balance in implementing the measures to fulfil those requirements.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_4"
+    ],
+    "source_quote": "The risk management measures referred to in paragraph 2, point (d), shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements set out in this Section, with a view to minimising risks more effectively while achieving an appropriate balance in implementing the measures to fulfil those requirements",
+    "testability": "human",
+    "testability_rationale": "Giving due consideration to interactions and balance is a qualitative judgement that requires human review of design rationale documents."
+   },
+   {
+    "text": "The risk management measures shall be such that the relevant residual risk associated with each hazard is judged to be acceptable.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable",
+    "testability": "human",
+    "testability_rationale": "Judging residual risk as acceptable is a qualitative assessment that requires human review of risk acceptance criteria and decisions."
+   },
+   {
+    "text": "The risk management measures shall be such that the overall residual risk of the high-risk AI systems is judged to be acceptable.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "the overall residual risk of the high-risk AI systems is judged to be acceptable",
+    "testability": "human",
+    "testability_rationale": "Judging overall residual risk as acceptable is a qualitative assessment that requires human review of risk acceptance criteria and decisions."
+   },
+   {
+    "text": "In identifying the most appropriate risk management measures, it shall be ensured that risks identified and evaluated are eliminated or reduced in as far as technically feasible through adequate design and development of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system",
+    "testability": "human",
+    "testability_rationale": "Ensuring elimination or reduction to the extent technically feasible requires human review of design decisions and feasibility assessments."
+   },
+   {
+    "text": "In identifying the most appropriate risk management measures, where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated shall be ensured.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated",
+    "testability": "human",
+    "testability_rationale": "Ensuring implementation of mitigation measures where appropriate requires human review of risk treatment plans and their execution."
+   },
+   {
+    "text": "In identifying the most appropriate risk management measures, provision of information required pursuant to Article 13 and, where appropriate, training to deployers shall be ensured.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "provision of information required pursuant to Article 13 and, where appropriate, training to deployers",
+    "testability": "human",
+    "testability_rationale": "Ensuring provision of information and training is an organizational process that requires human review of deliverables and records."
+   },
+   {
+    "text": "With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p2"
+    ],
+    "source_quote": "With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used",
+    "testability": "human",
+    "testability_rationale": "Giving due consideration to deployer characteristics and context is a qualitative judgement that requires human review of design and risk assessment documents."
+   },
+   {
+    "text": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_6"
+    ],
+    "source_quote": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures",
+    "testability": "human",
+    "testability_rationale": "Testing for the purpose of identifying measures is a process that requires human review of test plans and results linkage to risk management."
+   },
+   {
+    "text": "Testing shall ensure that high-risk AI systems perform consistently for their intended purpose.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_6"
+    ],
+    "source_quote": "Testing shall ensure that high-risk AI systems perform consistently for their intended purpose",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can run tests for consistency, but a human must judge whether the testing ensures the performance meets the intended purpose."
+   },
+   {
+    "text": "Testing shall ensure that high-risk AI systems are in compliance with the requirements set out in this Section.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_6"
+    ],
+    "source_quote": "Testing shall ensure that high-risk AI systems are in compliance with the requirements set out in this Section",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can run compliance tests, but a human must judge whether the testing ensures overall compliance with all relevant requirements."
+   },
+   {
+    "text": "The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_8"
+    ],
+    "source_quote": "The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process",
+    "testability": "human",
+    "testability_rationale": "Performing testing throughout development is an organizational process that requires human review of test schedules and records."
+   },
+   {
+    "text": "The testing of high-risk AI systems shall be performed, in any event, prior to their being placed on the market or put into service.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_8"
+    ],
+    "source_quote": "and, in any event, prior to their being placed on the market or put into service",
+    "testability": "human",
+    "testability_rationale": "Performing testing prior to market placement is a procedural step that requires human review of release gates and test completion evidence."
+   },
+   {
+    "text": "Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_8"
+    ],
+    "source_quote": "Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check tests against defined metrics, but a human must judge the appropriateness of those metrics to the intended purpose."
+   },
+   {
+    "text": "When implementing the risk management system, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_9"
+    ],
+    "source_quote": "providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18",
+    "testability": "human",
+    "testability_rationale": "Giving consideration to potential adverse impact on minors is a judgement-based activity that requires human review of impact assessment documents."
+   },
+   {
+    "text": "When implementing the risk management system, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on, as appropriate, other vulnerable groups.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_9"
+    ],
+    "source_quote": "and, as appropriate, other vulnerable groups",
+    "testability": "human",
+    "testability_rationale": "Giving consideration to potential adverse impact on vulnerable groups is a judgement-based activity that requires human review of impact assessment documents."
+   }
+  ]
+ }
+}

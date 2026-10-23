@@ -1,0 +1,80 @@
+{
+ "key": "129c858037ae5636bd16aa65837d5b205e1ef29da800df36293d526421a7c415",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "9f67dc37728bb622",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:19:12.054651+00:00",
+ "seconds": 7.83,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 2482,
+  "output_tokens": 242,
+  "stop_reason": "stop",
+  "cost_usd": 0.00071232
+ },
+ "usd": 0.00071232,
+ "raw_response": {
+  "id": "gen-1792797547-GILuq3mUhvuM7b0EInjV",
+  "object": "chat.completion",
+  "created": 1792797547,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"tier\": \"high_risk\",\n  \"rationale\": \"The system description matches a use case listed in Annex III, which classifies certain AI systems as high-risk. Specifically, the system is intended for recruitment or selection of natural persons, which is covered by Annex III point 4(a).\",\n  \"chunk_ids\": [\"eu_ai_act:anx_III:p3\"],\n  \"source_quote\": \"AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates\",\n  \"caveats\": [\n    \"The description does not specify if the system is used solely for filtering applications or also for other purposes that might fall under prohibited practices.\",\n    \"It is unclear if the system exploits vulnerabilities (Article 5(1)(b)) or performs social scoring (Article 5(1)(c)), which would be prohibited, but the description does not provide enough detail to assess that.\",\n    \"The description does not indicate if the system generates synthetic content, which would trigger transparency obligations under Article 50(2).\"\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2482,
+   "completion_tokens": 242,
+   "total_tokens": 2724,
+   "cost": 0.00071232,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 192,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00071232,
+    "upstream_inference_prompt_cost": 0.00062036,
+    "upstream_inference_completions_cost": 9.196e-05
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "high_risk",
+  "rationale": "The system description matches a use case listed in Annex III, which classifies certain AI systems as high-risk. Specifically, the system is intended for recruitment or selection of natural persons, which is covered by Annex III point 4(a).",
+  "chunk_ids": [
+   "eu_ai_act:anx_III:p3"
+  ],
+  "source_quote": "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates",
+  "caveats": [
+   "The description does not specify if the system is used solely for filtering applications or also for other purposes that might fall under prohibited practices.",
+   "It is unclear if the system exploits vulnerabilities (Article 5(1)(b)) or performs social scoring (Article 5(1)(c)), which would be prohibited, but the description does not provide enough detail to assess that.",
+   "The description does not indicate if the system generates synthetic content, which would trigger transparency obligations under Article 50(2)."
+  ]
+ }
+}
