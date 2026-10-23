@@ -1,0 +1,119 @@
+{
+ "key": "9301ea9dce9b1f803ae33bf66b08f4396a4b838938d689e98d723b2e8f683df5",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "5da5cee752daf226",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:46:20.519515+00:00",
+ "seconds": 16.52,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 7938,
+  "output_tokens": 514,
+  "stop_reason": "stop",
+  "cost_usd": 0.00233026938
+ },
+ "usd": 0.00233026938,
+ "raw_response": {
+  "id": "gen-1792795567-bPEBBcIlHeq0gxwJDE3w",
+  "object": "chat.completion",
+  "created": 1792795567,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Venice",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not set any expectation about technical documentation being drawn up before a system is placed on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"by providing documentation on key decisions throughout the AI system life cycle\",\n      \"explanation\": \"A UK principle on accountability and governance suggests providing documentation, but the EU requirement is a specific mandate for technical documentation to demonstrate compliance, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"regulators have sufficient information about AI systems and their associated inputs and outputs\",\n      \"explanation\": \"A UK principle on transparency suggests regulators should have sufficient information, but the EU requirement is a specific obligation for technical documentation to give necessary information to authorities, which is a difference in strength.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not set any expectation about technical documentation containing a specific set of minimum elements as listed in an annex.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not set any expectation about a simplified technical documentation form for SMEs or start-ups.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7938,
+   "completion_tokens": 514,
+   "total_tokens": 8452,
+   "cost": 0.00233026938,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00233026938,
+    "upstream_inference_prompt_cost": 0.00212968602,
+    "upstream_inference_completions_cost": 0.00020058336
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not set any expectation about technical documentation being drawn up before a system is placed on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "by providing documentation on key decisions throughout the AI system life cycle",
+    "explanation": "A UK principle on accountability and governance suggests providing documentation, but the EU requirement is a specific mandate for technical documentation to demonstrate compliance, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "regulators have sufficient information about AI systems and their associated inputs and outputs",
+    "explanation": "A UK principle on transparency suggests regulators should have sufficient information, but the EU requirement is a specific obligation for technical documentation to give necessary information to authorities, which is a difference in strength."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not set any expectation about technical documentation containing a specific set of minimum elements as listed in an annex."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not set any expectation about a simplified technical documentation form for SMEs or start-ups."
+   }
+  ]
+ }
+}

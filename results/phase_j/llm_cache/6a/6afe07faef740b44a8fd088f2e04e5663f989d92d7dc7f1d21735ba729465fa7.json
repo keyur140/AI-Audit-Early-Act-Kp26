@@ -1,0 +1,117 @@
+{
+ "key": "6afe07faef740b44a8fd088f2e04e5663f989d92d7dc7f1d21735ba729465fa7",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "ee07b36c7a486970",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:04:09.128721+00:00",
+ "seconds": 9.49,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 8244,
+  "output_tokens": 517,
+  "stop_reason": "stop",
+  "cost_usd": 0.000477204
+ },
+ "usd": 0.000477204,
+ "raw_response": {
+  "id": "gen-1792796643-hnEBQXwELQAe41U3cO64",
+  "object": "chat.completion",
+  "created": 1792796643,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown establishes an expectation that technical documentation must be drawn up before a high-risk AI system is placed on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown establishes an expectation that technical documentation must be drawn up to demonstrate compliance with a specific set of requirements for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-iterative-approach:c35\"],\n      \"uk_quote\": \"An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems\",\n      \"explanation\": \"The UK principle of appropriate transparency and explainability and the guidance on accountability establish an expectation for providing information to regulators, but it differs in mechanism as it is a principles-based expectation for regulators to implement, not a direct requirement for technical documentation to give information to national competent authorities.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown establishes an expectation that technical documentation must contain a specific minimum set of elements as listed in an annex.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown establishes an expectation for a simplified technical documentation form for SMEs or start-ups.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 8244,
+   "completion_tokens": 517,
+   "total_tokens": 8761,
+   "cost": 0.000477204,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 8128,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.000477204,
+    "upstream_inference_prompt_cost": 0.000260064,
+    "upstream_inference_completions_cost": 0.00021714
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown establishes an expectation that technical documentation must be drawn up before a high-risk AI system is placed on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown establishes an expectation that technical documentation must be drawn up to demonstrate compliance with a specific set of requirements for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-iterative-approach:c35"
+    ],
+    "uk_quote": "An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems",
+    "explanation": "The UK principle of appropriate transparency and explainability and the guidance on accountability establish an expectation for providing information to regulators, but it differs in mechanism as it is a principles-based expectation for regulators to implement, not a direct requirement for technical documentation to give information to national competent authorities."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown establishes an expectation that technical documentation must contain a specific minimum set of elements as listed in an annex."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown establishes an expectation for a simplified technical documentation form for SMEs or start-ups."
+   }
+  ]
+ }
+}

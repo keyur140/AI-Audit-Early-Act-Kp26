@@ -1,0 +1,239 @@
+{
+ "key": "a65ff0f0bafeab2e49fc83ef75546560890fed13a9343616fc6629c8bca40350",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "83f335aa1efdd187",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:55:55.313178+00:00",
+ "seconds": 27.62,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 12437,
+  "output_tokens": 1758,
+  "stop_reason": "stop",
+  "cost_usd": 0.001108016
+ },
+ "usd": 0.001108016,
+ "raw_response": {
+  "id": "gen-1792796131-XsDffZvQnnh1rpC6pSB2",
+  "object": "chat.completion",
+  "created": 1792796131,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-15-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle\",\n      \"explanation\": \"The UK principle for safety, security and robustness sets an expectation for AI systems to function reliably, which aligns with the EU requirement for appropriate accuracy, differing only slightly in wording.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle\",\n      \"explanation\": \"The UK principle for safety, security and robustness directly sets an expectation for robustness, which aligns essentially with the EU requirement.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle sets an expectation for technical security, which aligns with the EU requirement for appropriate cybersecurity.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle\",\n      \"explanation\": \"The UK principle expects AI systems to function robustly, securely and safely throughout their life cycle, which aligns with the EU requirement for consistent performance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for declaring accuracy levels in instructions of use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for declaring relevant accuracy metrics in instructions of use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems\",\n      \"explanation\": \"The UK guidance sets an expectation for embedding resilience to threats, which aligns with the EU requirement for resilience to errors and inconsistencies.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems\",\n      \"explanation\": \"The UK guidance expects developers to embed resilience, which aligns with the EU requirement for technical and organisational measures to ensure resilience.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-09\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73\"],\n      \"uk_quote\": \"feedback loops can give rise to biases that you may not have detected in the development and model validation stages\",\n      \"explanation\": \"The UK passage discusses monitoring for bias from feedback loops as a risk, which differs in mechanism from the EU requirement to develop systems to eliminate or reduce that risk.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-10\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73\"],\n      \"uk_quote\": \"feedback loops can give rise to biases that you may not have detected in the development and model validation stages\",\n      \"explanation\": \"The UK passage notes the risk of bias from feedback loops and suggests monitoring, which differs in strength from the EU requirement to ensure feedback loops are duly addressed with appropriate mitigation measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems\",\n      \"explanation\": \"The UK guidance expects resilience to security threats, which aligns with the EU requirement for resilience against unauthorized third-party attempts to alter the system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-12\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle for security sets a general expectation, which aligns with the EU requirement for appropriate technical solutions, differing only slightly in specificity.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for specific measures against data poisoning attacks on training data sets.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for specific measures against model poisoning attacks on pre-trained components.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-15\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for specific measures against adversarial examples or model evasion.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for specific measures against confidentiality attacks.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12437,
+   "completion_tokens": 1758,
+   "total_tokens": 14195,
+   "cost": 0.001108016,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 12352,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001108016,
+    "upstream_inference_prompt_cost": 0.000369656,
+    "upstream_inference_completions_cost": 0.00073836
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-15-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+    "explanation": "The UK principle for safety, security and robustness sets an expectation for AI systems to function reliably, which aligns with the EU requirement for appropriate accuracy, differing only slightly in wording."
+   },
+   {
+    "requirement_id": "REQ-15-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+    "explanation": "The UK principle for safety, security and robustness directly sets an expectation for robustness, which aligns essentially with the EU requirement."
+   },
+   {
+    "requirement_id": "REQ-15-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle sets an expectation for technical security, which aligns with the EU requirement for appropriate cybersecurity."
+   },
+   {
+    "requirement_id": "REQ-15-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+    "explanation": "The UK principle expects AI systems to function robustly, securely and safely throughout their life cycle, which aligns with the EU requirement for consistent performance."
+   },
+   {
+    "requirement_id": "REQ-15-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for declaring accuracy levels in instructions of use."
+   },
+   {
+    "requirement_id": "REQ-15-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for declaring relevant accuracy metrics in instructions of use."
+   },
+   {
+    "requirement_id": "REQ-15-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems",
+    "explanation": "The UK guidance sets an expectation for embedding resilience to threats, which aligns with the EU requirement for resilience to errors and inconsistencies."
+   },
+   {
+    "requirement_id": "REQ-15-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems",
+    "explanation": "The UK guidance expects developers to embed resilience, which aligns with the EU requirement for technical and organisational measures to ensure resilience."
+   },
+   {
+    "requirement_id": "REQ-15-09",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73"
+    ],
+    "uk_quote": "feedback loops can give rise to biases that you may not have detected in the development and model validation stages",
+    "explanation": "The UK passage discusses monitoring for bias from feedback loops as a risk, which differs in mechanism from the EU requirement to develop systems to eliminate or reduce that risk."
+   },
+   {
+    "requirement_id": "REQ-15-10",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73"
+    ],
+    "uk_quote": "feedback loops can give rise to biases that you may not have detected in the development and model validation stages",
+    "explanation": "The UK passage notes the risk of bias from feedback loops and suggests monitoring, which differs in strength from the EU requirement to ensure feedback loops are duly addressed with appropriate mitigation measures."
+   },
+   {
+    "requirement_id": "REQ-15-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems",
+    "explanation": "The UK guidance expects resilience to security threats, which aligns with the EU requirement for resilience against unauthorized third-party attempts to alter the system."
+   },
+   {
+    "requirement_id": "REQ-15-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle for security sets a general expectation, which aligns with the EU requirement for appropriate technical solutions, differing only slightly in specificity."
+   },
+   {
+    "requirement_id": "REQ-15-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for specific measures against data poisoning attacks on training data sets."
+   },
+   {
+    "requirement_id": "REQ-15-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for specific measures against model poisoning attacks on pre-trained components."
+   },
+   {
+    "requirement_id": "REQ-15-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for specific measures against adversarial examples or model evasion."
+   },
+   {
+    "requirement_id": "REQ-15-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for specific measures against confidentiality attacks."
+   }
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "key": "4dce5d07dd488e10a03c36578133e97a486a5269994b38915ca11ebff1b22ba5",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "5451778ffd2cb414",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:59:51.542700+00:00",
+ "seconds": 9.9,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 8225,
+  "output_tokens": 576,
+  "stop_reason": "stop",
+  "cost_usd": 0.002351384
+ },
+ "usd": 0.002351384,
+ "raw_response": {
+  "id": "gen-1792796384-Elz59EGY6CpbCZNnQXNh",
+  "object": "chat.completion",
+  "created": 1792796384,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not express any expectation that technical documentation must be drawn up before a system is placed on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"by providing documentation on key decisions throughout the AI system life cycle\",\n      \"explanation\": \"The UK expectation for accountability and governance includes providing documentation to demonstrate proper functioning, which aligns with the EU requirement for documentation to demonstrate compliance, with a minor difference that the UK does not specify it must demonstrate compliance with a defined set of requirements.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems\",\n      \"explanation\": \"The UK principle of appropriate transparency and explainability expects regulators to have sufficient information about AI systems, which aligns with the EU requirement for documentation to give authorities necessary information to assess compliance, with a minor difference in the specificity of the information's purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not express any expectation that technical documentation must contain a specific minimum set of elements as listed in an annex.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not express any expectation for a simplified technical documentation form for SMEs or start-ups.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 8225,
+   "completion_tokens": 576,
+   "total_tokens": 8801,
+   "cost": 0.002351384,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 768,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002351384,
+    "upstream_inference_prompt_cost": 0.002109464,
+    "upstream_inference_completions_cost": 0.00024192
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not express any expectation that technical documentation must be drawn up before a system is placed on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "by providing documentation on key decisions throughout the AI system life cycle",
+    "explanation": "The UK expectation for accountability and governance includes providing documentation to demonstrate proper functioning, which aligns with the EU requirement for documentation to demonstrate compliance, with a minor difference that the UK does not specify it must demonstrate compliance with a defined set of requirements."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "An appropriate level of transparency and explainability will mean that regulators have sufficient information about AI systems",
+    "explanation": "The UK principle of appropriate transparency and explainability expects regulators to have sufficient information about AI systems, which aligns with the EU requirement for documentation to give authorities necessary information to assess compliance, with a minor difference in the specificity of the information's purpose."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not express any expectation that technical documentation must contain a specific minimum set of elements as listed in an annex."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not express any expectation for a simplified technical documentation form for SMEs or start-ups."
+   }
+  ]
+ }
+}

@@ -1,0 +1,195 @@
+{
+ "key": "b99aee7217c20b7fa5d7e03816430eb7ba653377034d35355e64c2d6f3ac38fb",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "9f0e6c7ebce4a082",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:50:33.740260+00:00",
+ "seconds": 37.04,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 9982,
+  "output_tokens": 1746,
+  "stop_reason": "stop",
+  "cost_usd": 0.00320888
+ },
+ "usd": 0.00320888,
+ "raw_response": {
+  "id": "gen-1792795800-HB2vLffQ2gqNblCaHAVQ",
+  "object": "chat.completion",
+  "created": 1792795800,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-14-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47\"],\n      \"uk_quote\": \"Your senior management should review and sign-off the intended use of any AI system, making sure that it is in line with your organisation’s risk appetite.\",\n      \"explanation\": \"The UK text contains an expectation of senior management oversight of AI systems, which is comparable to the EU requirement for effective oversight, with a minor difference in that the UK text focuses on risk appetite sign-off rather than continuous oversight during use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34\"],\n      \"uk_quote\": \"consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;\",\n      \"explanation\": \"The UK text contains an expectation to design systems to support human review and intervention, which is comparable to the EU requirement for appropriate human-machine interface tools, with a minor difference in wording focusing on 'meaningful human review' rather than 'effective oversight'.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle contains an expectation for safe and robust AI systems with continual risk management, which is comparable to the EU requirement for human oversight aiming to prevent or minimise risks, with a minor difference in that the EU requirement explicitly mentions health, safety, and fundamental rights.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system.\",\n      \"explanation\": \"The UK text contains an expectation for proportionality to risk, which is comparable to the EU requirement for oversight measures to be commensurate with risks, with a minor difference in that the UK text applies to transparency and explainability rather than oversight measures specifically.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-05\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.\",\n      \"explanation\": \"The UK text contains an expectation for governance measures across the AI lifecycle, but it differs in mechanism from the EU requirement as it does not specify distinct provider and deployer responsibilities before market placement.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people (for example, information on how, when, and for which purposes an AI system is being used).\",\n      \"explanation\": \"The UK text contains an expectation to communicate appropriate information about an AI system to relevant people, which is comparable to the EU requirement to enable oversight persons to understand the system's capacities and limitations, with a minor difference in scope as the UK text is framed as a general transparency principle.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle contains an expectation for continual risk management, which is comparable to the EU requirement for oversight persons to monitor operation and detect anomalies, with a minor difference in that the EU requirement is more specific about the oversight person's role.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45\"],\n      \"uk_quote\": \"The terms automation bias or automation-induced complacency describe how human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.\",\n      \"explanation\": \"The UK text defines and discusses automation bias, which is comparable to the EU requirement to enable oversight persons to remain aware of automation bias, with a minor difference in that the UK text is a definition within guidance rather than a direct expectation for system provision.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.\",\n      \"explanation\": \"The UK text contains an expectation for explainability to enable understanding of AI decision-making, which is comparable to the EU requirement to enable oversight persons to correctly interpret the system's output, with a minor difference in that the UK text is a general principle rather than a specific requirement for system provision.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-10\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-05\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"Where appropriate, users, impacted third parties and actors in the AI life cycle should be able to contest an AI decision or outcome that is harmful or creates material risk of harm.\",\n      \"explanation\": \"The UK principle contains an expectation for contestability of harmful AI outcomes, which is comparable to the EU requirement for oversight persons to be able to disregard or reverse output, with a minor difference in that the UK text focuses on post-hoc contestability rather than real-time oversight capability.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-11\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"None of the UK text shown contains an expectation for AI systems to include a 'stop' button or similar procedure that brings the system to a halt in a safe state.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 9982,
+   "completion_tokens": 1746,
+   "total_tokens": 11728,
+   "cost": 0.00320888,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 384,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00320888,
+    "upstream_inference_prompt_cost": 0.0025454,
+    "upstream_inference_completions_cost": 0.00066348
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-14-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c47"
+    ],
+    "uk_quote": "Your senior management should review and sign-off the intended use of any AI system, making sure that it is in line with your organisation’s risk appetite.",
+    "explanation": "The UK text contains an expectation of senior management oversight of AI systems, which is comparable to the EU requirement for effective oversight, with a minor difference in that the UK text focuses on risk appetite sign-off rather than continuous oversight during use."
+   },
+   {
+    "requirement_id": "REQ-14-02",
+    "label": "align",
+    "principle_ids": [],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34"
+    ],
+    "uk_quote": "consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;",
+    "explanation": "The UK text contains an expectation to design systems to support human review and intervention, which is comparable to the EU requirement for appropriate human-machine interface tools, with a minor difference in wording focusing on 'meaningful human review' rather than 'effective oversight'."
+   },
+   {
+    "requirement_id": "REQ-14-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle contains an expectation for safe and robust AI systems with continual risk management, which is comparable to the EU requirement for human oversight aiming to prevent or minimise risks, with a minor difference in that the EU requirement explicitly mentions health, safety, and fundamental rights."
+   },
+   {
+    "requirement_id": "REQ-14-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system.",
+    "explanation": "The UK text contains an expectation for proportionality to risk, which is comparable to the EU requirement for oversight measures to be commensurate with risks, with a minor difference in that the UK text applies to transparency and explainability rather than oversight measures specifically."
+   },
+   {
+    "requirement_id": "REQ-14-05",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.",
+    "explanation": "The UK text contains an expectation for governance measures across the AI lifecycle, but it differs in mechanism from the EU requirement as it does not specify distinct provider and deployer responsibilities before market placement."
+   },
+   {
+    "requirement_id": "REQ-14-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people (for example, information on how, when, and for which purposes an AI system is being used).",
+    "explanation": "The UK text contains an expectation to communicate appropriate information about an AI system to relevant people, which is comparable to the EU requirement to enable oversight persons to understand the system's capacities and limitations, with a minor difference in scope as the UK text is framed as a general transparency principle."
+   },
+   {
+    "requirement_id": "REQ-14-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle contains an expectation for continual risk management, which is comparable to the EU requirement for oversight persons to monitor operation and detect anomalies, with a minor difference in that the EU requirement is more specific about the oversight person's role."
+   },
+   {
+    "requirement_id": "REQ-14-08",
+    "label": "align",
+    "principle_ids": [],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45"
+    ],
+    "uk_quote": "The terms automation bias or automation-induced complacency describe how human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.",
+    "explanation": "The UK text defines and discusses automation bias, which is comparable to the EU requirement to enable oversight persons to remain aware of automation bias, with a minor difference in that the UK text is a definition within guidance rather than a direct expectation for system provision."
+   },
+   {
+    "requirement_id": "REQ-14-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+    "explanation": "The UK text contains an expectation for explainability to enable understanding of AI decision-making, which is comparable to the EU requirement to enable oversight persons to correctly interpret the system's output, with a minor difference in that the UK text is a general principle rather than a specific requirement for system provision."
+   },
+   {
+    "requirement_id": "REQ-14-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-05"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "Where appropriate, users, impacted third parties and actors in the AI life cycle should be able to contest an AI decision or outcome that is harmful or creates material risk of harm.",
+    "explanation": "The UK principle contains an expectation for contestability of harmful AI outcomes, which is comparable to the EU requirement for oversight persons to be able to disregard or reverse output, with a minor difference in that the UK text focuses on post-hoc contestability rather than real-time oversight capability."
+   },
+   {
+    "requirement_id": "REQ-14-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK text shown contains an expectation for AI systems to include a 'stop' button or similar procedure that brings the system to a halt in a safe state."
+   }
+  ]
+ }
+}

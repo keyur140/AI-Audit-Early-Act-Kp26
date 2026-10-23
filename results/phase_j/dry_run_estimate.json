@@ -1,10 +1,10 @@
 {
   "models": [
-    "openrouter/meta-llama/llama-3.3-70b-instruct"
+    "openrouter/deepseek/deepseek-v3.2"
   ],
   "not_tested": {},
-  "full_design_gbp": 0.5,
-  "chosen_plan_gbp": 0.5,
+  "full_design_gbp": 1.02,
+  "chosen_plan_gbp": 1.02,
   "cap_gbp": 20.0,
   "applied_degrade_steps": [],
   "closest_paraphrases": [
@@ -21,7 +21,7 @@
       "W5_formal"
     ],
     "j1_repeats": {
-      "openrouter/meta-llama/llama-3.3-70b-instruct": 3
+      "openrouter/deepseek/deepseek-v3.2": 3
     },
     "j5_extraction_runs": 3,
     "j5_risk_runs": 3,
@@ -30,21 +30,21 @@
   "rows": [
     {
       "experiment": "J1",
-      "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+      "model": "openrouter/deepseek/deepseek-v3.2",
       "calls": 126,
       "batch_api": false,
       "input_tokens": 2414916,
       "output_tokens": 756000,
-      "usd": 0.4834
+      "usd": 0.9937
     },
     {
       "experiment": "J5",
-      "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+      "model": "openrouter/deepseek/deepseek-v3.2",
       "calls": 60,
       "batch_api": false,
       "input_tokens": 353139,
       "output_tokens": 146100,
-      "usd": 0.0821
+      "usd": 0.1602
     }
   ],
   "safety_factor": 1.15,

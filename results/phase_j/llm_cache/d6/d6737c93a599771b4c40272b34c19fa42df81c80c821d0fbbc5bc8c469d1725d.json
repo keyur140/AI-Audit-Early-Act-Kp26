@@ -1,0 +1,379 @@
+{
+ "key": "d6737c93a599771b4c40272b34c19fa42df81c80c821d0fbbc5bc8c469d1725d",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "cbff6f7e4008156f",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:59:40.669593+00:00",
+ "seconds": 90.88,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 13160,
+  "output_tokens": 3617,
+  "stop_reason": "stop",
+  "cost_usd": 0.00309878
+ },
+ "usd": 0.00309878,
+ "raw_response": {
+  "id": "gen-1792796293-kYWmc4A7iAdOtYXobJxV",
+  "object": "chat.completion",
+  "created": 1792796293,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-9-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle expects a risk management system for AI systems throughout their lifecycle, which aligns with the EU requirement to establish a risk management system for high-risk AI systems, with a minor difference in that the UK principle is a cross-sectoral expectation rather than a specific obligation for high-risk systems only.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle expects risks to be continually managed, which aligns with the EU requirement to implement a risk management system, with a minor difference in that the UK phrasing is more general.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-03\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"Regulatory guidance should also reflect the responsibilities such life cycle actors have for demonstrating proper accountability and governance (for example, by providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate).\",\n      \"explanation\": \"The UK expectation mentions documentation as an example of governance, which aligns on the same matter, but differs by being a suggested measure for accountability rather than a specific obligation to document the risk management system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle expects continuous risk management throughout the lifecycle, which aligns with the EU requirement to maintain the risk management system, with a minor wording difference.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-05\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle explicitly mentions the AI life cycle and continuous risk management, which aligns with the EU requirement for a continuous iterative process throughout the lifecycle, with no substantive difference.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle expects risks to be continually assessed and managed, which aligns with the EU requirement for regular systematic review and updating of the risk management system, with a minor difference in specificity.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\", \"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"assessing the risks to the rights and freedoms of individuals that may arise when you use AI\",\n      \"explanation\": \"The UK guidance expects assessment of risks to rights and freedoms, which aligns with the EU requirement to identify and analyse risks to fundamental rights, with a minor difference in that the EU also explicitly mentions health and safety.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\", \"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"assessing the risks to the rights and freedoms of individuals that may arise when you use AI\",\n      \"explanation\": \"The UK guidance expects risk assessment, which aligns with the EU requirement to estimate and evaluate risks from intended use, with a minor difference in scope as the UK focuses on data protection risks.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-09\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation to estimate and evaluate risks from reasonably foreseeable misuse of AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation to evaluate risks based on data from a post-market monitoring system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\n      \"explanation\": \"The UK guidance expects implementation of measures to mitigate risks, which aligns with the EU requirement to adopt appropriate risk management measures, with a minor difference in that the UK phrasing is more general.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-12\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation to consider the combined effects of requirements and balance implementation of measures when adopting risk management measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation that residual risk associated with each hazard be judged acceptable.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation that the overall residual risk of the AI system be judged acceptable.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-15\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\n      \"explanation\": \"The UK guidance expects measures to mitigate risks, which aligns with the EU requirement to eliminate or reduce risks through adequate design and development, with a minor difference in that the EU specifies technical feasibility.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-16\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\n      \"explanation\": \"The UK guidance expects mitigation measures for risks, which aligns with the EU requirement to implement mitigation and control measures for risks that cannot be eliminated, with a minor wording difference.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-17\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people (for example, information on how, when, and for which purposes an AI system is being used).\",\n      \"explanation\": \"The UK principle expects transparency by communicating information to relevant people, which aligns with the EU requirement to provide information to deployers, with a minor difference in that the UK principle is broader.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-18\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation to provide training to deployers of AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-19\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation to give due consideration to the deployer's technical knowledge, experience, education, training, and context of use when reducing risks.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-20\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system.\",\n      \"explanation\": \"The UK expectation mentions testing as a possible regulatory requirement, which aligns on the same matter of testing, but differs by being a potential measure rather than a specific obligation to test for risk management measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-21\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described.\",\n      \"explanation\": \"The UK principle expects AI systems to function reliably as intended, which aligns with the EU requirement that testing ensure consistent performance for intended purpose, with a minor wording difference.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-22\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-02\", \"UKP-03\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principles collectively expect compliance with safety, transparency, fairness, and accountability, which aligns on the same matter of ensuring compliance with requirements, but differs by being a set of cross-sectoral principles rather than specific testing against a defined section of obligations.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-23\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system.\",\n      \"explanation\": \"The UK expectation mentions regular testing, which aligns on the same matter of testing, but differs by not specifying that testing must occur prior to placement on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-24\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle expects continuous risk management throughout the lifecycle, which aligns with the EU requirement for testing throughout the development process, with a minor difference in that the UK does not explicitly mention development process.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-25\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation that testing be carried out against prior defined metrics and probabilistic thresholds.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-26\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation that metrics and thresholds used for testing be appropriate to the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-27\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"The UK principle expects fairness and non-discrimination, which aligns on the same matter of considering adverse impacts, but differs by not specifically mentioning persons under the age of 18 as a distinct consideration in risk management.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-28\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"The UK principle expects fairness and non-discrimination, which aligns on the same matter of considering adverse impacts, but differs by not specifically mentioning vulnerable groups as a distinct consideration in risk management.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13160,
+   "completion_tokens": 3617,
+   "total_tokens": 16777,
+   "cost": 0.00309878,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 13056,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00309878,
+    "upstream_inference_prompt_cost": 0.00172432,
+    "upstream_inference_completions_cost": 0.00137446
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-9-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle expects a risk management system for AI systems throughout their lifecycle, which aligns with the EU requirement to establish a risk management system for high-risk AI systems, with a minor difference in that the UK principle is a cross-sectoral expectation rather than a specific obligation for high-risk systems only."
+   },
+   {
+    "requirement_id": "REQ-9-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle expects risks to be continually managed, which aligns with the EU requirement to implement a risk management system, with a minor difference in that the UK phrasing is more general."
+   },
+   {
+    "requirement_id": "REQ-9-03",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "Regulatory guidance should also reflect the responsibilities such life cycle actors have for demonstrating proper accountability and governance (for example, by providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate).",
+    "explanation": "The UK expectation mentions documentation as an example of governance, which aligns on the same matter, but differs by being a suggested measure for accountability rather than a specific obligation to document the risk management system."
+   },
+   {
+    "requirement_id": "REQ-9-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle expects continuous risk management throughout the lifecycle, which aligns with the EU requirement to maintain the risk management system, with a minor wording difference."
+   },
+   {
+    "requirement_id": "REQ-9-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle explicitly mentions the AI life cycle and continuous risk management, which aligns with the EU requirement for a continuous iterative process throughout the lifecycle, with no substantive difference."
+   },
+   {
+    "requirement_id": "REQ-9-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle expects risks to be continually assessed and managed, which aligns with the EU requirement for regular systematic review and updating of the risk management system, with a minor difference in specificity."
+   },
+   {
+    "requirement_id": "REQ-9-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI",
+    "explanation": "The UK guidance expects assessment of risks to rights and freedoms, which aligns with the EU requirement to identify and analyse risks to fundamental rights, with a minor difference in that the EU also explicitly mentions health and safety."
+   },
+   {
+    "requirement_id": "REQ-9-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI",
+    "explanation": "The UK guidance expects risk assessment, which aligns with the EU requirement to estimate and evaluate risks from intended use, with a minor difference in scope as the UK focuses on data protection risks."
+   },
+   {
+    "requirement_id": "REQ-9-09",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation to estimate and evaluate risks from reasonably foreseeable misuse of AI systems."
+   },
+   {
+    "requirement_id": "REQ-9-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation to evaluate risks based on data from a post-market monitoring system."
+   },
+   {
+    "requirement_id": "REQ-9-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance expects implementation of measures to mitigate risks, which aligns with the EU requirement to adopt appropriate risk management measures, with a minor difference in that the UK phrasing is more general."
+   },
+   {
+    "requirement_id": "REQ-9-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation to consider the combined effects of requirements and balance implementation of measures when adopting risk management measures."
+   },
+   {
+    "requirement_id": "REQ-9-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation that residual risk associated with each hazard be judged acceptable."
+   },
+   {
+    "requirement_id": "REQ-9-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation that the overall residual risk of the AI system be judged acceptable."
+   },
+   {
+    "requirement_id": "REQ-9-15",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance expects measures to mitigate risks, which aligns with the EU requirement to eliminate or reduce risks through adequate design and development, with a minor difference in that the EU specifies technical feasibility."
+   },
+   {
+    "requirement_id": "REQ-9-16",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance expects mitigation measures for risks, which aligns with the EU requirement to implement mitigation and control measures for risks that cannot be eliminated, with a minor wording difference."
+   },
+   {
+    "requirement_id": "REQ-9-17",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people (for example, information on how, when, and for which purposes an AI system is being used).",
+    "explanation": "The UK principle expects transparency by communicating information to relevant people, which aligns with the EU requirement to provide information to deployers, with a minor difference in that the UK principle is broader."
+   },
+   {
+    "requirement_id": "REQ-9-18",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation to provide training to deployers of AI systems."
+   },
+   {
+    "requirement_id": "REQ-9-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation to give due consideration to the deployer's technical knowledge, experience, education, training, and context of use when reducing risks."
+   },
+   {
+    "requirement_id": "REQ-9-20",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system.",
+    "explanation": "The UK expectation mentions testing as a possible regulatory requirement, which aligns on the same matter of testing, but differs by being a potential measure rather than a specific obligation to test for risk management measures."
+   },
+   {
+    "requirement_id": "REQ-9-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described.",
+    "explanation": "The UK principle expects AI systems to function reliably as intended, which aligns with the EU requirement that testing ensure consistent performance for intended purpose, with a minor wording difference."
+   },
+   {
+    "requirement_id": "REQ-9-22",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-02",
+     "UKP-03",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principles collectively expect compliance with safety, transparency, fairness, and accountability, which aligns on the same matter of ensuring compliance with requirements, but differs by being a set of cross-sectoral principles rather than specific testing against a defined section of obligations."
+   },
+   {
+    "requirement_id": "REQ-9-23",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence on the functioning, resilience and security of a system.",
+    "explanation": "The UK expectation mentions regular testing, which aligns on the same matter of testing, but differs by not specifying that testing must occur prior to placement on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-9-24",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle expects continuous risk management throughout the lifecycle, which aligns with the EU requirement for testing throughout the development process, with a minor difference in that the UK does not explicitly mention development process."
+   },
+   {
+    "requirement_id": "REQ-9-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation that testing be carried out against prior defined metrics and probabilistic thresholds."
+   },
+   {
+    "requirement_id": "REQ-9-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation that metrics and thresholds used for testing be appropriate to the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-9-27",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "The UK principle expects fairness and non-discrimination, which aligns on the same matter of considering adverse impacts, but differs by not specifically mentioning persons under the age of 18 as a distinct consideration in risk management."
+   },
+   {
+    "requirement_id": "REQ-9-28",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "The UK principle expects fairness and non-discrimination, which aligns on the same matter of considering adverse impacts, but differs by not specifically mentioning vulnerable groups as a distinct consideration in risk management."
+   }
+  ]
+ }
+}

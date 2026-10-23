@@ -1,0 +1,201 @@
+{
+ "key": "47ba8f1c5b64fd5f2fce4292ef8092a6b5b75621965ee3e0474cf3c08a5da1b5",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 3,
+ "prompt_hash": "23657181f93a23a4",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:49:12.164068+00:00",
+ "seconds": 29.63,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 10264,
+  "output_tokens": 1753,
+  "stop_reason": "stop",
+  "cost_usd": 0.001045828
+ },
+ "usd": 0.001045828,
+ "raw_response": {
+  "id": "gen-1792795725-YoNdgkTzr09G0z7Tpbhn",
+  "object": "chat.completion",
+  "created": 1792795725,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-14-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.\",\n      \"explanation\": \"The UK passage sets a comparable expectation for effective human oversight in AI systems, with a minor difference in that it does not specify the system must be 'high-risk'.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-02\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34\"],\n      \"uk_quote\": \"consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;\",\n      \"explanation\": \"The UK passage sets an expectation for interface tools to support human review, but the difference is one of scope as it focuses on interpretability and user-interface design rather than a broader 'human-machine interface tools' for oversight.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for managing risks to safety, with a minor difference in that it does not explicitly mention 'fundamental rights' or 'reasonably foreseeable misuse'.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system.\",\n      \"explanation\": \"The UK passage sets a comparable expectation for proportionality of measures to risks, with a minor difference in that it is framed around transparency and explainability rather than oversight measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-05\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.\",\n      \"explanation\": \"The UK principle sets an expectation for governance measures across the life cycle, but the difference is one of mechanism as it does not specify the division of responsibilities between provider and deployer before market placement.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34\"],\n      \"uk_quote\": \"consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;\",\n      \"explanation\": \"The UK passage sets a comparable expectation for enabling understanding of the system's capacities and limitations, with a minor difference in that it focuses on 'interpretability requirements' rather than a broader understanding.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76\"],\n      \"uk_quote\": \"You should also monitor the impact human reviewers have on the performance of your AI model. For example, to mitigate the risk of them incorporating unwanted bias into the system through their choices, particularly if these result in harmful decisions.\",\n      \"explanation\": \"The UK passage sets a comparable expectation for monitoring system operation and addressing issues, with a minor difference in that it focuses on monitoring human reviewer impact rather than detecting anomalies and dysfunctions directly.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45\"],\n      \"uk_quote\": \"The terms automation bias or automation-induced complacency describe how human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.\",\n      \"explanation\": \"The UK passage sets a comparable expectation for awareness of automation bias, with a minor difference in that it describes the phenomenon rather than explicitly stating persons assigned oversight must be enabled to remain aware of it.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34\"],\n      \"uk_quote\": \"consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;\",\n      \"explanation\": \"The UK passage sets a comparable expectation for enabling correct interpretation of system output through interpretability requirements, with a minor difference in that it does not explicitly mention 'available interpretation tools and methods'.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-10\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-05\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34\"],\n      \"uk_quote\": \"give staff the appropriate authority, incentives and support to address or escalate individuals’ concerns and, if necessary, override the AI system’s decision.\",\n      \"explanation\": \"The UK passage sets a comparable expectation for the ability to override or disregard the system's output, with a minor difference in that it frames it as giving staff authority rather than enabling persons assigned oversight.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-11\",\n      \"label\": \"differ\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c56\"],\n      \"uk_quote\": \"human reviewers have the authority to override the output generated by the AI system and they are confident that they will not be penalised for so doing.\",\n      \"explanation\": \"The UK passage sets an expectation for authority to override, but the difference is one of scope as it does not specify a 'stop' button or procedure to bring the system to a halt in a safe state.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 10264,
+   "completion_tokens": 1753,
+   "total_tokens": 12017,
+   "cost": 0.001045828,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 10176,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.001045828,
+    "upstream_inference_prompt_cost": 0.000309568,
+    "upstream_inference_completions_cost": 0.00073626
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-14-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.",
+    "explanation": "The UK passage sets a comparable expectation for effective human oversight in AI systems, with a minor difference in that it does not specify the system must be 'high-risk'."
+   },
+   {
+    "requirement_id": "REQ-14-02",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34"
+    ],
+    "uk_quote": "consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;",
+    "explanation": "The UK passage sets an expectation for interface tools to support human review, but the difference is one of scope as it focuses on interpretability and user-interface design rather than a broader 'human-machine interface tools' for oversight."
+   },
+   {
+    "requirement_id": "REQ-14-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle sets a comparable expectation for managing risks to safety, with a minor difference in that it does not explicitly mention 'fundamental rights' or 'reasonably foreseeable misuse'."
+   },
+   {
+    "requirement_id": "REQ-14-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system.",
+    "explanation": "The UK passage sets a comparable expectation for proportionality of measures to risks, with a minor difference in that it is framed around transparency and explainability rather than oversight measures."
+   },
+   {
+    "requirement_id": "REQ-14-05",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.",
+    "explanation": "The UK principle sets an expectation for governance measures across the life cycle, but the difference is one of mechanism as it does not specify the division of responsibilities between provider and deployer before market placement."
+   },
+   {
+    "requirement_id": "REQ-14-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34"
+    ],
+    "uk_quote": "consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;",
+    "explanation": "The UK passage sets a comparable expectation for enabling understanding of the system's capacities and limitations, with a minor difference in that it focuses on 'interpretability requirements' rather than a broader understanding."
+   },
+   {
+    "requirement_id": "REQ-14-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76"
+    ],
+    "uk_quote": "You should also monitor the impact human reviewers have on the performance of your AI model. For example, to mitigate the risk of them incorporating unwanted bias into the system through their choices, particularly if these result in harmful decisions.",
+    "explanation": "The UK passage sets a comparable expectation for monitoring system operation and addressing issues, with a minor difference in that it focuses on monitoring human reviewer impact rather than detecting anomalies and dysfunctions directly."
+   },
+   {
+    "requirement_id": "REQ-14-08",
+    "label": "align",
+    "principle_ids": [],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45"
+    ],
+    "uk_quote": "The terms automation bias or automation-induced complacency describe how human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.",
+    "explanation": "The UK passage sets a comparable expectation for awareness of automation bias, with a minor difference in that it describes the phenomenon rather than explicitly stating persons assigned oversight must be enabled to remain aware of it."
+   },
+   {
+    "requirement_id": "REQ-14-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34"
+    ],
+    "uk_quote": "consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;",
+    "explanation": "The UK passage sets a comparable expectation for enabling correct interpretation of system output through interpretability requirements, with a minor difference in that it does not explicitly mention 'available interpretation tools and methods'."
+   },
+   {
+    "requirement_id": "REQ-14-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-05"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34"
+    ],
+    "uk_quote": "give staff the appropriate authority, incentives and support to address or escalate individuals’ concerns and, if necessary, override the AI system’s decision.",
+    "explanation": "The UK passage sets a comparable expectation for the ability to override or disregard the system's output, with a minor difference in that it frames it as giving staff authority rather than enabling persons assigned oversight."
+   },
+   {
+    "requirement_id": "REQ-14-11",
+    "label": "differ",
+    "principle_ids": [],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c56"
+    ],
+    "uk_quote": "human reviewers have the authority to override the output generated by the AI system and they are confident that they will not be penalised for so doing.",
+    "explanation": "The UK passage sets an expectation for authority to override, but the difference is one of scope as it does not specify a 'stop' button or procedure to bring the system to a halt in a safe state."
+   }
+  ]
+ }
+}

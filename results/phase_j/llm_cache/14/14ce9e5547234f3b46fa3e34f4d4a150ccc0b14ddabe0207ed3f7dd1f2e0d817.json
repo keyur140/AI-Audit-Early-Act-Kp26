@@ -1,0 +1,115 @@
+{
+ "key": "14ce9e5547234f3b46fa3e34f4d4a150ccc0b14ddabe0207ed3f7dd1f2e0d817",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "13117a2d91f31996",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:49:45.215519+00:00",
+ "seconds": 11.02,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 7950,
+  "output_tokens": 459,
+  "stop_reason": "stop",
+  "cost_usd": 0.0022331
+ },
+ "usd": 0.0022331,
+ "raw_response": {
+  "id": "gen-1792795777-ESoebyHd2yAYHkn1ugRm",
+  "object": "chat.completion",
+  "created": 1792795777,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation about creating technical documentation before placing an AI system on the market or into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation that technical documentation must demonstrate compliance with a specific set of requirements.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"by providing documentation on key decisions throughout the AI system life cycle\",\n      \"explanation\": \"The UK expectation for providing documentation to support accountability is similar in subject matter but differs in mechanism, as it is framed as guidance for demonstrating accountability rather than a mandatory requirement to give information to authorities for compliance assessment.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation that technical documentation must contain a specific, minimum set of elements.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages shown do not contain an expectation about a simplified technical documentation form for SMEs and start-ups.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7950,
+   "completion_tokens": 459,
+   "total_tokens": 8409,
+   "cost": 0.0022331,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 64,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0022331,
+    "upstream_inference_prompt_cost": 0.00205868,
+    "upstream_inference_completions_cost": 0.00017442
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation about creating technical documentation before placing an AI system on the market or into service."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation that technical documentation must demonstrate compliance with a specific set of requirements."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "by providing documentation on key decisions throughout the AI system life cycle",
+    "explanation": "The UK expectation for providing documentation to support accountability is similar in subject matter but differs in mechanism, as it is framed as guidance for demonstrating accountability rather than a mandatory requirement to give information to authorities for compliance assessment."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation that technical documentation must contain a specific, minimum set of elements."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages shown do not contain an expectation about a simplified technical documentation form for SMEs and start-ups."
+   }
+  ]
+ }
+}

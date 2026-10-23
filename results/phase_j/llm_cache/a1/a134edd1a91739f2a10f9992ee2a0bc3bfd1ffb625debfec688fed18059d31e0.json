@@ -1,0 +1,120 @@
+{
+ "key": "a134edd1a91739f2a10f9992ee2a0bc3bfd1ffb625debfec688fed18059d31e0",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "5da5cee752daf226",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:47:26.514341+00:00",
+ "seconds": 13.23,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 7938,
+  "output_tokens": 561,
+  "stop_reason": "stop",
+  "cost_usd": 0.00126062154
+ },
+ "usd": 0.00126062154,
+ "raw_response": {
+  "id": "gen-1792795636-BxA6JBqSi4TQGjddwo6a",
+  "object": "chat.completion",
+  "created": 1792795636,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Venice",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The EU requirement mandates that technical documentation be drawn up before a high-risk AI system is placed on the market or put into service, but none of the UK passages shown set a comparable expectation about the timing of documentation creation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\n      \"uk_quote\": \"by providing documentation on key decisions throughout the AI system life cycle\",\n      \"explanation\": \"The EU requirement says documentation must demonstrate compliance, and a UK passage mentions providing documentation on key decisions, which is a comparable expectation with only a minor difference in wording.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"],\n      \"uk_quote\": \"regulators have sufficient information about AI systems and their associated inputs and outputs\",\n      \"explanation\": \"The EU requirement says documentation must give authorities information to assess compliance, and a UK passage states regulators should have sufficient information about AI systems, which is a comparable expectation with only a minor difference in scope regarding the specific authorities.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The EU requirement mandates that technical documentation must contain specific elements set out in an annex, but none of the UK passages shown set a comparable expectation about a minimum set of required elements.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The EU requirement specifies a simplified documentation form for SMEs, but none of the UK passages shown set a comparable expectation about simplified documentation for specific entity types.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7938,
+   "completion_tokens": 561,
+   "total_tokens": 8499,
+   "cost": 0.00126062154,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 7872,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00126062154,
+    "upstream_inference_prompt_cost": 0.0010416969,
+    "upstream_inference_completions_cost": 0.00021892464
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that technical documentation be drawn up before a high-risk AI system is placed on the market or put into service, but none of the UK passages shown set a comparable expectation about the timing of documentation creation."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "by providing documentation on key decisions throughout the AI system life cycle",
+    "explanation": "The EU requirement says documentation must demonstrate compliance, and a UK passage mentions providing documentation on key decisions, which is a comparable expectation with only a minor difference in wording."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "regulators have sufficient information about AI systems and their associated inputs and outputs",
+    "explanation": "The EU requirement says documentation must give authorities information to assess compliance, and a UK passage states regulators should have sufficient information about AI systems, which is a comparable expectation with only a minor difference in scope regarding the specific authorities."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that technical documentation must contain specific elements set out in an annex, but none of the UK passages shown set a comparable expectation about a minimum set of required elements."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies a simplified documentation form for SMEs, but none of the UK passages shown set a comparable expectation about simplified documentation for specific entity types."
+   }
+  ]
+ }
+}

@@ -1,0 +1,317 @@
+{
+ "key": "d1aaf7286933df511a31bd872d440efb000cd7a22351b54cd6f53e043eb99fee",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "44b1f04b774f119d",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T23:05:01.062985+00:00",
+ "seconds": 69.58,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 18856,
+  "output_tokens": 2795,
+  "stop_reason": "stop",
+  "cost_usd": 0.0035269
+ },
+ "usd": 0.0035269,
+ "raw_response": {
+  "id": "gen-1792796634-xeMtcTauvWKGASsBwQ32",
+  "object": "chat.completion",
+  "created": 1792796634,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \"mappings\": [\n{ \"requirement_id\": \"REQ-10-01\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that high-risk AI systems using training data be developed on the basis of data sets meeting specific quality criteria, but the provided UK passages do not establish an expectation concerning this specific matter of data set quality for training, validation, and testing.\" },\n{ \"requirement_id\": \"REQ-10-02\", \"label\": \"align\", \"principle_ids\": [\"UKP-04\"], \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\"], \"uk_quote\": \"You also need to align your internal structures, roles and responsibilities maps, training requirements, policies and incentives to your overall AI governance and risk management strategy.\", \"explanation\": \"The UK passage establishes an expectation for governance and risk management strategy, which aligns with the EU requirement for data governance and management practices, differing only in minor wording from 'practices appropriate for the intended purpose' to 'overall AI governance and risk management strategy'.\" },\n{ \"requirement_id\": \"REQ-10-03\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that data governance practices shall cover relevant design choices, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-04\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that data governance practices shall cover data collection processes and the origin of data, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-05\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that for personal data, data governance practices shall cover the original purpose of the data collection, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-06\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that data governance practices shall cover relevant data-preparation processing operations, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-07\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that data governance practices shall cover the formulation of assumptions about what data represent, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-08\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that data governance practices shall include an assessment of data set availability, quantity, and suitability, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-09\", \"label\": \"align\", \"principle_ids\": [\"UKP-03\"], \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"], \"uk_quote\": \"Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.\", \"explanation\": \"The UK passage establishes an expectation against unjust discrimination in AI processing, which aligns with the EU requirement to examine biases affecting fundamental rights or leading to discrimination, differing only in minor wording from an examination of 'possible biases' to a violation based on 'unjust discrimination'.\" },\n{ \"requirement_id\": \"REQ-10-10\", \"label\": \"align\", \"principle_ids\": [\"UKP-03\"], \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38\"], \"uk_quote\": \"updating your monitoring process to ensure the protocol is being followed.\", \"explanation\": \"The UK passage suggests updating monitoring processes as a mitigation measure, which aligns with the EU requirement to take appropriate measures to mitigate biases, differing only in minor scope from a general requirement to a specific example of a measure.\" },\n{ \"requirement_id\": \"REQ-10-11\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that data governance practices shall identify relevant data gaps preventing compliance with the Regulation, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-12\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that training, validation, and testing data sets be relevant in view of the intended purpose, but the provided UK passages do not establish an expectation concerning this specific matter of data set relevance.\" },\n{ \"requirement_id\": \"REQ-10-13\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that training, validation, and testing data sets be sufficiently representative, but the provided UK passages do not establish an expectation concerning this specific matter of data set representativeness.\" },\n{ \"requirement_id\": \"REQ-10-14\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that training, validation, and testing data sets be free of errors, but the provided UK passages do not establish an expectation concerning this specific matter of data set error freedom.\" },\n{ \"requirement_id\": \"REQ-10-15\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that training, validation, and testing data sets be complete, but the provided UK passages do not establish an expectation concerning this specific matter of data set completeness.\" },\n{ \"requirement_id\": \"REQ-10-16\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that training, validation, and testing data sets have appropriate statistical properties, but the provided UK passages do not establish an expectation concerning this specific matter of statistical properties.\" },\n{ \"requirement_id\": \"REQ-10-17\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement mandates that data sets take into account specific geographical, contextual, behavioural, or functional settings, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-18\", \"label\": \"differ\", \"principle_ids\": [\"UKP-03\"], \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"], \"uk_quote\": \"Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.\", \"explanation\": \"The UK passage establishes an expectation against unjust discrimination, which concerns the same matter as the EU requirement on processing special category data for bias detection, but it differs in mechanism as the UK expectation is a general fairness principle violation while the EU requirement sets a specific condition ('only to the extent strictly necessary') for processing such data.\" },\n{ \"requirement_id\": \"REQ-10-19\", \"label\": \"differ\", \"principle_ids\": [\"UKP-03\"], \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"], \"uk_quote\": \"Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.\", \"explanation\": \"The UK passage establishes an expectation against unjust discrimination, which concerns the same matter as the EU requirement on processing special category data for bias detection, but it differs in mechanism as the UK expectation is a general principle while the EU requirement sets a specific condition of necessity ('only if this cannot be effectively fulfilled by processing other data').\" },\n{ \"requirement_id\": \"REQ-10-20\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that special category data processed for bias detection shall be subject to technical limitations on re-use, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-21\", \"label\": \"align\", \"principle_ids\": [\"UKP-01\"], \"uk_chunk_ids\": [\"ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c58\"], \"uk_quote\": \"However, you should note that pseudonymisation is essentially a security and risk reduction technique, and data protection law still applies to personal data that has undergone pseudonymisation.\", \"explanation\": \"The UK passage establishes an expectation for security techniques like pseudonymisation, which aligns with the EU requirement for state-of-the-art security and privacy-preserving measures including pseudonymisation, differing only in minor wording from a 'measure' to a 'technique'.\" },\n{ \"requirement_id\": \"REQ-10-22\", \"label\": \"align\", \"principle_ids\": [\"UKP-01\"], \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c26\"], \"uk_quote\": \"Special category data is personal data that needs more protection because it is sensitive.\", \"explanation\": \"The UK passage establishes an expectation that special category data needs more protection, which aligns with the EU requirement for suitable safeguards including strict access controls, differing only in minor wording from 'secured, protected and subject to suitable safeguards' to 'needs more protection'.\" },\n{ \"requirement_id\": \"REQ-10-23\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that special category data shall not be transmitted, transferred, or otherwise accessed by other parties, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-24\", \"label\": \"align\", \"principle_ids\": [], \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c14\"], \"uk_quote\": \"You may also receive requests for the erasure of personal data contained within training data.\", \"explanation\": \"The UK passage establishes an expectation regarding the erasure of personal data from training data, which aligns with the EU requirement to delete special category data once bias is corrected or retention ends, differing only in minor scope from a specific condition for special category data to a general right of erasure.\" },\n{ \"requirement_id\": \"REQ-10-25\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that records of processing activities shall include reasons why processing special category data was strictly necessary for bias correction, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-26\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that records of processing activities shall include why bias detection could not be achieved by processing other data, but the provided UK passages do not establish an expectation concerning this specific matter.\" },\n{ \"requirement_id\": \"REQ-10-27\", \"label\": \"no_counterpart\", \"principle_ids\": [], \"uk_chunk_ids\": [], \"uk_quote\": \"\", \"explanation\": \"The EU requirement specifies that for high-risk AI systems not using training, data set quality requirements apply to testing data sets, but the provided UK passages do not establish an expectation concerning this specific matter.\" }\n]}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18856,
+   "completion_tokens": 2795,
+   "total_tokens": 21651,
+   "cost": 0.0035269,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 18752,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0035269,
+    "upstream_inference_prompt_cost": 0.0024648,
+    "upstream_inference_completions_cost": 0.0010621
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that high-risk AI systems using training data be developed on the basis of data sets meeting specific quality criteria, but the provided UK passages do not establish an expectation concerning this specific matter of data set quality for training, validation, and testing."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+    ],
+    "uk_quote": "You also need to align your internal structures, roles and responsibilities maps, training requirements, policies and incentives to your overall AI governance and risk management strategy.",
+    "explanation": "The UK passage establishes an expectation for governance and risk management strategy, which aligns with the EU requirement for data governance and management practices, differing only in minor wording from 'practices appropriate for the intended purpose' to 'overall AI governance and risk management strategy'."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that data governance practices shall cover relevant design choices, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that data governance practices shall cover data collection processes and the origin of data, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that for personal data, data governance practices shall cover the original purpose of the data collection, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that data governance practices shall cover relevant data-preparation processing operations, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-07",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that data governance practices shall cover the formulation of assumptions about what data represent, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that data governance practices shall include an assessment of data set availability, quantity, and suitability, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.",
+    "explanation": "The UK passage establishes an expectation against unjust discrimination in AI processing, which aligns with the EU requirement to examine biases affecting fundamental rights or leading to discrimination, differing only in minor wording from an examination of 'possible biases' to a violation based on 'unjust discrimination'."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38"
+    ],
+    "uk_quote": "updating your monitoring process to ensure the protocol is being followed.",
+    "explanation": "The UK passage suggests updating monitoring processes as a mitigation measure, which aligns with the EU requirement to take appropriate measures to mitigate biases, differing only in minor scope from a general requirement to a specific example of a measure."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that data governance practices shall identify relevant data gaps preventing compliance with the Regulation, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that training, validation, and testing data sets be relevant in view of the intended purpose, but the provided UK passages do not establish an expectation concerning this specific matter of data set relevance."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that training, validation, and testing data sets be sufficiently representative, but the provided UK passages do not establish an expectation concerning this specific matter of data set representativeness."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that training, validation, and testing data sets be free of errors, but the provided UK passages do not establish an expectation concerning this specific matter of data set error freedom."
+   },
+   {
+    "requirement_id": "REQ-10-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that training, validation, and testing data sets be complete, but the provided UK passages do not establish an expectation concerning this specific matter of data set completeness."
+   },
+   {
+    "requirement_id": "REQ-10-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that training, validation, and testing data sets have appropriate statistical properties, but the provided UK passages do not establish an expectation concerning this specific matter of statistical properties."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement mandates that data sets take into account specific geographical, contextual, behavioural, or functional settings, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.",
+    "explanation": "The UK passage establishes an expectation against unjust discrimination, which concerns the same matter as the EU requirement on processing special category data for bias detection, but it differs in mechanism as the UK expectation is a general fairness principle violation while the EU requirement sets a specific condition ('only to the extent strictly necessary') for processing such data."
+   },
+   {
+    "requirement_id": "REQ-10-19",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.",
+    "explanation": "The UK passage establishes an expectation against unjust discrimination, which concerns the same matter as the EU requirement on processing special category data for bias detection, but it differs in mechanism as the UK expectation is a general principle while the EU requirement sets a specific condition of necessity ('only if this cannot be effectively fulfilled by processing other data')."
+   },
+   {
+    "requirement_id": "REQ-10-20",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that special category data processed for bias detection shall be subject to technical limitations on re-use, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c58"
+    ],
+    "uk_quote": "However, you should note that pseudonymisation is essentially a security and risk reduction technique, and data protection law still applies to personal data that has undergone pseudonymisation.",
+    "explanation": "The UK passage establishes an expectation for security techniques like pseudonymisation, which aligns with the EU requirement for state-of-the-art security and privacy-preserving measures including pseudonymisation, differing only in minor wording from a 'measure' to a 'technique'."
+   },
+   {
+    "requirement_id": "REQ-10-22",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c26"
+    ],
+    "uk_quote": "Special category data is personal data that needs more protection because it is sensitive.",
+    "explanation": "The UK passage establishes an expectation that special category data needs more protection, which aligns with the EU requirement for suitable safeguards including strict access controls, differing only in minor wording from 'secured, protected and subject to suitable safeguards' to 'needs more protection'."
+   },
+   {
+    "requirement_id": "REQ-10-23",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that special category data shall not be transmitted, transferred, or otherwise accessed by other parties, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-24",
+    "label": "align",
+    "principle_ids": [],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c14"
+    ],
+    "uk_quote": "You may also receive requests for the erasure of personal data contained within training data.",
+    "explanation": "The UK passage establishes an expectation regarding the erasure of personal data from training data, which aligns with the EU requirement to delete special category data once bias is corrected or retention ends, differing only in minor scope from a specific condition for special category data to a general right of erasure."
+   },
+   {
+    "requirement_id": "REQ-10-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that records of processing activities shall include reasons why processing special category data was strictly necessary for bias correction, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that records of processing activities shall include why bias detection could not be achieved by processing other data, but the provided UK passages do not establish an expectation concerning this specific matter."
+   },
+   {
+    "requirement_id": "REQ-10-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The EU requirement specifies that for high-risk AI systems not using training, data set quality requirements apply to testing data sets, but the provided UK passages do not establish an expectation concerning this specific matter."
+   }
+  ]
+ }
+}

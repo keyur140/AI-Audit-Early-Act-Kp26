@@ -1,0 +1,239 @@
+{
+ "key": "52de15e59a332cc2c9c3cde894db176258ac1e63f829e2348dcb1d604e2e9964",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "bdc7ccdc7fe3805b",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:48:41.546526+00:00",
+ "seconds": 37.53,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 12133,
+  "output_tokens": 1747,
+  "stop_reason": "stop",
+  "cost_usd": 0.00376852
+ },
+ "usd": 0.00376852,
+ "raw_response": {
+  "id": "gen-1792795687-8H8aYtHZkTC6B1pI4pcJ",
+  "object": "chat.completion",
+  "created": 1792795687,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-15-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way\",\n      \"explanation\": \"The UK principle sets a comparable expectation for AI systems to function reliably, which includes achieving an appropriate level of accuracy, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way\",\n      \"explanation\": \"The UK principle sets a comparable expectation for AI systems to be robust, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended\",\n      \"explanation\": \"The UK principle sets a comparable expectation for AI systems to be technically secure, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle\",\n      \"explanation\": \"The UK principle sets a comparable expectation for consistent performance throughout the lifecycle, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-05\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\",\n      \"explanation\": \"The UK principle sets an expectation for transparency, but the EU requirement specifies declaration in instructions of use, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-06\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\",\n      \"explanation\": \"The UK principle sets an expectation for transparency, but the EU requirement specifies declaration of metrics in instructions of use, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"embed resilience to these threats into their systems\",\n      \"explanation\": \"The UK principle sets a comparable expectation for resilience against errors and threats, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"embed resilience to these threats into their systems\",\n      \"explanation\": \"The UK principle sets a comparable expectation for technical and organisational measures to ensure resilience, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-09\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation on eliminating or reducing the risk of biased outputs from feedback loops in continuously learning systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation on addressing feedback loops with mitigation measures in continuously learning systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"embed resilience to these threats into their systems\",\n      \"explanation\": \"The UK principle sets a comparable expectation for resilience against unauthorized third-party attacks, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-12\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended\",\n      \"explanation\": \"The UK principle sets a comparable expectation for appropriate technical solutions for cybersecurity, with a minor difference in that the UK principle does not specifically target 'high-risk' systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation on including specific measures against data poisoning attacks in technical solutions.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation on including specific measures against model poisoning attacks in technical solutions.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-15\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation on including specific measures against adversarial examples or model evasion in technical solutions.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation on including specific measures against confidentiality attacks in technical solutions.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12133,
+   "completion_tokens": 1747,
+   "total_tokens": 13880,
+   "cost": 0.00376852,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 384,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00376852,
+    "upstream_inference_prompt_cost": 0.00310466,
+    "upstream_inference_completions_cost": 0.00066386
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-15-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way",
+    "explanation": "The UK principle sets a comparable expectation for AI systems to function reliably, which includes achieving an appropriate level of accuracy, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way",
+    "explanation": "The UK principle sets a comparable expectation for AI systems to be robust, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended",
+    "explanation": "The UK principle sets a comparable expectation for AI systems to be technically secure, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle",
+    "explanation": "The UK principle sets a comparable expectation for consistent performance throughout the lifecycle, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-05",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The UK principle sets an expectation for transparency, but the EU requirement specifies declaration in instructions of use, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-15-06",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The UK principle sets an expectation for transparency, but the EU requirement specifies declaration of metrics in instructions of use, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-15-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "embed resilience to these threats into their systems",
+    "explanation": "The UK principle sets a comparable expectation for resilience against errors and threats, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "embed resilience to these threats into their systems",
+    "explanation": "The UK principle sets a comparable expectation for technical and organisational measures to ensure resilience, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-09",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation on eliminating or reducing the risk of biased outputs from feedback loops in continuously learning systems."
+   },
+   {
+    "requirement_id": "REQ-15-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation on addressing feedback loops with mitigation measures in continuously learning systems."
+   },
+   {
+    "requirement_id": "REQ-15-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "embed resilience to these threats into their systems",
+    "explanation": "The UK principle sets a comparable expectation for resilience against unauthorized third-party attacks, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended",
+    "explanation": "The UK principle sets a comparable expectation for appropriate technical solutions for cybersecurity, with a minor difference in that the UK principle does not specifically target 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-15-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation on including specific measures against data poisoning attacks in technical solutions."
+   },
+   {
+    "requirement_id": "REQ-15-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation on including specific measures against model poisoning attacks in technical solutions."
+   },
+   {
+    "requirement_id": "REQ-15-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation on including specific measures against adversarial examples or model evasion in technical solutions."
+   },
+   {
+    "requirement_id": "REQ-15-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation on including specific measures against confidentiality attacks in technical solutions."
+   }
+  ]
+ }
+}

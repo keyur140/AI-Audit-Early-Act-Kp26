@@ -1,0 +1,255 @@
+{
+ "key": "ae47bea28cc9f81fe3485c5b654ec7de3d0dae878318379d5436dc33bb141fb7",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "10cbfbc13f48b7b2",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:46:55.873084+00:00",
+ "seconds": 39.17,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 13508,
+  "output_tokens": 2136,
+  "stop_reason": "stop",
+  "cost_usd": 0.00427384
+ },
+ "usd": 0.00427384,
+ "raw_response": {
+  "id": "gen-1792795580-SaGJ5jpDWI29RMyGUSt7",
+  "object": "chat.completion",
+  "created": 1792795580,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-13-01\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for explainability, but the EU requirement is a specific obligation for high-risk AI systems to be designed for deployer interpretation, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for appropriate transparency proportionate to risk, with only a minor difference in wording regarding the link to provider/deployer obligations.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for high-risk AI systems to be accompanied by instructions for use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-04\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to include concise, complete, correct, clear, relevant, accessible, and comprehensible information.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to contain the identity and contact details of the provider.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-07\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for robustness and security, but the EU requirement is a specific obligation to state the tested level of accuracy and cybersecurity in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-08\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for risk management, but the EU requirement is a specific obligation to state known circumstances impacting accuracy in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-09\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for safety risk management, but the EU requirement is a specific obligation to state known circumstances leading to risks in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-10\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for explainability, but the EU requirement is a specific obligation to describe technical capabilities for explanation in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-11\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"The UK principle sets a comparable expectation against unfair discrimination, but the EU requirement is a specific obligation to state system performance regarding specific groups in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-12\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to include specifications for input data or information on training datasets.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-13\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-02\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"],\n      \"uk_quote\": \"Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for explainability, but the EU requirement is a specific obligation to include information enabling deployers to interpret output in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to describe pre-determined changes to the system from the initial conformity assessment.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-15\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Regulator guidance on this principle should reflect that ‘accountability’ refers to the expectation that organisations or individuals will adopt appropriate measures to ensure the proper functioning, throughout their life cycle, of the AI systems that they research, design, develop, train, operate, deploy, or otherwise use.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for accountability and governance, but the EU requirement is a specific obligation to describe human oversight measures in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to state the computational and hardware resources needed.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-17\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to state the expected lifetime of a high-risk AI system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-18\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle sets a comparable expectation for safe functioning throughout the lifecycle, but the EU requirement is a specific obligation to describe maintenance measures in instructions, which is a difference in mechanism.\"\n    },\n    {\n      \"requirement_id\": \"REQ-13-19\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage shown sets an expectation for instructions for use to describe mechanisms for deployers to collect, store and interpret logs.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13508,
+   "completion_tokens": 2136,
+   "total_tokens": 15644,
+   "cost": 0.00427384,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 384,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00427384,
+    "upstream_inference_prompt_cost": 0.00346216,
+    "upstream_inference_completions_cost": 0.00081168
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-13-01",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+    "explanation": "The UK principle sets a comparable expectation for explainability, but the EU requirement is a specific obligation for high-risk AI systems to be designed for deployer interpretation, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system.",
+    "explanation": "The UK principle sets a comparable expectation for appropriate transparency proportionate to risk, with only a minor difference in wording regarding the link to provider/deployer obligations."
+   },
+   {
+    "requirement_id": "REQ-13-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for high-risk AI systems to be accompanied by instructions for use."
+   },
+   {
+    "requirement_id": "REQ-13-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to include concise, complete, correct, clear, relevant, accessible, and comprehensible information."
+   },
+   {
+    "requirement_id": "REQ-13-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to contain the identity and contact details of the provider."
+   },
+   {
+    "requirement_id": "REQ-13-07",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle sets a comparable expectation for robustness and security, but the EU requirement is a specific obligation to state the tested level of accuracy and cybersecurity in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-08",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle sets a comparable expectation for risk management, but the EU requirement is a specific obligation to state known circumstances impacting accuracy in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-09",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle sets a comparable expectation for safety risk management, but the EU requirement is a specific obligation to state known circumstances leading to risks in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-10",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+    "explanation": "The UK principle sets a comparable expectation for explainability, but the EU requirement is a specific obligation to describe technical capabilities for explanation in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-11",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "The UK principle sets a comparable expectation against unfair discrimination, but the EU requirement is a specific obligation to state system performance regarding specific groups in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to include specifications for input data or information on training datasets."
+   },
+   {
+    "requirement_id": "REQ-13-13",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "Explainability refers to the extent to which it is possible for relevant parties to access, interpret and understand the decision-making processes of an AI system.",
+    "explanation": "The UK principle sets a comparable expectation for explainability, but the EU requirement is a specific obligation to include information enabling deployers to interpret output in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to describe pre-determined changes to the system from the initial conformity assessment."
+   },
+   {
+    "requirement_id": "REQ-13-15",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Regulator guidance on this principle should reflect that ‘accountability’ refers to the expectation that organisations or individuals will adopt appropriate measures to ensure the proper functioning, throughout their life cycle, of the AI systems that they research, design, develop, train, operate, deploy, or otherwise use.",
+    "explanation": "The UK principle sets a comparable expectation for accountability and governance, but the EU requirement is a specific obligation to describe human oversight measures in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to state the computational and hardware resources needed."
+   },
+   {
+    "requirement_id": "REQ-13-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to state the expected lifetime of a high-risk AI system."
+   },
+   {
+    "requirement_id": "REQ-13-18",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle sets a comparable expectation for safe functioning throughout the lifecycle, but the EU requirement is a specific obligation to describe maintenance measures in instructions, which is a difference in mechanism."
+   },
+   {
+    "requirement_id": "REQ-13-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage shown sets an expectation for instructions for use to describe mechanisms for deployers to collect, store and interpret logs."
+   }
+  ]
+ }
+}

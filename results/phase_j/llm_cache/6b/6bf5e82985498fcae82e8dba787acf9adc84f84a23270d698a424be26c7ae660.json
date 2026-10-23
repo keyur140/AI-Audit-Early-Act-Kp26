@@ -1,0 +1,429 @@
+{
+ "key": "6bf5e82985498fcae82e8dba787acf9adc84f84a23270d698a424be26c7ae660",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 2,
+ "prompt_hash": "18e5f1a9253599f1",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:58:29.848498+00:00",
+ "seconds": 98.68,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 18804,
+  "output_tokens": 4537,
+  "stop_reason": "stop",
+  "cost_usd": 0.00418366
+ },
+ "usd": 0.00418366,
+ "raw_response": {
+  "id": "gen-1792796214-MZTWjbxyR0HoPNP9pFnH",
+  "object": "chat.completion",
+  "created": 1792796214,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-10-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c41\", \"ico_ai_guidance:about-this-guidance:c10\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Your use of AI must comply with the requirements of data protection law.\",\n      \"explanation\": \"Both require that AI systems be developed with appropriate data quality measures, though the EU requirement is specifically about training, validation, and testing datasets for high-risk AI systems, while the UK expectation is a general compliance and governance principle.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Governance measures should ensure effective oversight of how AI systems are supplied and used, with clear lines of accountability across the AI life cycle.\",\n      \"explanation\": \"Both address the need for data governance and management practices, with the EU specifying it for training, validation, and testing datasets of high-risk AI systems, and the UK framing it as a general accountability and governance principle.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.\",\n      \"explanation\": \"Both cover governance practices covering relevant design choices, with the EU requirement being a specific component of data governance and the UK expectation being part of broader accountability and governance measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"When you use AI to process personal data, you take decisions about what data to include and why.\",\n      \"explanation\": \"Both address data collection processes and data origin as part of governance, with the EU requirement being explicit and the UK expectation implied in accountability and governance measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-05\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Data protection law requires you to process only the data you need to achieve your stated purpose.\",\n      \"explanation\": \"Both cover the original purpose of data collection for personal data, with the EU requirement specifying it as part of data governance practices and the UK expectation arising from data protection law and governance principles.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.\",\n      \"explanation\": \"Both address data-preparation processing operations as part of governance, with the EU requirement listing specific operations and the UK expectation involving general governance review.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c24\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"For example, the mere possibility that some data might be useful for a prediction is not by itself sufficient for the organisation to demonstrate that processing this data is necessary for building the model.\",\n      \"explanation\": \"Both cover the formulation of assumptions about data, with the EU requirement specifying it as part of data governance practices and the UK expectation involving necessity assessments in governance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c7\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"That is to say, you need to identify the risks to people’s data protection rights associated with your processing activities.\",\n      \"explanation\": \"Both include assessment of data availability, quantity, and suitability, with the EU requirement as part of data governance practices and the UK expectation as part of risk identification in governance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"Both require examination of biases affecting fundamental rights or leading to discrimination, with the EU requirement specifying it for data governance practices and the UK principle stating it as a fairness expectation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-10\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"Consulting domain experts and people with lived experience will enable you to identify societal bias, explore its root causes and design appropriate mitigation measures.\",\n      \"explanation\": \"Both require measures to detect, prevent, and mitigate biases, with the EU requirement being a specific obligation and the UK expectation part of fairness guidance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.\",\n      \"explanation\": \"Both address identifying data gaps or shortcomings, with the EU requirement specifying it for compliance and the UK expectation involving governance reviews.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-12\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Depending on the circumstances, datasets are likely to be split between training, testing and validation data.\",\n      \"explanation\": \"Both require data sets to be relevant to the intended purpose, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-13\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:glossary:c8\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Hyperparameters are configurations of parameters of an algorithm or learning process.\",\n      \"explanation\": \"Both require data sets to be sufficiently representative, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance and technical practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-14\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:glossary:c10\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Post-processing bias mitigation A series of techniques applied to the initial model after its original training.\",\n      \"explanation\": \"Both require data sets to be free of errors as possible, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance and technical measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-15\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:glossary:c7\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"The process of selecting a subset of relevant features for in developing a model.\",\n      \"explanation\": \"Both require data sets to be complete as possible, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance and feature selection practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-16\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c7\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"Both require appropriate statistical properties for data sets, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation part of safety, security, and robustness principles.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-17\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"When you use AI to process personal data, you take decisions about what data to include and why.\",\n      \"explanation\": \"Both require data sets to consider specific geographical, contextual, behavioural, or functional settings, with the EU requirement specifying it for the intended purpose and the UK expectation implied in risk management and governance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-18\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.\",\n      \"explanation\": \"Both address processing special categories of personal data for bias detection, but the EU requirement allows it strictly necessary with safeguards, while the UK expectation focuses on preventing unjust discrimination without specifying conditions for processing special categories.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-19\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"Additionally, even when you are not processing data classified as special category data in data protection law, you still need to consider: the broader questions of lawfulness, fairness and the risks the processing poses as a whole.\",\n      \"explanation\": \"Both address processing special categories of personal data for bias detection, but the EU requirement permits it only if not effectively fulfilled by other data, while the UK expectation emphasizes general fairness and risk considerations without such a strict condition.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-20\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Additionally, even when you are not processing data classified as special category data in data protection law, you still need to consider: the broader questions of lawfulness, fairness and the risks the processing poses as a whole.\",\n      \"explanation\": \"Both require technical limitations on re-use of special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation arising from governance and risk considerations.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-21\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:glossary:c10\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"Both require security and privacy-preserving measures for special categories of personal data, with the EU requirement specifying pseudonymisation and the UK expectation part of safety, security, and robustness principles.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-22\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c26\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"If you intend to use AI to process special category data or data about criminal offences, then you will need to ensure you comply with the requirements of Articles 9 and 10 of the UK GDPR, as well as the DPA 2018.\",\n      \"explanation\": \"Both require suitable safeguards and strict controls for special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation arising from data protection law and security principles.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-23\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c15\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Individuals have the right to data portability for data they have ‘provided’ to a controller, where the lawful basis of processing is consent or contract.\",\n      \"explanation\": \"Both restrict transmission, transfer, or access to special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation arising from data protection rights and governance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-24\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c12\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Therefore, removing particular attributes to mitigate the risk of discrimination will not necessarily achieve the intended outcome.\",\n      \"explanation\": \"Both require deletion of special categories of personal data after bias correction or retention period, with the EU requirement specifying it for bias detection and correction and the UK expectation implied in data protection and governance practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-25\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c26\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"There is no single condition in Article 9 that is specifically about the purpose of assessing and addressing discrimination in AI systems.\",\n      \"explanation\": \"Both require records of processing activities to include reasons for processing special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation part of accountability and governance.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-26\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c61\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\"],\n      \"uk_quote\": \"Researchers have noted that some bias mitigation approaches can use protected characteristics or special category data only during training, while others require them during live deployment as well.\",\n      \"explanation\": \"Both require records of processing activities to include why bias detection and correction could not use other data, with the EU requirement specifying it for special categories and the UK expectation implied in technical and governance documentation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-27\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c19\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"In each section, we discuss what you must do to comply with data protection law as well as what you should do as good practice.\",\n      \"explanation\": \"Both require applying data quality criteria to testing data sets for high-risk AI systems not using training, with the EU requirement specifying it and the UK expectation arising from compliance and governance principles.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18804,
+   "completion_tokens": 4537,
+   "total_tokens": 23341,
+   "cost": 0.00418366,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 18688,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00418366,
+    "upstream_inference_prompt_cost": 0.0024596,
+    "upstream_inference_completions_cost": 0.00172406
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c41",
+     "ico_ai_guidance:about-this-guidance:c10",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Your use of AI must comply with the requirements of data protection law.",
+    "explanation": "Both require that AI systems be developed with appropriate data quality measures, though the EU requirement is specifically about training, validation, and testing datasets for high-risk AI systems, while the UK expectation is a general compliance and governance principle."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Governance measures should ensure effective oversight of how AI systems are supplied and used, with clear lines of accountability across the AI life cycle.",
+    "explanation": "Both address the need for data governance and management practices, with the EU specifying it for training, validation, and testing datasets of high-risk AI systems, and the UK framing it as a general accountability and governance principle."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "AI life cycle actors should take steps to consider, incorporate and adhere to the principles and introduce measures necessary for the effective implementation of the principles at all stages of the AI life cycle.",
+    "explanation": "Both cover governance practices covering relevant design choices, with the EU requirement being a specific component of data governance and the UK expectation being part of broader accountability and governance measures."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "When you use AI to process personal data, you take decisions about what data to include and why.",
+    "explanation": "Both address data collection processes and data origin as part of governance, with the EU requirement being explicit and the UK expectation implied in accountability and governance measures."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Data protection law requires you to process only the data you need to achieve your stated purpose.",
+    "explanation": "Both cover the original purpose of data collection for personal data, with the EU requirement specifying it as part of data governance practices and the UK expectation arising from data protection law and governance principles."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.",
+    "explanation": "Both address data-preparation processing operations as part of governance, with the EU requirement listing specific operations and the UK expectation involving general governance review."
+   },
+   {
+    "requirement_id": "REQ-10-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c24",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "For example, the mere possibility that some data might be useful for a prediction is not by itself sufficient for the organisation to demonstrate that processing this data is necessary for building the model.",
+    "explanation": "Both cover the formulation of assumptions about data, with the EU requirement specifying it as part of data governance practices and the UK expectation involving necessity assessments in governance."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c7",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "That is to say, you need to identify the risks to people’s data protection rights associated with your processing activities.",
+    "explanation": "Both include assessment of data availability, quantity, and suitability, with the EU requirement as part of data governance practices and the UK expectation as part of risk identification in governance."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "Both require examination of biases affecting fundamental rights or leading to discrimination, with the EU requirement specifying it for data governance practices and the UK principle stating it as a fairness expectation."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "Consulting domain experts and people with lived experience will enable you to identify societal bias, explore its root causes and design appropriate mitigation measures.",
+    "explanation": "Both require measures to detect, prevent, and mitigate biases, with the EU requirement being a specific obligation and the UK expectation part of fairness guidance."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.",
+    "explanation": "Both address identifying data gaps or shortcomings, with the EU requirement specifying it for compliance and the UK expectation involving governance reviews."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Depending on the circumstances, datasets are likely to be split between training, testing and validation data.",
+    "explanation": "Both require data sets to be relevant to the intended purpose, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance measures."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:glossary:c8",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Hyperparameters are configurations of parameters of an algorithm or learning process.",
+    "explanation": "Both require data sets to be sufficiently representative, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance and technical practices."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:glossary:c10",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Post-processing bias mitigation A series of techniques applied to the initial model after its original training.",
+    "explanation": "Both require data sets to be free of errors as possible, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance and technical measures."
+   },
+   {
+    "requirement_id": "REQ-10-15",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:glossary:c7",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "The process of selecting a subset of relevant features for in developing a model.",
+    "explanation": "Both require data sets to be complete as possible, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation implied in governance and feature selection practices."
+   },
+   {
+    "requirement_id": "REQ-10-16",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c7",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "Both require appropriate statistical properties for data sets, with the EU requirement specifying it for training, validation, and testing datasets and the UK expectation part of safety, security, and robustness principles."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c31",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "When you use AI to process personal data, you take decisions about what data to include and why.",
+    "explanation": "Both require data sets to consider specific geographical, contextual, behavioural, or functional settings, with the EU requirement specifying it for the intended purpose and the UK expectation implied in risk management and governance."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "Any processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle.",
+    "explanation": "Both address processing special categories of personal data for bias detection, but the EU requirement allows it strictly necessary with safeguards, while the UK expectation focuses on preventing unjust discrimination without specifying conditions for processing special categories."
+   },
+   {
+    "requirement_id": "REQ-10-19",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "Additionally, even when you are not processing data classified as special category data in data protection law, you still need to consider: the broader questions of lawfulness, fairness and the risks the processing poses as a whole.",
+    "explanation": "Both address processing special categories of personal data for bias detection, but the EU requirement permits it only if not effectively fulfilled by other data, while the UK expectation emphasizes general fairness and risk considerations without such a strict condition."
+   },
+   {
+    "requirement_id": "REQ-10-20",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Additionally, even when you are not processing data classified as special category data in data protection law, you still need to consider: the broader questions of lawfulness, fairness and the risks the processing poses as a whole.",
+    "explanation": "Both require technical limitations on re-use of special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation arising from governance and risk considerations."
+   },
+   {
+    "requirement_id": "REQ-10-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:glossary:c10",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "Both require security and privacy-preserving measures for special categories of personal data, with the EU requirement specifying pseudonymisation and the UK expectation part of safety, security, and robustness principles."
+   },
+   {
+    "requirement_id": "REQ-10-22",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c26",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "If you intend to use AI to process special category data or data about criminal offences, then you will need to ensure you comply with the requirements of Articles 9 and 10 of the UK GDPR, as well as the DPA 2018.",
+    "explanation": "Both require suitable safeguards and strict controls for special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation arising from data protection law and security principles."
+   },
+   {
+    "requirement_id": "REQ-10-23",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c15",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Individuals have the right to data portability for data they have ‘provided’ to a controller, where the lawful basis of processing is consent or contract.",
+    "explanation": "Both restrict transmission, transfer, or access to special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation arising from data protection rights and governance."
+   },
+   {
+    "requirement_id": "REQ-10-24",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c12",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Therefore, removing particular attributes to mitigate the risk of discrimination will not necessarily achieve the intended outcome.",
+    "explanation": "Both require deletion of special categories of personal data after bias correction or retention period, with the EU requirement specifying it for bias detection and correction and the UK expectation implied in data protection and governance practices."
+   },
+   {
+    "requirement_id": "REQ-10-25",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c26",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "There is no single condition in Article 9 that is specifically about the purpose of assessing and addressing discrimination in AI systems.",
+    "explanation": "Both require records of processing activities to include reasons for processing special categories of personal data, with the EU requirement specifying it for bias detection and correction and the UK expectation part of accountability and governance."
+   },
+   {
+    "requirement_id": "REQ-10-26",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c61",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33"
+    ],
+    "uk_quote": "Researchers have noted that some bias mitigation approaches can use protected characteristics or special category data only during training, while others require them during live deployment as well.",
+    "explanation": "Both require records of processing activities to include why bias detection and correction could not use other data, with the EU requirement specifying it for special categories and the UK expectation implied in technical and governance documentation."
+   },
+   {
+    "requirement_id": "REQ-10-27",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c19",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "In each section, we discuss what you must do to comply with data protection law as well as what you should do as good practice.",
+    "explanation": "Both require applying data quality criteria to testing data sets for high-risk AI systems not using training, with the EU requirement specifying it and the UK expectation arising from compliance and governance principles."
+   }
+  ]
+ }
+}
