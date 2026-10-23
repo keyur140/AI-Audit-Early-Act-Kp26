@@ -1,0 +1,9 @@
+scope,alpha
+all runs,0.6874796167281565
+within wording W0_reference,0.6895017527039577
+within wording W1_plain,0.8743035435703143
+within wording W2_questions,0.8866654140047601
+within wording W3_terse,0.8241758241758241
+within wording W4_choose_when,0.8147838547886315
+within wording W5_formal,0.7002824086726792
+within model openrouter/deepseek/deepseek-v3.2,0.6874796167281565

@@ -1,0 +1,8 @@
+model,tau,pairs,coverage,proxy_accuracy
+openrouter/deepseek/deepseek-v3.2,0.4,110,0.9818181818181818,
+openrouter/deepseek/deepseek-v3.2,0.5,110,0.9727272727272728,
+openrouter/deepseek/deepseek-v3.2,0.6,110,0.8727272727272727,
+openrouter/deepseek/deepseek-v3.2,0.7,110,0.8363636363636363,
+openrouter/deepseek/deepseek-v3.2,0.8,110,0.7,
+openrouter/deepseek/deepseek-v3.2,0.9,110,0.6090909090909091,
+openrouter/deepseek/deepseek-v3.2,1.0,110,0.4909090909090909,

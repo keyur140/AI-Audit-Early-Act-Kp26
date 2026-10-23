@@ -1,0 +1,6 @@
+quantity,estimate,ci_low,ci_high
+disagreement repeat_only,0.11818181818181818,0.08989898989898991,0.14696969696969697
+disagreement wording_only,0.19313131313131315,0.14948989898989898,0.2418232323232323
+disagreement model_only,,,
+excess wording_only over repeat_only,0.07494949494949497,0.05171717171717173,0.10060858585858588
+excess model_only over repeat_only,,,
