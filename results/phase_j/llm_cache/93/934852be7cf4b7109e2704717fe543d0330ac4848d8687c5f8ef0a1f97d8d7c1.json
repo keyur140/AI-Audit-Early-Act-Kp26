@@ -1,0 +1,297 @@
+{
+ "key": "934852be7cf4b7109e2704717fe543d0330ac4848d8687c5f8ef0a1f97d8d7c1",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "523c5bd9d40029bd",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:34:52.880397+00:00",
+ "seconds": 131.59,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 18407,
+  "output_tokens": 2432,
+  "stop_reason": "stop",
+  "cost_usd": 0.00261894
+ },
+ "usd": 0.00261894,
+ "raw_response": {
+  "id": "gen-1792791163-e8cURdPPgTLlkpU22lO6",
+  "object": "chat.completion",
+  "created": 1792791163,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-10-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of high-risk AI systems using training of AI models with data and the quality criteria for training, validation, and testing data sets.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-02\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices covering relevant design choices for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-04\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices covering data collection processes and the origin of data for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices covering the original purpose of personal data collection for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices covering relevant data-preparation processing operations for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-07\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices covering the formulation of assumptions for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-08\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data governance and management practices including an assessment of the availability, quantity, and suitability of data sets for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\", \"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4\"],\n      \"uk_quote\": \"processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle\",\n      \"explanation\": \"The UK passages address the subject of fairness and bias in AI systems, which aligns with the EU requirement of examining possible biases that are likely to affect health and safety, negatively impact fundamental rights, or lead to discrimination prohibited under Union law.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of taking appropriate measures to detect, prevent, and mitigate possible biases identified in the bias examination for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-11\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of identifying relevant data gaps or shortcomings that prevent compliance with the Regulation and how they can be addressed for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-12\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of training, validation, and testing data sets being relevant in view of the intended purpose for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of training, validation, and testing data sets being sufficiently representative in view of the intended purpose for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of training, validation, and testing data sets being free of errors in view of the intended purpose for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-15\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of training, validation, and testing data sets being complete in view of the intended purpose for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of training, validation, and testing data sets having appropriate statistical properties for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-17\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of data sets taking into account characteristics or elements particular to the specific geographical, contextual, behavioural, or functional setting in which the system is intended to be used for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-18\",\n      \"label\": \"differ\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\", \"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4\"],\n      \"uk_quote\": \"processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle\",\n      \"explanation\": \"The UK passages address the subject of fairness and bias in AI systems, but the UK approach differs from the EU requirement as it does not specifically mention the processing of special categories of personal data for bias detection and correction.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-19\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of processing special categories of personal data for bias detection and correction only if it cannot be effectively fulfilled by processing other data for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-20\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of special categories of personal data processed for bias detection and correction being subject to technical limitations on re-use for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-21\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of special categories of personal data processed for bias detection and correction being subject to state-of-the-art security and privacy-preserving measures for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-22\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of special categories of personal data being secured, protected, and subject to suitable safeguards for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-23\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of special categories of personal data not being transmitted, transferred, or otherwise accessed by other parties for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-24\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of special categories of personal data being deleted once the bias has been corrected or the data has reached the end of its retention period for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-25\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of records of processing activities including the reasons why processing special categories of personal data was strictly necessary to detect and correct biases for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-26\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of records of processing activities including why the bias detection and correction objective could not be achieved by processing other data for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-27\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the subject of applying the requirements of paragraphs 2 to 5 to the testing data sets for high-risk AI systems not using training of AI models.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18407,
+   "completion_tokens": 2432,
+   "total_tokens": 20839,
+   "cost": 0.00261894,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00261894,
+    "upstream_inference_prompt_cost": 0.0018407,
+    "upstream_inference_completions_cost": 0.00077824
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of high-risk AI systems using training of AI models with data and the quality criteria for training, validation, and testing data sets."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices covering relevant design choices for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices covering data collection processes and the origin of data for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices covering the original purpose of personal data collection for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices covering relevant data-preparation processing operations for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-07",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices covering the formulation of assumptions for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data governance and management practices including an assessment of the availability, quantity, and suitability of data sets for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5",
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4"
+    ],
+    "uk_quote": "processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle",
+    "explanation": "The UK passages address the subject of fairness and bias in AI systems, which aligns with the EU requirement of examining possible biases that are likely to affect health and safety, negatively impact fundamental rights, or lead to discrimination prohibited under Union law."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of taking appropriate measures to detect, prevent, and mitigate possible biases identified in the bias examination for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of identifying relevant data gaps or shortcomings that prevent compliance with the Regulation and how they can be addressed for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of training, validation, and testing data sets being relevant in view of the intended purpose for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of training, validation, and testing data sets being sufficiently representative in view of the intended purpose for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of training, validation, and testing data sets being free of errors in view of the intended purpose for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of training, validation, and testing data sets being complete in view of the intended purpose for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of training, validation, and testing data sets having appropriate statistical properties for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of data sets taking into account characteristics or elements particular to the specific geographical, contextual, behavioural, or functional setting in which the system is intended to be used for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5",
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c4"
+    ],
+    "uk_quote": "processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle",
+    "explanation": "The UK passages address the subject of fairness and bias in AI systems, but the UK approach differs from the EU requirement as it does not specifically mention the processing of special categories of personal data for bias detection and correction."
+   },
+   {
+    "requirement_id": "REQ-10-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of processing special categories of personal data for bias detection and correction only if it cannot be effectively fulfilled by processing other data for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-20",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of special categories of personal data processed for bias detection and correction being subject to technical limitations on re-use for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-21",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of special categories of personal data processed for bias detection and correction being subject to state-of-the-art security and privacy-preserving measures for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-22",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of special categories of personal data being secured, protected, and subject to suitable safeguards for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-23",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of special categories of personal data not being transmitted, transferred, or otherwise accessed by other parties for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-24",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of special categories of personal data being deleted once the bias has been corrected or the data has reached the end of its retention period for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of records of processing activities including the reasons why processing special categories of personal data was strictly necessary to detect and correct biases for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of records of processing activities including why the bias detection and correction objective could not be achieved by processing other data for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the subject of applying the requirements of paragraphs 2 to 5 to the testing data sets for high-risk AI systems not using training of AI models."
+   }
+  ]
+ }
+}

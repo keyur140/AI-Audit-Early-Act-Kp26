@@ -1,0 +1,111 @@
+{
+ "key": "2b898279967223d5449488f5e57350f312848e903592031eaae033896b1f05d3",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "5da5cee752daf226",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:11:40.218240+00:00",
+ "seconds": 23.71,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 7775,
+  "output_tokens": 415,
+  "stop_reason": "stop",
+  "cost_usd": 0.0009103
+ },
+ "usd": 0.0009103,
+ "raw_response": {
+  "id": "gen-1792789878-kdSNrW0NfmuTwfTC8ZCa",
+  "object": "chat.completion",
+  "created": 1792789878,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    { \n      \"requirement_id\": \"REQ-11-01\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on the timing of drawing up technical documentation for a high-risk AI system.\"\n    },\n    { \n      \"requirement_id\": \"REQ-11-03\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on demonstrating compliance with requirements through technical documentation for a high-risk AI system.\"\n    },\n    { \n      \"requirement_id\": \"REQ-11-04\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on providing information to national competent authorities and notified bodies for assessing AI system compliance.\"\n    },\n    { \n      \"requirement_id\": \"REQ-11-05\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on the minimum elements that technical documentation for a high-risk AI system must contain.\"\n    },\n    { \n      \"requirement_id\": \"REQ-11-06\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on using a simplified technical documentation form for SMEs, including start-ups, for high-risk AI systems.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7775,
+   "completion_tokens": 415,
+   "total_tokens": 8190,
+   "cost": 0.0009103,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0009103,
+    "upstream_inference_prompt_cost": 0.0007775,
+    "upstream_inference_completions_cost": 0.0001328
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on the timing of drawing up technical documentation for a high-risk AI system."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on demonstrating compliance with requirements through technical documentation for a high-risk AI system."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on providing information to national competent authorities and notified bodies for assessing AI system compliance."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on the minimum elements that technical documentation for a high-risk AI system must contain."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on using a simplified technical documentation form for SMEs, including start-ups, for high-risk AI systems."
+   }
+  ]
+ }
+}

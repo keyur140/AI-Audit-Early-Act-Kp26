@@ -1,0 +1,355 @@
+{
+ "key": "34b52170d4d2e2178bd007944357864708c3479561cab1ae032ca08135a23448",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 3,
+ "prompt_hash": "70827f3ef3eac707",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:24:50.900864+00:00",
+ "seconds": 62.47,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 12757,
+  "output_tokens": 3102,
+  "stop_reason": "stop",
+  "cost_usd": 0.00288924
+ },
+ "usd": 0.00288924,
+ "raw_response": {
+  "id": "gen-1792790630-6o6aMenoPA09Q6b7lHWa",
+  "object": "chat.completion",
+  "created": 1792790630,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "AkashML",
+  "system_fingerprint": "vllm-0.31.0-tp2-260b81aa",
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-9-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of establishing a risk management system, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of implementing a risk management system, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on documenting a risk management system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"Taking a risk-based approach means: assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\n      \"explanation\": \"The UK guidance on taking a risk-based approach aligns with the EU requirement of maintaining a risk management system, with only a minor difference in wording.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-05\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of planning and running a risk management system as a continuous iterative process, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of subjecting a risk management system to regular systematic review and updating, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"Taking a risk-based approach means: assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\n      \"explanation\": \"The UK guidance on taking a risk-based approach aligns with the EU requirement of identifying and analysing known and reasonably foreseeable risks, with only a minor difference in wording.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:about-this-guidance:c10\"],\n      \"uk_quote\": \"Taking a risk-based approach means: assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\n      \"explanation\": \"The UK guidance on taking a risk-based approach aligns with the EU requirement of estimating and evaluating risks, with only a minor difference in wording.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-09\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on estimating and evaluating risks under conditions of reasonably foreseeable misuse.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on evaluating other possibly arising risks based on analysis of data gathered from the post-market monitoring system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of adopting appropriate and targeted risk management measures, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-12\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of considering the effects and possible interaction resulting from the combined application of the requirements, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on judging the relevant residual risk associated with each hazard to be acceptable.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on judging the overall residual risk of the high-risk AI system to be acceptable.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-15\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of eliminating or reducing identified and evaluated risks, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-16\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of implementing adequate mitigation and control measures, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-17\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on providing the information required pursuant to Article 13 to deployers.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-18\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on providing training to deployers.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-19\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c13\"],\n      \"uk_quote\": \"Abstraction reduces the complexity of a problem by filtering out irrelevant properties while preserving those necessary to solve it.\",\n      \"explanation\": \"The UK principle of fairness aligns with the EU requirement of considering the deployer's expected technical knowledge, experience, education and training, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-20\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of testing to identify the most appropriate and targeted risk management measures, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-21\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of ensuring consistent performance for the intended purpose, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-22\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\n      \"uk_quote\": \"Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.\",\n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement of ensuring compliance with the requirements, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-23\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on testing prior to being placed on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-24\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on performing testing at any time throughout the development process.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-25\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on carrying out testing against prior defined metrics and probabilistic thresholds.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-26\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on using appropriate metrics and probabilistic thresholds for testing.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-27\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on considering the potential adverse impact on persons under the age of 18.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-28\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"No UK passage sets an expectation on considering the potential adverse impact on other vulnerable groups.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12757,
+   "completion_tokens": 3102,
+   "total_tokens": 15859,
+   "cost": 0.00288924,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 12752,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00288924,
+    "upstream_inference_prompt_cost": 0.0012762,
+    "upstream_inference_completions_cost": 0.00161304
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-9-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of establishing a risk management system, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of implementing a risk management system, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on documenting a risk management system."
+   },
+   {
+    "requirement_id": "REQ-9-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "Taking a risk-based approach means: assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance on taking a risk-based approach aligns with the EU requirement of maintaining a risk management system, with only a minor difference in wording."
+   },
+   {
+    "requirement_id": "REQ-9-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of planning and running a risk management system as a continuous iterative process, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of subjecting a risk management system to regular systematic review and updating, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "Taking a risk-based approach means: assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance on taking a risk-based approach aligns with the EU requirement of identifying and analysing known and reasonably foreseeable risks, with only a minor difference in wording."
+   },
+   {
+    "requirement_id": "REQ-9-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "Taking a risk-based approach means: assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance on taking a risk-based approach aligns with the EU requirement of estimating and evaluating risks, with only a minor difference in wording."
+   },
+   {
+    "requirement_id": "REQ-9-09",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on estimating and evaluating risks under conditions of reasonably foreseeable misuse."
+   },
+   {
+    "requirement_id": "REQ-9-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on evaluating other possibly arising risks based on analysis of data gathered from the post-market monitoring system."
+   },
+   {
+    "requirement_id": "REQ-9-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of adopting appropriate and targeted risk management measures, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of considering the effects and possible interaction resulting from the combined application of the requirements, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on judging the relevant residual risk associated with each hazard to be acceptable."
+   },
+   {
+    "requirement_id": "REQ-9-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on judging the overall residual risk of the high-risk AI system to be acceptable."
+   },
+   {
+    "requirement_id": "REQ-9-15",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of eliminating or reducing identified and evaluated risks, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-16",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "System developers should be aware of the specific security threats that could apply at different stages of the AI life cycle and embed resilience to these threats into their systems.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of implementing adequate mitigation and control measures, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on providing the information required pursuant to Article 13 to deployers."
+   },
+   {
+    "requirement_id": "REQ-9-18",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on providing training to deployers."
+   },
+   {
+    "requirement_id": "REQ-9-19",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c13"
+    ],
+    "uk_quote": "Abstraction reduces the complexity of a problem by filtering out irrelevant properties while preserving those necessary to solve it.",
+    "explanation": "The UK principle of fairness aligns with the EU requirement of considering the deployer's expected technical knowledge, experience, education and training, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-20",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of testing to identify the most appropriate and targeted risk management measures, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of ensuring consistent performance for the intended purpose, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-22",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "Regulators may also need to consider technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems and to provide AI life cycle actors with guidance for implementing this principle in their remit.",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement of ensuring compliance with the requirements, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-23",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on testing prior to being placed on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-9-24",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on performing testing at any time throughout the development process."
+   },
+   {
+    "requirement_id": "REQ-9-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on carrying out testing against prior defined metrics and probabilistic thresholds."
+   },
+   {
+    "requirement_id": "REQ-9-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on using appropriate metrics and probabilistic thresholds for testing."
+   },
+   {
+    "requirement_id": "REQ-9-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on considering the potential adverse impact on persons under the age of 18."
+   },
+   {
+    "requirement_id": "REQ-9-28",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on considering the potential adverse impact on other vulnerable groups."
+   }
+  ]
+ }
+}

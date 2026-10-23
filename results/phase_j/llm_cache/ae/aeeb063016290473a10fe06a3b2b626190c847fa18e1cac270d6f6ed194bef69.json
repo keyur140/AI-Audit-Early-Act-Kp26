@@ -1,0 +1,111 @@
+{
+ "key": "aeeb063016290473a10fe06a3b2b626190c847fa18e1cac270d6f6ed194bef69",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 3,
+ "prompt_hash": "5451778ffd2cb414",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:36:59.877822+00:00",
+ "seconds": 12.78,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 7790,
+  "output_tokens": 405,
+  "stop_reason": "stop",
+  "cost_usd": 0.0017174
+ },
+ "usd": 0.0017174,
+ "raw_response": {
+  "id": "gen-1792791409-U2tLZBpBXIOv69fsYGR0",
+  "object": "chat.completion",
+  "created": 1792791409,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "AkashML",
+  "system_fingerprint": "vllm-0.31.0-tp2-260b81aa",
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-11-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the requirement of drawing up technical documentation for a high-risk AI system before it is placed on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the requirement of demonstrating compliance with the requirements set out in the Section through technical documentation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-04\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the requirement of providing national competent authorities and notified bodies with necessary information to assess the AI system's compliance with the requirements.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the requirement of including minimum elements set out in Annex IV in the technical documentation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-11-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not address the requirement of using a simplified technical documentation form established by the Commission for SMEs, including start-ups.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7790,
+   "completion_tokens": 405,
+   "total_tokens": 8195,
+   "cost": 0.0017174,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 512,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0017174,
+    "upstream_inference_prompt_cost": 0.0015068,
+    "upstream_inference_completions_cost": 0.0002106
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-11-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the requirement of drawing up technical documentation for a high-risk AI system before it is placed on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-11-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the requirement of demonstrating compliance with the requirements set out in the Section through technical documentation."
+   },
+   {
+    "requirement_id": "REQ-11-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the requirement of providing national competent authorities and notified bodies with necessary information to assess the AI system's compliance with the requirements."
+   },
+   {
+    "requirement_id": "REQ-11-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the requirement of including minimum elements set out in Annex IV in the technical documentation."
+   },
+   {
+    "requirement_id": "REQ-11-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not address the requirement of using a simplified technical documentation form established by the Commission for SMEs, including start-ups."
+   }
+  ]
+ }
+}

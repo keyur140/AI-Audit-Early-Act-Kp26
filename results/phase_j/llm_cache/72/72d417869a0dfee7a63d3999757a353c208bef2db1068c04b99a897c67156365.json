@@ -1,0 +1,275 @@
+{
+ "key": "72d417869a0dfee7a63d3999757a353c208bef2db1068c04b99a897c67156365",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "10cbfbc13f48b7b2",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:13:08.496222+00:00",
+ "seconds": 106.01,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 13141,
+  "output_tokens": 2716,
+  "stop_reason": "stop",
+  "cost_usd": 0.00218322
+ },
+ "usd": 0.00218322,
+ "raw_response": {
+  "id": "gen-1792789884-612gzTHqAmuGR4USnnXO",
+  "object": "chat.completion",
+  "created": 1792789884,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    { \n      \"requirement_id\": \"REQ-13-01\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"], \n      \"uk_quote\": \"AI systems should share suitable information about how they are used and allow their decision-making to be understood, to a degree proportionate to the risks they present\", \n      \"explanation\": \"The EU requirement for high-risk AI systems to be designed and developed so that their operation is sufficiently transparent to enable deployers to interpret the system's output and use it appropriately is aligned with the UK principle of appropriate transparency and explainability, which requires AI systems to share suitable information about how they are used and allow their decision-making to be understood, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-02\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\"], \n      \"uk_quote\": \"AI systems should share suitable information about how they are used and allow their decision-making to be understood, to a degree proportionate to the risks they present\", \n      \"explanation\": \"The EU requirement for an appropriate type and degree of transparency to achieve compliance with relevant obligations is aligned with the UK principle of appropriate transparency and explainability, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-03\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"There is no UK passage that sets an expectation on the matter of high-risk AI systems being accompanied by instructions for use in an appropriate digital format or otherwise.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-04\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to include concise, complete, correct, and clear information is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-05\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"There is no UK passage that sets an expectation on the matter of instructions for use containing the identity and contact details of the provider and its authorised representative.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-07\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to state the level of accuracy, including metrics, robustness, and cybersecurity, is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-08\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to state known and foreseeable circumstances that may impact the expected level of accuracy, robustness, and cybersecurity is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-09\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to state known or foreseeable circumstances that may lead to risks to health and safety or fundamental rights is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-10\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to describe technical capabilities and characteristics to explain the system's output is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-11\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to state the system's performance regarding specific persons or groups is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-12\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to include specifications for input data, training, validation, and testing data sets is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-13\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to include information to enable deployers to interpret the system's output and use it appropriately is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-14\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"There is no UK passage that sets an expectation on the matter of instructions for use describing changes to the system and its performance pre-determined by the provider.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-15\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-02\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\"], \n      \"uk_quote\": \"Transparency refers to the communication of appropriate information about an AI system to relevant people\", \n      \"explanation\": \"The EU requirement for instructions for use to describe human oversight measures is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-16\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"There is no UK passage that sets an expectation on the matter of instructions for use stating the computational and hardware resources needed.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-17\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"There is no UK passage that sets an expectation on the matter of instructions for use stating the expected lifetime of the high-risk AI system.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-18\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-01\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\", \"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"], \n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed\", \n      \"explanation\": \"The EU requirement for instructions for use to describe necessary maintenance and care measures is aligned with the UK principle of safety, security, and robustness, which requires AI systems to function in a robust, secure, and safe way throughout the AI life cycle, with only minor differences in scope and wording.\"\n    },\n    { \n      \"requirement_id\": \"REQ-13-19\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"There is no UK passage that sets an expectation on the matter of instructions for use describing mechanisms for collecting, storing, and interpreting logs.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13141,
+   "completion_tokens": 2716,
+   "total_tokens": 15857,
+   "cost": 0.00218322,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00218322,
+    "upstream_inference_prompt_cost": 0.0013141,
+    "upstream_inference_completions_cost": 0.00086912
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-13-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "AI systems should share suitable information about how they are used and allow their decision-making to be understood, to a degree proportionate to the risks they present",
+    "explanation": "The EU requirement for high-risk AI systems to be designed and developed so that their operation is sufficiently transparent to enable deployers to interpret the system's output and use it appropriately is aligned with the UK principle of appropriate transparency and explainability, which requires AI systems to share suitable information about how they are used and allow their decision-making to be understood, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27"
+    ],
+    "uk_quote": "AI systems should share suitable information about how they are used and allow their decision-making to be understood, to a degree proportionate to the risks they present",
+    "explanation": "The EU requirement for an appropriate type and degree of transparency to achieve compliance with relevant obligations is aligned with the UK principle of appropriate transparency and explainability, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the matter of high-risk AI systems being accompanied by instructions for use in an appropriate digital format or otherwise."
+   },
+   {
+    "requirement_id": "REQ-13-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to include concise, complete, correct, and clear information is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the matter of instructions for use containing the identity and contact details of the provider and its authorised representative."
+   },
+   {
+    "requirement_id": "REQ-13-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to state the level of accuracy, including metrics, robustness, and cybersecurity, is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to state known and foreseeable circumstances that may impact the expected level of accuracy, robustness, and cybersecurity is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to state known or foreseeable circumstances that may lead to risks to health and safety or fundamental rights is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to describe technical capabilities and characteristics to explain the system's output is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to state the system's performance regarding specific persons or groups is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to include specifications for input data, training, validation, and testing data sets is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-13",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to include information to enable deployers to interpret the system's output and use it appropriately is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the matter of instructions for use describing changes to the system and its performance pre-determined by the provider."
+   },
+   {
+    "requirement_id": "REQ-13-15",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28"
+    ],
+    "uk_quote": "Transparency refers to the communication of appropriate information about an AI system to relevant people",
+    "explanation": "The EU requirement for instructions for use to describe human oversight measures is aligned with the UK principle of appropriate transparency and explainability, which requires transparency in the communication of information about AI systems, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the matter of instructions for use stating the computational and hardware resources needed."
+   },
+   {
+    "requirement_id": "REQ-13-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the matter of instructions for use stating the expected lifetime of the high-risk AI system."
+   },
+   {
+    "requirement_id": "REQ-13-18",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed",
+    "explanation": "The EU requirement for instructions for use to describe necessary maintenance and care measures is aligned with the UK principle of safety, security, and robustness, which requires AI systems to function in a robust, secure, and safe way throughout the AI life cycle, with only minor differences in scope and wording."
+   },
+   {
+    "requirement_id": "REQ-13-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the matter of instructions for use describing mechanisms for collecting, storing, and interpreting logs."
+   }
+  ]
+ }
+}

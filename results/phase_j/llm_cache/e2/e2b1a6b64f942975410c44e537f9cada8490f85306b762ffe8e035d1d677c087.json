@@ -1,0 +1,295 @@
+{
+ "key": "e2b1a6b64f942975410c44e537f9cada8490f85306b762ffe8e035d1d677c087",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "75b9977b714b0ae0",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:13:55.077944+00:00",
+ "seconds": 45.99,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 18432,
+  "output_tokens": 2288,
+  "stop_reason": "stop",
+  "cost_usd": 0.00487456
+ },
+ "usd": 0.00487456,
+ "raw_response": {
+  "id": "gen-1792789991-9FiC82vP7FCG2g1XYYuX",
+  "object": "chat.completion",
+  "created": 1792789991,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "AkashML",
+  "system_fingerprint": "vllm-0.31.0-tp2-260b81aa",
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-10-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the quality criteria for training, validation, and testing data sets for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-02\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on data governance and management practices for high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the coverage of relevant design choices by data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-04\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the coverage of data collection processes and the origin of data by data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the coverage of the original purpose of data collection for personal data by data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the coverage of relevant data-preparation processing operations by data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-07\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the coverage of the formulation of assumptions by data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-08\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the inclusion of an assessment of the availability, quantity, and suitability of data sets by data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"],\n      \"uk_quote\": \"processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle\",\n      \"explanation\": \"The UK passage sets an expectation on fairness and non-discrimination, which aligns with the EU requirement on examining possible biases that may affect health and safety or lead to discrimination.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on taking measures to detect, prevent, and mitigate possible biases identified in the bias examination.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-11\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on identifying relevant data gaps or shortcomings that prevent compliance with the Regulation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-12\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the relevance of training, validation, and testing data sets in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the sufficiency of representation of training, validation, and testing data sets in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the freedom from errors of training, validation, and testing data sets in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-15\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the completeness of training, validation, and testing data sets in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the appropriate statistical properties of training, validation, and testing data sets.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-17\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the consideration of characteristics or elements particular to the specific geographical, contextual, behavioural, or functional setting in which the system is intended to be used.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-18\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the processing of special categories of personal data for bias detection and correction.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-19\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the processing of special categories of personal data for bias detection and correction only if it cannot be effectively fulfilled by processing other data.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-20\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the application of technical limitations on re-use of special categories of personal data processed for bias detection and correction.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-21\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK passage sets an expectation on the technical security and reliability of AI systems, which aligns with the EU requirement on state-of-the-art security and privacy-preserving measures for special categories of personal data.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-22\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the securing, protection, and access control of special categories of personal data.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-23\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the non-transmission, transfer, or access of special categories of personal data by other parties.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-24\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the deletion of special categories of personal data once the bias has been corrected or the data has reached the end of its retention period.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-25\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the inclusion of reasons for processing special categories of personal data in records of processing activities.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-26\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the inclusion of reasons for processing special categories of personal data because it cannot be achieved by processing other data in records of processing activities.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-27\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an expectation on the application of requirements to testing data sets for high-risk AI systems not using training of AI models.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18432,
+   "completion_tokens": 2288,
+   "total_tokens": 20720,
+   "cost": 0.00487456,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 16,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00487456,
+    "upstream_inference_prompt_cost": 0.0036848,
+    "upstream_inference_completions_cost": 0.00118976
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the quality criteria for training, validation, and testing data sets for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on data governance and management practices for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the coverage of relevant design choices by data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the coverage of data collection processes and the origin of data by data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the coverage of the original purpose of data collection for personal data by data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the coverage of relevant data-preparation processing operations by data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-07",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the coverage of the formulation of assumptions by data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the inclusion of an assessment of the availability, quantity, and suitability of data sets by data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle",
+    "explanation": "The UK passage sets an expectation on fairness and non-discrimination, which aligns with the EU requirement on examining possible biases that may affect health and safety or lead to discrimination."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on taking measures to detect, prevent, and mitigate possible biases identified in the bias examination."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on identifying relevant data gaps or shortcomings that prevent compliance with the Regulation."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the relevance of training, validation, and testing data sets in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the sufficiency of representation of training, validation, and testing data sets in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the freedom from errors of training, validation, and testing data sets in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the completeness of training, validation, and testing data sets in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the appropriate statistical properties of training, validation, and testing data sets."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the consideration of characteristics or elements particular to the specific geographical, contextual, behavioural, or functional setting in which the system is intended to be used."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the processing of special categories of personal data for bias detection and correction."
+   },
+   {
+    "requirement_id": "REQ-10-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the processing of special categories of personal data for bias detection and correction only if it cannot be effectively fulfilled by processing other data."
+   },
+   {
+    "requirement_id": "REQ-10-20",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the application of technical limitations on re-use of special categories of personal data processed for bias detection and correction."
+   },
+   {
+    "requirement_id": "REQ-10-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK passage sets an expectation on the technical security and reliability of AI systems, which aligns with the EU requirement on state-of-the-art security and privacy-preserving measures for special categories of personal data."
+   },
+   {
+    "requirement_id": "REQ-10-22",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the securing, protection, and access control of special categories of personal data."
+   },
+   {
+    "requirement_id": "REQ-10-23",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the non-transmission, transfer, or access of special categories of personal data by other parties."
+   },
+   {
+    "requirement_id": "REQ-10-24",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the deletion of special categories of personal data once the bias has been corrected or the data has reached the end of its retention period."
+   },
+   {
+    "requirement_id": "REQ-10-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the inclusion of reasons for processing special categories of personal data in records of processing activities."
+   },
+   {
+    "requirement_id": "REQ-10-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the inclusion of reasons for processing special categories of personal data because it cannot be achieved by processing other data in records of processing activities."
+   },
+   {
+    "requirement_id": "REQ-10-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an expectation on the application of requirements to testing data sets for high-risk AI systems not using training of AI models."
+   }
+  ]
+ }
+}

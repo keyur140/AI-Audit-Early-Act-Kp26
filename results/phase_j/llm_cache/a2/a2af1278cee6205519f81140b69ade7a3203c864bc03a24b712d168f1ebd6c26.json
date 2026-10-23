@@ -1,0 +1,79 @@
+{
+ "key": "a2af1278cee6205519f81140b69ade7a3203c864bc03a24b712d168f1ebd6c26",
+ "experiment": "smoke",
+ "provider": "openrouter",
+ "model": "openrouter/deepseek/deepseek-v3.2",
+ "model_reported": "deepseek/deepseek-v3.2",
+ "repeat": 1,
+ "prompt_hash": "e71536ac42cf9d30",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:09:47.701069+00:00",
+ "seconds": 5.44,
+ "usage": {
+  "model": "deepseek/deepseek-v3.2",
+  "input_tokens": 2401,
+  "output_tokens": 259,
+  "stop_reason": "stop",
+  "cost_usd": 0.00078106
+ },
+ "usd": 0.00078106,
+ "raw_response": {
+  "id": "gen-1792789784-CFdhyWcmgHSetpSNsmO6",
+  "object": "chat.completion",
+  "created": 1792789784,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "Baidu",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n    \"tier\": \"high_risk\",\n    \"rationale\": \"The system is a machine-learning classifier that predicts credit risk for consumer loan applicants. According to Annex III, point 5(b), AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score are listed as high-risk AI systems. The description states the system predicts whether a person is a good or bad credit risk to help decide loan approval, which matches the use case in Annex III. The system is not deployed, but the classification as high-risk depends on its intended use, not deployment status. No passages indicate it is a prohibited practice or only subject to transparency obligations.\",\n    \"chunk_ids\": [\"eu_ai_act:anx_III:p4\"],\n    \"source_quote\": \"AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score\",\n    \"caveats\": [\"The description says it is a study prototype and not deployed; the passages do not specify whether this exempts it from high-risk classification if not placed on the market or put into service.\", \"The exception for AI systems used for detecting financial fraud might apply, but the description does not indicate the system is for that purpose.\"]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2401,
+   "completion_tokens": 259,
+   "total_tokens": 2660,
+   "cost": 0.00078106,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00078106,
+    "upstream_inference_prompt_cost": 0.00067228,
+    "upstream_inference_completions_cost": 0.00010878
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "high_risk",
+  "rationale": "The system is a machine-learning classifier that predicts credit risk for consumer loan applicants. According to Annex III, point 5(b), AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score are listed as high-risk AI systems. The description states the system predicts whether a person is a good or bad credit risk to help decide loan approval, which matches the use case in Annex III. The system is not deployed, but the classification as high-risk depends on its intended use, not deployment status. No passages indicate it is a prohibited practice or only subject to transparency obligations.",
+  "chunk_ids": [
+   "eu_ai_act:anx_III:p4"
+  ],
+  "source_quote": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score",
+  "caveats": [
+   "The description says it is a study prototype and not deployed; the passages do not specify whether this exempts it from high-risk classification if not placed on the market or put into service.",
+   "The exception for AI systems used for detecting financial fraud might apply, but the description does not indicate the system is for that purpose."
+  ]
+ }
+}

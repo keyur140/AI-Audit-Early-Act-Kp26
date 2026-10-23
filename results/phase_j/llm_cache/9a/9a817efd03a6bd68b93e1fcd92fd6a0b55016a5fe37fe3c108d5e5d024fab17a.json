@@ -1,0 +1,231 @@
+{
+ "key": "9a817efd03a6bd68b93e1fcd92fd6a0b55016a5fe37fe3c108d5e5d024fab17a",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 3,
+ "prompt_hash": "8b27e7eb3ab34e3e",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:37:32.141012+00:00",
+ "seconds": 21.37,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 11875,
+  "output_tokens": 1873,
+  "stop_reason": "stop",
+  "cost_usd": 0.003549
+ },
+ "usd": 0.003549,
+ "raw_response": {
+  "id": "gen-1792791433-7vucwiLsLfSeBXljOZ2Q",
+  "object": "chat.completion",
+  "created": 1792791433,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-15-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to achieve an appropriate level of accuracy, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to achieve an appropriate level of robustness, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to achieve an appropriate level of cybersecurity, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to perform consistently in accuracy, robustness and cybersecurity throughout their lifecycle, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on declaring the levels of accuracy of high-risk AI systems in the accompanying instructions of use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on declaring the relevant accuracy metrics of high-risk AI systems in the accompanying instructions of use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to be resilient to errors, faults or inconsistencies, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for technical and organisational measures to ensure resilience against errors, faults or inconsistencies, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-09\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on eliminating or reducing the risk of biased outputs influencing input for future operations in high-risk AI systems that continue to learn after being placed on the market or put into service.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on ensuring that any feedback loops are duly addressed with appropriate mitigation measures in high-risk AI systems that continue to learn after deployment.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to be resilient against attempts by unauthorised third parties to alter their use, outputs or performance, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-12\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\",\n      \"explanation\": \"The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for technical solutions for the cybersecurity of high-risk AI systems to be appropriate to the relevant circumstances and risks, with a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for data poisoning attacks on the training data set in technical solutions.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for model poisoning attacks on pre-trained components used in training in technical solutions.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-15\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for adversarial examples or model evasion in technical solutions.\"\n    },\n    {\n      \"requirement_id\": \"REQ-15-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for confidentiality attacks in technical solutions.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 11875,
+   "completion_tokens": 1873,
+   "total_tokens": 13748,
+   "cost": 0.003549,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.003549,
+    "upstream_inference_prompt_cost": 0.0026125,
+    "upstream_inference_completions_cost": 0.0009365
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-15-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to achieve an appropriate level of accuracy, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to achieve an appropriate level of robustness, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to achieve an appropriate level of cybersecurity, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to perform consistently in accuracy, robustness and cybersecurity throughout their lifecycle, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on declaring the levels of accuracy of high-risk AI systems in the accompanying instructions of use."
+   },
+   {
+    "requirement_id": "REQ-15-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on declaring the relevant accuracy metrics of high-risk AI systems in the accompanying instructions of use."
+   },
+   {
+    "requirement_id": "REQ-15-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to be resilient to errors, faults or inconsistencies, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for technical and organisational measures to ensure resilience against errors, faults or inconsistencies, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-09",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on eliminating or reducing the risk of biased outputs influencing input for future operations in high-risk AI systems that continue to learn after being placed on the market or put into service."
+   },
+   {
+    "requirement_id": "REQ-15-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on ensuring that any feedback loops are duly addressed with appropriate mitigation measures in high-risk AI systems that continue to learn after deployment."
+   },
+   {
+    "requirement_id": "REQ-15-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for high-risk AI systems to be resilient against attempts by unauthorised third parties to alter their use, outputs or performance, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle UKP-01 expects AI systems to work in a robust, secure and safe way throughout their life cycle, which aligns with the EU requirement for technical solutions for the cybersecurity of high-risk AI systems to be appropriate to the relevant circumstances and risks, with a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-15-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for data poisoning attacks on the training data set in technical solutions."
+   },
+   {
+    "requirement_id": "REQ-15-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for model poisoning attacks on pre-trained components used in training in technical solutions."
+   },
+   {
+    "requirement_id": "REQ-15-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for adversarial examples or model evasion in technical solutions."
+   },
+   {
+    "requirement_id": "REQ-15-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on including measures to prevent, detect, respond to, resolve and control for confidentiality attacks in technical solutions."
+   }
+  ]
+ }
+}

@@ -1,18 +1,12 @@
 {
   "models": [
-    "claude-haiku-5-5",
-    "claude-sonnet-5-5",
-    "claude-opus-5-5"
+    "openrouter/meta-llama/llama-3.3-70b-instruct"
   ],
-  "not_tested": {
-    "openrouter": "not tested: no key"
-  },
-  "full_design_gbp": 22.58,
-  "chosen_plan_gbp": 15.27,
+  "not_tested": {},
+  "full_design_gbp": 0.5,
+  "chosen_plan_gbp": 0.5,
   "cap_gbp": 20.0,
-  "applied_degrade_steps": [
-    "opus_repeats_3_to_1"
-  ],
+  "applied_degrade_steps": [],
   "closest_paraphrases": [
     "W5_formal",
     "W2_questions"
@@ -27,9 +21,7 @@
       "W5_formal"
     ],
     "j1_repeats": {
-      "claude-haiku-5-5": 3,
-      "claude-sonnet-5-5": 3,
-      "claude-opus-5-5": 1
+      "openrouter/meta-llama/llama-3.3-70b-instruct": 3
     },
     "j5_extraction_runs": 3,
     "j5_risk_runs": 3,
@@ -38,57 +30,21 @@
   "rows": [
     {
       "experiment": "J1",
-      "model": "claude-haiku-5-5",
+      "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
       "calls": 126,
-      "batch_api": true,
+      "batch_api": false,
       "input_tokens": 2414916,
       "output_tokens": 756000,
-      "usd": 0.3097
+      "usd": 0.4834
     },
     {
       "experiment": "J5",
-      "model": "claude-haiku-5-5",
+      "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
       "calls": 60,
       "batch_api": false,
       "input_tokens": 353139,
       "output_tokens": 146100,
-      "usd": 0.1084
-    },
-    {
-      "experiment": "J1",
-      "model": "claude-sonnet-5-5",
-      "calls": 126,
-      "batch_api": true,
-      "input_tokens": 2414916,
-      "output_tokens": 756000,
-      "usd": 6.1949
-    },
-    {
-      "experiment": "J5",
-      "model": "claude-sonnet-5-5",
-      "calls": 60,
-      "batch_api": false,
-      "input_tokens": 353139,
-      "output_tokens": 146100,
-      "usd": 2.1673
-    },
-    {
-      "experiment": "J1",
-      "model": "claude-opus-5-5",
-      "calls": 42,
-      "batch_api": true,
-      "input_tokens": 804972,
-      "output_tokens": 252000,
-      "usd": 4.1299
-    },
-    {
-      "experiment": "J5",
-      "model": "claude-opus-5-5",
-      "calls": 60,
-      "batch_api": false,
-      "input_tokens": 353139,
-      "output_tokens": 146100,
-      "usd": 4.3346
+      "usd": 0.0821
     }
   ],
   "safety_factor": 1.15,

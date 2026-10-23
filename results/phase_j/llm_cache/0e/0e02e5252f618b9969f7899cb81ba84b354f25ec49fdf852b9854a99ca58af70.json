@@ -1,0 +1,383 @@
+{
+ "key": "0e02e5252f618b9969f7899cb81ba84b354f25ec49fdf852b9854a99ca58af70",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 3,
+ "prompt_hash": "aff2a84743373377",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:19:54.347020+00:00",
+ "seconds": 48.39,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 12759,
+  "output_tokens": 4130,
+  "stop_reason": "stop",
+  "cost_usd": 0.00487198
+ },
+ "usd": 0.00487198,
+ "raw_response": {
+  "id": "gen-1792790348-sJC60PLEu9bqNmtETy5C",
+  "object": "chat.completion",
+  "created": 1792790348,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-9-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-01 for a risk management system to be established, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-02 for the risk management system to be implemented, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that addresses the requirement for a risk management system to be documented.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-04 for the risk management system to be maintained, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-05\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-05 for the risk management system to be planned and run as a continuous iterative process, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-06 for the risk management system to be subject to regular systematic review and updating, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-07 for the known and reasonably foreseeable risks to be identified and analysed, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-08 for the risks to be estimated and evaluated, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-09 for the risks to be estimated and evaluated under conditions of reasonably foreseeable misuse, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that addresses the requirement for other possibly arising risks to be evaluated based on analysis of data gathered from the post-market monitoring system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-11\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-11 for appropriate and targeted risk management measures to be adopted, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-12\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-12 for risk management measures to give due consideration to the effects and possible interaction resulting from the combined application of the requirements, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-13\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-13 for risk management measures to be such that the relevant residual risk associated with each hazard is judged to be acceptable, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-14\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-14 for risk management measures to be such that the overall residual risk of the high-risk AI system is judged to be acceptable, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-15\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-15 for identified and evaluated risks to be eliminated or reduced, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-16\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-16 for adequate mitigation and control measures to be implemented for risks that cannot be eliminated, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-17\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that addresses the requirement for the information required pursuant to Article 13 to be provided to deployers.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-18\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that addresses the requirement for training to be provided to deployers.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-19\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"The UK principle UKP-03 requires AI systems to not undermine the legal rights of individuals or organisations, which aligns with the EU requirement REQ-9-19 for due consideration to be given to the deployer's expected technical knowledge, experience, education and training, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-20\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-20 for the high-risk AI system to be tested to identify the most appropriate and targeted risk management measures, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-21\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-21 for testing to ensure that the high-risk AI system performs consistently for its intended purpose, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-22\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-22 for testing to ensure that the high-risk AI system complies with the requirements set out in this Section, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-23\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-23 for the high-risk AI system to be tested prior to being placed on the market or put into service, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-24\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.\",\n      \"explanation\": \"The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-24 for testing to be performed at any time throughout the development process, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-25\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that addresses the requirement for testing to be carried out against prior defined metrics and probabilistic thresholds.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-26\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that addresses the requirement for the metrics and probabilistic thresholds used for testing to be appropriate to the intended purpose of the high-risk AI system.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-27\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"The UK principle UKP-03 requires AI systems to not undermine the legal rights of individuals or organisations, which aligns with the EU requirement REQ-9-27 for consideration to be given to the potential impact on persons under the age of 18, with only a minor difference in scope.\"\n    },\n    {\n      \"requirement_id\": \"REQ-9-28\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"],\n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.\",\n      \"explanation\": \"The UK principle UKP-03 requires AI systems to not undermine the legal rights of individuals or organisations, which aligns with the EU requirement REQ-9-28 for consideration to be given to the potential impact on other vulnerable groups, with only a minor difference in scope.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12759,
+   "completion_tokens": 4130,
+   "total_tokens": 16889,
+   "cost": 0.00487198,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00487198,
+    "upstream_inference_prompt_cost": 0.00280698,
+    "upstream_inference_completions_cost": 0.002065
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-9-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-01 for a risk management system to be established, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-02 for the risk management system to be implemented, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that addresses the requirement for a risk management system to be documented."
+   },
+   {
+    "requirement_id": "REQ-9-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-04 for the risk management system to be maintained, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-05 for the risk management system to be planned and run as a continuous iterative process, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-06 for the risk management system to be subject to regular systematic review and updating, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-07 for the known and reasonably foreseeable risks to be identified and analysed, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-08 for the risks to be estimated and evaluated, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-09 for the risks to be estimated and evaluated under conditions of reasonably foreseeable misuse, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that addresses the requirement for other possibly arising risks to be evaluated based on analysis of data gathered from the post-market monitoring system."
+   },
+   {
+    "requirement_id": "REQ-9-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-11 for appropriate and targeted risk management measures to be adopted, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-12 for risk management measures to give due consideration to the effects and possible interaction resulting from the combined application of the requirements, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-13",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-13 for risk management measures to be such that the relevant residual risk associated with each hazard is judged to be acceptable, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-14",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-14 for risk management measures to be such that the overall residual risk of the high-risk AI system is judged to be acceptable, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-15",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-15 for identified and evaluated risks to be eliminated or reduced, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-16",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-16 for adequate mitigation and control measures to be implemented for risks that cannot be eliminated, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that addresses the requirement for the information required pursuant to Article 13 to be provided to deployers."
+   },
+   {
+    "requirement_id": "REQ-9-18",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that addresses the requirement for training to be provided to deployers."
+   },
+   {
+    "requirement_id": "REQ-9-19",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "The UK principle UKP-03 requires AI systems to not undermine the legal rights of individuals or organisations, which aligns with the EU requirement REQ-9-19 for due consideration to be given to the deployer's expected technical knowledge, experience, education and training, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-20",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-20 for the high-risk AI system to be tested to identify the most appropriate and targeted risk management measures, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-21 for testing to ensure that the high-risk AI system performs consistently for its intended purpose, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-22",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-22 for testing to ensure that the high-risk AI system complies with the requirements set out in this Section, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-23",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-23 for the high-risk AI system to be tested prior to being placed on the market or put into service, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-24",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed.",
+    "explanation": "The UK principle UKP-01 requires AI systems to function in a robust, secure and safe way throughout the AI life cycle, which aligns with the EU requirement REQ-9-24 for testing to be performed at any time throughout the development process, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that addresses the requirement for testing to be carried out against prior defined metrics and probabilistic thresholds."
+   },
+   {
+    "requirement_id": "REQ-9-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that addresses the requirement for the metrics and probabilistic thresholds used for testing to be appropriate to the intended purpose of the high-risk AI system."
+   },
+   {
+    "requirement_id": "REQ-9-27",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "The UK principle UKP-03 requires AI systems to not undermine the legal rights of individuals or organisations, which aligns with the EU requirement REQ-9-27 for consideration to be given to the potential impact on persons under the age of 18, with only a minor difference in scope."
+   },
+   {
+    "requirement_id": "REQ-9-28",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes.",
+    "explanation": "The UK principle UKP-03 requires AI systems to not undermine the legal rights of individuals or organisations, which aligns with the EU requirement REQ-9-28 for consideration to be given to the potential impact on other vulnerable groups, with only a minor difference in scope."
+   }
+  ]
+ }
+}

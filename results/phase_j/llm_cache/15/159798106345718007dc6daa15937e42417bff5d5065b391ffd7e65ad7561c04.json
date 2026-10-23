@@ -1,0 +1,79 @@
+{
+ "key": "159798106345718007dc6daa15937e42417bff5d5065b391ffd7e65ad7561c04",
+ "experiment": "smoke",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "e71536ac42cf9d30",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:09:41.557419+00:00",
+ "seconds": 7.51,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 2118,
+  "output_tokens": 147,
+  "stop_reason": "stop",
+  "cost_usd": 0.00025884
+ },
+ "usd": 0.00025884,
+ "raw_response": {
+  "id": "gen-1792789776-hDwYCQhavq6TuKsWTMys",
+  "object": "chat.completion",
+  "created": 1792789776,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"tier\": \"high_risk\",\n  \"rationale\": \"The AI system is used to evaluate the creditworthiness of natural persons, which is listed as a high-risk area in Annex III (eu_ai_act:anx_III:p4).\",\n  \"chunk_ids\": [\"eu_ai_act:anx_III:p4\"],\n  \"source_quote\": \"AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score\",\n  \"caveats\": [\"The system is not deployed, but this does not affect the classification as high-risk.\", \"The exception for AI systems used for the purpose of detecting financial fraud does not apply to this system.\"]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2118,
+   "completion_tokens": 147,
+   "total_tokens": 2265,
+   "cost": 0.00025884,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00025884,
+    "upstream_inference_prompt_cost": 0.0002118,
+    "upstream_inference_completions_cost": 4.704e-05
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "high_risk",
+  "rationale": "The AI system is used to evaluate the creditworthiness of natural persons, which is listed as a high-risk area in Annex III (eu_ai_act:anx_III:p4).",
+  "chunk_ids": [
+   "eu_ai_act:anx_III:p4"
+  ],
+  "source_quote": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score",
+  "caveats": [
+   "The system is not deployed, but this does not affect the classification as high-risk.",
+   "The exception for AI systems used for the purpose of detecting financial fraud does not apply to this system."
+  ]
+ }
+}

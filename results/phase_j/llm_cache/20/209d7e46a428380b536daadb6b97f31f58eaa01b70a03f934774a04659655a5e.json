@@ -1,0 +1,303 @@
+{
+ "key": "209d7e46a428380b536daadb6b97f31f58eaa01b70a03f934774a04659655a5e",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "1850df6aef5ae251",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:18:29.213362+00:00",
+ "seconds": 96.87,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 18424,
+  "output_tokens": 2582,
+  "stop_reason": "stop",
+  "cost_usd": 0.00266864
+ },
+ "usd": 0.00266864,
+ "raw_response": {
+  "id": "gen-1792790214-aGj8Rl7cqDU9hMJp7YwO",
+  "object": "chat.completion",
+  "created": 1792790214,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    { \n      \"requirement_id\": \"REQ-10-01\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of using training, validation, and testing data sets that meet quality criteria for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-02\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-04\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\"], \n      \"uk_quote\": \"You cannot delegate these issues to data scientists or engineering teams\", \n      \"explanation\": \"The UK principle of accountability and governance aligns with the EU requirement of subjecting training, validation, and testing data sets to data governance and management practices, with a minor difference in scope as the UK principle focuses on overall accountability while the EU requirement specifically mentions data governance.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-03\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of covering relevant design choices in data governance and management practices.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-04\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-04\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\"], \n      \"uk_quote\": \"You cannot delegate these issues to data scientists or engineering teams\", \n      \"explanation\": \"The UK principle of accountability and governance aligns with the EU requirement of covering data collection processes and the origin of data in data governance and management practices, with a minor difference in scope as the UK principle focuses on overall accountability while the EU requirement specifically mentions data collection and origin.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-05\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of covering the original purpose of personal data collection in data governance and management practices.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-06\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of covering relevant data-preparation processing operations in data governance and management practices.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-07\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of covering the formulation of assumptions in data governance and management practices.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-08\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of including an assessment of data set availability, quantity, and suitability in data governance and management practices.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-09\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-03\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"], \n      \"uk_quote\": \"Fairness means you should handle personal data in ways people reasonably expect and not use it in ways that have unjustified adverse effects on them\", \n      \"explanation\": \"The UK principle of fairness aligns with the EU requirement of examining possible biases that affect health and safety, fundamental rights, or lead to discrimination, with a minor difference in scope as the UK principle focuses on fairness in general while the EU requirement specifically mentions bias examination.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-10\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of taking measures to detect, prevent, and mitigate identified biases.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-11\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of identifying data gaps or shortcomings that prevent compliance with the Regulation.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-12\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of ensuring training, validation, and testing data sets are relevant in view of the intended purpose.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-13\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of ensuring training, validation, and testing data sets are sufficiently representative in view of the intended purpose.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-14\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of ensuring training, validation, and testing data sets are free of errors in view of the intended purpose.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-15\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of ensuring training, validation, and testing data sets are complete in view of the intended purpose.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-16\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of ensuring training, validation, and testing data sets have appropriate statistical properties.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-17\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of taking into account characteristics or elements particular to the specific geographical, contextual, behavioral, or functional setting in which the system is intended to be used.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-18\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-03\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"], \n      \"uk_quote\": \"Fairness means you should handle personal data in ways people reasonably expect and not use it in ways that have unjustified adverse effects on them\", \n      \"explanation\": \"The UK principle of fairness aligns with the EU requirement of processing special categories of personal data for bias detection and correction, with a minor difference in scope as the UK principle focuses on fairness in general while the EU requirement specifically mentions special categories of personal data.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-19\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of processing special categories of personal data for bias detection and correction only when it cannot be fulfilled by processing other data.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-20\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of subjecting special categories of personal data processed for bias detection and correction to technical limitations on re-use.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-21\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of subjecting special categories of personal data processed for bias detection and correction to state-of-the-art security and privacy-preserving measures.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-22\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of securing, protecting, and subjecting special categories of personal data to suitable safeguards.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-23\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of not transmitting, transferring, or accessing special categories of personal data by other parties.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-24\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of deleting special categories of personal data once the bias has been corrected or the data has reached the end of its retention period.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-25\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of including reasons for processing special categories of personal data in records of processing activities.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-26\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of including reasons why bias detection and correction objectives could not be achieved by processing other data in records of processing activities.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-27\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"None of the UK passages address the requirement of applying requirements to testing data sets for high-risk AI systems not using training of AI models.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18424,
+   "completion_tokens": 2582,
+   "total_tokens": 21006,
+   "cost": 0.00266864,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00266864,
+    "upstream_inference_prompt_cost": 0.0018424,
+    "upstream_inference_completions_cost": 0.00082624
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of using training, validation, and testing data sets that meet quality criteria for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+    ],
+    "uk_quote": "You cannot delegate these issues to data scientists or engineering teams",
+    "explanation": "The UK principle of accountability and governance aligns with the EU requirement of subjecting training, validation, and testing data sets to data governance and management practices, with a minor difference in scope as the UK principle focuses on overall accountability while the EU requirement specifically mentions data governance."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of covering relevant design choices in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+    ],
+    "uk_quote": "You cannot delegate these issues to data scientists or engineering teams",
+    "explanation": "The UK principle of accountability and governance aligns with the EU requirement of covering data collection processes and the origin of data in data governance and management practices, with a minor difference in scope as the UK principle focuses on overall accountability while the EU requirement specifically mentions data collection and origin."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of covering the original purpose of personal data collection in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of covering relevant data-preparation processing operations in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-07",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of covering the formulation of assumptions in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of including an assessment of data set availability, quantity, and suitability in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "Fairness means you should handle personal data in ways people reasonably expect and not use it in ways that have unjustified adverse effects on them",
+    "explanation": "The UK principle of fairness aligns with the EU requirement of examining possible biases that affect health and safety, fundamental rights, or lead to discrimination, with a minor difference in scope as the UK principle focuses on fairness in general while the EU requirement specifically mentions bias examination."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of taking measures to detect, prevent, and mitigate identified biases."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of identifying data gaps or shortcomings that prevent compliance with the Regulation."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of ensuring training, validation, and testing data sets are relevant in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of ensuring training, validation, and testing data sets are sufficiently representative in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of ensuring training, validation, and testing data sets are free of errors in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of ensuring training, validation, and testing data sets are complete in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of ensuring training, validation, and testing data sets have appropriate statistical properties."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of taking into account characteristics or elements particular to the specific geographical, contextual, behavioral, or functional setting in which the system is intended to be used."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "Fairness means you should handle personal data in ways people reasonably expect and not use it in ways that have unjustified adverse effects on them",
+    "explanation": "The UK principle of fairness aligns with the EU requirement of processing special categories of personal data for bias detection and correction, with a minor difference in scope as the UK principle focuses on fairness in general while the EU requirement specifically mentions special categories of personal data."
+   },
+   {
+    "requirement_id": "REQ-10-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of processing special categories of personal data for bias detection and correction only when it cannot be fulfilled by processing other data."
+   },
+   {
+    "requirement_id": "REQ-10-20",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of subjecting special categories of personal data processed for bias detection and correction to technical limitations on re-use."
+   },
+   {
+    "requirement_id": "REQ-10-21",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of subjecting special categories of personal data processed for bias detection and correction to state-of-the-art security and privacy-preserving measures."
+   },
+   {
+    "requirement_id": "REQ-10-22",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of securing, protecting, and subjecting special categories of personal data to suitable safeguards."
+   },
+   {
+    "requirement_id": "REQ-10-23",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of not transmitting, transferring, or accessing special categories of personal data by other parties."
+   },
+   {
+    "requirement_id": "REQ-10-24",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of deleting special categories of personal data once the bias has been corrected or the data has reached the end of its retention period."
+   },
+   {
+    "requirement_id": "REQ-10-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of including reasons for processing special categories of personal data in records of processing activities."
+   },
+   {
+    "requirement_id": "REQ-10-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of including reasons why bias detection and correction objectives could not be achieved by processing other data in records of processing activities."
+   },
+   {
+    "requirement_id": "REQ-10-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the UK passages address the requirement of applying requirements to testing data sets for high-risk AI systems not using training of AI models."
+   }
+  ]
+ }
+}

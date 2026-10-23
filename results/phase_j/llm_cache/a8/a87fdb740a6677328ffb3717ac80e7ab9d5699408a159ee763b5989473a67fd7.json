@@ -1,0 +1,295 @@
+{
+ "key": "a87fdb740a6677328ffb3717ac80e7ab9d5699408a159ee763b5989473a67fd7",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "97e259fda44ed981",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:24:22.460591+00:00",
+ "seconds": 96.29,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 18422,
+  "output_tokens": 2565,
+  "stop_reason": "stop",
+  "cost_usd": 0.002663
+ },
+ "usd": 0.002663,
+ "raw_response": {
+  "id": "gen-1792790568-QPirmdRoR1cylmEBpmUe",
+  "object": "chat.completion",
+  "created": 1792790568,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-10-01\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of developing high-risk AI systems on the basis of training, validation and testing data sets that meet quality criteria.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-02\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of subjecting training, validation and testing data sets to data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-03\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering relevant design choices in data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-04\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering data collection processes and the origin of data in data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-05\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering the original purpose of personal data collection in data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-06\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering relevant data-preparation processing operations in data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-07\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering the formulation of assumptions in data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-08\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of including an assessment of data set availability, quantity and suitability in data governance and management practices.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5\"],\n      \"uk_quote\": \"processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle\",\n      \"explanation\": \"The UK passage from ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5 sets an obligation to ensure fairness in AI systems, which aligns with the EU requirement to examine possible biases that are likely to affect health and safety, negatively impact fundamental rights, or lead to discrimination prohibited under Union law.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-10\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of taking appropriate measures to detect, prevent and mitigate possible biases identified in the bias examination.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-11\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of identifying relevant data gaps or shortcomings that prevent compliance with the Regulation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-12\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are relevant in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-13\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are sufficiently representative in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-14\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are free of errors in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-15\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are complete in view of the intended purpose.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-16\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets have appropriate statistical properties.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-17\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of taking into account characteristics or elements particular to the specific geographical, contextual, behavioural or functional setting in which the system is intended to be used.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-18\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-03\"],\n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47\"],\n      \"uk_quote\": \"the organisation relies on the substantial public interest condition in Article 9(2)(g), and the equality of opportunity or treatment condition in Schedule 1 (8) of the DPA 2018\",\n      \"explanation\": \"The UK passage from ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47 sets an obligation to process special categories of personal data for bias detection and correction only to the extent strictly necessary, which aligns with the EU requirement to process special categories of personal data for bias detection and correction only to the extent strictly necessary.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-19\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of processing special categories of personal data for bias detection and correction only if this cannot be effectively fulfilled by processing other data.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-20\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of subjecting special categories of personal data processed for bias detection and correction to technical limitations on re-use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-21\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of subjecting special categories of personal data processed for bias detection and correction to state-of-the-art security and privacy-preserving measures.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-22\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of securing, protecting and subjecting special categories of personal data to suitable safeguards.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-23\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of not transmitting, transferring or otherwise accessing special categories of personal data by other parties.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-24\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of deleting special categories of personal data once the bias has been corrected or the data has reached the end of its retention period.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-25\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of including the reasons why processing special categories of personal data was strictly necessary to detect and correct biases in records of processing activities.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-26\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of including why the bias detection and correction objective could not be achieved by processing other data in records of processing activities.\"\n    },\n    {\n      \"requirement_id\": \"REQ-10-27\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"There is no UK passage that sets an obligation, recommendation or principle on the same matter of applying the requirements of paragraphs 2 to 5 to testing data sets for high-risk AI systems not using training of AI models.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 18422,
+   "completion_tokens": 2565,
+   "total_tokens": 20987,
+   "cost": 0.002663,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.002663,
+    "upstream_inference_prompt_cost": 0.0018422,
+    "upstream_inference_completions_cost": 0.0008208
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of developing high-risk AI systems on the basis of training, validation and testing data sets that meet quality criteria."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of subjecting training, validation and testing data sets to data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering relevant design choices in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering data collection processes and the origin of data in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering the original purpose of personal data collection in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering relevant data-preparation processing operations in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-07",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of covering the formulation of assumptions in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of including an assessment of data set availability, quantity and suitability in data governance and management practices."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5"
+    ],
+    "uk_quote": "processing of personal data using AI that leads to unjust discrimination between people, will violate the fairness principle",
+    "explanation": "The UK passage from ico_ai_guidance:what-about-fairness-bias-and-discrimination:c5 sets an obligation to ensure fairness in AI systems, which aligns with the EU requirement to examine possible biases that are likely to affect health and safety, negatively impact fundamental rights, or lead to discrimination prohibited under Union law."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of taking appropriate measures to detect, prevent and mitigate possible biases identified in the bias examination."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of identifying relevant data gaps or shortcomings that prevent compliance with the Regulation."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are relevant in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are sufficiently representative in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are free of errors in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-15",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets are complete in view of the intended purpose."
+   },
+   {
+    "requirement_id": "REQ-10-16",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of ensuring training, validation and testing data sets have appropriate statistical properties."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of taking into account characteristics or elements particular to the specific geographical, contextual, behavioural or functional setting in which the system is intended to be used."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47"
+    ],
+    "uk_quote": "the organisation relies on the substantial public interest condition in Article 9(2)(g), and the equality of opportunity or treatment condition in Schedule 1 (8) of the DPA 2018",
+    "explanation": "The UK passage from ico_ai_guidance:what-about-fairness-bias-and-discrimination:c47 sets an obligation to process special categories of personal data for bias detection and correction only to the extent strictly necessary, which aligns with the EU requirement to process special categories of personal data for bias detection and correction only to the extent strictly necessary."
+   },
+   {
+    "requirement_id": "REQ-10-19",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of processing special categories of personal data for bias detection and correction only if this cannot be effectively fulfilled by processing other data."
+   },
+   {
+    "requirement_id": "REQ-10-20",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of subjecting special categories of personal data processed for bias detection and correction to technical limitations on re-use."
+   },
+   {
+    "requirement_id": "REQ-10-21",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of subjecting special categories of personal data processed for bias detection and correction to state-of-the-art security and privacy-preserving measures."
+   },
+   {
+    "requirement_id": "REQ-10-22",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of securing, protecting and subjecting special categories of personal data to suitable safeguards."
+   },
+   {
+    "requirement_id": "REQ-10-23",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of not transmitting, transferring or otherwise accessing special categories of personal data by other parties."
+   },
+   {
+    "requirement_id": "REQ-10-24",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of deleting special categories of personal data once the bias has been corrected or the data has reached the end of its retention period."
+   },
+   {
+    "requirement_id": "REQ-10-25",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of including the reasons why processing special categories of personal data was strictly necessary to detect and correct biases in records of processing activities."
+   },
+   {
+    "requirement_id": "REQ-10-26",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of including why the bias detection and correction objective could not be achieved by processing other data in records of processing activities."
+   },
+   {
+    "requirement_id": "REQ-10-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "There is no UK passage that sets an obligation, recommendation or principle on the same matter of applying the requirements of paragraphs 2 to 5 to testing data sets for high-risk AI systems not using training of AI models."
+   }
+  ]
+ }
+}

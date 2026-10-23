@@ -1,0 +1,211 @@
+{
+ "key": "37130bfd9135cd43f5ff7a35e2c1ce1a0ad638846aa70cd61e2f35fadf8cd85d",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "d1cfcf9fb9fa859b",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T21:36:48.149901+00:00",
+ "seconds": 25.25,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 9764,
+  "output_tokens": 1950,
+  "stop_reason": "stop",
+  "cost_usd": 0.00306852
+ },
+ "usd": 0.00306852,
+ "raw_response": {
+  "id": "gen-1792791385-Qh7yJ1bVqbfNYudiulpE",
+  "object": "chat.completion",
+  "created": 1792791385,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    {\n      \"requirement_id\": \"REQ-14-01\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions design and development of high-risk AI systems.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-02\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions human-machine interface tools.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-03\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-01\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on safety, security, and robustness, while the EU requirement specifically mentions prevention or minimisation of risks to health, safety, or fundamental rights.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-04\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c9\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions oversight measures commensurate with the risks, level of autonomy, and context of use.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-05\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c39\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions measures built into the system by the provider or identified by the provider before market placement.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-06\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to properly understand the system's relevant capacities and limitations.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-07\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to duly monitor the system's operation.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-08\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to remain aware of the possible tendency toward automation bias.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-09\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-02\", \"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"AI systems should be appropriately transparent and explainable\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on transparency and explainability, while the EU requirement specifically mentions enabling persons assigned oversight to correctly interpret the system's output.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-10\",\n      \"label\": \"align\",\n      \"principle_ids\": [\"UKP-04\"],\n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33\", \"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42\"],\n      \"uk_quote\": \"Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle\",\n      \"explanation\": \"The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to decide not to use the system or to disregard, override, or reverse its output.\"\n    },\n    {\n      \"requirement_id\": \"REQ-14-11\",\n      \"label\": \"no_counterpart\",\n      \"principle_ids\": [],\n      \"uk_chunk_ids\": [],\n      \"uk_quote\": \"\",\n      \"explanation\": \"The UK passages do not express an expectation on the subject of allowing persons assigned oversight to intervene in the system's operation or interrupt it through a 'stop' button or similar procedure.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 9764,
+   "completion_tokens": 1950,
+   "total_tokens": 11714,
+   "cost": 0.00306852,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 496,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00306852,
+    "upstream_inference_prompt_cost": 0.00209352,
+    "upstream_inference_completions_cost": 0.000975
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-14-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions design and development of high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-14-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions human-machine interface tools."
+   },
+   {
+    "requirement_id": "REQ-14-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "AI systems should function in a robust, secure and safe way throughout the AI life cycle, and risks should be continually identified, assessed and managed",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on safety, security, and robustness, while the EU requirement specifically mentions prevention or minimisation of risks to health, safety, or fundamental rights."
+   },
+   {
+    "requirement_id": "REQ-14-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c9"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions oversight measures commensurate with the risks, level of autonomy, and context of use."
+   },
+   {
+    "requirement_id": "REQ-14-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c39"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions measures built into the system by the provider or identified by the provider before market placement."
+   },
+   {
+    "requirement_id": "REQ-14-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to properly understand the system's relevant capacities and limitations."
+   },
+   {
+    "requirement_id": "REQ-14-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to duly monitor the system's operation."
+   },
+   {
+    "requirement_id": "REQ-14-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c45"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to remain aware of the possible tendency toward automation bias."
+   },
+   {
+    "requirement_id": "REQ-14-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "AI systems should be appropriately transparent and explainable",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on transparency and explainability, while the EU requirement specifically mentions enabling persons assigned oversight to correctly interpret the system's output."
+   },
+   {
+    "requirement_id": "REQ-14-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c33",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42"
+    ],
+    "uk_quote": "Governance measures should be in place to ensure effective oversight of the supply and use of AI systems, with clear lines of accountability established across the AI life cycle",
+    "explanation": "The UK passages express an expectation on the same subject as the EU requirement, with a minor difference in scope, as the UK principle focuses on governance measures and accountability, while the EU requirement specifically mentions enabling persons assigned oversight to decide not to use the system or to disregard, override, or reverse its output."
+   },
+   {
+    "requirement_id": "REQ-14-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "The UK passages do not express an expectation on the subject of allowing persons assigned oversight to intervene in the system's operation or interrupt it through a 'stop' button or similar procedure."
+   }
+  ]
+ }
+}
