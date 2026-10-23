@@ -14,6 +14,8 @@ from pathlib import Path
 
 PREREG_VERSION = 1
 PREREG_DATE = "2026-10-23"
+# Amendment 1.1 (2026-10-23, before any Phase J LLM run): OpenRouter models added once Keyur set OPENROUTER_API_KEY.
+PREREG_AMENDMENT = "1.1"
 
 # --- Paths: Phase J writes only under these four folders ------------------------
 RESULTS_DIR = Path("results") / "phase_j"
@@ -35,8 +37,16 @@ MAX_TOKENS = 16000                              # as in v2
 # No other-provider model is named at preregistration; adding one before any
 # run is an amendment (version 1.1), recorded in the research log.
 OTHER_PROVIDERS = {
-    "openrouter": ("OPENROUTER_API_KEY", ()),
+    "openrouter": ("OPENROUTER_API_KEY", (
+        "meta-llama/llama-3.3-70b-instruct",
+        "deepseek/deepseek-v3.2",
+        "openai/gpt-5-mini",
+    )),
 }
+# Models whose API does not accept `temperature` (OpenRouter supported_parameters, read 2026-10-23).
+NO_TEMPERATURE = ("openai/gpt-5-mini",)
+OPENROUTER_CAP_USD = 5.50      # hard cap on OpenRouter spend (the key's credit limit is 6 USD)
+OPENROUTER_PRICE_SOURCE = "https://openrouter.ai/api/v1/models (read 2026-10-23 with Keyur's key)"
 # Current Claude models do not accept `temperature`, so they run with default
 # sampling. For a provider whose API accepts it, temperature is set to this.
 TEMPERATURE_WHERE_SUPPORTED = 0.0
@@ -53,6 +63,10 @@ PRICES_USD_PER_MTOK = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),     # prompts up to 100,000 tokens
+    # OpenRouter list prices (amendment 1.1, OPENROUTER_PRICE_SOURCE)
+    "openrouter/meta-llama/llama-3.3-70b-instruct": (0.10, 0.32),
+    "openrouter/deepseek/deepseek-v3.2": (0.28, 0.42),
+    "openrouter/openai/gpt-5-mini": (0.25, 2.00),
 }
 BATCH_DISCOUNT = 0.5                      # Message Batches API: 50% off input and output
 PRICE_SOURCE = "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-10-23)"

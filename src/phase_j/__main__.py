@@ -37,12 +37,23 @@ def closest_paraphrases(root: Path) -> tuple[str, str]:
     return ordered[0], ordered[1]
 
 
-def dry_run(root: Path) -> tuple[object, list[dict]]:
+def select_models(models: list[str], selection: str | None) -> list[str]:
+    """--models: "openrouter", "claude", or a comma-separated list of model ids."""
+    if not selection:
+        return models
+    if selection in ("openrouter", "claude"):
+        prefix = "openrouter/" if selection == "openrouter" else "claude-"
+        return [m for m in models if m.startswith(prefix)]
+    wanted = [m.strip() for m in selection.split(",")]
+    return [m for m in models if m in wanted]
+
+
+def dry_run(root: Path, selection: str | None = None) -> tuple[object, list[dict]]:
     from .costs import choose_plan, estimate, full_plan, total_gbp
     from .llm_layer import available_models
 
     models, not_tested = available_models()
-    llm_models = tuple(m for m in models) or settings.CLAUDE_MODELS
+    llm_models = tuple(select_models(models, selection)) or settings.CLAUDE_MODELS
     closest = closest_paraphrases(root)
     full_rows = estimate(full_plan(llm_models))
     plan, rows = choose_plan(llm_models, closest)
@@ -85,6 +96,7 @@ def main() -> None:
         parser.add_argument(f"--{flag.replace('_', '-')}", action="store_true")
     parser.add_argument("--confirm-spend", action="store_true", help="allow API calls (within the cap)")
     parser.add_argument("--commit", action="store_true", help="git commit the outputs after each experiment")
+    parser.add_argument("--models", help='"openrouter", "claude", or a comma-separated list of model ids')
     args = parser.parse_args()
     root = Path(".")
 
@@ -98,7 +110,7 @@ def main() -> None:
 
     plan = None
     if args.all or args.dry_run or args.j1 or args.j5:
-        plan, _ = dry_run(root)
+        plan, _ = dry_run(root, args.models)
     if args.all or args.j4:
         from . import j4_status_rules
 

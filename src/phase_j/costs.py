@@ -74,7 +74,7 @@ def estimate(plan: Plan) -> list[dict]:
     rows = []
     for model in plan.models:
         for experiment, calls in call_counts(plan, model).items():
-            batch = experiment == "J1" and settings.J1_USES_BATCH_API
+            batch = experiment == "J1" and settings.J1_USES_BATCH_API and model.startswith("claude-")
             input_price, output_price = price(model, batch)
             n_calls = sum(calls.values())
             input_tokens = sum(n * settings.TOKENS[kind]["input"] for kind, n in calls.items())

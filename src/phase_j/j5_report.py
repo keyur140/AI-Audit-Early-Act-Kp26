@@ -252,7 +252,8 @@ def _allowed_numbers(collected: dict) -> set[str]:
 
 def verify_comparison_report(markdown: str, collected: dict) -> dict:
     """Every number in the report must be one of the recomputed metrics (or a preregistered constant)."""
-    text = re.sub(r"claude-[a-z]+-\d+-\d+|[A-Za-z_]+/[\w.\-]+|W\d_\w+", " ", markdown)   # model ids and wording ids
+    # Model ids (claude-..., openrouter/vendor/model-3.3-70b) and wording ids carry digits that are not results.
+    text = re.sub(r"openrouter/[\w.\-/]+|claude-[a-z]+-\d+-\d+|[A-Za-z_]+/[\w.\-]+|W\d_\w+", " ", markdown)
     text = re.sub(r"\b(?:Article|Articles|J)\s?\d+", " ", text)
     allowed = _allowed_numbers(collected)
     numbers = NUMBER.findall(text)

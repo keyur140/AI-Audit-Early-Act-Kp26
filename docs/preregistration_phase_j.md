@@ -280,3 +280,20 @@ Prompt hashes (first 12 hex digits of SHA-256 of the full system prompt):
                     without establishing an expectation is not a counterpart. Consider the
                     requirement's candidate passages and the principles before selecting this label.
 ```
+
+## Amendment 1.1 (2026-10-23, before any Phase J LLM run)
+
+Keyur set `OPENROUTER_API_KEY` (credit limit 6 USD) and asked for OpenRouter to be run first. Before any LLM call, three OpenRouter models were added. They are from three provider families other than Anthropic, all support structured JSON output (OpenRouter `supported_parameters`), and their combined estimate is within 5 USD. The assistant chose them at Keyur's request.
+
+| Model | Input / output USD per million tokens | Temperature | Estimate J1 + J5 (USD, with safety factor) |
+|---|---|---|---|
+| `openrouter/meta-llama/llama-3.3-70b-instruct` | 0.10 / 0.32 | 0.0 | 0.65 |
+| `openrouter/deepseek/deepseek-v3.2` | 0.28 / 0.42 | 0.0 | 1.33 |
+| `openrouter/openai/gpt-5-mini` | 0.25 / 2.00 | not supported (provider default) | 2.87 |
+
+- Prices and parameters: https://openrouter.ai/api/v1/models (read 2026-10-23 with Keyur's key).
+- Every OpenRouter model gets the full design: six wordings with 3 repeats in J1, and J5 with 3 extraction runs and 3 risk runs. OpenRouter calls are synchronous (no batch discount), four at a time.
+- Requests ask OpenRouter to route only to hosts that support every parameter sent (`require_parameters`), so the JSON schema is enforced.
+- A hard OpenRouter cap of 5.50 USD is enforced in code. OpenRouter spend also counts towards the 20 GBP total cap. Estimated total: 4.85 USD.
+- Run order: the OpenRouter models first (cheapest first), then the Claude models once the Anthropic credit is topped up. `openai/gpt-5-mini` is a reasoning model, so its output tokens may exceed the assumption. If the cap stops it, its missing cells are reported as missing, not filled in.
+- The report-ready criterion "within 10% of the Opus mean" is measured only once the Opus run exists. Until then it is "not measured".

@@ -31,7 +31,7 @@ class OpenRouterLLM:
     def __init__(
         self,
         model: str,
-        temperature: float = 0.0,
+        temperature: float | None = 0.0,   # None: not sent (for models that do not accept it)
         max_tokens: int = 16000,
         max_cost_usd: float | None = None,
         effort: str | None = None,        # accepted for a common signature; not sent
@@ -47,22 +47,26 @@ class OpenRouterLLM:
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.max_cost_usd = max_cost_usd
-        self.sampling = f"temperature {temperature}"
+        self.sampling = "provider default (temperature not supported)" if temperature is None else f"temperature {temperature}"
         self.usage_log: list[dict] = []
         self.last_raw: dict | None = None
         self._client = httpx.Client(timeout=600, transport=transport)
 
     def request_params(self, system: str, user: str, schema: dict) -> dict:
-        return {
+        params = {
             "model": self.model,
             "max_tokens": self.max_tokens,
-            "temperature": self.temperature,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "output", "strict": True, "schema": schema},
             },
+            # Route only to hosts that support every parameter sent (so the JSON format is enforced).
+            "provider": {"require_parameters": True},
         }
+        if self.temperature is not None:
+            params["temperature"] = self.temperature
+        return params
 
     def cost_usd(self) -> float:
         # OpenRouter reports the charged cost per call when asked; without it, 0 is not assumed.

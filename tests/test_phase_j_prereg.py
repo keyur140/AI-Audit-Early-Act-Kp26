@@ -64,3 +64,14 @@ def test_preregistered_cost_figures_match_the_cost_model():
     assert f"estimated at {full:.2f} GBP" in doc
     assert plan.applied_steps == ["opus_repeats_3_to_1"]
     assert f"estimate of {costs.total_gbp(rows):.2f} GBP" in doc
+
+
+def test_amendment_1_1_names_the_openrouter_models_and_estimates():
+    doc = text()
+    assert "## Amendment 1.1" in doc
+    models = tuple(f"openrouter/{m}" for m in settings.OTHER_PROVIDERS["openrouter"][1])
+    rows = costs.estimate(costs.full_plan(models))
+    for model in models:
+        usd = sum(r["usd"] for r in rows if r["model"] == model) * settings.ESTIMATE_SAFETY_FACTOR
+        assert f"| `{model}` |" in doc and f"| {usd:.2f} |" in doc
+    assert f"{settings.OPENROUTER_CAP_USD:.2f} USD" in doc

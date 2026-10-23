@@ -22,6 +22,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import threading
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -106,8 +107,10 @@ class CallStore:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(entry, indent=1, ensure_ascii=False), encoding="utf-8")
 
+    _lock = threading.Lock()   # parallel calls append to the same log
+
     def log(self, experiment: str, event: dict) -> None:
-        with (self.log_dir / f"{experiment}.jsonl").open("a", encoding="utf-8") as f:
+        with self._lock, (self.log_dir / f"{experiment}.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
@@ -126,12 +129,20 @@ class SpendLedger:
         self.path = Path(path)
         self.cap_gbp = cap_gbp
         self.data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {"usd": 0.0, "by": {}}
+        self._lock = threading.Lock()   # parallel calls update the same ledger
 
     @property
     def spent_gbp(self) -> float:
         return self.data["usd"] * settings.GBP_PER_USD
 
-    def check(self, planned_usd: float = 0.0) -> None:
+    def provider_usd(self, provider: str) -> float:
+        return sum(v for k, v in self.data["by"].items() if provider_of(k.split("|", 1)[1]) == provider)
+
+    def check(self, planned_usd: float = 0.0, provider: str = "anthropic") -> None:
+        if provider == "openrouter" and self.provider_usd("openrouter") + planned_usd > settings.OPENROUTER_CAP_USD:
+            raise LLMError(
+                f"OpenRouter cap: ${self.provider_usd('openrouter'):.2f} spent, cap ${settings.OPENROUTER_CAP_USD:.2f}."
+            )
         if self.spent_gbp + planned_usd * settings.GBP_PER_USD > self.cap_gbp:
             raise LLMError(
                 f"Phase J cost cap: {self.spent_gbp:.2f} GBP spent, {planned_usd * settings.GBP_PER_USD:.2f} GBP "
@@ -139,11 +150,12 @@ class SpendLedger:
             )
 
     def add(self, experiment: str, model: str, usd: float) -> None:
-        self.data["usd"] += usd
-        key = f"{experiment}|{model}"
-        self.data["by"][key] = self.data["by"].get(key, 0.0) + usd
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(self.data, indent=2), encoding="utf-8")
+        with self._lock:
+            self.data["usd"] += usd
+            key = f"{experiment}|{model}"
+            self.data["by"][key] = self.data["by"].get(key, 0.0) + usd
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.path.write_text(json.dumps(self.data, indent=2), encoding="utf-8")
 
 
 @dataclass
@@ -173,7 +185,12 @@ class RecordingLLM:
             if self.make_inner is None:
                 from regulation_mapper.llm import make_llm
 
-                self._inner = make_llm(self.model, effort=settings.EFFORT, max_tokens=settings.MAX_TOKENS)
+                if self.provider == "openrouter":
+                    model_id = self.model.removeprefix("openrouter/")
+                    temperature = None if model_id in settings.NO_TEMPERATURE else settings.TEMPERATURE_WHERE_SUPPORTED
+                    self._inner = make_llm(self.model, max_tokens=settings.MAX_TOKENS, temperature=temperature)
+                else:
+                    self._inner = make_llm(self.model, effort=settings.EFFORT, max_tokens=settings.MAX_TOKENS)
             else:
                 self._inner = self.make_inner()
         return self._inner
@@ -192,7 +209,7 @@ class RecordingLLM:
         if self.offline:
             raise MissingResponse(key, {"system": system, "user": user, "schema": schema})
 
-        self.ledger.check()
+        self.ledger.check(provider=self.provider)
         client = self.inner()
         started = time.perf_counter()
         calls_before = len(getattr(client, "usage_log", []))

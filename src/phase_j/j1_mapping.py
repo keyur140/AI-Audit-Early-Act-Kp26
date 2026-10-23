@@ -21,6 +21,7 @@ import pandas as pd
 from regulation_mapper.build import load_all_chunks
 from regulation_mapper.compare_uk import load_comparison, map_article, principle_passages, retrieve_ico_candidates
 from regulation_mapper.extract import load_extraction
+from regulation_mapper.llm import LLMError
 
 from . import settings
 from .costs import Plan, price
@@ -118,11 +119,22 @@ def fetch(plan: Plan, inputs: list[ArticleInput], store: CallStore, ledger: Spen
         if batch:
             report[model] = submit_batch(model, "J1", missing, store, ledger, planned_usd(model, len(missing), True))
         else:
-            for wording, repeat in cells(plan, model):
+            # No batch API: one call per cell, four at a time. Each task gets its own client.
+            from concurrent.futures import ThreadPoolExecutor
+
+            def one(task):
+                wording, repeat, item = task
                 llm = RecordingLLM(model, "J1", store, ledger, make_inner=make_inner, repeat=repeat)
-                for item in inputs:
+                try:
                     _map(llm, item, wording)
-            report[model] = {"called": len(missing)}
+                    return None
+                except LLMError as error:
+                    return str(error)
+
+            tasks = [(w, r, item) for w, r in cells(plan, model) for item in inputs]
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                errors = [e for e in pool.map(one, tasks) if e]
+            report[model] = {"called": len(missing), "errors": len(errors), "first_error": errors[0] if errors else None}
     return report
 
 
