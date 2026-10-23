@@ -1,5 +1,5 @@
 {
-  "status": "TEMPLATE: to be written by Keyur. When finished, replace this text with who wrote it and when.",
+  "status": "Keyur Patel, 2026-10-23. Questions chosen by Keyur from everyday-worded options the assistant offered; expected passages chosen by Keyur from verbatim Act excerpts. Typed in by the assistant as chosen.",
   "notes": "One entry per question. question: a question about the EU AI Act, in your own words. expected_chunk_ids: the chunk id(s) in regulations/clean/eu_ai_act.jsonl that answer it. Leave unused entries blank or delete them; add more with the next ids.",
   "filters": {
     "source": "eu_ai_act",
@@ -11,78 +11,58 @@
   "questions": [
     {
       "id": "RQ-01",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "Do we have to think about how our AI could affect kids or other vulnerable people?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_9:par_9",
+        "eu_ai_act:art_9:par_5:p2"
+      ]
     },
     {
       "id": "RQ-02",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "Do we have to check our data for bias?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_10:par_2:p2",
+        "eu_ai_act:art_10:par_5:p1"
+      ]
     },
     {
       "id": "RQ-03",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "When do the technical documents have to be ready, and do we update them?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_11:par_1:p1",
+        "eu_ai_act:art_11:par_1:p2"
+      ]
     },
     {
       "id": "RQ-04",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "What kinds of events should the logs capture, and why?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_12:par_1"
+      ]
     },
     {
       "id": "RQ-05",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "Do we have to give the business a user manual, and what should it be like?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_13:par_2",
+        "eu_ai_act:art_13:par_1"
+      ]
     },
     {
       "id": "RQ-06",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "Can the person supervising ignore the AI's answer, or press stop?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_14:par_4:p2",
+        "eu_ai_act:art_14:par_1"
+      ]
     },
     {
       "id": "RQ-07",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-08",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-09",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-10",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-11",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-12",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-13",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-14",
-      "question": "",
-      "expected_chunk_ids": []
-    },
-    {
-      "id": "RQ-15",
-      "question": "",
-      "expected_chunk_ids": []
+      "question": "Do we have to tell users how accurate our AI is?",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_15:par_3",
+        "eu_ai_act:art_13:par_3:p1"
+      ]
     }
   ]
 }

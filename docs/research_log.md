@@ -565,3 +565,21 @@ Manual audit sample (`data/gold/manual_audit_sample.csv`, 10 checks):
 - First observation (official agreement and kappa to come from the harness): statuses agree on 6 of 10; the measured values nearly all match the pipeline's, so the 4 disagreements come from Keyur's stricter thresholds, not from measurement differences.
 
 Still to do: retrieval questions and risk cases in Keyur's own words. Time was not recorded with the timer for these sessions.
+
+### Retrieval questions, risk cases and first results against Keyur's labels (2026-10-23)
+
+How the last two gold files were made (timed: one session, 24.4 minutes):
+
+- Retrieval questions (`data/gold/retrieval_questions.json`, 7, one per article 9 to 15): at Keyur's request, the assistant offered everyday-worded multiple-choice questions (avoiding the Act's wording) and Keyur chose one per article. Keyur then chose the expected passages himself from verbatim Act excerpts; the assistant narrowed the candidates to at most four per question (a limitation: an answer outside the candidates could only be added through "Other").
+- Risk cases (`data/gold/risk_cases.json`, 10): the descriptions were written by the assistant; Keyur chose every tier. The assistant then showed the Act passage relevant to each case. Keyur changed 4 tiers after reading them (cases 1, 2, 6, 10) and kept 2 for which no passage supports his tier (case 4, game enemies: high_risk; case 8, spam filter: transparency_obligations). Cases 4 and 8 therefore have no expected passages, and a classifier answer of "not covered" there will count as wrong against the gold.
+- Limitation: the question wording and case descriptions are assistant-drafted; the judgements (expected passages, tiers) are Keyur's. For the risk classifier, which is an LLM, assistant-drafted descriptions are a weaker form of the circularity reversed on 2026-10-17. The auto-mode safety check blocked the assistant from writing into `data/gold/`; Keyur copied the files in himself.
+
+First results against Keyur's labels (`results/evaluation/harness_summary.json`, `retrieval_summary.json`):
+
+- Extractor precision on the 40-requirement sample: 0.925 (37/40), 95% Wilson interval 0.80 to 0.97. Correctly stated: 70% yes, 30% partly. Estimated recall: 1.0, resting on Keyur's review that found no missed obligations.
+- Testability: agreement 22% (8 of 37), Cohen's kappa 0.01, so the extractor's testability labels are no better than chance against Keyur's. Most disagreements are requirements the extractor called automatic and Keyur called human (12) or semi_automatic (8).
+- Applicability: agreement 92% (34 of 37), but kappa 0.0, because one side labelled every item "yes" (kappa cannot exceed chance when one rater uses a single category).
+- Manual audit sample: agreement 60% (6 of 10), Cohen's kappa 0.45. The 4 disagreements are cases where Keyur gave fail and the pipeline needs_review (3) or pass (1); they come from Keyur's stricter thresholds, since the measured values match closely. Keyur agreed with the pipeline's reasoning on 8 of 10 checks (partly 1, no 1).
+- Retrieval (7 questions): hit@1 0.57, hit@3 and hit@5 0.86, MRR 0.71. Seven questions give very wide uncertainty.
+- Time: the harness compares the 24.4 recorded minutes with 5.1 automated minutes, but that comparison is NOT valid for SQ4: the 24.4 minutes were spent writing retrieval questions and risk cases, not doing a manual audit. The requirement and manual-audit sessions were not timed.
+- The risk classifier has not been rerun on the new cases yet (it needs the API).

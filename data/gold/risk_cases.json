@@ -1,65 +1,80 @@
 {
-  "status": "TEMPLATE: to be written by Keyur. When finished, replace this text with who wrote it and when.",
+  "status": "Keyur Patel, 2026-10-23. Descriptions offered by the assistant; tiers chosen by Keyur, then checked by Keyur against verbatim Act passages (cases 1, 2, 6 and 10 changed; cases 4 and 8 kept without a supporting passage).",
   "notes": "One entry per case. description: a short description of an AI system, in your own words. expected_tier: one of prohibited_practice, high_risk, transparency_obligations, not_covered_by_retrieved, insufficient_context. expected_chunk_ids: the passage(s) in regulations/clean/eu_ai_act.jsonl that support the tier (may stay empty for not_covered_by_retrieved or insufficient_context). Leave unused entries blank or delete them; add more with the next ids.",
   "cases": [
     {
       "id": "RC-01",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "Software that reads job CVs and decides which applicants get invited to an interview.",
+      "expected_tier": "high_risk",
+      "expected_chunk_ids": [
+        "eu_ai_act:anx_III:p3"
+      ]
     },
     {
       "id": "RC-02",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "A chatbot on a clothes shop's website that answers customers' questions about orders.",
+      "expected_tier": "transparency_obligations",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_50:par_1"
+      ]
     },
     {
       "id": "RC-03",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "A government system that gives every citizen a score for their social behaviour, and low scores lose access to some public services.",
+      "expected_tier": "prohibited_practice",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_5:par_1:p2",
+        "eu_ai_act:art_5:par_1:p3"
+      ]
     },
     {
       "id": "RC-04",
-      "description": "",
-      "expected_tier": "",
+      "description": "The AI that controls the enemy characters in a video game.",
+      "expected_tier": "high_risk",
       "expected_chunk_ids": []
     },
     {
       "id": "RC-05",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "Cameras in a school classroom that read students' emotions from their faces to see who is bored.",
+      "expected_tier": "prohibited_practice",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_5:par_1:p4"
+      ]
     },
     {
       "id": "RC-06",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "An app that creates realistic fake videos of real people saying things they never said.",
+      "expected_tier": "transparency_obligations",
+      "expected_chunk_ids": [
+        "eu_ai_act:art_50:par_4:p1"
+      ]
     },
     {
       "id": "RC-07",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "An AI that helps emergency call operators decide which patients get an ambulance first.",
+      "expected_tier": "high_risk",
+      "expected_chunk_ids": [
+        "eu_ai_act:anx_III:p4"
+      ]
     },
     {
       "id": "RC-08",
-      "description": "",
-      "expected_tier": "",
+      "description": "A spam filter that moves junk emails into a separate folder.",
+      "expected_tier": "transparency_obligations",
       "expected_chunk_ids": []
     },
     {
       "id": "RC-09",
-      "description": "",
-      "expected_tier": "",
-      "expected_chunk_ids": []
+      "description": "An app a bank uses to score how likely someone is to repay a loan, which decides who gets credit.",
+      "expected_tier": "high_risk",
+      "expected_chunk_ids": [
+        "eu_ai_act:anx_III:p4"
+      ]
     },
     {
       "id": "RC-10",
-      "description": "",
-      "expected_tier": "",
+      "description": "An AI tool that a company uses in its business.",
+      "expected_tier": "insufficient_context",
       "expected_chunk_ids": []
     }
   ]

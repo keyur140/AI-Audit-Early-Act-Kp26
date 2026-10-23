@@ -1,4 +1,23 @@
 {
-  "n_compared": 0,
-  "note": "manual_audit.csv has no statuses filled in yet"
+  "n_compared": 10,
+  "n_checks_total": 33,
+  "agreement": 0.6,
+  "confusion": {
+    "fail": {
+      "fail": 1,
+      "needs_review": 3,
+      "pass": 1
+    },
+    "needs_review": {
+      "fail": 0,
+      "needs_review": 2,
+      "pass": 0
+    },
+    "pass": {
+      "fail": 0,
+      "needs_review": 0,
+      "pass": 3
+    }
+  },
+  "cohen_kappa": 0.4520547945205479
 }
