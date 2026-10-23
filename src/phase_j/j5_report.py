@@ -154,7 +154,7 @@ def fmt(value, digits: int = 3) -> str:
         return "n/a"
     if isinstance(value, bool):
         return "yes" if value else "no"
-    if isinstance(value, int):
+    if isinstance(value, (int, str)):   # counts and text (such as a risk tier) are shown as they are
         return str(value)
     return f"{value:.{digits}f}"
 

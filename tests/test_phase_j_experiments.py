@@ -262,3 +262,10 @@ def test_tables_and_conclusion_from_the_committed_results(tmp_path, monkeypatch)
     assert "| C2. Quote grounding is a valid, measurable check |" in conclusion
     for heading in ("## Deviations from the preregistration", "## Limitations", "## What remains for a person"):
         assert heading in conclusion
+
+
+def test_fmt_passes_text_through():
+    from phase_j.j5_report import fmt
+
+    assert fmt("high_risk", 0) == "high_risk"
+    assert fmt(3, 3) == "3" and fmt(0.5, 2) == "0.50" and fmt(None) == "n/a"
