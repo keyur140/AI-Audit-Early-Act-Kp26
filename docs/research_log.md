@@ -598,3 +598,9 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 - `python -m evaluation.results_chapter` now writes T9, T13, T14, T16, T16b (new: testability and applicability agreement with kappa) and T17 again, from Keyur's labels. Captions give the actual number of runs (the risk classifier had 3).
 - T16 reports the precision interval and the estimated recall for a sample.
 - T18 (time) is generated only from timer sessions labelled as audit work. The one recorded session (24.4 minutes, writing retrieval questions and risk cases) is not audit time, so T18 is not generated and SQ4 has no valid manual-time figure yet.
+
+### Results frozen for the dissertation (2026-10-23)
+
+- The state used for the dissertation is tagged `dissertation-results-v1`. Every figure in the write-up should come from this tag. To see it later: `git checkout dissertation-results-v1`.
+- Later experiments go on a separate branch (for example `git switch -c experiments`), so this tag and `main` stay unchanged.
+- Open at the freeze: SQ4 has no valid manual-time figure (only a question-writing session was timed).
