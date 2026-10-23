@@ -1,0 +1,97 @@
+{
+  "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5",
+    "claude-opus-5-5"
+  ],
+  "not_tested": {
+    "openrouter": "not tested: no key"
+  },
+  "full_design_gbp": 22.58,
+  "chosen_plan_gbp": 15.27,
+  "cap_gbp": 20.0,
+  "applied_degrade_steps": [
+    "opus_repeats_3_to_1"
+  ],
+  "closest_paraphrases": [
+    "W5_formal",
+    "W2_questions"
+  ],
+  "plan": {
+    "j1_wordings": [
+      "W0_reference",
+      "W1_plain",
+      "W2_questions",
+      "W3_terse",
+      "W4_choose_when",
+      "W5_formal"
+    ],
+    "j1_repeats": {
+      "claude-haiku-5-5": 3,
+      "claude-sonnet-5-5": 3,
+      "claude-opus-5-5": 1
+    },
+    "j5_extraction_runs": 3,
+    "j5_risk_runs": 3,
+    "haiku_only_fallback": false
+  },
+  "rows": [
+    {
+      "experiment": "J1",
+      "model": "claude-haiku-5-5",
+      "calls": 126,
+      "batch_api": true,
+      "input_tokens": 2414916,
+      "output_tokens": 756000,
+      "usd": 0.3097
+    },
+    {
+      "experiment": "J5",
+      "model": "claude-haiku-5-5",
+      "calls": 60,
+      "batch_api": false,
+      "input_tokens": 353139,
+      "output_tokens": 146100,
+      "usd": 0.1084
+    },
+    {
+      "experiment": "J1",
+      "model": "claude-sonnet-5-5",
+      "calls": 126,
+      "batch_api": true,
+      "input_tokens": 2414916,
+      "output_tokens": 756000,
+      "usd": 6.1949
+    },
+    {
+      "experiment": "J5",
+      "model": "claude-sonnet-5-5",
+      "calls": 60,
+      "batch_api": false,
+      "input_tokens": 353139,
+      "output_tokens": 146100,
+      "usd": 2.1673
+    },
+    {
+      "experiment": "J1",
+      "model": "claude-opus-5-5",
+      "calls": 42,
+      "batch_api": true,
+      "input_tokens": 804972,
+      "output_tokens": 252000,
+      "usd": 4.1299
+    },
+    {
+      "experiment": "J5",
+      "model": "claude-opus-5-5",
+      "calls": 60,
+      "batch_api": false,
+      "input_tokens": 353139,
+      "output_tokens": 146100,
+      "usd": 4.3346
+    }
+  ],
+  "safety_factor": 1.15,
+  "gbp_per_usd": 0.77,
+  "price_source": "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-10-23)"
+}

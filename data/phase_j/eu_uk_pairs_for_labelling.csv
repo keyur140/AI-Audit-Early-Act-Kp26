@@ -1,0 +1,721 @@
+pair_id,eu_article,eu_chunk_ids,eu_passage,eu_act_phrase,uk_chunk_ids,uk_passages
+REQ-15-08,15,eu_ai_act:art_15:par_4,"High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due to their interaction with natural persons or other systems. Technical and organisational measures shall be taken in this regard.
+The robustness of high-risk AI systems may be achieved through technical redundancy solutions, which may include backup or fail-safe plans.
+High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such a way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops), and as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures.",Technical and organisational measures shall be taken in this regard.,ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c27 ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2 ico_ai_guidance:about-this-guidance:c11,"[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c27] You can use a DPIA to document the safeguards you put in place to ensure the individuals responsible for the development, testing, validation, deployment, and monitoring of AI systems are adequately trained and have an understanding of the data protection implications of the processing.
+Your DPIA can also evidence the organisational measures you have put in place, such as appropriate training, to mitigate risks associated with human error. You should also document any technical measures designed to reduce risks to the security and accuracy of personal data processed in your AI system.
+Once you have introduced measures to mitigate the risks you have identified, the DPIA should document the residual levels of risk posed by the processing.
+
+[ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2] This section is aimed at technical specialists, who are best placed to assess the security of an AI system and what personal data is required. It will also be useful for those in compliance-focused roles to understand the risks associated with security and data minimisation in AI.
+
+[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications."
+REQ-12-02,12,eu_ai_act:art_12:par_2,"In order to ensure a level of traceability of the functioning of a high-risk AI system that is appropriate to the intended purpose of the system, logging capabilities shall enable the recording of events relevant for:
+(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;
+(b) facilitating the post-market monitoring referred to in Article 72; and
+(c) monitoring the operation of high-risk AI systems referred to in Article 26(5).",identifying situations that may result in the high-risk AI system presenting a risk,ico_ai_guidance:glossary:c10 ico_ai_guidance:about-this-guidance:c17 ico_ai_guidance:about-this-guidance:c4,"[ico_ai_guidance:glossary:c10] Post-processing bias mitigation
+A series of techniques applied to the initial model after its original training.
+Precision
+The percentage of cases identified as positive that are in fact positive (also called ‘positive predictive value’).
+Pre-processing
+The process of transforming data prior to using it for training a statistical model.
+Privacy enhancing technologies (PETs)
+A broad range of technologies that are designed for supporting privacy and data protection.
+Programming language
+A formal language comprising a set of instructions that produce various kinds of outputs that are using in computer programming to implement algorithms.
+Query
+A request for data or information from a database table or combination of tables.
+Recall (or sensitivity)
+The percentage of all cases that are in fact positive that are identified as such.
+Redundant encodings
+Patterns encoded in complex combinations of features.
+Regularisation
+
+[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance.
+
+[ico_ai_guidance:about-this-guidance:c4] As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
+Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
+This detailed guidance on AI and data protection for organisations, which outlines our thinking.
+A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
+This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data."
+REQ-10-23,10,eu_ai_act:art_10:par_5:p2,"(c) the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;
+(d) the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;
+(e) the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;
+(f) the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.","are not to be transmitted, transferred or otherwise accessed by other parties",ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c15 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c25 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c8,"[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c15] Complying with a request to erase training data does not entail erasing all ML models based on this data, unless the models themselves contain that data or can be used to infer it (situations which we will cover in the section below).
+Right to data portability
+Individuals have the right to data portability for data they have ‘provided’ to a controller, where the lawful basis of processing is consent or contract. ‘Provided data’ includes data the individual has consciously input into a form, but also behavioural or observational data gathered in the process of using a service.
+In most cases, data used for training a model (eg demographic information or spending habits) counts as data ‘provided’ by the individual. The right to data portability therefore applies in cases where this processing is based on consent or contract.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c25] How should we fulfil requests about data contained in models by accident?
+Aside from SVMs and other models that contain examples from the training data by design, some models might ‘leak’ personal data by accident. In these cases, unauthorised parties may be able to recover elements of the training data, or infer who was in it, by analysing the way the model behaves.
+The rights of access, rectification, and erasure may be difficult or impossible to exercise and fulfil in these scenarios. Unless the individual presents evidence that their personal data could be inferred from the model, you may not be able to determine whether personal data can be inferred and therefore whether the request has any basis.
+You should regularly and proactively evaluate the possibility of personal data being inferred from models in light of the state-of-the-art technology, so that you minimise the risk of accidental disclosure.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c8] Even if the data lacks associated identifiers or contact details, and has been transformed through pre-processing, training data may still be considered personal data. This is because it can be used to ‘single out’ the individual it relates to, on its own or in combination with other data you may process (even if it cannot be associated with a customer’s name).
+For example, the training data in a purchase prediction model might include a pattern of purchases unique to one customer.
+In this example, if a customer provided a list of their recent purchases as part of their request, the organisation may be able to identify the portion of the training data that relates to them.
+In these kinds of circumstances, you are obliged to respond to an individual’s request, assuming you have taken reasonable measures to verify their identity and no other exceptions apply."
+REQ-12-03,12,eu_ai_act:art_12:par_2,"In order to ensure a level of traceability of the functioning of a high-risk AI system that is appropriate to the intended purpose of the system, logging capabilities shall enable the recording of events relevant for:
+(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;
+(b) facilitating the post-market monitoring referred to in Article 72; and
+(c) monitoring the operation of high-risk AI systems referred to in Article 26(5).",facilitating the post-market monitoring referred to in Article 72,ico_ai_guidance:about-this-guidance:c4 ico_ai_guidance:about-this-guidance:c18 ico_ai_guidance:about-this-guidance:c17,"[ico_ai_guidance:about-this-guidance:c4] As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
+Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
+This detailed guidance on AI and data protection for organisations, which outlines our thinking.
+A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
+This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data.
+
+[ico_ai_guidance:about-this-guidance:c18] This guidance covers best practices for data protection-compliant AI. There are two broad audiences.
+First, those with a compliance focus, including:
+data protection officers (DPOs);
+general counsel;
+risk managers;
+senior management; and
+the ICO’s own auditors – in other words, we will use this guidance as a basis to inform our audit functions under the data protection legislation.
+Second, technology specialists, including:
+machine learning developers and data scientists;
+software developers / engineers; and
+cybersecurity and IT risk managers.
+The guidance is split into four sections that cover areas of data protection legislation that you need to consider.
+While this guidance is written to be accessible to both audiences, some parts are aimed primarily at those in either compliance or technology roles and are signposted accordingly at the start of each section as well as in the text.
+
+[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance."
+REQ-9-16,9,eu_ai_act:art_9:par_5:p1,"The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable.
+In identifying the most appropriate risk management measures, the following shall be ensured:
+(a) elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system;
+(b) where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated;
+(c) provision of information required pursuant to Article 13 and, where appropriate, training to deployers.",implementation of adequate mitigation and control measures addressing risks that cannot be eliminated,ico_ai_guidance:about-this-guidance:c11 ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-15-06,15,eu_ai_act:art_15:par_3,The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use.,the relevant accuracy metrics of high-risk AI systems shall be declared,ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2 ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1 ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c10,"[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2] This section is aimed at technical specialists, who are best placed to assess the statistical accuracy of an AI system and what personal data is required to improve it. It will also be useful for those in compliance-focused roles to understand how statistical accuracy is linked to fairness.
+
+[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c1] Statistical accuracy refers to the proportion of answers that an AI system gets correct or incorrect.
+This section explains the controls you can implement so that your AI systems are sufficiently statistically accurate to ensure that the processing of personal data complies with the fairness principle.
+
+[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c10] Model evaluation – How should we evaluate our model’s statistical accuracy?
+Read our guidance on accuracy as well as our guidance on the rights to rectification and erasure.
+European guidelines on automated decision-making and profiling."
+REQ-9-06,9,eu_ai_act:art_9:par_2,"The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating. It shall comprise the following steps:
+(a) the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose;
+(b) the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse;
+(c) the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72;
+(d) the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",requiring regular systematic review and updating,ico_ai_guidance:about-this-guidance:c11 ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-9-24,9,eu_ai_act:art_9:par_8,"The testing of high-risk AI systems shall be performed, as appropriate, at any time throughout the development process, and, in any event, prior to their being placed on the market or put into service. Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.","as appropriate, at any time throughout the development process",ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41 ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c16 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c50,"[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41] Pre-processing in the AI lifecycle refers to the different processing techniques you apply to the data itself before you feed it into your algorithm. Depending on the circumstances, datasets are likely to be split between training, testing and validation data.
+For data protection purposes, it is important to note that “processing” personal data includes the process of collecting that data. This means that processing in the data protection sense begins before the ‘pre-processing’ stage of the AI lifecycle.
+
+[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c16] Read our guidance on contracts.
+EDPB guidelines on processing under Article 6(1)(b) in the context of online services.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c50] Those in charge of designing the front-end interface of an AI system must understand the needs, thought processes, and behaviours of human reviewers and allow them to effectively intervene. It may therefore be helpful to consult and test options with human reviewers early on.
+However, the features of the AI systems you use also depend on the data available, the type of model(s) selected, and other system building choices. You need to test and confirm any assumptions made in the design phase once the AI system has been trained and built."
+REQ-9-27,9,eu_ai_act:art_9:par_9,"When implementing the risk management system as provided for in paragraphs 1 to 7, providers shall give consideration to whether in view of its intended purpose the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and, as appropriate, other vulnerable groups.",likely to have an adverse impact on persons under the age of 18,ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c11 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-10-14,10,eu_ai_act:art_10:par_3,"Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete in view of the intended purpose. They shall have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used. Those characteristics of the data sets may be met at the level of individual data sets or at the level of a combination thereof.","to the best extent possible, free of errors",ico_ai_guidance:glossary:c10 ico_ai_guidance:glossary:c8 ico_ai_guidance:glossary:c9,"[ico_ai_guidance:glossary:c10] Post-processing bias mitigation
+A series of techniques applied to the initial model after its original training.
+Precision
+The percentage of cases identified as positive that are in fact positive (also called ‘positive predictive value’).
+Pre-processing
+The process of transforming data prior to using it for training a statistical model.
+Privacy enhancing technologies (PETs)
+A broad range of technologies that are designed for supporting privacy and data protection.
+Programming language
+A formal language comprising a set of instructions that produce various kinds of outputs that are using in computer programming to implement algorithms.
+Query
+A request for data or information from a database table or combination of tables.
+Recall (or sensitivity)
+The percentage of all cases that are in fact positive that are identified as such.
+Redundant encodings
+Patterns encoded in complex combinations of features.
+Regularisation
+
+[ico_ai_guidance:glossary:c8] Hyperparameters are configurations of parameters of an algorithm or learning process. Parameters are rules, constraints or assumptions that developers provide to an algorithm for training in order to deliver a functioning model for their specific use case. Hyperparameters are configurations of these parameters.
+‘K-nearest neighbours’ (KNN) models
+An approach to data classification that estimates how likely a data point is to be a member of one group or the other depending on what group the data points nearest to it are. KNN models contain some of the training data in the model itself.
+Lack of interpretability
+An AI system which has outputs that are difficult for a human reviewer to interpret.
+Local Interpretable Model-agnostic Explanation (LIME)
+An approach to low interpretability which provides an explanation of a specific output rather the model in general.
+Machine learning (ML)
+
+[ico_ai_guidance:glossary:c9] The set of techniques and tools that allow computers to ‘think’ by creating mathematical algorithms based on accumulated data.
+Membership inference attack
+An attack which allows actors to deduce whether a given individual was present in the training data of a machine learning model.
+Model inversion attack
+An attack where attackers already have access to some personal data belonging to specific individuals in the training data, but can also infer further personal information about those same individuals by observing the inputs and outputs of the machine learning model.
+Multi-criteria optimisation
+A mathematical approach trying to satisfy multiple criteria in the process of decision-making.
+Objective function
+The goal that a machine learning algorithm is trying to achieve (eg ‘minimise errors’).
+Perturbation
+Where the values of data points belonging to individuals are changed at random whilst preserving some of the statistical properties of those features in the overall dataset."
+REQ-14-04,14,eu_ai_act:art_14:par_3,"The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system, and shall be ensured through either one or both of the following types of measures:
+(a) measures identified and built, when technically feasible, into the high-risk AI system by the provider before it is placed on the market or put into service;
+(b) measures identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer.","The oversight measures shall be commensurate with the risks, level of autonomy and context of use",ico_ai_guidance:about-this-guidance:c11 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c9,"[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42] By contrast, the use of decision-support tools are not subject to these conditions. However, the human input needs to be meaningful. You should be aware that a decision does not fall outside the scope of Article 22 just because a human has ‘rubber-stamped’ it. The degree and quality of human review and intervention before a final decision is made about an individual are key factors in determining whether an AI system is being used for automated decision-making or merely as decision-support.
+Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c9] assess the risks to individual rights that your use of AI poses;
+determine how you will address these; and
+establish the impact this has on your use of AI.
+You should ensure your approach fits both your organisation and the circumstances of your processing. Where appropriate, you should also use risk assessment frameworks.
+This is a complex task, which can take time to get right. However, it will give you, as well as the ICO, a fuller and more meaningful view of your risk positions and the adequacy of your compliance and risk management approaches.
+The following sections deal with the AI-specific implications of accountability including:
+how you should undertake data protection impact assessments for AI systems;
+how you can identify whether you are a controller or processor for specific processing operations involved in the development and deployment of AI systems and the resulting implications for your responsibilities;"
+REQ-14-07,14,eu_ai_act:art_14:par_4:p1,"For the purpose of implementing paragraphs 1, 2 and 3, the high-risk AI system shall be provided to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate:
+(a) to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance;
+(b) to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons;
+(c) to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available;","be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance",ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c56 ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76,"[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42] By contrast, the use of decision-support tools are not subject to these conditions. However, the human input needs to be meaningful. You should be aware that a decision does not fall outside the scope of Article 22 just because a human has ‘rubber-stamped’ it. The degree and quality of human review and intervention before a final decision is made about an individual are key factors in determining whether an AI system is being used for automated decision-making or merely as decision-support.
+Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c56] human reviewers have the authority to override the output generated by the AI system and they are confident that they will not be penalised for so doing. This authority and confidence cannot be created by policies and training alone: a supportive organisational culture is also crucial; and
+any training programme is kept up to date in line with technological developments and changes in processes, with human reviewers being offered ‘refresher’ training at intervals, where appropriate.
+We have focused here on the training of human reviewers; however, it is worth noting that you should also consider whether any other function requires additional training to provide effective oversight (eg risk or internal audit).
+The analysis of why, and how many times, a human reviewer accepted or rejected the AI system’s output is a key part in an effective risk monitoring system.
+
+[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76] You should also monitor the impact human reviewers have on the performance of your AI model. For example, to mitigate the risk of them incorporating unwanted bias into the system through their choices, particularly if these result in harmful decisions. If you do not do this appropriately, you may end up with a false sense of security that your model is working as intended and all its outcomes are desirable.
+Additionally, keep a record of when your human reviewers “override” the decision your AI system recommends or makes. This will enable you to make an informed evaluation of both your reviewers and your systems.
+What is the role of human oversight?
+Implementation fairness (Explaining decisions made with AI)"
+REQ-14-11,14,eu_ai_act:art_14:par_4:p2,"(d) to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;
+(e) to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state.",interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state,ico_ai_guidance:glossary:c3 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2,"[ico_ai_guidance:glossary:c3] A computing interface which defines interactions between multiple software intermediaries.
+Automation bias
+Where human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.
+Bias mitigation algorithms
+Processes to remove unwanted bias in data or models.
+Black box
+A system, device or object that can be viewed in terms of its inputs and outputs, without any knowledge of its internal workings.
+Black box attack
+Where an attacker has the ability to query a model and observe the relationships between inputs and outputs but does not have access to the model itself.
+Black box problem
+The problem of explaining a decision made by an AI system, which can be understood by the average person.
+Causality
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42] By contrast, the use of decision-support tools are not subject to these conditions. However, the human input needs to be meaningful. You should be aware that a decision does not fall outside the scope of Article 22 just because a human has ‘rubber-stamped’ it. The degree and quality of human review and intervention before a final decision is made about an individual are key factors in determining whether an AI system is being used for automated decision-making or merely as decision-support.
+Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2] This section is aimed at those in compliance-focused roles who are responsible for responding to individual rights requests. The section makes reference to some technical terms and measures, which may require input from a technical specialist."
+REQ-13-13,13,eu_ai_act:art_13:par_3:p2,"(iv) where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output;
+(v) when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used;
+(vi) when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system;
+(vii) where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately;
+(c) the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any;",information to enable deployers to interpret the output of the high-risk AI system and use it appropriately,ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c7 ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c2 ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c8,"[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c7] In many cases, when determining your purpose(s) and lawful basis, it will make sense for you to separate the research and development phase (including conceptualisation, design, training and model selection) of AI systems from the deployment phase. This is because these are distinct and separate purposes, with different circumstances and risks.
+Therefore, it may sometimes be more appropriate to choose different lawful bases for your AI development and deployment. For example, you need to do this when:
+the AI system was developed for a general-purpose task, and you then deploy it in different contexts for different purposes. For example, a facial recognition system could be trained to recognise faces, but that functionality could be used for multiple purposes, such as preventing crime, authentication, and tagging friends in a social network. Each of these further applications might require a different lawful basis;
+
+[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c2] This section sets out what to consider when you decide on your lawful basis for processing personal data in the context of AI development and deployment. It also includes up-to-date content on the status of AI-driven inferences.
+
+[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c8] you implement an AI system from a third party, any processing of personal data undertaken by the developer will have been for a different purpose (eg to develop the system) to what you intend to use the system for, therefore you may need to identify a different lawful basis; and
+processing of personal data for the purposes of training a model may not directly affect the individuals, but once the model is deployed, it may automatically make decisions which have legal or significant effects. This means the provisions on automated decision-making apply; as a result, a different range of available lawful bases may apply at the development and deployment stages.
+The following sections outline some AI-related considerations for each of the UK GDPR’s lawful bases. They do not consider Part 3 of the DPA (law enforcement processing) at this stage."
+REQ-15-10,15,eu_ai_act:art_15:par_4,"High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due to their interaction with natural persons or other systems. Technical and organisational measures shall be taken in this regard.
+The robustness of high-risk AI systems may be achieved through technical redundancy solutions, which may include backup or fail-safe plans.
+High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such a way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops), and as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures.",any such feedback loops are duly addressed with appropriate mitigation measures,ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73 ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75,"[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c73] For example, in the case of reinforcement learning systems, feedback loops can give rise to biases that you may not have detected in the development and model validation stages. This can result from cultural biases on the side of the users (eg social media users favouring sensationalist content leading an AI system to surface it more), or the humans whose decisions the AI system supports. In the latter case, these biases can then be fed back into the model as inputs. That is why you need to monitor your AI system on an ongoing basis and track its performance throughout its deployment. For example, by using algorithmic fairness to account for distributions and statistical accuracy metrics.
+Depending on your context and how people (human reviewers or data subjects) interact with your AI system, conducting user testing prior and during deployment could be useful.
+
+[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75] For more on emergent bias see ‘ A broader view on bias in automated decision-making: reflecting on epistemology and dynamics ’
+Individuals relying on AI outputs to make decisions may not always be able to evaluate the statistical accuracy of those AI-driven predictions. This means that even when AI outputs inform rather than determine decisions, human reviewers’ judgement of them may be inaccurate.
+Conversely, automation bias (see Glossary) may lead your human reviewers to overestimate the credibility of an AI system, even when it is statistically inaccurate. See the section on the role of human oversight for more information.
+You should monitor the statistical accuracy of “hybrid” AI systems that involve human and AI cooperation. You should use the outcomes of this monitoring to improve your system or decide to withdraw it, if unmitigable high risks arise after deployment."
+REQ-15-05,15,eu_ai_act:art_15:par_3,The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use.,shall be declared in the accompanying instructions of use,ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2 ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c10,"[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2] This section is aimed at technical specialists, who are best placed to assess the statistical accuracy of an AI system and what personal data is required to improve it. It will also be useful for those in compliance-focused roles to understand how statistical accuracy is linked to fairness.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c10] Model evaluation – How should we evaluate our model’s statistical accuracy?
+Read our guidance on accuracy as well as our guidance on the rights to rectification and erasure.
+European guidelines on automated decision-making and profiling."
+REQ-13-16,13,eu_ai_act:art_13:par_3:p3,"(d) the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers;
+(e) the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates;
+(f) where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.",the computational and hardware resources needed,ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2 ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41,"[ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2] This section is aimed at technical specialists, who are best placed to assess the security of an AI system and what personal data is required. It will also be useful for those in compliance-focused roles to understand the risks associated with security and data minimisation in AI.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2] This section is aimed at those in compliance-focused roles who are responsible for responding to individual rights requests. The section makes reference to some technical terms and measures, which may require input from a technical specialist.
+
+[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c41] Pre-processing in the AI lifecycle refers to the different processing techniques you apply to the data itself before you feed it into your algorithm. Depending on the circumstances, datasets are likely to be split between training, testing and validation data.
+For data protection purposes, it is important to note that “processing” personal data includes the process of collecting that data. This means that processing in the data protection sense begins before the ‘pre-processing’ stage of the AI lifecycle."
+REQ-9-08,9,eu_ai_act:art_9:par_2,"The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating. It shall comprise the following steps:
+(a) the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose;
+(b) the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse;
+(c) the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72;
+(d) the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",the estimation and evaluation of the risks that may emerge,ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c11,"[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications."
+REQ-11-04,11,eu_ai_act:art_11:par_1:p2,"The technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of small and microenterprises. Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment.",the necessary information in a clear and comprehensive form,ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c20 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34 ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c3,"[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c20] Read our guidance on:
+legal obligation;
+vital interests;
+and public task.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34] consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;
+design and deliver appropriate training and support for human reviewers; and
+give staff the appropriate authority, incentives and support to address or escalate individuals’ concerns and, if necessary, override the AI system’s decision.
+However, there are some additional requirements and considerations you should be aware of.
+
+[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c3] This section is aimed at compliance-focused roles, including senior management, who are responsible for ensuring the processing using AI is lawful, fair, and transparent. It will also be of interest for AI developers to help them understand what kind of data they are likely to have access to, depending on the purpose they are using it for."
+REQ-14-05,14,eu_ai_act:art_14:par_3,"The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system, and shall be ensured through either one or both of the following types of measures:
+(a) measures identified and built, when technically feasible, into the high-risk AI system by the provider before it is placed on the market or put into service;
+(b) measures identified by the provider before placing the high-risk AI system on the market or putting it into service and that are appropriate to be implemented by the deployer.",shall be ensured through either one or both of the following types of measures,ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c2 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c39,"[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c76] You should also monitor the impact human reviewers have on the performance of your AI model. For example, to mitigate the risk of them incorporating unwanted bias into the system through their choices, particularly if these result in harmful decisions. If you do not do this appropriately, you may end up with a false sense of security that your model is working as intended and all its outcomes are desirable.
+Additionally, keep a record of when your human reviewers “override” the decision your AI system recommends or makes. This will enable you to make an informed evaluation of both your reviewers and your systems.
+What is the role of human oversight?
+Implementation fairness (Explaining decisions made with AI)
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c2] This section is aimed at senior management and those in compliance-focused roles, including DPOs, who are accountable for the governance and data protection risk management of an AI system. There are some terms and techniques described that may require the input of a technical specialist.
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c39] Second, the provider processes data to make predictions and classifications about particular examples for each client. The client is more likely to be the controller for this element of the processing, and the provider is likely to be a processor.
+Example
+An AI service provider isolates different client-specific models. This enables each client to make overarching decisions about their model, including whether to further process personal data from their own context to improve their own model.
+As long as the isolation between different controllers is complete and auditable, the client will be the sole controller and the provider will be a processor.
+This is a complicated area, and you should refer to our specific guidance for more information:
+Controllers and processors: in brief
+Controllers and processors: in more detail
+Contracts and liabilities between controllers and processors"
+REQ-13-19,13,eu_ai_act:art_13:par_3:p3,"(d) the human oversight measures referred to in Article 14, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems by the deployers;
+(e) the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures, including their frequency, to ensure the proper functioning of that AI system, including as regards software updates;
+(f) where relevant, a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs in accordance with Article 12.","a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs",ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c4 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2 ico_ai_guidance:about-this-guidance:c4,"[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c4] Under data protection law individuals have a number of rights relating to their personal data. Within AI, these rights apply wherever personal data is used at any of the various points in the development and deployment lifecycle of an AI system. This therefore covers personal data:
+contained in the training data;
+used to make a prediction during deployment, and the result of the prediction itself; or
+that might be contained in the model itself.
+This section describes what you may need to consider when developing and deploying AI and complying with the individual rights of information, access, rectification, erasure, and to restriction of processing, data portability, and objection (rights referred to in Articles 13-21 of the UK GDPR). It does not cover each right in detail but discusses general challenges to complying with these rights in an AI context, and where appropriate, mentions challenges to specific rights.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2] This section is aimed at those in compliance-focused roles who are responsible for responding to individual rights requests. The section makes reference to some technical terms and measures, which may require input from a technical specialist.
+
+[ico_ai_guidance:about-this-guidance:c4] As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
+Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
+This detailed guidance on AI and data protection for organisations, which outlines our thinking.
+A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
+This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data."
+REQ-14-10,14,eu_ai_act:art_14:par_4:p2,"(d) to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system;
+(e) to intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure that allows the system to come to a halt in a safe state.","to decide, in any particular situation, not to use the high-risk AI system or to otherwise disregard, override or reverse the output",ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34 ico_ai_guidance:glossary:c3,"[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42] By contrast, the use of decision-support tools are not subject to these conditions. However, the human input needs to be meaningful. You should be aware that a decision does not fall outside the scope of Article 22 just because a human has ‘rubber-stamped’ it. The degree and quality of human review and intervention before a final decision is made about an individual are key factors in determining whether an AI system is being used for automated decision-making or merely as decision-support.
+Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34] consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;
+design and deliver appropriate training and support for human reviewers; and
+give staff the appropriate authority, incentives and support to address or escalate individuals’ concerns and, if necessary, override the AI system’s decision.
+However, there are some additional requirements and considerations you should be aware of.
+
+[ico_ai_guidance:glossary:c3] A computing interface which defines interactions between multiple software intermediaries.
+Automation bias
+Where human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.
+Bias mitigation algorithms
+Processes to remove unwanted bias in data or models.
+Black box
+A system, device or object that can be viewed in terms of its inputs and outputs, without any knowledge of its internal workings.
+Black box attack
+Where an attacker has the ability to query a model and observe the relationships between inputs and outputs but does not have access to the model itself.
+Black box problem
+The problem of explaining a decision made by an AI system, which can be understood by the average person.
+Causality"
+REQ-11-03,11,eu_ai_act:art_11:par_1:p2,"The technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of small and microenterprises. Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment.",demonstrate that the high-risk AI system complies with the requirements set out in this Section,ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:about-this-guidance:c2 ico_ai_guidance:about-this-guidance:c17,"[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:about-this-guidance:c2] Why have you produced this guidance?
+What do you mean by ‘AI’?
+How does this guidance relate to other ICO work on AI?
+What is a risk-based approach to AI?
+Is this guidance a set of AI principles?
+What legislation applies?
+How is this guidance structured?
+Who is this guidance for?
+How should we use this guidance?
+
+[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance."
+REQ-9-11,9,eu_ai_act:art_9:par_2,"The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating. It shall comprise the following steps:
+(a) the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose;
+(b) the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse;
+(c) the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72;
+(d) the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",the adoption of appropriate and targeted risk management measures,ico_ai_guidance:about-this-guidance:c11 ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-15-09,15,eu_ai_act:art_15:par_4,"High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates, in particular due to their interaction with natural persons or other systems. Technical and organisational measures shall be taken in this regard.
+The robustness of high-risk AI systems may be achieved through technical redundancy solutions, which may include backup or fail-safe plans.
+High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed in such a way as to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops), and as to ensure that any such feedback loops are duly addressed with appropriate mitigation measures.",eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations (feedback loops),ico_ai_guidance:glossary:c3 ico_ai_guidance:glossary:c11 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:glossary:c3] A computing interface which defines interactions between multiple software intermediaries.
+Automation bias
+Where human users routinely rely on the output generated by a decision-support system and stop using their own judgement or stop questioning whether the output might be wrong.
+Bias mitigation algorithms
+Processes to remove unwanted bias in data or models.
+Black box
+A system, device or object that can be viewed in terms of its inputs and outputs, without any knowledge of its internal workings.
+Black box attack
+Where an attacker has the ability to query a model and observe the relationships between inputs and outputs but does not have access to the model itself.
+Black box problem
+The problem of explaining a decision made by an AI system, which can be understood by the average person.
+Causality
+
+[ico_ai_guidance:glossary:c11] A method to reduce overfitting to training data, particularly when the training data is scarce or known to be incomplete.
+Reward function
+The term is used within the context of a reinforcement learning model where you provide a reward if it is able to learn and penalise it by imposing a cost function.
+Statistical accuracy
+The proportion of answers that an AI system gets correct.
+Supervised machine learning
+A machine learning task of learning a function that maps an input to an output based on examples of correctly labelled input-output pairs.
+Support Vector Machines (SVMs)
+A method of separating out classes by using a line (or hyperplane) to divide a plane into parts where each class lay in either side.
+Upstream effects
+The impact(s) of an AI system on individuals at the early stage(s) of its development.
+Use case
+An AI application or the problem an AI system intends to solve.
+Target variable
+The outcome that an AI system seeks to predict.
+Variance
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-9-13,9,eu_ai_act:art_9:par_5:p1 eu_ai_act:art_9:par_5:p2,"The risk management measures referred to in paragraph 2, point (d), shall be such that the relevant residual risk associated with each hazard, as well as the overall residual risk of the high-risk AI systems is judged to be acceptable.
+In identifying the most appropriate risk management measures, the following shall be ensured:
+(a) elimination or reduction of risks identified and evaluated pursuant to paragraph 2 in as far as technically feasible through adequate design and development of the high-risk AI system;
+(b) where appropriate, implementation of adequate mitigation and control measures addressing risks that cannot be eliminated;
+(c) provision of information required pursuant to Article 13 and, where appropriate, training to deployers.
+
+With a view to eliminating or reducing risks related to the use of the high-risk AI system, due consideration shall be given to the technical knowledge, experience, education, the training to be expected by the deployer, and the presumable context in which the system is intended to be used.",the relevant residual risk associated with each hazard,ico_ai_guidance:about-this-guidance:c11 ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-11-01,11,eu_ai_act:art_11:par_1:p1 eu_ai_act:art_11:par_1:p2,"The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service and shall be kept up-to date.
+
+The technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of small and microenterprises. Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment.",shall be drawn up before that system is placed on the market or put into service,ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c35 ico_ai_guidance:about-this-guidance:c10,"[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c35] The ICO’s and the Alan Turing Institute’s ‘Explaining decisions made with AI’ guidance looks at how, and to what extent, complex AI systems might affect your ability to provide meaningful explanations to individuals. However, complex AI systems can also impact the effectiveness of other mandatory safeguards. If a system is too complex to explain, it may also be too complex to meaningfully contest, intervene on, review, or put an alternative point of view against.
+For example, if an AI system uses hundreds of features and a complex, non-linear model to make a prediction, then it may be difficult for an individual to determine which variables or correlations to object to. Therefore, safeguards around solely automated AI systems are mutually supportive, and should be designed holistically and with the individual in mind.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks."
+REQ-12-05,12,eu_ai_act:art_12:par_2,"In order to ensure a level of traceability of the functioning of a high-risk AI system that is appropriate to the intended purpose of the system, logging capabilities shall enable the recording of events relevant for:
+(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;
+(b) facilitating the post-market monitoring referred to in Article 72; and
+(c) monitoring the operation of high-risk AI systems referred to in Article 26(5).",appropriate to the intended purpose of the system,ico_ai_guidance:about-this-guidance:c4 ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2 ico_ai_guidance:about-this-guidance:c17,"[ico_ai_guidance:about-this-guidance:c4] As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
+Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
+This detailed guidance on AI and data protection for organisations, which outlines our thinking.
+A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
+This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data.
+
+[ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2] This section is aimed at technical specialists, who are best placed to assess the security of an AI system and what personal data is required. It will also be useful for those in compliance-focused roles to understand the risks associated with security and data minimisation in AI.
+
+[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance."
+REQ-13-09,13,eu_ai_act:art_13:par_3:p1,"The instructions for use shall contain at least the following information:
+(a) the identity and the contact details of the provider and, where applicable, of its authorised representative;
+(b) the characteristics, capabilities and limitations of performance of the high-risk AI system, including:
+(i) its intended purpose;
+(ii) the level of accuracy, including its metrics, robustness and cybersecurity referred to in Article 15 against which the high-risk AI system has been tested and validated and which can be expected, and any known and foreseeable circumstances that may have an impact on that expected level of accuracy, robustness and cybersecurity;
+(iii) any known or foreseeable circumstance, related to the use of the high-risk AI system in accordance with its intended purpose or under conditions of reasonably foreseeable misuse, which may lead to risks to the health and safety or fundamental rights referred to in Article 9(2);",which may lead to risks to the health and safety or fundamental rights referred to in Article 9(2),ico_ai_guidance:about-this-guidance:c19 ico_ai_guidance:about-this-guidance:c20 ico_ai_guidance:about-this-guidance:c1,"[ico_ai_guidance:about-this-guidance:c19] In each section, we discuss what you must do to comply with data protection law as well as what you should do as good practice. This distinction is generally marked using ‘must’ when it relates to compliance with data protection law and using ‘should’ where we consider it good practice but not essential to comply with the law. Discussion of good practice is designed to help you if you are not sure what to do, but it is not prescriptive. It should give you enough flexibility to develop AI systems which conform to data protection law in your own way, taking a proportionate and risk-based approach.
+The guidance assumes familiarity with key data protection terms and concepts. We also discuss in more detail data protection-related terms and concepts where it helps to explain the risks that AI creates and exacerbates.
+The guidance also assumes familiarity with AI-related terms and concepts. These are further explained in the glossary at the end of this guidance.
+
+[ico_ai_guidance:about-this-guidance:c20] The guidance focuses on specific risks and controls to ensure your AI system is compliant with data protection law and provides safeguards for individuals’ rights and freedoms. It is not intended as an exhaustive guide to data protection compliance. You need to make sure you are aware of all your obligations and you should read this guidance alongside our other guidance. Your DPIA process should incorporate measures to comply with your data protection obligations generally, as well as conform to the specific standards in this guidance.
+
+[ico_ai_guidance:about-this-guidance:c1] This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data. The guidance is not a statutory code. It contains advice on how to interpret relevant data protection law as it applies to AI, and recommendations on good practice for organisational and technical measures to mitigate the risks to individuals that AI may cause or exacerbate."
+REQ-12-04,12,eu_ai_act:art_12:par_2,"In order to ensure a level of traceability of the functioning of a high-risk AI system that is appropriate to the intended purpose of the system, logging capabilities shall enable the recording of events relevant for:
+(a) identifying situations that may result in the high-risk AI system presenting a risk within the meaning of Article 79(1) or in a substantial modification;
+(b) facilitating the post-market monitoring referred to in Article 72; and
+(c) monitoring the operation of high-risk AI systems referred to in Article 26(5).",monitoring the operation of high-risk AI systems referred to in Article 26(5),ico_ai_guidance:about-this-guidance:c4 ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:about-this-guidance:c17,"[ico_ai_guidance:about-this-guidance:c4] As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
+Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
+This detailed guidance on AI and data protection for organisations, which outlines our thinking.
+A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
+This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance."
+REQ-13-04,13,eu_ai_act:art_13:par_2,"High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise that include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.","concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers",ico_ai_guidance:about-this-guidance:c19 ico_ai_guidance:about-this-guidance:c20 ico_ai_guidance:about-this-guidance:c17,"[ico_ai_guidance:about-this-guidance:c19] In each section, we discuss what you must do to comply with data protection law as well as what you should do as good practice. This distinction is generally marked using ‘must’ when it relates to compliance with data protection law and using ‘should’ where we consider it good practice but not essential to comply with the law. Discussion of good practice is designed to help you if you are not sure what to do, but it is not prescriptive. It should give you enough flexibility to develop AI systems which conform to data protection law in your own way, taking a proportionate and risk-based approach.
+The guidance assumes familiarity with key data protection terms and concepts. We also discuss in more detail data protection-related terms and concepts where it helps to explain the risks that AI creates and exacerbates.
+The guidance also assumes familiarity with AI-related terms and concepts. These are further explained in the glossary at the end of this guidance.
+
+[ico_ai_guidance:about-this-guidance:c20] The guidance focuses on specific risks and controls to ensure your AI system is compliant with data protection law and provides safeguards for individuals’ rights and freedoms. It is not intended as an exhaustive guide to data protection compliance. You need to make sure you are aware of all your obligations and you should read this guidance alongside our other guidance. Your DPIA process should incorporate measures to comply with your data protection obligations generally, as well as conform to the specific standards in this guidance.
+
+[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance."
+REQ-10-05,10,eu_ai_act:art_10:par_2:p1,"Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system. Those practices shall concern in particular:
+(a) the relevant design choices;
+(b) data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection;
+(c) relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation;
+(d) the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent;
+(e) an assessment of the availability, quantity and suitability of the data sets that are needed;","in the case of personal data, the original purpose of the data collection",ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32 ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c25,"[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c32] Depending on your purpose, you should examine which of the underlying dynamics of the observed environment you want to retain from within the data you have collected, and which you want to dispose of.
+To ensure your processing and outcomes are fair, your datasets should be accurate, complete and representative of the purpose of the processing. We have provided guidance on dataset fairness which can assist with your transparency compliance requirements as well. This will also help you to comply with the data minimisation and storage limitation principles, and improve business efficiency.
+You should not assume that collecting more data is an effective substitute for collecting better data. Collecting personal data because it is convenient to do so, or because you may find a use for it in the future, does not make that processing fair or lawful. Data protection law requires you to process only the data you need to achieve your stated purpose.
+
+[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22] Similarly, you should agree regular updates and reviews of statistical accuracy to guard against changing population data and concept/ model drift. If you are a provider of AI services, you should ensure that they are designed in such a way as to allow organisations to fulfil their data protection obligations.
+Finally, the vast quantity of personal data you may hold and process as part of your AI systems is likely to put pressure on any pre-existing non-AI processes you use to identify and, if necessary, rectify/ delete inaccurate personal data, whether it is used as input or training/ test data. Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c25] The use of personal data in the development and deployment of AI systems may not just pose risks to individuals’ information rights. When considering sources of risk, your DPIA should consider the potential impact of other material and non-material damage or harm on individuals.
+For example, machine learning systems may reproduce discrimination from historic patterns in data, which could fall foul of equalities legislation. Similarly, AI systems that stop content being published based on the analysis of the creator’s personal data could impact their freedom of expression. In these contexts, you should consider the relevant legal frameworks beyond data protection."
+REQ-10-24,10,eu_ai_act:art_10:par_5:p2,"(c) the special categories of personal data are subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access, to avoid misuse and ensure that only authorised persons have access to those personal data with appropriate confidentiality obligations;
+(d) the special categories of personal data are not to be transmitted, transferred or otherwise accessed by other parties;
+(e) the special categories of personal data are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first;
+(f) the records of processing activities pursuant to Regulations (EU) 2016/679 and (EU) 2018/1725 and Directive (EU) 2016/680 include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases, and why that objective could not be achieved by processing other data.","are deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first",ico_ai_guidance:what-about-fairness-bias-and-discrimination:c12 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c14 ico_ai_guidance:what-about-fairness-bias-and-discrimination:c11,"[ico_ai_guidance:what-about-fairness-bias-and-discrimination:c12] Therefore, removing particular attributes to mitigate the risk of discrimination will not necessarily achieve the intended outcome. This approach is sometimes known as “fairness through unawareness”. However, simply removing special category data (or protected characteristics) does not guarantee that other proxy variables cannot essentially reproduce previous patterns.
+For example, even if you remove an attribute about gender from a dataset, it may still be possible to infer it from other data that you retain. For example, if more women traditionally work part-time in a sector, a model using working hours to make a recommendation in the context of redundancies may end up discriminating on the basis of gender.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c14] You may also receive requests for the erasure of personal data contained within training data. You should note that whilst the right to erasure is not absolute, you still need to consider any erasure request you receive, unless you are processing the data on the basis of a legal obligation or public task (both of which are unlikely to be lawful bases for training AI systems – see the section on lawful bases for more information).
+The erasure of one individual’s personal data from the training data is unlikely to affect your ability to fulfil the purposes of training an AI system (as you are likely to still have sufficient data from other individuals). You are therefore unlikely to have a justification for not fulfilling the request to erase their personal data from your training dataset.
+
+[ico_ai_guidance:what-about-fairness-bias-and-discrimination:c11] Data protection provides additional protections for special category data, while UK equality law is concerned with protected characteristics. Here we use ‘sensitive data’ as an umbrella term for both groups.
+It’s important to note that discrimination issues can occur even if the training data does not contain any protected characteristics like gender or race.
+This is because a variety of features in the training data are often closely correlated with protected characteristics in non-obvious ways (eg occupation). These “proxy variables” enable the model to reproduce patterns of discrimination associated with those characteristics, even if the designers did not intend this."
+REQ-13-10,13,eu_ai_act:art_13:par_3:p2,"(iv) where applicable, the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output;
+(v) when appropriate, its performance regarding specific persons or groups of persons on which the system is intended to be used;
+(vi) when appropriate, specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used, taking into account the intended purpose of the high-risk AI system;
+(vii) where applicable, information to enable deployers to interpret the output of the high-risk AI system and use it appropriately;
+(c) the changes to the high-risk AI system and its performance which have been pre-determined by the provider at the moment of the initial conformity assessment, if any;",the technical capabilities and characteristics of the high-risk AI system to provide information that is relevant to explain its output,ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c20 ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2 ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2,"[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c20] the second containing a more high-level description of the processing and explaining the logic of how the personal data inputs relate to the outputs affecting individuals (this may also support you in fulfilling your obligation to explain AI decisions to individuals ).
+Your DPIA should set out your roles and obligations as a controller and include any processors involved. Where AI systems are partly or wholly outsourced to external providers, both you and any other organisations involved should also assess whether joint controllership exists under Article 26 of the UK GDPR; and if so, collaborate in the DPIA process as appropriate.
+If you use a processor, you can illustrate some of the more technical elements of the processing activity in a DPIA by reproducing information from that processor. For example, a flow diagram from a processor’s manual. However, you should generally avoid copying large sections of a processor’s literature into your own assessment.
+
+[ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c2] This section is aimed at technical specialists, who are best placed to assess the security of an AI system and what personal data is required. It will also be useful for those in compliance-focused roles to understand the risks associated with security and data minimisation in AI.
+
+[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c2] This section is aimed at technical specialists, who are best placed to assess the statistical accuracy of an AI system and what personal data is required to improve it. It will also be useful for those in compliance-focused roles to understand how statistical accuracy is linked to fairness."
+REQ-10-10,10,eu_ai_act:art_10:par_2:p2,"(f) examination in view of possible biases that are likely to affect the health and safety of persons, have a negative impact on fundamental rights or lead to discrimination prohibited under Union law, especially where data outputs influence inputs for future operations;
+(g) appropriate measures to detect, prevent and mitigate possible biases identified according to point (f);
+(h) the identification of relevant data gaps or shortcomings that prevent compliance with this Regulation, and how those gaps and shortcomings can be addressed.","appropriate measures to detect, prevent and mitigate possible biases",ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38 ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c34 ico_ai_guidance:what-about-fairness-bias-and-discrimination:c43,"[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c38] Societal bias can also be institutional or interpersonal. For example, if human recruiters have systematically undermarked individuals from specific backgrounds, an AI system may reflect this bias in its labelling process. In general, it may be particularly risky to deploy AI-driven systems in environments that are known to have significant societal bias.
+Consulting domain experts and people with lived experience will enable you to identify societal bias, explore its root causes and design appropriate mitigation measures. For example, consultation in this way may help you identify and mitigate risks resulting from the inappropriate labelling of training data. These can include:
+offering cognitive bias training for these staff members;
+updating your labelling protocol; or
+updating your monitoring process to ensure the protocol is being followed.
+
+[ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c34] It is useful to ask your dataset suppliers for information on data collection methodologies and any biases their datasets might have encoded.
+You should take into account two main categories of data-driven bias. These are statistical and societal biases. These categories inter-relate so you may find it difficult to consider them separately. Domain expertise can help you identify statistical or societal biases that your datasets may include, and plan your mitigation measures appropriately. In general, identifying the potential sources of bias at an early stage will help you design more effective mitigation approaches.
+Later stages of the AI lifecycle may present additional types of bias, such as evaluation bias and emergent bias.
+Statistical bias is as an umbrella term for the following:
+
+[ico_ai_guidance:what-about-fairness-bias-and-discrimination:c43] The organisation collects the religious beliefs of a sample of job applicants in order to assess whether the system is indeed producing disproportionately negative outcomes or erroneous predictions for applicants with particular religious beliefs.
+The organisation relies on the substantial public interest condition in Article 9(2)(g), and the equality of opportunity or treatment condition in Schedule 1 (8) of the DPA 2018. This provision can be used to identify or keep under review the existence or absence of equality of opportunity or treatment between certain protected groups, with a view to enabling such equality to be promoted or maintained.
+Example: using special category data to assess discrimination in AI, for research purposes
+A university researcher is investigating whether facial recognition systems perform differently on the faces of people of different racial or ethnic origin, as part of a research project."
+REQ-15-01,15,eu_ai_act:art_15:par_1,"High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity, and that they perform consistently in those respects throughout their lifecycle.","achieve an appropriate level of accuracy, robustness, and cybersecurity",ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c24,"[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c24] Within the proportionality element of a DPIA, you need to assess whether individuals would reasonably expect an AI system to conduct the processing. If AI systems complement or replace human decision-making, you should document in the DPIA how the project might compare human and algorithmic accuracy side-by-side to better justify their use.
+You should also describe any trade-offs that are made, for example between statistical accuracy and data minimisation, and document the methodology and rationale for these.
+The DPIA process will help you to objectively identify the relevant risks to individuals’ interests. You should assign a score or level to each risk, measured against the likelihood and the severity of the impact on individuals."
+REQ-14-06,14,eu_ai_act:art_14:par_4:p1,"For the purpose of implementing paragraphs 1, 2 and 3, the high-risk AI system shall be provided to the deployer in such a way that natural persons to whom human oversight is assigned are enabled, as appropriate and proportionate:
+(a) to properly understand the relevant capacities and limitations of the high-risk AI system and be able to duly monitor its operation, including in view of detecting and addressing anomalies, dysfunctions and unexpected performance;
+(b) to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias), in particular for high-risk AI systems used to provide information or recommendations for decisions to be taken by natural persons;
+(c) to correctly interpret the high-risk AI system’s output, taking into account, for example, the interpretation tools and methods available;",to properly understand the relevant capacities and limitations of the high-risk AI system,ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34,"[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2] This section is aimed at those in compliance-focused roles who are responsible for responding to individual rights requests. The section makes reference to some technical terms and measures, which may require input from a technical specialist.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c42] By contrast, the use of decision-support tools are not subject to these conditions. However, the human input needs to be meaningful. You should be aware that a decision does not fall outside the scope of Article 22 just because a human has ‘rubber-stamped’ it. The degree and quality of human review and intervention before a final decision is made about an individual are key factors in determining whether an AI system is being used for automated decision-making or merely as decision-support.
+Ensuring human input is meaningful in these situations is not just the responsibility of the human using the system. Senior leaders, data scientists, business owners, and those with oversight functions if you have them, among others, are expected to play an active role in ensuring that AI applications are designed, built, and used as intended.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c34] consider the system requirements necessary to support a meaningful human review from the design phase. Particularly, the interpretability requirements and effective user-interface design to support human reviews and interventions;
+design and deliver appropriate training and support for human reviewers; and
+give staff the appropriate authority, incentives and support to address or escalate individuals’ concerns and, if necessary, override the AI system’s decision.
+However, there are some additional requirements and considerations you should be aware of."
+REQ-10-06,10,eu_ai_act:art_10:par_2:p1,"Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system. Those practices shall concern in particular:
+(a) the relevant design choices;
+(b) data collection processes and the origin of data, and in the case of personal data, the original purpose of the data collection;
+(c) relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation;
+(d) the formulation of assumptions, in particular with respect to the information that the data are supposed to measure and represent;
+(e) an assessment of the availability, quantity and suitability of the data sets that are needed;","relevant data-preparation processing operations, such as annotation, labelling, cleaning, updating, enrichment and aggregation",ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5 ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c30,"[ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c22] Similarly, you should agree regular updates and reviews of statistical accuracy to guard against changing population data and concept/ model drift. If you are a provider of AI services, you should ensure that they are designed in such a way as to allow organisations to fulfil their data protection obligations.
+Finally, the vast quantity of personal data you may hold and process as part of your AI systems is likely to put pressure on any pre-existing non-AI processes you use to identify and, if necessary, rectify/ delete inaccurate personal data, whether it is used as input or training/ test data. Therefore, you need to review your data governance practices and systems to ensure they remain fit for purpose.
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5] You cannot delegate these issues to data scientists or engineering teams. Your senior management, including DPOs, are also accountable for understanding and addressing them appropriately and promptly (although overall accountability for data protection compliance lies with the controller, ie your organisation).
+To do so, in addition to their own upskilling, your senior management will need diverse, well-resourced teams to support them in carrying out their responsibilities. You also need to align your internal structures, roles and responsibilities maps, training requirements, policies and incentives to your overall AI governance and risk management strategy.
+
+[ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c30] Read our guidance on DPIAs in the Guide to the UK GDPR, including the list of processing operations likely to result in a high risk, for which DPIAs are legally required.
+You should also read our detailed guidance on how to do a DPIA, including each step described above.
+You may also want to read the relevant sections of the Guide on:
+lawfulness, fairness and transparency;
+lawful basis for processing;
+data minimisation; and
+accuracy.
+The European Data Protection Board (EDPB), which has replaced the Article 29 Working Party (WP29), includes representatives from the data protection authorities of each EU member state. It adopts guidelines for complying with the requirements of the EU version of the GDPR.
+The EDPB has produced guidelines on:
+Data protection impact assessments;
+Data Protection Officers (‘DPOs’); and
+Automated individual decision-making and profiling"
+REQ-9-05,9,eu_ai_act:art_9:par_2,"The risk management system shall be understood as a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system, requiring regular systematic review and updating. It shall comprise the following steps:
+(a) the identification and analysis of the known and the reasonably foreseeable risks that the high-risk AI system can pose to health, safety or fundamental rights when the high-risk AI system is used in accordance with its intended purpose;
+(b) the estimation and evaluation of the risks that may emerge when the high-risk AI system is used in accordance with its intended purpose, and under conditions of reasonably foreseeable misuse;
+(c) the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system referred to in Article 72;
+(d) the adoption of appropriate and targeted risk management measures designed to address the risks identified pursuant to point (a).",continuous iterative process planned and run throughout the entire lifecycle,ico_ai_guidance:about-this-guidance:c10 ico_ai_guidance:about-this-guidance:c12 ico_ai_guidance:about-this-guidance:c11,"[ico_ai_guidance:about-this-guidance:c10] Taking a risk-based approach means:
+assessing the risks to the rights and freedoms of individuals that may arise when you use AI; and
+implementing appropriate and proportionate technical and organisational measures to mitigate these risks.
+These are general requirements in data protection law. They do not mean you can ignore the law if the risks are low, and they may mean you have to stop a planned AI project if you cannot sufficiently mitigate those risks.
+To help you integrate this guidance into your existing risk management process, we have organised it into several major risk areas. For each risk area, we describe:
+the risks involved;
+how AI may increase their likelihood and/or impact; and
+some possible measures which you could use to identify, evaluate, minimise, monitor and control those risks.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls.
+
+[ico_ai_guidance:about-this-guidance:c11] The technical and organisational measures included are those we consider good practice in a wide variety of contexts. However, since many of the risk controls that you may need to adopt are context-specific, we cannot include an exhaustive or definitive list.
+This guidance covers both the AI-and-data-protection-specific risks, and the implications of those risks for governance and accountability. Regardless of whether you are using AI, you should have accountability measures in place.
+However, adopting AI applications may require you to re-assess your existing governance and risk management practices. AI applications can exacerbate existing risks, introduce new ones, or generally make risks more difficult to assess or manage. Decision-makers in your organisation should therefore reconsider your organisation’s risk appetite in light of any existing or proposed AI applications."
+REQ-11-06,11,eu_ai_act:art_11:par_1:p2,"The technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of small and microenterprises. Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment.",it shall use the form referred to in this paragraph,ico_ai_guidance:about-this-guidance:c17 ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c16 ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c25,"[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance.
+
+[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c16] Read our guidance on contracts.
+EDPB guidelines on processing under Article 6(1)(b) in the context of online services.
+
+[ico_ai_guidance:how-do-we-ensure-lawfulness-in-ai:c25] Read our guidance on legitimate interests.
+We have also published a lawful basis assessment tool which you can use to help you decide what basis is appropriate for you, as well as a legitimate interests template (Word)."
+REQ-12-01,12,eu_ai_act:art_12:par_1,High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.,shall technically allow for the automatic recording of events (logs) over the lifetime of the system,ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c35 ico_ai_guidance:about-this-guidance:c4 ico_ai_guidance:about-this-guidance:c12,"[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c35] The ICO’s and the Alan Turing Institute’s ‘Explaining decisions made with AI’ guidance looks at how, and to what extent, complex AI systems might affect your ability to provide meaningful explanations to individuals. However, complex AI systems can also impact the effectiveness of other mandatory safeguards. If a system is too complex to explain, it may also be too complex to meaningfully contest, intervene on, review, or put an alternative point of view against.
+For example, if an AI system uses hundreds of features and a complex, non-linear model to make a prediction, then it may be difficult for an individual to determine which variables or correlations to object to. Therefore, safeguards around solely automated AI systems are mutually supportive, and should be designed holistically and with the individual in mind.
+
+[ico_ai_guidance:about-this-guidance:c4] As well as using the guidance to support our own audit and enforcement activity, we also wanted to share our thinking behind it. The framework therefore has three distinct outputs:
+Auditing tools and procedures which our investigation and assurance teams will use when assessing the compliance of organisations using AI. The specific auditing and investigation activities they undertake vary, but can include off-site checks, on-site tests and interviews, and in some cases the recovery and analysis of evidence, including AI systems themselves.
+This detailed guidance on AI and data protection for organisations, which outlines our thinking.
+A toolkit designed to provide further practical support to organisations auditing the compliance of their own AI systems.
+This guidance covers what we think is best practice for data protection-compliant AI, as well as how we interpret data protection law as it applies to AI systems that process personal data.
+
+[ico_ai_guidance:about-this-guidance:c12] Each of the sections of this guidance deep-dives into one of the AI challenge areas and explores the associated risks, processes, and controls."
+REQ-11-05,11,eu_ai_act:art_11:par_1:p2,"The technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of small and microenterprises. Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment.","It shall contain, at a minimum, the elements set out in Annex IV.",ico_ai_guidance:about-this-guidance:c17 ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2 ico_ai_guidance:about-this-guidance:c20,"[ico_ai_guidance:about-this-guidance:c17] This guidance is divided into several parts covering different data protection principles and rights.
+The general structure is based on the foundational principles of data protection:
+lawfulness, fairness, and transparency;
+purpose limitation;
+data minimisation;
+accuracy;
+storage limitation; and
+security and accountability.
+It also provides more in-depth analysis of measures to comply with people’s individual rights.
+In order to provide more guidance to AI developers and AI risk managers, we have also created an AI and data protection risk toolkit and technical guidance on how data protection approaches fairness in AI that follows the AI lifecycle in Annex A. A glossary at the end of this guidance provides more background information for non-technical professionals who want to understand the more technical aspects of the existing guidance.
+As the technology evolves and legislation changes, we are likely to update this guidance.
+
+[ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c2] This section is aimed at those in compliance-focused roles who are responsible for responding to individual rights requests. The section makes reference to some technical terms and measures, which may require input from a technical specialist.
+
+[ico_ai_guidance:about-this-guidance:c20] The guidance focuses on specific risks and controls to ensure your AI system is compliant with data protection law and provides safeguards for individuals’ rights and freedoms. It is not intended as an exhaustive guide to data protection compliance. You need to make sure you are aware of all your obligations and you should read this guidance alongside our other guidance. Your DPIA process should incorporate measures to comply with your data protection obligations generally, as well as conform to the specific standards in this guidance."

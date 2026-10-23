@@ -1,0 +1,7 @@
+scenario,severity,runs,fail_share,rules_agree
+clean,0.0,10,0.0,True
+missing_logging_blank_version,0.05,10,1.0,True
+missing_logging_blank_version,0.5,10,1.0,True
+missing_logging_dropped_records,0.05,10,1.0,True
+missing_logging_dropped_records,0.5,10,1.0,True
+missing_logging_no_file,1.0,10,1.0,True

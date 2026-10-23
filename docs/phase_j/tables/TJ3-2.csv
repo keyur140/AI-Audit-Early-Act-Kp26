@@ -1,0 +1,3 @@
+dataset,test_rows,fairness_checks,needs_review,share_needs_review,fail,pass,smallest_sex_group_test,smallest_age_group_test
+german_credit,200,12,11,0.9166666666666666,0,1,60,35
+default_credit,6000,12,0,0.0,0,12,2376,791

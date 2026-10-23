@@ -103,8 +103,11 @@ def planned_usd(model: str, n_calls: int, batch: bool) -> float:
 
 
 def fetch(plan: Plan, inputs: list[ArticleInput], store: CallStore, ledger: SpendLedger,
-          use_batch: bool = settings.J1_USES_BATCH_API) -> dict:
-    """Make every missing J1 call (batch for Anthropic models, else one at a time)."""
+          use_batch: bool = settings.J1_USES_BATCH_API, make_inner=None) -> dict:
+    """Make every missing J1 call (batch for Anthropic models, else one at a time).
+
+    `make_inner` builds the real client; tests pass a fake. None means regulation_mapper.llm.make_llm.
+    """
     report = {}
     for model in plan.models:
         missing = missing_requests(plan, model, inputs, store, ledger)
@@ -116,7 +119,7 @@ def fetch(plan: Plan, inputs: list[ArticleInput], store: CallStore, ledger: Spen
             report[model] = submit_batch(model, "J1", missing, store, ledger, planned_usd(model, len(missing), True))
         else:
             for wording, repeat in cells(plan, model):
-                llm = RecordingLLM(model, "J1", store, ledger, repeat=repeat)
+                llm = RecordingLLM(model, "J1", store, ledger, make_inner=make_inner, repeat=repeat)
                 for item in inputs:
                     _map(llm, item, wording)
             report[model] = {"called": len(missing)}

@@ -42,6 +42,11 @@ A running list for the methods and limitations sections, kept up to date at ever
 | D29 | V2: Haiku 5.5 for development runs, Opus 5.5 for the final comparison used in the report; all four outputs kept. | Keyur's instruction: cheapest acceptable model for development, Opus only for final runs. |
 | D30 | Model card facts (owner, intended use, out-of-scope use, human oversight) chosen by Keyur and stored in `data/processed/model_card_info.json`; the audit runner loads them. | Only the system owner can state them. |
 | D31 | 2026-10-17: nothing drafted by the assistant is used as a reference. The AI-drafted gold standard, manual audit, retrieval questions and risk cases were renamed `*_ai_draft` and kept; empty templates were restored; label-free random samples were drawn (40 of 120 requirements, seed 20261017; 10 of 33 checks, seed 20261018) for Keyur to label himself; every result that rested on the drafts was moved to `results/evaluation/withdrawn_ai_draft_gold/`. The assistant does not read the drafts and does not draft anything in `data/gold/`. | Independence of the reference data (Keyur's instruction). |
+| D32 | Phase J (2026-10-23): preregistered experiments on branch `phase-j`, with v2 frozen as tag `v2-frozen`. The design is fixed in `docs/preregistration_phase_j.md` and `src/phase_j/settings.py` (a test checks they agree), committed before any run. | Claims C1 to C5 are tested in a way that cannot be tuned after the results are seen. |
+| D33 | One provider interface for LLM calls (`regulation_mapper.llm.make_llm`; an OpenRouter adapter used only if its key name is set). Every Phase J call goes through a cache keyed by a SHA-256 hash, with a call log (model id, prompt hash, full response, usage, timestamp) and a spend ledger against a 20 GBP cap. | Reruns are free and resumable; the cost cap holds across runs; results are traceable. |
+| D34 | J1 is sent through the Message Batches API (published 50% discount). The cost estimate (prices read 2026-10-23, 0.77 GBP per USD, safety factor 1.15) put the full design at 22.58 GBP, so the first preregistered degrade step applies: Opus runs each J1 wording once. | Stays under the cap with the fewest planned cuts. |
+| D35 | No Phase J API call is made without `--confirm-spend`. The free experiments (J2, J3, J4) and every table are run now; J1 and J5 wait for Keyur's approval and API credit. | Keyur asked to be asked before any run that costs money. |
+| D36 | J4 compares four status rules (v1 point, v2 whole interval, v2g interval plus the deployed small-group rule, v3 probability beyond threshold plus a subgroup gate) on seeded faults, with the truth set by a separate 3000-row reference pool on the second dataset. | The v2 rule needs a fair comparison against simpler and alternative rules. |
 
 ### Limitations
 
@@ -74,6 +79,17 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L25 | V2: no counterpart means only that the retrieved UK passages do not address a point; ICO retrieval uses the same small embedding model. |
 | L26 | The first requirement gold standard (2026-10-17) was drafted by the assistant and accepted by Keyur, so it measured agreement between two LLMs, not correctness. It was reversed the same day (D31). The replacement is Keyur's own labelling of a random sample of 40 of the 120 extracted requirements, done without access to the drafts: precision and agreement will rest on 40 items and carry sampling uncertainty (reported with 95% Wilson intervals), and recall depends on his own review of missed obligations. |
 | L27 | The first manual audit (2026-10-17) was assisted: the assistant offered the criteria options, wrote the calculations (notebook 05) and proposed statuses that Keyur confirmed. It was reversed the same day (D31). The replacement is Keyur's own audit of a random sample of 10 of the 33 checks; with 10 checks each one is worth 10 points of agreement, so agreement and kappa will be very uncertain. |
+| L28 | J4 German Credit truth is design-based (no separate reference pool), and its clean models already exceed some thresholds, so its 'false alarms' can be real problems. |
+| L29 | J4 recomputes metrics with bootstrap replicates on a fixed test sample, not the v2 repeated-CV intervals, so it tests the status rules rather than the full v2 pipeline. |
+| L30 | J4 and the J3 fault runs use logistic regression only; the random forest is audited clean only (J3). |
+| L31 | The quote check is a verbatim match: it calls every faithful rewording 'not found' (J2, 38 of 38), so 'not found' means 'not verbatim', not 'hallucinated'. Code-built fakes may be easier to catch than an LLM's near-verbatim errors. |
+| L32 | J1 measures agreement and stability of the mapping labels, not their correctness; correctness needs Keyur's blind labels (data/phase_j/). |
+| L33 | The blind-labelling pairs show the EU passage and the top-3 UK candidates; the models also saw the white paper principles and every UK passage for the article. |
+| L34 | Only Anthropic models can be tested (no other provider key); Claude models run with default sampling because temperature cannot be set. |
+| L35 | Cost estimates rest on token assumptions from the v2 usage logs; the spend ledger records actual cost. |
+| L36 | Default of Credit Card Clients is one bank, one country, 2005, with binary groups. |
+| L37 | No audit check detects label leakage: a leaky feature raised accuracy and passed every check in all seeds (J3). |
+| L38 | C5 had no preregistered success criterion; its rule was written after one J3 run had been seen and tightened once after the J3 results (verdict unchanged), so the C5 verdict is post hoc. |
 
 ## 2026-10-13
 
@@ -604,3 +620,39 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 - The state used for the dissertation is tagged `dissertation-results-v1`. Every figure in the write-up should come from this tag. To see it later: `git checkout dissertation-results-v1`.
 - Later experiments go on a separate branch (for example `git switch -c experiments`), so this tag and `main` stay unchanged.
 - Open at the freeze: SQ4 has no valid manual-time figure (only a question-writing session was timed).
+
+### Phase J: preregistered reliability experiments (2026-10-23)
+
+Set-up:
+
+- v2 tagged `v2-frozen`; Phase J on branch `phase-j`. New output only in `results/phase_j/`, `reports/phase_j/`, `docs/phase_j/` and `data/phase_j/`. Nothing under `results/`, `reports/` or `results/v1/` changed, and nothing in `data/gold/` was read except, by the existing evaluation code at J5 run time, Keyur's risk cases (their tiers are never printed or copied).
+- Step 0: `docs/preregistration_phase_j.md` (version 1) committed before any run: models, six wordings (frozen with hashes), repeats, metrics, analysis plan, success criteria, cost tiers and degrade order (D32).
+- Step 1: provider interface, cached and logged calls, spend ledger, Message Batches path (D33). Tests show the v2 request is unchanged byte for byte, and that feeding the stored v2 Opus responses back through the pipeline reproduces the stored v2 EU-UK comparison exactly.
+- Only `ANTHROPIC_API_KEY` is set, so other providers are "not tested: no key".
+- Dry-run estimate: full design 22.58 GBP, over the 20 GBP cap, so the first degrade step applies (Opus J1 repeats 3 to 1), giving 15.27 GBP (D34). No API call has been made in Phase J (D35).
+
+Results of the free experiments (tables and figures in `docs/phase_j/`, verdicts in `docs/phase_j/CONCLUSION.md`):
+
+- **J4, status rules.** On Default of Credit Card Clients, pooled over checks:
+  - v1 (point estimate) gave false alarms of 0.226 at n = 100 and 0.066 at n = 1000, and misses of 0.153 and 0.095.
+  - v2 (whole interval) gave false alarms of 0.018 and 0.001 and misses of 0.005 and 0.000.
+  - The price is needs_review: 0.674 at n = 100 and 0.339 at n = 1000 under v2.
+  - v3 (probability beyond threshold, cut-offs 0.90 and 0.10, plus a subgroup gate) left fewer checks at needs_review than v2 at every size (0.271 at n = 1000), with false alarms within 0.01 of v2's.
+  - C3 is supported by its preregistered criterion. The logging faults give the same status under every rule (there is no interval).
+- **J3, second dataset.** The same checks and thresholds ran unchanged on 30,000 rows.
+  - Fairness needs_review: German Credit 11 of 12 checks (smallest test group 35), Default of Credit Card Clients 0 of 12 (smallest test group 791).
+  - Faults: a 90% biased sample was caught in every seed (equalised odds by age: fail); degraded labels were flagged in every seed (macro F1).
+  - A leaky feature was caught by no check (L37).
+  - C5 is supported, by a post hoc rule (L38).
+- **J2, quote verifier, on the v2 Opus requirements.**
+  - One-word-altered, swapped and invented quotes were caught at every cut-off: 117 of 117 of each kind.
+  - No genuine or honestly shortened quote was ever called "not found".
+  - At a cut-off of 10, 98% of stock phrases were accepted as evidence; at 20, 1%. At 30, 3.4% of genuine quotes become too short to verify.
+  - Prereg version 2 addition, made after the first J2 results: every faithful one-word rewording was called "not found" (L31).
+  - C2 is supported by its preregistered criterion.
+- **J1, J1b and J5** are built and tested with fake clients, and wait for approval. C1 and C4 are pending.
+
+For Keyur:
+
+- Label the 42 EU-UK pairs blind (`data/phase_j/eu_uk_pairs_for_labelling.csv`, instructions in `data/phase_j/README.md`), before looking at any J1 output.
+- Then approve the LLM run: `python -m phase_j --all --confirm-spend --commit` (estimate 15.27 GBP, hard cap 20 GBP).

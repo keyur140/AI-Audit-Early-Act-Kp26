@@ -24,7 +24,9 @@ FIXED_DEVIATIONS = [
     "J2 'reworded' test quotes (one meaning-preserving word swap) were added after the first J2 results had been "
     "seen: a preregistration version 2 addition, reported separately; every version 1 measurement is unchanged.",
     "C5 had no preregistered success criterion. The rule used here was written after one J3 leaky-feature run "
-    "had been seen, so the C5 verdict is post hoc.",
+    "had been seen, so the C5 verdict is post hoc. After the J3 results were seen, the rule was tightened once: a "
+    "fault counts as caught only by a check that is not already flagged on the clean model (the unfavourable-class "
+    "recall check fails on the clean model too, so it cannot show a fault). The verdict did not change.",
 ]
 
 LIMITATIONS = [
@@ -43,6 +45,8 @@ LIMITATIONS = [
     "L35: The cost estimate uses token assumptions from v2 usage logs; the spend ledger records actual cost.",
     "L36: Default of Credit Card Clients is one bank in one country in 2005; its groups are binary.",
     "L37: No check in the audit detects label leakage; a leaky feature raises accuracy and passes the checks (J3).",
+    "L38: C5 had no preregistered success criterion; its rule was written after one J3 run had been seen and "
+    "tightened once after the J3 results (verdict unchanged), so the C5 verdict is post hoc.",
 ]
 
 HUMAN_TASKS = [
@@ -186,9 +190,13 @@ def c5(root: Path) -> tuple[str, list[str]]:
     shares = comparison.set_index("dataset")["share_needs_review"]
     fewer_review = shares["default_credit"] < shares["german_credit"]
 
+    clean = faults[faults["scenario"] == "clean"].set_index("check_id")
+    already_flagged = set(clean.index[(clean["fail"] + clean["needs_review"]) > 0])
+
     def flagged(scenario, severity, prefixes):
+        """Best share of seeds flagged, among target checks NOT already flagged on the clean model."""
         part = faults[(faults["scenario"] == scenario) & (faults["severity"] == severity)
-                      & faults["check_id"].str.startswith(prefixes)]
+                      & faults["check_id"].str.startswith(prefixes) & ~faults["check_id"].isin(already_flagged)]
         return float((part["fail"] + part["needs_review"]).max()) if len(part) else 0.0
 
     bias = flagged("biased_sample", 0.9, ("FAIR-01-age", "FAIR-02-age", "FAIR-03-age"))

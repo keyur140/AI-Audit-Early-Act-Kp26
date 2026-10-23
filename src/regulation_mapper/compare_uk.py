@@ -326,11 +326,13 @@ def map_article(
     uk_passages: list[Chunk],
     llm: LLMClient,
     candidates: dict[str, list[str]] | None = None,
+    system_prompt: str = MAPPING_PROMPT,
 ) -> ArticleMapping:
     """Map one article's requirements to the UK side, then verify every mapping.
 
     `candidates` gives each requirement's own retrieved ICO passages, which the
-    prompt lists next to the requirement.
+    prompt lists next to the requirement. `system_prompt` defaults to the v2
+    prompt; Phase J passes paraphrased wordings of its label definitions.
     """
     requirement_ids = [r.requirement_id for r in requirements]
     passage_ids = [c.chunk_id for c in uk_passages]
@@ -342,7 +344,7 @@ def map_article(
         + "\n\nUK principles:\n" + _format_principles(principles)
         + "\n\nUK passages:\n\n" + format_passages(uk_passages)
     )
-    reply = llm.complete_json(MAPPING_PROMPT, prompt, MAPPING_SCHEMA)
+    reply = llm.complete_json(system_prompt, prompt, MAPPING_SCHEMA)
 
     by_chunk = {c.chunk_id: c for c in uk_passages}
     principle_ids = {p.principle_id for p in principles}

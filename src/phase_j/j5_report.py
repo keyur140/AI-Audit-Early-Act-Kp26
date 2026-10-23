@@ -237,7 +237,8 @@ def build_comparison_report(collected: dict) -> str:
     return "\n".join(md) + "\n"
 
 
-NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])")
+# A number not inside a word; a full stop after it is allowed (end of a sentence), a digit after a dot is not.
+NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?!\w|\.\d)")
 
 
 def _allowed_numbers(collected: dict) -> set[str]:
