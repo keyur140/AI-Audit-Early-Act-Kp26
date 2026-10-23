@@ -53,6 +53,10 @@ class LLMClient(Protocol):
 class AnthropicLLM:
     """LLMClient backed by the Anthropic API (official `anthropic` SDK)."""
 
+    provider = "anthropic"
+    # Recorded with every call: current Claude models do not accept `temperature`.
+    sampling = "provider default (temperature not supported by current Claude models)"
+
     def __init__(
         self,
         model: str = DEFAULT_MODEL,
@@ -73,6 +77,26 @@ class AnthropicLLM:
         self.usage_log: list[dict] = []        # one entry per call, for the methodology chapter
         # Stop making calls once the estimated spend reaches this many dollars.
         self.max_cost_usd = max_cost_usd
+        # The full response of the last call, as plain JSON, for call logs.
+        self.last_raw: dict | None = None
+
+    def request_params(self, system: str, user: str, schema: dict) -> dict:
+        """The exact parameters of one Messages API request.
+
+        Used for normal calls and for message batches, so both send the same request.
+        """
+        return {
+            "model": self.model,
+            "max_tokens": self.max_tokens,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+            "output_config": {
+                # How much reasoning effort the model spends: low | medium | high | xhigh | max.
+                "effort": self.effort,
+                # Structured output: the reply is guaranteed to be JSON matching the schema.
+                "format": {"type": "json_schema", "schema": schema},
+            },
+        }
 
     def cost_usd(self) -> float:
         """Estimated spend so far, from the token counts and PRICES_PER_MILLION."""
@@ -89,18 +113,7 @@ class AnthropicLLM:
                 f"Spending cap reached: about ${self.cost_usd():.2f} of ${self.max_cost_usd:.2f} used."
             )
         try:
-            response = self._client.messages.create(
-                model=self.model,
-                max_tokens=self.max_tokens,
-                system=system,
-                messages=[{"role": "user", "content": user}],
-                output_config={
-                    # How much reasoning effort the model spends: low | medium | high | xhigh | max.
-                    "effort": self.effort,
-                    # Structured output: the reply is guaranteed to be JSON matching the schema.
-                    "format": {"type": "json_schema", "schema": schema},
-                },
-            )
+            response = self._client.messages.create(**self.request_params(system, user, schema))
         # Most specific errors first, so each gets a useful message.
         except anthropic.AuthenticationError as error:
             raise LLMError(
@@ -117,7 +130,15 @@ class AnthropicLLM:
             raise LLMError(
                 "No API key found. Create a .env file with ANTHROPIC_API_KEY=..."
             ) from error
+        return self.parse_response(response)
 
+    def parse_response(self, response) -> dict:
+        """Record usage, check the stop reason and return the JSON reply.
+
+        Separate from complete_json so a message batch result goes through the same checks.
+        """
+        # model_dump turns the SDK object into plain JSON types (a no-op for test fakes without it).
+        self.last_raw = response.model_dump(mode="json") if hasattr(response, "model_dump") else None
         self.usage_log.append(
             {
                 "model": response.model,
@@ -140,6 +161,24 @@ class AnthropicLLM:
             return json.loads(text)
         except json.JSONDecodeError as error:
             raise LLMError("The reply was not valid JSON.") from error
+
+
+def make_llm(model: str = DEFAULT_MODEL, **settings) -> LLMClient:
+    """The client for one model id, chosen by provider.
+
+    "claude-..."          the Anthropic API (AnthropicLLM)
+    "openrouter/<id>"     OpenRouter (regulation_mapper.llm_openrouter), only if
+                          OPENROUTER_API_KEY is set in the environment
+
+    There is no fallback: an unknown model id raises LLMError.
+    """
+    if model.startswith("claude-"):
+        return AnthropicLLM(model=model, **settings)
+    if model.startswith("openrouter/"):
+        from .llm_openrouter import OpenRouterLLM
+
+        return OpenRouterLLM(model=model.removeprefix("openrouter/"), **settings)
+    raise LLMError(f"No provider for model {model!r}.")
 
 
 def format_passages(chunks) -> str:
