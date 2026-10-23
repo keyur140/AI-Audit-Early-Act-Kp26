@@ -1,0 +1,150 @@
+{
+ "key": "3e312e3e5d75d2249d41ed7ed08e57d70e888f88f83781b82ea28d92f8f84158",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/openai/gpt-5-mini",
+ "model_reported": "openai/gpt-5-mini",
+ "repeat": 3,
+ "prompt_hash": "f15a7921222b9502",
+ "sampling": "provider default (temperature not supported)",
+ "batch": false,
+ "timestamp": "2026-10-23T23:39:12.314325+00:00",
+ "seconds": 17.08,
+ "usage": {
+  "model": "openai/gpt-5-mini",
+  "input_tokens": 7514,
+  "output_tokens": 2005,
+  "stop_reason": "stop",
+  "cost_usd": 0.0042181
+ },
+ "usd": 0.0042181,
+ "raw_response": {
+  "id": "gen-1792798738-PJgiiZjEF90p35j58awp",
+  "object": "chat.completion",
+  "created": 1792798738,
+  "model": "openai/gpt-5-mini",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "completed",
+    "message": {
+     "role": "assistant",
+     "content": "{\"mappings\":[{\"requirement_id\":\"REQ-12-01\",\"label\":\"differ\",\"principle_ids\":[\"UKP-04\",\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\",\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\"uk_quote\":\"providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate\",\"explanation\":\"The UK guidance expects documentation, audits and governance measures for lifecycle oversight (accountability/governance and safety), but it does not mandate a technical requirement to automatically record events (logs) over the system lifetime; the difference is in mechanism and specificity (technical automatic logging in the EU vs general documentation/audit expectations in the UK).\"},{\"requirement_id\":\"REQ-12-02\",\"label\":\"differ\",\"principle_ids\":[\"UKP-01\",\"UKP-02\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\",\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\"uk_quote\":\"sufficient information about AI systems and their associated inputs and outputs to give meaningful effect\",\"explanation\":\"The UK expects regulators and actors to provide sufficient information about systems (supporting safety, transparency and oversight), but it does not set out the specific technical logging capability to record events for identifying risk situations or substantial modifications as the EU text does; the difference is in specificity and mechanism. \"},{\"requirement_id\":\"REQ-12-03\",\"label\":\"differ\",\"principle_ids\":[\"UKP-01\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\",\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\"uk_quote\":\"regularly test or carry out due diligence on the functioning, resilience and security of a system\",\"explanation\":\"The UK guidance contemplates regular testing, due diligence and guidance for post-deployment oversight, but it does not require the specific technical logging capabilities the EU requires to facilitate formal post-market monitoring; the difference is in mechanism and prescriptive technical detail. \"},{\"requirement_id\":\"REQ-12-04\",\"label\":\"differ\",\"principle_ids\":[\"UKP-02\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28\",\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\"uk_quote\":\"provide this information in the form and manner required by regulators, including through product labelling\",\"explanation\":\"The UK expects actors to provide information in forms required by regulators to enable oversight of operation, but it does not specify the logging capability the EU requires for monitoring operation (difference in mechanism and level of technical prescription). \"},{\"requirement_id\":\"REQ-12-05\",\"label\":\"align\",\"principle_ids\":[\"UKP-02\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27\",\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39\"],\"uk_quote\":\"An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system\",\"explanation\":\"Both the EU requirement and the UK principle expect traceability/visibility to be appropriate to the system’s intended purpose and risk profile; the minor difference is that the EU specifies traceability via logging capabilities while the UK frames this as a proportionate level of transparency/explainability without prescribing a specific logging mechanism.\"}]}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "gAAAAABq2_Adj-G2KDMWMrmQ5BLgze2jl5FrzHJumzOhKQrHEk-e4QFlp13s8nd_ryD83CcvpSA-2lqa1nOMkOks3wondvfXoEKL2dkOzJh5Vqp-IBmnI7-zoxFhFFZoZZQzliLtIMGgVrTfLld_E1mh_x5GR44sLSjOBCP3NAPj0f1yZ56DVkKEcWXvkqM7pJ2Zb0FGGQP3teV1yU3xi9gB18OiXqbfDjvhtnTgV6fkpXicIong9S_dnQu_QGtD-IpaQtKAFtasrwq_C_FmFsixLcKfjuOaQEvrg8BnSn-pa2-dYKSp6IaKM8C3iyTftlAfdgfIEJ33jxEpbGVburRKCDdpHaWmvPnGtfDYE6dnMfPn8hNdl_mUF8VQK_PE5cZ9fWbvh9qmMuzAXpjzVp8HtOwEoBSDITA7NSQ1hHMYGOIM4g8q7FP30wmIpYUICpj1o86aUqDqmAYQ8jMwskJTQVXMOMo1iGwlq0OijYT6-BSe8SkDpeZSnizI81vPMQ9-094p-UZXbW5uWBJxWPGKrIUKYS8uN55X_JD8WbfKOaq0lo-SI5K992Q85LnkqUCTfB2m-ZfDwUGFg3e9D9M92POrDS6JnUT4-EPlauY8ARLlbz2CQkJaCteUcxDihwYr607liJCrvWir1UpsxPnYsJv8z2FEMFBkTVjvndpBN0ygUy3CVScw8kbySTdvtbVxf4uG065oojq-mFA6NePAIeUM38Ivvya40dVbnE0hIP3k_vYM8K_WdhOcp9LGMAworl04onQwaatsqXLU7Vc7Vke7QMTfRYm6SzidNIqF24rpebV0YznyTprdPrX6lr0UTuAxMOPzWUhq6GpiKMnsPoOaZV4K_AQgD-5-_Ka47bApoFMKtfPjUeeYm2gxXkGer75z0jvswGyHvweWCgsrB7u31A5DFZtgQxiiXaie-SOcMvd7d4qmMeUoS8yevGZcxQRj7ulGw6SnRyOCHR4UBNr9pvL9Onnsw5_yvM9JreelyKUbZZGd9Pg5xPX7LHiLg3mBq4bNkkOstsoVnKMJk3-uBO8-dShAwSczzOaUZDDyhEve2On8PpYeJDD7qxQxzCmhbszskX0GJcd1qDCm7CZ7U25DYrNaWuNx_CexNg9V6uKFLqov8__sRVSAOO2ga3Y8YkIAkdmD8oKIDHhB9NZ2csQY0u_YpTMLzEwXI6x6Ywcx8JfYLK9z7Z0R-5EDpNjEcrHjLJdZXQFnQ8yN8LFYCUGTZWdCpX0V6r3XquJq-5snrcoIrFV5Kea6vd_T2yCfNpzEQzp_5nglzs5sNXNWYpvGvrh9am_YXe-CCwk7cBt5jBoj1jYViScHjGOfzLbSqtGPhznCZZu-z1GY6EWN_U95Sb2b3JHvd0nWViNTJXOoT_hxptbcHeUr_eLprjXCR6zatBBjQTi9bfg1lc0fjATfgXCWck8lm9qwG436crAXwXWfVnPLcYT89D1jLioHM_cc4IP9CmHyjDDlPkJFanrdjAZCkviLqkfHq69TrSvrE7nid91sfE9Hx43fEREfJc-S6u7_ZsET90Xvz2954deqzS2U8WmZtz2iviBz7qopkDWhTVY5IAWzrC9-JiO2nJlipa2fXnik0g5fv8fu-o28vkOv_zg1l6IAZNLmiHKe96LpAlxB5suPu_QU_5Sy8MRIgSCDXGY3rPlwWGWDq0zH1tVaTGtoSMoCZ0Q2gCAtVvQ3Lz1Tt15rWStFIVl1t93EaqZz7dtb3j4hIL8zFzjAIBaSiZ6VN6qzpAaak41KU4KcKuDb3lp_urZIIeRK9zYv7w8X0O8oLUGxJh5bhOnBZZOmobyNeAmVz9ibNyCvHqM-36nhpIneWN7DjCw9KR0sSIXdIJavMBM8L0_JlpWwlO-f27IiCUX3YiiJHCMYMaH_COcSQsSBHzeJ07z6hKyLRu0IzTfk0cTringhKQEdHYydytN-XJv9xoDvsWYATEZFgixZsgEK49-KZLMHQXwJrml_kNz1owu92uCkTUtoQOMNTZY8lnLmqQBv6f--jTzCfR608llXVvDZWQcnS8NjThc3ZDIy243yLX8TQSWyHt7gx6WFvEaF0TIt8mbmSE312d7gmXIlqIFNR6sdPp78ohwwgZ6bo5CWXI_Ze-hPOsmv37aLAAfqeMNtk8kClz1POY_GoRiybEqqEMG412SU-AYzv7CMyK2D7gl3zMMbDX1N_FugsMwZK-ZsHuVG8wx9CEd65eijWbQAWi3ISLrf7TwzpZL8yuMAKfgeptyxn5TSIe5Qna8GUQl5n2Rg9s387MWDm8_tyQEYFc5ZoQFXDm78RxyAVp-0eLm5oWyEXBvgOZrhtbXnhopJFVQ9mqrvEvK6qrbap252iIHVaa040ZhIqdOi9YBflo5TupZgb0k1-eqz5UAO-OZH8rggZzuY8jobg_msonUcs3nXj__E2VKmyc3Hskzt2Dpzs6105PWbstdL73GmXfdvw5Fv_cNpr8DRvXvxAAnrmzPTx_lHYk6zzJXc5KKwmfqoJJycPC5jTnR4SxPLmEbVNofalJmOWnjrxYGuSnIS11r9HOn-y_0KJT_rJaYMLKOoU9pJD8MjYKNYfenrUfGlUBhfFmmaW4hGUO-snFYS2impOCve0okZXAXNNJEzLCA0SKGE5dgDIHgsaFGdAGu9VivdCbAMzZ4yXjVpOLtcB2h4zDPbFFm2eZyvpw0lxoyFJq1nR-5eYlAuwsIjQuW4u_FL9lhncdyZa0SMLyTezqokPLiT9hDoNoL17VGVEEPL_6S9ngDvL6GC6759rCzl1roCaafOKFy2q2IlVsrnGXnrh1GP5ilaWiIyCisZVfzS2IHN_MLfZp7MYJV9oJN5MEVC1EvNXtN3blHBtYIBC2qHrtATDkzmsAotYWJkBEdcak7M5UIprZmnoMhcsaq6CkcunIOC52K9cDBKcnpzZutwFGZNGdIr5bQgMbxo69PMOH92pgys22AhU1ZTGYP-XPfuchRCQs6mcSaqEJSMwmkirpb4mAmo9amLQK7RtG46JtlvE5GT6AI-D-vXe-wu9VOZyi_XWUU5ztnp0keBi9-9NKg05g6L_KZF-hi1rt5OgNHj7VJrwk17LNrFz6-Nrb1CusW10nagOWoOd5qzsTAhq8N2-krYa8DKcjvPnrT3qSED_DlViwLTp27CYu86cEHfg-GXrs32Ht-twt-8jWKTHEjuIxpUt7uZQ1Dklfc2Jf2T7m2rQqT9m_0PNerFNgijWd4icgTH_5JOxrQJeKG8T215TxOdseGQyTtcoDZO6Mbc3Bxo7-5tOobE2I98OY0TKn5iy6vcCdzzmjrveZT1ybbknd4TLpjLfVfkiTzK3Z5nJTNZYuayzomUppw0l0PRSkY7QrdW6cVk2vZSVR8X5HLfX-6KDbTCbCLwdiPj7lPBYpIKZvkQ8-9y9rFh8C_JYmb4yswQR3U7Kk-JNjOUraEHFRHTeTEscVYYTpLDL02PwDJhKRgN1dgHTnCdwEEVlLVF2bjCGV9HIg8p4vzWIgqk6iq4nvyGr4cF7yZHbjdTuUXFcoGB0uNFqmMdE0WIAtnWQKGhJ0STwKJ_3vsCzVXHlObfI_Qy8TdgWHDgFcbEY8VOBvshXzbMY8-ZzOrZwCmhLTX2cFSneXc-ci8GXS9Zd0vUfhQ1qTfv-EddoISAQllGY0twiZFVfgtLYlqnzczVhXoqwZ1lw_nphcBtP_sWzmwi8tilPGu5QTdY6seGbwirGVFoFC-zF6PiPy7nLdsCwnNApi8JAUEfxZfvYh0hSzSXbk7w6_iOjmkYA7qLE-uAdPaulMLFPgGx-SvrW3rE69FellcDpdTRurXNzM_53KdW6VJFLMstyVKPTvn_1CTnYNNcWplaL51eZ2h-mgB28wZqfMZTEB4GVSNSrL8oxxrN72ayooABctTr3z5gQu8logFvFxNpv6bBbbKfRgcDEqBOhNxQsV3amm5c-gNc3nadydi1zQfmbLIpQv01O1_CheavqoambvzP-qJW1d4RWFZUNgPTX7p6ApzRNIe43HK24MdggZFQ26LTorVrkOJm9eVigj4xqnMsK2uF-ps6n-_qrtfZ8WkSyfiZQ-6YVO180jgsQTuDD1yVPIIheeh_B9ygKLz2JPEShvNdRDBtvqf2d3fixMEbO4VALXNSk_tTZIBsoLR59T7ZMueYPHqf-eQzH59yatAB_DiUC9chGCSeJnb57bKzlj5RtGUuBxE85k3M52NlZfmDHg09NwWAUHXzyTau5CTYfGj04Z6MrekxMx3HV-so1HYGPPT2OdgRRSbIzfcliGWE4jtYqWmLXge2qShLB35fMOvo_N5HC_Ds09Y0jd8a2ug4x0QK-ZI7655tz0wGDIfkMqm9evNTclMRtX_FmwC1o1X8nQgDqhv93gSjrzLt9LvcrMWpxi5nBQ1kR0kxfy_uMzq7aPoQse_4uCvmP6b9QAu10_WOASyXxbr4jr47TcqNydtwbvD6GOPpD3FwiVuAfJGNJkvBHPMohXNixQ1aDe9ncCAcPEPOKPbYczJuUTiM6deVwYSX9457CGnwywTFF9hSLhYY3mMVuMa_r3f8Q1S5dlNtpkg18lfUf50iuPFrWB4u0KOBvDuhXYu_X19QIcsc5muWKPTz685IFPGVC80rdAqHGJUlJMlPdHIFJi_FQLfFnCIyuNpXe7kXg0WFD2fLgw5_S-b5Izkh457sa1GJyuc4Epp2eBgi_RhrOWdPnCT7ATXs0VAzXctI_0CQK0DLRMtTfXwgOBY1uPx2Z1RSdlmRRchlnlDjNOm4OpiNPDd2JYtRpH3w62mWztWEnMV4BtiYbSrcfJY-Hz87N9Og9GQ_iQvfVVY8_i4P-7PUQv4WkS8GGyX25xa4PugWgQcX9Cdsql-QX27xmeUWAinniej3ZMBzsPGAActzHZtfGQqn26eCExBlK67RPTbWK_PT0m4jjEBZZx0jzw7cQxGeLuP45g8cgjHIylBfuXBywB0RPpmFhOZwqxPZ4yQapHRW_qCjFKS-KkReclp03qhAs727yza-_XkQRl8MnaCADycsloDZJsH6eOH16mh8XzQPjI9xjzpKrc11iPXk7d9sWunnezs87y__g76Siz0oNynlKljx8Y3ogS5geL2sM7H1YGTSirrdmlh7mVKznaE7qleXgtZWiqMHx7tlQJy6f3zdOMQuCxTJ4J1qKZ5KT-OOULtnnoLkpkJbNnULN-qWJMd6LQfzrjBLLMMeGizlok-5tiZhHKADAPb2naZAJAzy1ar2ocK-5pfoqM3sx87O4J-PzTQJ_xH13RqSDA1_1r351EbxxR5TV7mh_KXLDG0SYERAGn253SPUWMNjB4vMJx9tzW-0pvG02Guui6msvtl1_ebHq8ETos8S7dDgmq6_tJijMNZ0Mg4r3CUdmCOUHscAhOP4R2MdXa8UvaZVDxoU1f66NTfFxLH14qAuWv1LDk0n7FT12NmRg3FZrSgTPvgb8lIyv62QVLmFLdfG-Uo0mFu5rX6osUA6u2UTy9c_M3PGWRLDU0iilEw84QGG4P7MFa_dckL_ZOSehkccLrxCEMlbNiHC6yl7VetA0cT1m6FblDZo1bUe7uYTiu10mRoym3OVsC4NzV-kHUqZ6Bpwu47jLuxcYUMi7wfesGfM4fc_Zyk-mwgFMp58FHp2ToK3psl5CnmOIz4bA9limH54xgE8-E8RfOjxHUF_CL_uaJ6vYz2dGa4jTBkMxutEL3DyF798cy8Oi2tcgukHZFLPrrG1ysiVKxxsUg_uDmRI3hHelFXPCFXmBjcny7psYOeqAAUoZD2UQC1Cm6T6IrbLXmzuri-kU0KQ3jy356kCDGCw0-QQRL2Q5eGmePDjFv1rGCVQFnlOGgkjmlGvW83akhQqtwWUh5NF-hIs_KBhEdVj_-yIl84d-GG3oFbxQE61Hq4sCjF5ubLgMQN09dHtqB-PMrSKX73lbRZcOdWlrHa2Z5zjwlAqNvZpDLkNeZFKJG7zAbSb2rPNn6SUvqMgh9JgxRWALDxxeCGYeumuS8OnBM1zZcGegU33RC76VqnICRODWTnK0UAufyrTk9UrXGlatUxky9UWFTO9GAlzmxdPFslikxYksO4ALf1qTPWhmjhi6JFNuVazBbRRD5Nr7WZHgvgfBUvCO48p0Xg0Ek-PZFTpBKUTZ6qTiZZDpzykrJPt47oZD6DwTRVQ4wZItZarwLMk0pyYVvkk2coZ4YWw8_Pf698gpbSWDfBKOwYOItcgFuDSyS_8dYvHrLOGmQjYfBAsSUuY-COPU2qyiznwIkRIWbcunoV4iMu8dvAitlBGXAB2_1EA4GvFX4WKhD_AwdIccwbVUHIcZd0DCVRdnIPrxdkUuZRpdppBL2zcCM7yX1MM8L7PF4AYYFh0nVrxegcQG9fZ3GSpU60uZ9TtxGr5mGKFqvuf6at5laMibFvNNE5ab3Gl88tmdU3FPPu8Suu6iokC-IabdyAHofab1BWuLkWJ9eQmPBWm1hgUIcQxg9tS6yo8WbsvcPLpJ76U7UOVpOF-e6uBX3xvcqx4OglSqKIzTMOYShXKpomouYtN7Qu9wqgKAF2EegNMbwKkMXt8OZWL_XFYsNJE4Cx33UMCsFL9kM6St8hSMNwA6pnnk2-sxR22p1_L-N1We4o10esgw2U28D6y0xBqQ84vNF8dnxaORfV5Ds4CuWhWKBQIwk6eja4JyUtji_HEKUtKt_NSUgODuOHGnVR6QGN0qRY0VMPnZPVJc9dp-L0bDV809vaedzyd_ANYEXadRE1YIqp2TBh3mgYasOEZrkPhQnBmQAV7AEMiiw4Dsqd-z5NrYZNrpjrbR4L9jyi5cCDjnQnR5ErUu3jUspZeryXycrE5VZqti2JoPO6ocuwoHyu37H2uoap1hKVbMe36IkiVa8Z7huQRALFWkGk6o6uW0mjHQMxgnxr1MUPPcnf1GANaSJ0ZIciVMo9SH3AaTicUMF8zxoWG-TfxX_JVJb2A_dp_CEou5FCXPSmStmEQt-PcmF6sl4-_w02oTzD8mL4TQtiA97bgmBnVX3uiPRodNBjLfzaENZ5YrQqAXX5dLo6XuS4jm5zCw6qFEivDGteDWU1PbR61fReNB6o2Dfbtt7hbPHe1T3Tx7vv6CNrZf05tJMXJshjnf4ZWVbNWgedYlYC__zcG-PAk3HqpquZxPrpBtPAjm7wsaNEcH-RV7GCnkmOZNWTkXvF17-htCX7_uiImRTJehbnj3oSC3c4uTpIKg74AajOI-zXt3YCaKCNylfZdIleXQRKH9bkUyCaZ28c8au4pxwpwFcDVdlzKaCdV41Jlo98Rr3YD3HAd1gcjWXV9qaNm2py6AJXcwpu5C3GK-Vc6pwKNodi4V8fExyxdmevmnK9lWBU2p0tMtnMLL8hhbzniE9RTfvNKCP_qE3LN2IET0SOEd4-w9J2zimUbmgMUtPuUhtLL_3-G5SmCsUFzbzrPQAMo6yxE6yEGWPAGMp6e-2K7DNfVTp6UpZJwvQ1R326uoHYHy3dlPWz9ygh1K2mCShAk9BBscw6Nw0Kmx2p-XjJSCLgmCJzKiEHCKIWg8CFt-0u7rOvkl_2oB-gJBoFPt6fgWLlVgXpH9YMUPATKoZDFe-0nki1RX8UGW-P9IMzJqtWXQHpo9ErCiTJ2zhNMjvjZyPk-clIrv9qh1VpxApwM-xhmCiqKcKXu_PRefG6NpMnum8CKW9Trxi9GcnjYl8nRxRn0zOGlL_LaJq23guI6FqD-RA8lzqveqaINw36pc321N6p0S_S3rU2lMQh4LBy-XlLX68u0k4y-LDyN_3UImldZPgKybTInq9apc_x62P2cvVOfvaBiWQ0at-kB5xgLOT7MB-zxWjKLml0dXbbo2H3BnnFmwi43QiPvOObdLbDaLkINTyPKT3ZMSXAYor9tYl0kjTcF3jxhyElLm5ISdbwIrwypFrrUHeMeG-EpxiILkY8isf21dze4bjVntHOtmrNLdvr-fsv5ne_OH5I8wN1TmyLbqaLLSiVR4QH2eSUH_37g7sHiU51vmQ1_9CxzGO5ISUVspn4KHpq3CeJ3MpJ9yc_11KRM3KiCvlZslPSNiT1Fj4S6JuetEAi590GYCIdI2h9zkl5zIR10rqtN8J6l-6YLKwVpPZdWL2020jiR7EJV6TO_BIiEGDAJySFUNxh9KIPTRWnGFEU0kRuw5w4n5A3RlXYd-6RyNIuZO0R8uSMojXTkgQ2VjFupScaoBikNCfwYhicV5KLJQmOB4zPnYdEvuwPbfyJS3psHg3YSjGGbK8OwfJBoi_qcm0yr0r5vIHN9vfUWyR0umUoKlEQ_HZ1cpLTStIyocs4kcfgvUbeoitE0erXclsOqw2x_BRqeXrzkc6A-hrTlJeOtrrH-XNtfEF-Ma0w6dXBtK6SaVBB8tGpcAbPChkeBasG70QUkI5dZY0z3H_Rie2PkVvP7C2ogUvx3yHpOnFXD2peaMAwJnv9SnSQ4K7prROPg_2WtB71c1q1Szed4Kze-mXSiJekgerY34gmZJXMUdqz3-PelPoDyEkhK1YdO5jGt_dIVKwoLfHTpRBmWitev5I2eqg_rfHMtMfOCRnZkYLjG7ZsEUh6Kz0kmJ-uPqRT9SOnJ9OzBWY16GhWlwRc0RwM4mswVbskc4VQ_VQFes0bqr5IL-87ANQhDB0eUAfY2ur1gvHSqmePv45_qcdQwhKwrmhPkbocNtkzEwwIMcFMulyicgaUU-j5WiKJkxXu1Kt2_tOpkNtTdRGrFecf50U4Ny7IqYuYXrGWn_x25rWGUtIck2xWWyTBI7p3hylznDv18DcLUuukk7LDlTpK9kxAnou4cgpaE9GhfSnfXCdbzjSxvni2ZBi8hEkrW2LM55PtC9w89XoSOrDFbV5kNl9zt3CIBJW8ysbJ5H78XLIzz_q8EneqggVC8yoWLcIEKhnEv-VHXkst7h1NEAko3gjSsCuL11IgK6hVmZl2yHj8-Fkm4c8SrSEMBLhGe8PKlM3FyfYPUGrS4pqYBte4uFbf-dRVdt9zqXOt6aiR31LvfL1WK0UsSJvB41NJiKPIziZL47XdR1kjfKSorDVyTABz8HjOOwAbATTkiNFoRuN7DhlG8ZwQywZI3qjMJKXOMM8LL_qfbnWvIWt9PfnVxOlft7t3OgePifnMS0Cuxh4gFR4xrvPlQAsLp8fyhBdomtnM0oo3y-KJUdUHO-rhZhfWdlLxuCoqpwYka_sAdJn93L5beHxH75Lp1vsrBx12gWFKxRJMH79tqqMJNmEoV2CUzPwrS179Pu1jMNNE_w-QRuDO5cgQtM1U0NK0--bkLQGpjjZ77_oCwE2197x8_DKNrBLF4FkYb8s5ZLLLDvxLN74phuXvKuMZTKqPbbI08mAz7ThjNi_eS4NScPS9Wtpcf_YyUYAGwHdOlGaaPWCl1ZFFz1SuaRTnydMgxbVofQYW_biWaxk76YrUqZ6IbGxfZKhykqU524Lk3HuYu9N656SAmunhW2ZGr14U59gG5rQmHCgu4R9GUbA1nldBM4-579tOPLWqwn-p1DDwElEzt7QEAoUjmzZOn6-7CBndIa9C3cx1kXe_7unQiyGqTnOIw4pCP5A2-wFQK_R6qBWn05H9T0Cx2eI-wm9XY2eCNb-qS_qymWfRkpf7-tFKyI6U03C09LitSAiP6FIqtRzh5yaKUTjJhrE4IemePpxGEu9FeR4rgYQosriTSVPC_BamGxFzbZN6C483klT7mQSvOe9EUbccZbyME519s0ZBKYkg3GFsj9IxWVTzez_TzFTZTVe5S4r3q3pJ678V8Yiwz8vDW-ju0-6nKJmhkuvRj__M090HN_JE_jCXJApId-CgB1riX8JxPx5k7EBXk4qlLxNTJ44hSbVZoeBal3CUDD0nJihE7SN89Q6uwHbgTwbvUsiGC-QblVy9LPzd06v-xrkE3aTGvjsyLIXTed-MehEd2rQu7yFBJs-mB6W-mQAceueDqnmVOaAJzKsJnraWGiqTJjedxyi31YjjLUVCe3ZFPraf02d2wDDkmX86HApaG8_CKGaRZF_UCBr17QWcz28LagFkNiglmlVgxUvEuewhyYMRAi4QFDs_phZv571hepjf-cTAnZ50K--iaPiyMDv07J5L_aQaqTxBVAwXZ48wKG8JcRQs7Udg4QWSvQ6yC3pHXfMgDnoGVfpdnX-L2xwzZw9kmVYPxmTAOHmhXuqHyDUKNPnLKQEGeYoRcBfKcciac_gMZw6a2lpFA1DOZ9owzTeELEt0lwsSZkbCs7SD7ZnuNnbrkQInytnO7OWRRYvoR5XsdO_wK9qea6S5MNlME_MvNlSdLR-iFycFQ5UTszLOA_jdtnhAunnt1NcbzXPjhMXBL1h3rnWmxW-XmIu-SNKD5hW7tGML8gU8r4BsA5t8PHH4CXjPIEov7QZh_C_i7LHP9eWF97-RKmasDQVm9qm1c-Wgk93wkc8KV4kSLjgyq5un5fjufHDG2bkzUmsDPDeuWx3P_GmyCLPLd5SUBgXI1jQJbmF-vrqWITmYc1qn6uk7p6tQU-ZgFDS1ninpXO955kfLvVmqv8YxcJniYSS9sxItJ7AQJLZM1zFOASW_fV7hudxtAxUa_gA2gWJsbu7TCImfjU2W2JYmjyvNNdO3K_7SGWZjjL357NNQE32zc463oRc6J5rJ0kgOuUPShdlC-7yZbT4XqLnIIIYIy_vzNrSkDJPRaSYrMHf89jNtvfSbV6wOp5RSRPrxWOmUE3qm33ToMw0pxEJ-RevHTRxRJhsoJT7gY45453sxhrvf5miKTDIPqEFOTXqSD75bc-m433Q-LSym8Y7xg4xLnlJuf1jADyvqjjHzFjuFuSlnKmeKa8wYREI_Xlyuq-1DQ9xm2dLMfhUq7dP75O4eAWkPgtXcmVj_GCyumi_WjNT8cJYomLw_jhVN-fEoL-VjkWO_w0e0zqVyu__AAk5HtriC7GLkDgi9-s_jKoWNzoYngLLAlN1KAJwYRObXCOBFVAzxPV6RYxLuRZQFsjUGzFUgF3Ro7MksCqgybHxkjAJzzkXM4pMzKiZIWs7HEl5ifjAc4bo63jUvhDLQcGzuQfa77tm42szVun10lODxbQOxY1PHO4bQGq5M0oCZzUgFjr0U44OScMZJjXvbkpbn3cCjvjFOx4ccviCjq64HkYs0f-i0YQUBjzTRCkgR3uWVn4P2fiFCOJWCGiyV-4aZEW0JohCDRsiijEc2G0DHADuHT72N_mEQIwW-biP9QhU-PunuAShtUvXBeaMaDd3vaerMVXRg-0s5ZgP77DtvaybX2E9gd9Nze-w9EIcSCLdUTisR66FcoejqpfkIZKXH0YzXjlA_7o3JW2ZJ2qtTM59TAf4i-VfF3S8XhZv3PDgOI2j0rKAGGkg0wyRcVtZevG_2vUCWUJJaSnjTkNhlD3EGudRwNUOefcmqC_1xb2otUAHkXB6GYxL3jyWutCB2wwhHjyQToqfdTLCkvHwy7Zd5G6QqIfVohSq_ZHmw-lJ4HeCNHhyr4MvM-V5MAREaSFY8TmdLyimwz6tEBD6av9EKbZ4tRT__DG1Jws_HeaaZEyudyulZaDBejDZYOnYE0TiX-njEVZOJKRSyM0mwrQdwxmKtSjvL1iy-9kWV1k-mpgBvlxFAkQeGvF1f6XvMRKEuz7cZ7gsbnsIHLBQQ3vtBEoDF9PIQvGjgkYJEpKs9dUWipMXp128LSQi11PFLx71JUJo9LGrU3mRHMGmTHld1GKdgSq9CEUSbcVgs86IuWpHEKXgiLV-VXxMrZfzRgYUkyKEh6U4XBkiLS4QwiOgtPty-7An1nJv9n9wltEFbhdn4DYVOy_fTxTpxPUmf0wSadsJIS6k7hV7Rwaad9nINIQD7O4UWvDFgLJ-AvU4fDuQwLGcPKi0CpkvNrKnVkGvOUpgPVDO_MMJx4FT9uXFJaXqSkFHkHMsx7gN2pl6vpVCcdnvwDBMyHa_nfn2LmYXKFWiN8F9Axq414FuJFhU8U-1yFygv6mNFwX8oeNtZfdtiqMAGdox3eaPKijL9rlhbrXame7qb9eU4FQ-AcfWr3-3bMfYPOt5t-lac6wT1lcXNupRG04v7UKGPjGcMdYYMYwedI6EzWNZYvMlrgLQb3OXlKW1W4SCCKa7PxOAXGE-XlUQR6cOwBNvniBBH-olQb61Bg3nFMTJJxTBCaZSd1sE6_jksVR8C5laHhxtdCVVOYJUcGMFYYD-jJKJD648bIhp1ORaJhfR2S-0IZ5RCMu16N1kzcuZK_bzAdlgrF6xQuHQZmGlXEKi9RrFvA8NcEF8VCjPu3cWkkPZSr4f4ztLfyL4dsn1dpy5vKcdX5MwsQ8Yxacs8khHy3o5DApRTxEJOf-MiesZ67WeRbp2y99pjr5V5IY7vdoDWALM0Zl5lnOzpWSym2G3HFJ8paTUU0voZnDAfEboVnQlI4iFW9xHjtkpbPM6usQducB0hWiKh1IPglf2pDnKxmr8MC8vyy4Q0WcwbczJrmQQ4Jl6n6g6ELRffEWxusFUJJRSLvZCYHepmxHOra3EtfrBocLNd_2m4ulXjVAOzQTGJ33oezQreGTbRUnnZOTpSFzCIP4dKuipFr0wFtA4JJ-dLxNq6P-ysXiZU3SWG0JCSwa3F4xWcZZfkyX1iZZMgTCXxL2aCRTAEG1wEcakrXms42so9joI-sjfV5quDRXStx2OtykVTiRlRZ0FqCFCEA1qWfZqvkw9Ij0b0ip8KTgHg7Jrv8JUn5nViYin95Ww7LcCPc_2LrnpCf5cyVvl005_FBB1OmOIEE1mURlXm4F34E3VVvK55D3p9M0uXhLbTXbnZYpjUVB53EKFUTIC4ZQP8zarRFFO_C8_NN-6fdE5oV8ZGz6Io5dENYQijok52RAfBobLO_3i5RiliawzvESxd70dZgROsFhRy3X_aO2mNyrPBOfEnG8ztL-ZNp3fOdB-e8qTG4OZEHR4faIsGiHaw-lswNpk4nkFmW4N7MskCBmwR53WJRZ1u6-IjbNzx5RWJ2YT30rN6yL0DWJ1P4tZ68794MnV2z4mGdBUi7FgnHlHhsgfHiSjZOLFBP0c1YhwxbkYAkBbasVVU5ETAyfx3RxVXZjBqpni9LjDuf-zRd9Qg6FK0iBF9pnYBo3rDjudKGliiKFlWt7eKKAn0IV5wnnMSPJShjQFvUk-Uede5wM5rfPCUpcrHdewsVeNtbtcX_6j2nqy9L4mKxfykhx04CPEM_nz6117LdBhQLVZlgVuH2Ao1R2D4JPKkFfA8Dzidi1-5RjQFy1xZ8FSRcQo9Z82gR2UFvJTZEUXHJ90kU5Kb_kkfOPUIRLAEW3u6N4pt4LVbiONVA0S6erAMhXAPcvB-Yd8nOAoWEP1dSjw_E5qyLMCknlmw5XRxBrFPaXFizraqHS8GTgyflflXY3gaHIa3qvpwl8VqJ96kRa1sg5DppFDTrwq7HniIMKnLin2w0a-p07k5v1Qp3svofdIbmdWkxyxzz2yXtCUn5qV9fgV65ugukparI4ysvK7egpPSVgcT5UtWn8DszpGUnCiW_xBvJ48xg_GrAM3Bosh0cdNbhQ85r8DayR3nrzVaSF4o9Gr2ZxxRMWbbhw2_Eq4V-SVGgl4na-6h37Au9cuUdK5PihAXKQYnfy170lvJZ0M-eOcYyFQYm8iocT_s1vYIK0wWw9LsiMVzIIDDChPHCXE_aAR3dRCYAoIAN5SuUnw509HWpK-U-YXFYdRnHq-f1hKyv-Vjk-y9byH1-LAW-_Kh-86e5JzDTR1_0jSK2sPmkRuZhLvr0ke1_YNLJktOHSnKo4GpZ78lWazT17BhPQVhc8pjd3eU8R4zEhbo6eEUUE6OubP89GvHGbhx6BUnRq14KtglpocHJbfj1CVgxqbaocKxR3pbAvAL_8KnsXPBuhF_chDhRfRAspZ7JiIyHIC_CkN32C-N4mcHMX_pStz8vdKyLzU9Jbx1y-WmNxskgalelF--jopKZ7VPTQpi0Bey4R0hHY00lGO6ZuyqMjxDOWLu9fTwdLkrpJ-mlZL1O-gnGKuq5HlWkh0uJ-icSvZ7ttO4GLrwfo94657Uz5Qtr7-Cs4yDCDQ5Nr2Jx7HWwOfMN_UMZdoXD3g4nItbqVrwUr0tpmzuvpuLdDltQOmeOwXYQrlP6HIj3YnEqUPDLEyrO8OrEbDPNmWbVUsVBT8Gx4fOx6Y9t-a0AWxrYV1CGMSjso1WejghbFi6s8QaadoTPTEtBf1VdmTrlCB8xMYG7-BN28f8hNH5sTSpEetWFcjZfLQvpS_RR4kWw54nKLLMeKIc7YsQtqN_paGJ0WUBrDjhqrlyOeROQlLI-fqaJLqMcOHfSd954TMEAJbWvS14OQy7S2DLsp0Aj1LSXUvqWKV2pJXWAhteZ6NxJaW68l9SrRolLAwqaXhWtIBYMopD7aZ3ZaTdC7MnMsL3y43lS9ReSYD8NTJdjaUpFYAxl4K5pr8zQowpR1XUT6ddkA2OKPawMNgLFcqJatZ535uVub5ttTcXZso2aAxb5CFDmFUbNZbr8bnLr46N5j0931mTcQY6Hmr46jHRbCp4gbExcCPf07oUf6F_p1MtwIgUzLhS94UlBm_pKxtMv-0AfnVIsoZ63eNiBuunVwnpR6BzAru4UhMqeWLiSwUMOrYGtyxE7_pvXKgOikQMxmRQJ9bQ6KYH1iyC9KpWxC9y6g3Ev0Ij1nzSSjqknnBh4Jn3JyVYRVix165TGerg4p17e3W90qBfHe6nL4lyYo4q2lSWHM7yzIgJ9PTQHur3dEzgvY3OxY0OaSsGn779tL1pV179h7Dl8n1xjzJ9dR9G8A9mskBXWHfYIru_QLwHiGTS8874aVu9MB0029cJhwn4NUg1C5XBEbC9FAOxS2JJcZt_sHbm-772hwlkrH0jMTj76-AfKlAuqTi8NZShQsgtopJ4LEc55aDl591SE5qfNO6FL6bm2a2PIFVFgwTdwQXzbr3tr3PNZcbwPmZUMwK_e_7K4ZRE9wJSDCK-92lZoHbooPeA-dWW3_vNuIMpdJLZ_qBjWfe95aoJJNWWGobkJ9ZnVzbkwoIFZ3BBHIETEO71Dilhg62YbwsrsjB3Td75rQvY3L_FotGyy32yDHscN9TwrGNMd5p2erQObkx4kucTNeaRiQkkjcaS9JCw-fgBSJI9rM8NsNYK51yr-GDOYfHXqZkF8xw2djD-FwldYEvk6BfVppaTUTNxRjU_L_AmNCfxK5WFglmWp0ezP9DbtJlliA5zGUF5XbDwt5Z8of8j9vywnK5tgVLeekMfQt_ZdSalP4tMJ_a-qUrukJyOtvWGHqeq3oLhFEmWzOaRVsOtRDAu3FHtY7WYXZgN-8_lZiIJYkRoe77_Jm-MTT8KzdRd6litbIrOrzJE8fULgODAhFPtGBLVhYH20JSwRfaKHD5vJf81abswy97fD45jD19EN2oi4DiarLEh_mBLUY91KOpXCuINo60awJ6vOtB4UVpNGilctItM0_KU1BvUuiGGP0UPlUpKZrh7eRKRQhNoE1i5FFZvsdhjSC-c5zqksYU9JjXa5xTxZ9F0xBKyokCOCGQym-SKB9gYlgVDdoonq0bkyRROJrO_xOG-5AnVp26lyc-UeLTJ85AFeuLDeI1Z7L4xgnxewO9LJlTCm-9A5qXw2sNf7H_hgShJ-CL7xmpkPxBJDBCd1GtfrCnrEKD9IlfUr9ROz-buzZqq9NZYECBPGEtPvlOrf08U_1cpGvdjfhMKTwrNBdMK_GoAWu5V5H_KXBlOya6Xs74Zs5tPQBHqePCL8vgF-TxlBrimrUxYaDT-ltrwpqbDx3CzqjsZ7_uHYDYgjOEtwT1laOcQ5etZzLFbZK-LzKQfZDEHmrp0c8g3f5cTK8vNsXWUHj0xmbu_djpKs33MPSMTSng8gKuBD-hDAlMKFSIB9DT58eNqbNPH7IVF7Rv9xyCiE7hSJDWr_Q5tHsVjXXm8nJToC6B62q8IuhKBkGmWA1DxamLBiedpGCirZrqo001IPf3Vv-vXMRh3sA2NaG-2HUA0KTQVOXXZAev5nZ8BbZnTRrbt7o7IYzGeIrlskYs7oihd3qmH7xRGO3GFGJtQGmy-qr14miyjqudHNKpll3IoJOZe9hIQUEFLAfbJwztI4z6cCvXVXpCUAIS7rCtp4LT0KpktZfpyclN5saSZfprg7oSZZ29Ex8Gkid1CS6y0P2-C1qbLDjX_R_pocWO-v__qLpsP4JWQHcLyd4DrXG3u5S8V5cVJ4Xhbfksl0JduOpXZHn7fcLJm9S_jc6gBJ89R876dRXh8FnqsOUepwb7gyTQms88kr7iz9z7MOUYwV4dSByImqzFqk_33ZPC4_hJeuVqZg35DYeQ-og8pSmbFpl6_KpWMyj6q9B4TRIERVd7IgCTmCwvJrpq46s4R2QrK-Z4rTfabcOPEQIhAtKdKzrG5pfPdiJkjstaz5jEOvg4mWk2pJhy3emVaza72XAopD0SryKeuBLfGGomJ-iW08gXV1Rwq8nNyt0kF1Z80hwwAyN4HbKxHxW3ZJFfDOlLkZJ4gwDH5n_53iU2uETLqLOxm6AYvuV6uCeU92iOv_I6cXjF7ugxZa1w57A6OVZ3PBbU2nzNgbboa12BkevtcW13CbWttou2ElIEQnf1_F69NRkb-nwFBJu7kAwrhciHb266z9xta2kqnxbMIiq6HlUD42fwvGlZw0zCFOALIpi5aaqWIB7u9bYt-qh6KBJpzXzqqYBflUdnfem3EiipYsdM3-VSHXUAUS7xcGLiJguyIrBklS6qj5CyiSdtA8T6MoQFuPlrmrRu1bNmnWf6NwoL0FrCL80f4-2W6D5C0PGgXkJgLu0LLmDAHFQhJfB-beQ5kPhAYf180km1AyQHngFw9F4Vrq2Ji8U3wyYCqJ8wxD454DSneEfXHuV1fBSZomztHUHjV9zFpobTCtBAgVaLDfYbPIgTgENSe24VsfknRg0Rm8MJUCBEnWJDABUqh2AK6MywbhUrzKnzqiO1CVCn7IifuuiZXzF4zQ8q-7ja0Hz2xzPOagpN1FkK9R7ygYcaU4qRfhN78mAcw=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LW1pbmktMjAyNS0wOC0wN3xvcGVuYWkifQ",
+       "format": "openai-responses-v1",
+       "id": "rs_038cebd095270afa016adbf01366ac87d1865256fbb7f44e9d",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7514,
+   "completion_tokens": 2005,
+   "total_tokens": 9519,
+   "cost": 0.0042181,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 7424,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0042181,
+    "upstream_inference_prompt_cost": 0.0002081,
+    "upstream_inference_completions_cost": 0.00401
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1152,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-12-01",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04",
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "providing documentation on key decisions throughout the AI system life cycle, conducting impact assessments or allowing audits where appropriate",
+    "explanation": "The UK guidance expects documentation, audits and governance measures for lifecycle oversight (accountability/governance and safety), but it does not mandate a technical requirement to automatically record events (logs) over the system lifetime; the difference is in mechanism and specificity (technical automatic logging in the EU vs general documentation/audit expectations in the UK)."
+   },
+   {
+    "requirement_id": "REQ-12-02",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-02",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "sufficient information about AI systems and their associated inputs and outputs to give meaningful effect",
+    "explanation": "The UK expects regulators and actors to provide sufficient information about systems (supporting safety, transparency and oversight), but it does not set out the specific technical logging capability to record events for identifying risk situations or substantial modifications as the EU text does; the difference is in specificity and mechanism. "
+   },
+   {
+    "requirement_id": "REQ-12-03",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "regularly test or carry out due diligence on the functioning, resilience and security of a system",
+    "explanation": "The UK guidance contemplates regular testing, due diligence and guidance for post-deployment oversight, but it does not require the specific technical logging capabilities the EU requires to facilitate formal post-market monitoring; the difference is in mechanism and prescriptive technical detail. "
+   },
+   {
+    "requirement_id": "REQ-12-04",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-02",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c28",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "provide this information in the form and manner required by regulators, including through product labelling",
+    "explanation": "The UK expects actors to provide information in forms required by regulators to enable oversight of operation, but it does not specify the logging capability the EU requires for monitoring operation (difference in mechanism and level of technical prescription). "
+   },
+   {
+    "requirement_id": "REQ-12-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-02"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c27",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c39"
+    ],
+    "uk_quote": "An appropriate degree of transparency and explainability should be proportionate to the risk(s) presented by an AI system",
+    "explanation": "Both the EU requirement and the UK principle expect traceability/visibility to be appropriate to the system’s intended purpose and risk profile; the minor difference is that the EU specifies traceability via logging capabilities while the UK frames this as a proportionate level of transparency/explainability without prescribing a specific logging mechanism."
+   }
+  ]
+ }
+}

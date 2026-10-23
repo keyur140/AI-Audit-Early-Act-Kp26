@@ -1,0 +1,429 @@
+{
+ "key": "9753a6fe31e1faf2b181139cc8994d6979146f00e363a1400100e67437e59dd1",
+ "experiment": "J1",
+ "provider": "openrouter",
+ "model": "openrouter/openai/gpt-5-mini",
+ "model_reported": "openai/gpt-5-mini",
+ "repeat": 1,
+ "prompt_hash": "ff2effacc55bf12f",
+ "sampling": "provider default (temperature not supported)",
+ "batch": false,
+ "timestamp": "2026-10-23T23:44:44.541072+00:00",
+ "seconds": 49.12,
+ "usage": {
+  "model": "openai/gpt-5-mini",
+  "input_tokens": 12783,
+  "output_tokens": 6388,
+  "stop_reason": "stop",
+  "cost_usd": 0.01597175
+ },
+ "usd": 0.01597175,
+ "raw_response": {
+  "id": "gen-1792799038-RwzQVu0P9E91PagXOfKP",
+  "object": "chat.completion",
+  "created": 1792799038,
+  "model": "openai/gpt-5-mini",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "completed",
+    "message": {
+     "role": "assistant",
+     "content": "{\"mappings\":[{\"requirement_id\":\"REQ-9-01\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\",\"ico_ai_guidance:about-this-guidance:c10\"],\"uk_quote\":\"risks should be continually identified, assessed and managed.\",\"explanation\":\"Both UK guidance and principles expect a risk management approach for AI systems with continual identification and assessment of risks, differing only in wording and framing as a principles-based expectation rather than the EU's phrasing of a formal established system.\"},{\"requirement_id\":\"REQ-9-02\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:about-this-guidance:c10\"],\"uk_quote\":\"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\"explanation\":\"The UK guidance requires implementing appropriate and proportionate technical and organisational measures to mitigate AI risks, which corresponds to implementing a risk management system, differing only in being framed as good practice and proportional guidance rather than the EU's mandatory wording.\"},{\"requirement_id\":\"REQ-9-03\",\"label\":\"align\",\"principle_ids\":[\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\"uk_quote\":\"providing documentation on key decisions throughout the AI system life cycle\",\"explanation\":\"UK guidance expects documentation of key decisions and governance across the AI life cycle, which aligns with documenting a risk management system and differs only in being presented as regulatory guidance and good practice rather than the EU's prescriptive requirement.\"},{\"requirement_id\":\"REQ-9-04\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\",\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\"],\"uk_quote\":\"regularly test or carry out due diligence on the functioning, resilience and security of a system.\",\"explanation\":\"The UK expects ongoing testing, due diligence and senior-management-aligned governance to manage AI risks, which aligns with maintaining a risk management system and differs only in tone as guidance rather than as a statutory maintenance obligation.\"},{\"requirement_id\":\"REQ-9-05\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\"],\"uk_quote\":\"throughout the AI life cycle\",\"explanation\":\"The UK principle explicitly requires risks to be continually identified, assessed and managed throughout the AI life cycle, which aligns with the EU's continuous iterative lifecycle requirement and differs only in being framed as a principle and guidance.\"},{\"requirement_id\":\"REQ-9-06\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\"uk_quote\":\"regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence\",\"explanation\":\"UK guidance expects regular testing and due diligence on AI systems, aligning with regular systematic review and updating of a risk management system and differing only in being advisory and proportionate rather than a prescriptive EU duty.\"},{\"requirement_id\":\"REQ-9-07\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\",\"UKP-03\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24\",\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c4\"],\"uk_quote\":\"assess the likelihood that AI could pose a risk to safety in their sector or domain\",\"explanation\":\"UK guidance requires assessing risks to safety and recognises impacts on rights across domains, aligning with identifying known and reasonably foreseeable risks to health, safety or fundamental rights while differing in being framed as sectoral/regulatory assessment rather than an EU-rule for 'high-risk' systems.\"},{\"requirement_id\":\"REQ-9-08\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:about-this-guidance:c10\"],\"uk_quote\":\"assessing the risks to the rights and freedoms of individuals that may arise when you use AI\",\"explanation\":\"The ICO guidance requires assessing risks to rights and freedoms arising from AI use, which aligns with estimating and evaluating risks in intended use and differs only in framing as general data-protection risk assessment guidance.\"},{\"requirement_id\":\"REQ-9-09\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\",\"ico_ai_guidance:about-this-guidance:c11\"],\"uk_quote\":\"risks should be continually identified, assessed and managed.\",\"explanation\":\"UK materials expect continual identification and assessment of risks (which would encompass foreseeable misuse), aligning with the EU requirement to estimate risks from foreseeable misuse and differing only because the UK text does not explicitly use the phrase 'reasonably foreseeable misuse.'\"},{\"requirement_id\":\"REQ-9-10\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75\"],\"uk_quote\":\"use the outcomes of this monitoring to improve your system or decide to withdraw it\",\"explanation\":\"The ICO guidance expects monitoring outcomes to be used to evaluate and improve systems post-deployment, aligning with evaluating other arising risks based on post-market monitoring data and differing only in being presented as guidance rather than the EU's formal post-market evaluation provision.\"},{\"requirement_id\":\"REQ-9-11\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:about-this-guidance:c10\"],\"uk_quote\":\"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\"explanation\":\"The UK expects appropriate and proportionate technical and organisational measures to mitigate AI risks, aligning with adopting appropriate and targeted risk-management measures and differing only in style as guidance rather than an EU prescriptive command.\"},{\"requirement_id\":\"REQ-9-12\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\"uk_quote\":\"consider providing guidance in a way that is coordinated and coherent with the activities of other regulators.\",\"explanation\":\"The UK expects coordinated, coherent guidance and consideration of standards across regulators, aligning with the EU requirement to consider combined effects of multiple requirements and differing only in emphasis on inter-regulatory coordination rather than explicit interactions of Section requirements.\"},{\"requirement_id\":\"REQ-9-13\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:about-this-guidance:c10\"],\"uk_quote\":\"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\"explanation\":\"UK guidance requires mitigating risks through appropriate measures which implies judging residual risk acceptability, aligning with the EU requirement and differing only in not using the explicit 'residual risk judged to be acceptable' formulation.\"},{\"requirement_id\":\"REQ-9-14\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:about-this-guidance:c10\"],\"uk_quote\":\"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\"explanation\":\"The UK principle of managing risks via appropriate measures supports assessing overall residual risk of systems, aligning with the EU's overall residual risk acceptability requirement and differing only in phrasing and non-statutory framing.\"},{\"requirement_id\":\"REQ-9-15\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"],\"uk_quote\":\"embed resilience to these threats into their systems.\",\"explanation\":\"The UK expects developers to embed resilience and security into system design to mitigate threats, aligning with eliminating or reducing risks through design and development and differing only in wording and principle-based framing.\"},{\"requirement_id\":\"REQ-9-16\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:about-this-guidance:c10\",\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54\"],\"uk_quote\":\"implementing appropriate and proportionate technical and organisational measures to mitigate these risks.\",\"explanation\":\"UK guidance expects implementation of appropriate mitigation measures (and use of approval/testing processes where needed), aligning with the EU's requirement to implement mitigation for non-eliminable risks and differing only in presentation as guidance rather than a prescriptive EU duty.\"},{\"requirement_id\":\"REQ-9-17\",\"label\":\"no_counterpart\",\"principle_ids\":[],\"uk_chunk_ids\":[],\"uk_quote\":\"\",\"explanation\":\"None of the provided UK passages establishes an expectation that information equivalent to Article 13 should be provided to deployers; the UK texts discuss informing individuals and lawful bases but do not require providing Article 13 information to deployers.\"},{\"requirement_id\":\"REQ-9-18\",\"label\":\"align\",\"principle_ids\":[\"UKP-04\"],\"uk_chunk_ids\":[\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\",\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35\"],\"uk_quote\":\"training requirements, policies and incentives\",\"explanation\":\"UK guidance and the white paper expect upskilling and training requirements as part of governance and accountability for AI, aligning with providing training to deployers and differing only in being framed as guidance for regulators and firms rather than the EU's prescriptive 'shall'.\"},{\"requirement_id\":\"REQ-9-19\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\",\"UKP-04\"],\"uk_chunk_ids\":[\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c50\"],\"uk_quote\":\"must understand the needs, thought processes, and behaviours of human reviewers\",\"explanation\":\"UK guidance explicitly requires designers to consider human reviewers' capabilities and to test assumptions, aligning with giving due consideration to deployers' expected knowledge and context and differing only in being phrased as recommended good practice and design guidance.\"},{\"requirement_id\":\"REQ-9-20\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\",\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54\"],\"uk_quote\":\"regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence\",\"explanation\":\"The UK expects regular testing and due diligence to verify functioning and resilience, aligning with testing to identify appropriate risk-management measures and differing only in being guidance rather than an EU-mandated testing regime.\"},{\"requirement_id\":\"REQ-9-21\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75\"],\"uk_quote\":\"monitor the statistical accuracy of “hybrid” AI systems\",\"explanation\":\"The ICO guidance requires monitoring statistical accuracy and using results to improve or withdraw systems, aligning with testing to ensure consistent performance for intended purpose and differing only in being guidance on monitoring rather than the EU's explicit testing mandate.\"},{\"requirement_id\":\"REQ-9-22\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\",\"UKP-04\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26\"],\"uk_quote\":\"technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems\",\"explanation\":\"The UK expects testing and standards to benchmark safe and robust performance and comply with principle-based requirements, aligning with testing to ensure compliance with Section requirements and differing only in being framed around guidance and standards rather than the EU's prescriptive Section-level testing language.\"},{\"requirement_id\":\"REQ-9-23\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54\"],\"uk_quote\":\"testing and final validation of the system before it is deployed.\",\"explanation\":\"The ICO guidance requires testing and final validation prior to deployment, which aligns with testing before placing on the market or putting into service and differs only in presentation as guidance and data-protection-focused accountability rather than the EU's high-risk-specific mandate.\"},{\"requirement_id\":\"REQ-9-24\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23\",\"ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c14\"],\"uk_quote\":\"throughout the AI life cycle\",\"explanation\":\"The UK principle requires consideration of risks and related processes throughout the AI life cycle and the ICO guidance requires testing and validation at multiple stages, aligning with testing at any time during development and differing only in being framed as principles and good practice.\"},{\"requirement_id\":\"REQ-9-25\",\"label\":\"differ\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14\"],\"uk_quote\":\"You should prioritise avoiding certain kinds of error based on the severity and nature of the risks.\",\"explanation\":\"The ICO guidance expects defining and prioritising accuracy measures based on risk (a related expectation) but does not require testing against prior defined probabilistic thresholds as the EU text does, so it departs on the specificity and strength of the metric/threshold requirement.\"},{\"requirement_id\":\"REQ-9-26\",\"label\":\"align\",\"principle_ids\":[\"UKP-01\"],\"uk_chunk_ids\":[\"ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14\"],\"uk_quote\":\"statistical accuracy as a measure depends on how possible it is to compare the performance of a system’s outputs to some ‘ground truth’\",\"explanation\":\"The ICO guidance requires that metrics be appropriate to the intended purpose (e.g. comparison to ground truth), aligning with the EU requirement that metrics and thresholds be appropriate to intended purpose and differing only in framing as guidance rather than a prescriptive EU rule.\"},{\"requirement_id\":\"REQ-9-27\",\"label\":\"no_counterpart\",\"principle_ids\":[],\"uk_chunk_ids\":[],\"uk_quote\":\"\",\"explanation\":\"None of the provided UK passages explicitly establishes an expectation to consider whether AI is likely to have an adverse impact specifically on persons under the age of 18, so there is no shown counterpart.\"},{\"requirement_id\":\"REQ-9-28\",\"label\":\"align\",\"principle_ids\":[\"UKP-03\",\"UKP-01\"],\"uk_chunk_ids\":[\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32\"],\"uk_quote\":\"rules protecting vulnerable consumers and individuals.\",\"explanation\":\"The UK white paper and guidance require consideration of vulnerable people and sector-specific protections, aligning with considering adverse impacts on other vulnerable groups and differing only in being set out as principles and guidance rather than the EU's specific 'shall' provision.\"}]}",
+     "refusal": null,
+     "reasoning": "**Evaluating misuse risks**\n\nI’m examining the risks of foreseeable misuse according to ICO guidelines. It discusses competing interests but not misuse directly. The white paper doesn't address it explicitly either. Although it mentions assessing risks throughout the AI lifecycle, the focus is more on governance and risk management. I’m trying to determine if there’s an expectation for assessing misuse, but there’s probably no explicit counterpart. I’ll choose whether to differentiate or indicate no counterpart.**Aligning risk assessments**\n\nI’m thinking about aligning with principle UKP-01 since it emphasizes the continual identification, assessment, and management of risks, which includes misuse. There’s a minor difference to note: the UK doesn’t directly use the term \"reasonably foreseeable misuse.\" For REQ-9-10, I'm considering post-market monitoring data, as ICO discusses using monitoring outcomes to enhance or withdraw a system. Regarding REQ-9-11, targeted risk management measures are mentioned, and for REQ-9-12, there's a note on interaction, but it’s not explicitly detailed.**Considering guidance on risks**\n\nI’m analyzing the ICO guidance that distinguishes between \"must do\" and \"should do\" when it comes to good practices and a proportionate approach. For REQ-9-12, it seems specific to technical interactions, but the UK white paper mentions coordinating guidance with other regulators. That's a minor alignment difference. For REQ-9-13, while the UK principle states that risks should be managed, it doesn’t quantify residual risk acceptability. I’ll align by emphasizing a proportional approach to managing risks.**Aligning on residual risks**\n\nFor REQ-9-14, I’ll treat the overall acceptable residual risk similarly to REQ-9-13. Then, in REQ-9-15, I want to focus on eliminating or reducing risks through design, as ICO c75 emphasizes using outcomes for system improvement. I can quote from c23 about continually identifying, assessing, and managing risks. For REQ-9-16, where risks can’t be eliminated, I’m aligning with the ICO's guidance on implementing appropriate measures. However, for REQ-9-17, I identified a lack of a counterpart regarding Article 13 info for deployers, so I’ll mark that as no_counterpart.**Aligning training and testing requirements**\n\nI'm focusing on REQ-9-18, which involves training for deployers, aligning it with ICO's requirements on upskilling. I found a useful quote from c5 about \"training requirements, policies and incentives.\" For REQ-9-19, I'm considering deployers' technical knowledge when managing risks. I’ll reference c50's quote regarding understanding human reviewers. Then for REQ-9-20, testing requirements, I’ll emphasize regular testing per c26. Continuing through the following REQs, I will align with all mentioned ICO guidance and UK white papers, noting where the requirements differ. For REQ-9-27, there doesn’t seem to be a direct mention of children, so I’ll label it no_counterpart.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.summary",
+       "summary": "**Evaluating misuse risks**\n\nI’m examining the risks of foreseeable misuse according to ICO guidelines. It discusses competing interests but not misuse directly. The white paper doesn't address it explicitly either. Although it mentions assessing risks throughout the AI lifecycle, the focus is more on governance and risk management. I’m trying to determine if there’s an expectation for assessing misuse, but there’s probably no explicit counterpart. I’ll choose whether to differentiate or indicate no counterpart.**Aligning risk assessments**\n\nI’m thinking about aligning with principle UKP-01 since it emphasizes the continual identification, assessment, and management of risks, which includes misuse. There’s a minor difference to note: the UK doesn’t directly use the term \"reasonably foreseeable misuse.\" For REQ-9-10, I'm considering post-market monitoring data, as ICO discusses using monitoring outcomes to enhance or withdraw a system. Regarding REQ-9-11, targeted risk management measures are mentioned, and for REQ-9-12, there's a note on interaction, but it’s not explicitly detailed.**Considering guidance on risks**\n\nI’m analyzing the ICO guidance that distinguishes between \"must do\" and \"should do\" when it comes to good practices and a proportionate approach. For REQ-9-12, it seems specific to technical interactions, but the UK white paper mentions coordinating guidance with other regulators. That's a minor alignment difference. For REQ-9-13, while the UK principle states that risks should be managed, it doesn’t quantify residual risk acceptability. I’ll align by emphasizing a proportional approach to managing risks.**Aligning on residual risks**\n\nFor REQ-9-14, I’ll treat the overall acceptable residual risk similarly to REQ-9-13. Then, in REQ-9-15, I want to focus on eliminating or reducing risks through design, as ICO c75 emphasizes using outcomes for system improvement. I can quote from c23 about continually identifying, assessing, and managing risks. For REQ-9-16, where risks can’t be eliminated, I’m aligning with the ICO's guidance on implementing appropriate measures. However, for REQ-9-17, I identified a lack of a counterpart regarding Article 13 info for deployers, so I’ll mark that as no_counterpart.**Aligning training and testing requirements**\n\nI'm focusing on REQ-9-18, which involves training for deployers, aligning it with ICO's requirements on upskilling. I found a useful quote from c5 about \"training requirements, policies and incentives.\" For REQ-9-19, I'm considering deployers' technical knowledge when managing risks. I’ll reference c50's quote regarding understanding human reviewers. Then for REQ-9-20, testing requirements, I’ll emphasize regular testing per c26. Continuing through the following REQs, I will align with all mentioned ICO guidance and UK white papers, noting where the requirements differ. For REQ-9-27, there doesn’t seem to be a direct mention of children, so I’ll label it no_counterpart.",
+       "format": "openai-responses-v1",
+       "index": 0
+      },
+      {
+       "type": "reasoning.encrypted",
+       "data": "gAAAAABq2_FZqswCPsHk8UoWeeOHbBk5Z-Deg5NK5pd3-cg-9EfIhWafZySMncGZkeRQhaPMCHjoC5DiWL5efUxWYr-2OYigQqewGEtKg2xq8Ycx-m8lgda-FdGLUI4qpKMcwapYBj4z5qPx0bGWiOTDQZEoHleKDKWoa67RbLuYkhQvSrY1yoJkoRRZLg8e86zC3iyM1sHo0gAFFH5pwE4mnTpIHUonuinn5fR-IU38jAoel4kftQSbl4Lu2PjH_MTLNuN5yzd9tZTFUIDiJfBMQQoUtc-TuhXh_yW8YikQS-UnvLh7A4tXxuWcvfDthZ_WTHnI473M4ZKroR9i8SsVYXnx9KoSi-veZ6a_nBzM1cH6j0IwcSh22zIQ6D5wLN3bET0LhkxNbE5B_BgIcIDHVHt-lBosw4vI-C83av5NYS2SLKMgXWsT4ylR1KaDBvCsb1T--EKstu-COEZ24fp3o9Viz1EjlLJpYeMhYexd82HtYlDL22GXOJYmP_NuBUCEM_XoLTJdtkYf3DrCF3ZKYfe2ZwIOiE7eiFQ7dRCFY6-fTjavZNytUqwa5gqNULxyRrnoB8XRTYVWokSZjlAyTatGlzOY6DvL6CxY6hxo4H4o49VRvktmKNDCH62MaBcrVLC_tG3Fjay6QRSVCXt71uJqy3hFBUuPbuBMNcaOqgkdxXmdPHu06CUPxW5DyS7WJwHxiLAr-dTOFTcdDV89UEW2hWphTsjBfgFnP_aCrtMG-wIl21Lf4vwPjDHr3iOt_5wZwGmsZZ2XdFkMlei7KqT8Quy5bvJklinrQluguQb5eRXUhH9J05jQUodrJ6ivG82AW93Dbu9KCGWSRYFdAU5CVRf7H_ZHKGUOVo5saC6Phzg5Tkpm8pPExVwybLb7qQZ4337xGbH2AgB75X-YAko2M4BdVVaD86RASWvGVeTDyeAgwBJtIva_H8nfF4gkgqch53ZsSv4y9ODK2r12Ahan7h5elZHglXWwb9nOP8GC1p73c4WzJZig54ezIi5PAgM-c5UwSbM2rDEiUiMLgDaYlZEGoSEN06BZsEEiSlWXqEEdL6noiZ23UvZlpvJKIovLuEx8RwJEMrtyqKd5BwNDK3gP2crUimcu6oZ73-QzYEYJhhyQBm0P3Slfw2MnGZogOhwQKcQrNzOy3a5upwarObWksM5sPJQYDhJAEbBdLxvubymVoukOMTp1W7IcOgUu2gRwv5GMy9CrexXD8Z89FlBoKKUrLLMujUkoV7FvTXGglq2RtwBNxNhpHOyPGVOmdZcHAY8UVWL8OZXdBdqM-LIOual8QciYhOK-cVygRt_MUN1BT7mCSa8Un5753T3iACs4dkjiVLLDw2k1ubzNh3Pt2U-20NN2q3K_QUOLd9q28_vAgrSnhHR2xiKAo4nfbt6gBvNATwPbold_TcSyWEI4nKfY_2q9ZRQlmP2wiIGBNNiV_rxUKxAKCkzEkFsEDDTxLs2NQq9-SahZrtK4VBmOU53HlTqgxpb7uMuC4mAw_dT2Ui06vMAjVyfU66FDWabJW_REGYwotTs1xqEn0rUhkAyauTLrHH1byCSEkcV1XuplKrEFckFztUgU2q11OPvHeLukYF-z3OJr4qX6inMPAYkDmNiOw7l1EppX7FhBo6dXtc3hcPYRTYHOrMzFPurLF8VaComxLxNbzaJ37zhTZnemxHsHVinY64GifDqM-puLfSGZokbLq4BNStT9qtHK3-kLuz5YBv09CIhZ85y8H0pH00LJ2jKoidK6e7-8cTVgF2VPOo-SPRGNb5gdWj5kWDIx58tQyC_4TkIdiIipck8ahdg-6GhiEXYpz9Ngmx37kfP1vQjrpia4Sjn-nW85C5K5v1bTQaQyeIpDkTTMRXaHWau77qsONdaL_3E0I5VA_4euI_4eP82ZpLwbkCZ7_BN7ACfg7wNOZRbZhGUOxrGUy3PY00C69H0HFpbbbx1VfydHQH-MmWwhR892YlWW5k1zB_pP53vpU78V-ZG2U7cW-JFLc7RuGkcRXoYn276g1WZgR6FmQZk4fgCZYu64jmwE9oWEIuk0w4KkyNhvMeRIQUUyJlpiVAQ5noMdItMcp6QiSf2uG1IcshdaomymtaqVyBXk5Fr4PDIfGa_LRdzxhbNYUAYi5okCBBsvRchZi6m4Ei80YevC711bBA7P8K1Ogltg1xSrLrYT32tofCwhiZMjh27PTDFvH3IlyQsB8YDkGgNp0yPSPgVVe1bwZMYRENPvx4faKF17F_yE1hdfK0IvSxJDbIHourTDPmY8K1AOIKokdrH3kZKbNa0CYcDqQan2ZxGadVtdD1PE1UdfYIoxnV6qzR3niPJqXxxH3KjQFCPEjh5LAUXVTbsDKslz8kppTg5QHAQPAYIhTGrBpZwwtr0UsbzDogIZOPg64FUzdQ0ePILH1v4RPWMSqFy76y1sjCvbMyQShew1uKcSHtP9EfLBjPJ75ayuK76SudyIiblTissgY9R0udOzztrPBdJYjEAcbyFCNBvK-aVtMFWRE6a2f45BDSfA5KkLpD3Tx-fpznpOPVw-oWy4pNZL8sP0YO8YjqmInNwJ0FfWgtNSmZQapAEOHv2qqyZTQn9Md8iZPlD3kaUADHpJhfu33V5VqKBJ660bidi1f0Z-4c4HRyfELneOqGwWapwK8e-J2aI6hundhpPjkiLnCAj-jt-MPy-hVhsYKRs3pKA2baYFB8A04CdN768Yx0kiphMDSIRM55JAeSa2qonuNB99Oe1z2dsXOL2okRDuH0xvVBjA80LjnUbldtcWhvNLUU2MTdjABtOGPf2CE1Oyja4zHVBHExL3wMTSpU9_Ia1kSvl9prq3tAbbV8SfeZBvOpN-xSVqkz95qa6a5a3glcRc6EPcrps35jFKBDmrqitJ2MzSC2SZwODm8wfEsxmNXF6Fuczxanxq41_UQMIR_0lQcvFxOrEM9ztlxoqVrCstleUAsSxc1t7tQ6OOKrX3gBifSa4ry4Z58t5YlSUSgiAJwE6XzDIqfrmgTrsTWkHUviyE-x0MW-1gds0EUEDIOllEjCxcz-ztuhLRrTUTR-QKe1GRINj-2vaeN6AqaCw73dOV5HOLvplB-IeBPti1VgVXPy3WVXh6N6jvJPddtf3VmepX6hTlbYQx2XT16aC3EcMji9SUK6VvRJUL1Y4xkjzdumnVT-W7rzIdJK8IvUC1cigUjXtVpcSpp7jEfiF59t1zgCiDD9GBkAiR4_qoPE5CzxOOWyzAVaJuRHlRmrtjzpOBueeoi1-TBiQo8qM-3lWjQwS_Ct4w5Lx1cMfYD9btWKFtFzIFbvnHSxh81W2sejJTGcLnfRMexfL0jv6FyVrzRwKurvunKxRFJhJfA-Kbm-tOIM7G2bBTvkZk7Z_6XZi5eyEgzzwaSYdsXoLaqI6Zq9gUGDvhC7EEaen7WjexLVda65dqtOrrIaQgSefOTEe_qXK83oeGUV1dVqZbrD_YDVIzyY4Se-xsFvcyhma3Op8MeeMg9mxosFy9v27gViaX5SMpoqSulYs5Vd_y8G6wmE46GqnVcPz9sQ4ytXNS8k57FvFK0CJl5eioNWcMGGRPIe8pIWH9xyzq_ZkCAoW4sKCpZWzsDJwu2G5IXd155j-SpbsKE5kenpzxAzHarSrRNo_VEdz1QKl2pBjmeNdmgMe-5xXFphimfHtb-hC0ibOmrhwnJJq_iekYoneSnYiPgaHiaRXpqVzfHs_bNduwp7gZyS7FJLDj9jSsxNv6V8VlE07qfnlOsEX6AHkd4ew2lVNe5XozzGS6pU5M9qEWXAH5ud4TfeoGxW3S0k7eekC41jaD0FwqGbkgmeJfIEw4-w1G6_GEir0o8MWy6APBfo-DpZkeVlqhQDnj9i-y8cdVtZAwIcXJsCnNC1pLr45RvV6HAFsNTxyolkRSZ1G_mNYYQUVxRMho2onGVenZ_R6-OEzhJFNDPIW0YUoWQ9Nx_9cYZ5Qlz2vy5NguM790M5Agd36b0KFsUvEydMbZNIWPMAUd4AtYpBmORHBDma_Mf2TfohtfWWq-A9ip_l-fz1ACAhlaJ-oQewOwUqGPEsiXdSczFCJz34yaKYxVqZh2zeC7TSUEzb8qLML24_Kgj6rz-N164AL3dFTOJuG4d_1jITde1M_bizOPZp1fimH0GBrHQt8y633yLzPM-UNaPpwOS0NbncPtsJUgshqjy4CcsWXDzOmkkHOwJaOif5QeiyScGDybQ1gjHlte25vBO4-EHyPmHu1PpXBXAbsi1emNqe1bOKCFuNfJD_1RzCx69l9bvs-HpbiVqEWb8yyakdBo3mEp3F7a1c8msdiFDIqIzGKN3dAa9AGYRlcnygNAheFOziQNcWSG2ZPKIO03nj7fTtMg5g3zhIixmG_YNO39dHJo3HNTPRYEykbr-pfynQLub_n33qpZCesJ5-yNLl1J1yJujQjFNzGxyZzFb9GibzlFE-c9fa7gRDcdy1ikI1qoeNAKm5hvT7jGzAcFTc-Fny1o4aHmSuHN2EjIJXcxyjFqQvpOKSf7H-1oM0NiAoXoz0Wj8l8H0RtnUTHMo6INqeQtGNAqs7t-m5DOQUG-cenGJmRbXP8wa90mt7lRPhOMiFCI6Uw1FZZx87uGeVd9pLeOOsG4DCHPEqvaypamh7vRJryyg0--wJse3aLdtHRtL6DkdpqFAMQ4chWByJH4p0vvL1b_BK9AkNmIi-FhsoxEO3amKFbWFzG5q9k4IagWTWHnnqFYKjFVeRoPbOlbDnSymKr2IzMLO7SuYznBMnrH6rKxf7gt7ziXn3I4Z_5eBQsZ6axy4wJCUwfvpQAb5-vEXaZo90f_dQkabq0GSkCX6WGRpBE1-Wlzsy_JJ5FIJvrqZPbPqX2UWqwuH4KkL4L04EzFy_9CBO_57xk7FICdJdY1sIa3AtiQRXtyTQ7ZVeOtuR9MS519KjLTpdfsrZKqZW4Wts6cefBGKG-4-8wrQvlS-sJ4jDDSLIwHMC2-qGgeivWFddwTFC8p5Hg7nfZiWdk5wM3OuknnvPpHF3xMeuXq5gzLwxE4fZvC1MwxZr02ap9U38tVl6Vi6vMtBwgy2Eyu7sH0UluDHLkTGcFXvxlybd_A-C_AcBX78N_ortQsTwQJ-JovEt5qXxRpeEEkmSyh5PC9U8n2TMxn0op-s9UiXKU0ScMqnpNy7G8So4Y4PUelCJTL46bO4eskhcaMIFG5cSxUlsASEEcsZNbV-UNz42JdSSj76vWnA8tlzjOc_5ZHC8BZd6We0N4CBGK0-HMBADXcX04zIYz9f0yyx4nCnabQaSiK-fYyJjjg4QnQmiZsvSeOROXM_S-njNp6K7cKKyOuRh4c-LcE-REgT8NRnOheF5smgHRJKEv_gJxf8ueqEOWTBbv4tmuC2s67s5Ya0wdpoXM8FA_fofutkOWUxEx82vxiXQM5Ir8N8R3s6lj8Rt--dFDZhfn7V7BkFcIVeRjGArxGXiU-abAUp8YaBiJkxzXfhyKzRZgXM6RAoPGocoP9R9AsV5MP_XSWFrsn9oaYQGfHQ-kyjwuw9hoI15ixct0mHyl3A8NbUmqkSCH6QPTXRVcG5F8WoFdr4U2fJZpTcLJ5ZqlSdolPCrYynBMaDWtvnEIle0BWcc6HrPsJ-rWZMBHAo7em2r0s8AfA6Gb8YxqyJr8z8om5ERVpZ4et_ICDN-HE4TeAdCHUrO6zSJ4YuWMw7KYU4ap-mtDDkSphle53jkc6CRA6I2KK3H3snCLy27eE6Jlt7RM9_0AKuL3p3r9dCm3G_9dWvF1AIjVovY0qzV68NxwucXUjWKYnIS2gU-I7_I90Q2XjXoA_wdIpwRwk-4Xaj99G3XdZnIu1VSUC9ZB4loaeMDgoUqg78grTzeGRdT38zFRTaBsnuFkcXB7g1Nd7xI8FRj5zjzUSvFCIf5U7_2k3KDrNHOmxdpLy74UxBwisLh0ztf0XCs1Y5_mPWjDAwGcSAyVKf3J_zyl33SAmlD0fLSLazMy6zx9EGNVkApPKelxMcQx7eUv3OH_RdsmCJziWBHBxFo1ckroviKs-M-pfrgeCCTxqomMVwY2f2O5-JeMxgaaNX6DPdwzsmtnGJUr7YynhsNrZzV_YcS3bfXRxZ0oq5Ha-VPefK4pqVa7u3M5dYHEJwZNFRWC3CbnGKuvLVkiuLTNprUQpmNmvXyVJQHcAJLeycBnwdxlhIoiQtxHoyHu6keWcsuPBi1mgTdBIKjrS5aP61khqkCiLYuVJEeZvzPmjajgAsaXGzTG_RbD_P23BQ0CGWPvKYtG62mNjgSmL7O4Ak_a8gkRA-l2-dbfiEPEl6Fjj7-B6xgds7K6FrEusVSASGTZ95yPg3tzE_3_5fEtYbUe27yQwV5nOT4Y9wPb0nqYW2HPNNjQZGxSVJ0G1G6XIlqZ_OO2NzJBAO-9_SQD_l8pR-bCkvDzIDH_sBOqmklk1bcGtUMGN-tspihNm8ZNan2Kz71hO7DiV-1xRWYm-UJU_1j27o1I-w5dzhZrk6dJ76Vq37zCE7OgUcyU1mc7FDyA-apmYLBt7iOm8s1QG9Dl2-Psg2_Voh0LemMW6BQyn8eowheoscTFdvoyxs4PSKr_0wDg7VIZ70NGdaNt6Ie2I9WnoQS_3sb4N11rQJv4zvoNZxR4gXzs7yTySdy75TyU4wvSUqJkO9Ct2HoD84osndnq9GC3Sm6VC4lR0-M6Wnb2KvdlExDolho0iDK6dEGQaOuvl7gbqMrF_DhKJIB11sn8JxmxbdwQoIbZ7uiOTXPSMt-afgWmQ4rGWXSd6-Uoioj_axu8papKwNuRfCk2vH4TDehQYhS2sQ7TSw9CHn6ATTce6o1qVLPclVQZ1blnoAO88G2Fg7QnsD8dNxr72vUA2wp0Dj9jemoGz4LM14-bz9_nDeCicmaEzE-0unV5-dq6R6mgX5CrsRHnt6bx5YmZXHUQcO43sYzbeAfscUM5vociZowsPjBaoEHRCHXGOXBOu_wmXM49Qo-cG9Et3ZRUek5ynD36NsNC3cdOHDfFzzOad7zOJueuaEBca1l64xrSJI8-ogBFSr1CHDyN_wiUqqqY2Vjxd19e00SI2ztWiqwRgk6yJZmAmS1cPcekWjbp1XsUcIVh3MU8gZiGQW1HyK01DvOF-rXOhyGo4FuaiH_fu_7r7PEW-VH7DDyJOKrbJ5xoEWqOOiAsQa14WvDPiST5oonmmZLiFBBOUYmxntstNAxugMK-3UEZOOATmeQacRqt6PVOtHASqxXPpdqMjgMqqjdpPwcTCVDP0as1eaXbQVeYeXWP7ntsGJQzN1X0c6Lyz1ieYQa6s1baf6qpLJFvoFfWbBRYIJrRCAYe86c9rJzITctab3_l7qC0_pjcUhB5zMOgGT2wu64FEdRIsFvmjMaoOYI9Sf8ZeWUOR_ozMU5o3iQcfEu854fCRinrXOMyAY_HcMRLe8mt3tbZQFptz9viFyqJ9kXvOphpy2M7JrxQL8LI4lVHIpUxE05AAb10Ibc8M5b2DMAvcI39HLEZEe-zgI6wcLBy7VEUkwM9W1K7Tbm5i6F8C6IFZTzmj_n9wFWT44SX-DD9rP2gql-e1R_1TuKfONJ5tFvT-NyjrdNJHjXissYzeDwJc_Tp6enIggwjBe5wexIw0W3szEDvgUM2hGpRX86RaMCfXH_tclG8PfP-6eM2V2Jhmndo1RQFo3c4iOEcskdSa4em6I-uC0GPhcbnTASiuHWEXOHkCxA6XW04N4_AMlf7i1DWvdlp6Ws5dOPzJbLjRGrAliEnDqKMGXuyaHMDTDZXZVkJkcYKKZDN-8egLK2_LHzF6NVj8STl0-9KA1YbAxXmJncucqLDEyWohmz_sNtjADS3ehR5z189unGcD6afxqIggsva-zQERylMOvA8BE8KcOKwsTOI4kCNnxUUXFBPSI1FMK94IzxccBbNiATkSk6FYU1gN3aQuPaZUxraTBTTj5YqqUAEuWe1D8Jo-0W0CFabqjYAO9ebtuRlMbtJKcSwj_7yrOD1KcdSLFPYerTIJytq9ombLRqTcsAUsofwsdVJnrBfe2Kh160sBLP3ECVLDjTNhItqAnMaQeGjSkJ8qovs38Bz_nsUmcmyP076RO8F_c03uLgSGMI_ZtRq42YnH93I9ED8dq1nGx6Dq4rGwRK4tcGbMhyiw-ON8ZkIYp62wBxhW2E49JbEhl5tbZloCFon4x0tVUbPTaY0gOSoU4XKKrPd_rCyrKpsNu3c1AUBXK6ctV7gFnJ4t95h3iESy-LryVvzlpbngLQZFrX60C9MIldC4z7z7JApO4nCrZ3UurOwuluBEj9kKQ-NRgU-S6Jb8IIaIQ1gzSgbOHuPzvCLOM2H_nxAXbHMIxErI0cZVr5sWM-vaQ_O28iNbZagN-4xBUMetIDFQao3kgo1wWT16Tntay0de0c2XKNCT4jJlHIhVMu5wS_JZonZCZKY1CDPbE56ZWxEivw7KvqRAcA8dqaX_PwNLQ1_TMISj0-Eq0gK2ZN3RR3qBEgraXgivaO51ci7Ndgrl3CS2F3eK2WspMs0AevUH5X6HcJdmougmR6oWXRm273HBnKOlCxAtTSAs_ym1R0Qtve076bbOxHojP8AjmqFgRMYowKoR8yFNfpnujJ2K3jdd3WPDPDrvnL5yYneRZ10xhOKqyZC0Zh9Vb0OHI-q_9Bv5gy_AfWwrKm2YhRwxA9LGE0cfU96XlJv5WRa2UOvioTcZoUWM7CNIlicHbIw0BpFrheUY6sx3ZnkD-BkJ1doVEGN6DTYl4SxFNIgK_ZEx2Ou9TBpucyhKdby4hMB2PV0lY91eBwWZ7XcakSxNX-6YpuBTp7HSSCNV-sztLxrVPmifpS3Es15rwbqpf00h3LMCQMEyOssvCKZzfPL7rbJoT3TimUwjFPDPG4a3RXmX_loGQch_yFKEzbsU9MbRLIPLWGVwKWl6opnJLqEehlQ4d75_9ByyGcwVGA1NyLGbDhpohRZGgT4qU1JEwmf1Kmc4HqGCk_T0J7lSdSOgNmbyxZx-WY1s66-USXpY60m81snc1D5YbE2-1X60j9ynxGH3i74Q7WZEPUJaqWdozklrFKrfbDIPsUk8NhDdRBFFYldcgwZHFlY8TinHiEmdZn9jqwzsdW__fFvPjL8O46SjNpZhpqF5os2X8Q_8FpcmVomPOBMbaNAz5vnZTtrUi-vyEKvfIa7s3bI9bWvu0qvUdC5DIhGsyi-MmpZ_fhxzXSFL6seaPkvSCwiX18Y2hj6Wojxf1Cumio7GDIBNEFMyAAWbcB2O4skfy0OOvgCpU_ByJxaMx62ObJ53SWzMmQqbJ1wyNdVVDSWowQfGDuWQrvcbSSA-1n88rWJTJLhfmasrl571TZ09qP-ovmvU2RcJ5odnc4JCRO_pjV2KozYuvy-1NqgJNOuqwHWaPW26R4QAg75Bg91SaoDIfFPHR0-4ZbL6xtICvR2vxPcCGqoN2TaiVXMsmf4OmYj2q0BBB8gkGDfek7B_eTVbw4Moiz-pPJZchYd3fQxTYN-BONWBK8TMeVySPi4kYEysbpIKFoezbe1QPHF_xmt50Y0LrPrsh5P8sbNOR620Bn_RWHVRQEhPqGSiagsqCd2zuA2Lk1g9Di_P5vuU4B09oC4FA0sKRBkkPI-CgqYoBxYiE7IBmVi5B9egtA5N9ar0k0Qt1uN4_r5o_iQDYTQO5bLSrxd_FeuJAt-01_rFnCx5sNJ3CyYYiyZMHAGBt8Ua4sqn9ccZGxjLQZjnk7j9XmKFSzX5PyEn6kfVcyXRhrMW_oHk4XYReq6nEnQRu8cHkkYTJuWZceocWzenKMvJAb9o0-aYQ8NglXjgrFnRdRbTdYEmJAUOQ1wRhpz1IHkTKGDQQG24g1PfUug0jXZ6PeR-1C5o3XtWcKQwKlcJq5F5iQeZCiZVgtEGajmnsuTM7XfRjowbUoIC9Ex8G4LgCMA6J0ioYSZY7INl1m12lYl1fCpwCYwQ0eaojRTqWCnocxPP5XdnDS4e_hIj7Ke1Ex3_p5rsSJ6VmM2ZASoFdmgG335TVaqJfUjO0hCoE6ef0HJlsC1fgUkOHNUrOq3Kt2vJzpeIjBe0vqnJk7gh-6Tk9rH8QAfi0gGd215dhyr1K8QjY5zEhORyue0XM5sW4jYTw1JuidG8f_UQ4jspd2K-ThI2PDnVS72qQrK1hnhfX4Euk0Ej6BHjvk-_XO7ia5zF3HJfpBJOBtx4q3iS-l2suO3070_Cjjazo9iMeObn4zV9XRl5TWj2PHNjIzMntLTmgxpkvjl3lulYqzVHbmFsR79G2kRmEzHGFQjoGP0sR29o5RuXd0Y9Qwc_mmVrMylCi3RRg-njf-_-IKErt99flN93zAujk-sgT2q8IcpfhWIUUlg3zcOTKTiXwSesTcYtwNaHptZRMaOwkXMIVAKCyWxj2SqIeEt5nlvpytzbtHuQWqXgffYk6a7BljeiLn3sVefrvtTTTra2UonNw_6BvnQS4gF2TuqSiRPGWJ6WfjqA1pzmed6prxLZi0ZXLiz4VjcJAqlZldGK6sRpA5s7sxThxeB4o3b6wTIXJPe0E9uylpU8fGHvMvcMaLdhKPe0rMv5h_j_oqgsHlnX1Y53iVapKsbmqNh9vLPTbL3txeCgwGy8uxJSBzinyAYlc5EO1zzdXJeJeY7gWOAqsxNx4QShlKiMUKYzEwZPrMTFVAcDte2Z4ak3DYn_HIjs9SQ1JCRjW9fufyzmKw1pG28xuEX2EMzOCCbisTHs-93zj1HfQWXJDXw2KEq_MDH8m0F4wcZk5imyEhbUbqCRPLyzxKoitACkuP1CH9TVnkaj6YiNU7bFWRZyIEUnmAUAsVf5g1yUgTcdxvDI4_0ir60DE9BWXG633yO8CNpSYhNGt8oIJpady4VugUGwVR0G6O970714hn7fFcv0rP91jJTFDdT-EwTo4EaxiFNQWRSuWNeaYHSvR9iTw6NukQ4qo7WX64KVcg3kxYsRpms2ugPSemmHiJJ6BrK0rcWHycp4_LO0ZSwIKvSZDC2v7oGV5Ot-UqJnxWAhsS6uQEV45I480VLCrRjNWM3zm4sngJ7__HT4Z-M8lY-Cn_X11LMILa0CCT5b2CyRbF_InxjHXcsGO91uRF3FpDIxzurvhebGGw_cLPQornry-whIkT2rfpRpSIleF9FpCBNMS0w7D0-1STKWNkVUCwtbiQOFPO_kjw7gPJXZoVR7gaSL7mzCvOhnsjzrtreNIogbsSQIpPFv-HptmfQL3j2hy06OS2CjXaXx6P6HgLdUqJHF0dObAg9V34eBwIEL113AJqsr_kK-wqy0Edfk1TpTdcRnLUxpqsTTbwwccYOf1CG-HaQRbXyJsp8iksP63MNep0QvGOd1lOQimIo6jaypkC4nfh0W6qvLQrr1daMdQEYYE3tamLrj2acImb2z9njygv3gTeXawDpx3MANCevTNEOVhLUrTqDcq5YRUmYPWOgugGm0IyKQ4MJls_dwB_UnJ0qbk80MsbSP6lPfrRh94ogS7LAmrGDc_ZM08rg8P8aW8b-xKd7w8mSxHHanpov23pxUOnnbXJg-SbX-GRMfrOhXvGCgSbBQhA42wF18EslwQjW2DSafesMJvl3Sel6O3Ykuql2cA7ZKsRU9C4X2K2XM4OPPssu5-54ktSpdyN3_YOo2Plkyc5edueSuaTl44K9cuMSbnrnjer2yVtgtWfREASUxPduwW7ba59g6ASI_APIStkxUTgL7d0d15clUUk4vurYlLlsFfnU0IaB7zb1056nSw9dA4XnD4gB_JSb7U3Nvg3D8Mz6u_FQfmOMXbN3mX1BBJ-IAmVNbKUxH83tMimSEMrZU9POUXCos1bwNYJtGV4js-_qm2uvK_CEYKMm5gvedPEXFBPLTwhd3wYln6xqY2mMwFnrUBEYWUfpAFQF8JL5h_VFrm6LmMy5XjDOtgBNI34vIL4IAGJc3FGZdBnu-_DS_mExzex-LWCdUJdrI7iDF0kqXOg7q2_XQibQZNsTH5MF68P0KR7m_XhA9Z1_LL5yf9akHB-oe0xV-GD5cU76qBd5QkglpdOMcfxFC6IdwKsnkNEF0OA_OToND2aZ5QyaW_ZGRKNPBceo8YwVxyWLQ1OLCndo5dw6qhrE-QBtvnCEvjobXgnY31AGTXsEYwp3mnbNJB6Udz5mlgDtA1g6i5Q_CEOoJMa8b89t_pzb8AUm7q0Pyzx7gYstAIYb3dikwkSy0-XkVMxrUraL_3F3OfUpCT_MRnnZcd_G9GOQO4jH0i5Rn-vgwvZUJRpswbggUutAhIJ_dDXSyp14fplLJ8ncBMp-LfNhelaCG_F9UkiLOQYkkWHW6OxL90kkgo230GC_mxcTR5tEywWl8yGNPT4Z8OFljDKZFVXyoqNsINfB-AYwGrPsdixkB4P2ZN7TQEhHBjaylWaEb1U3w3_plOBrpKTCTlJQYDbVLw_ZkZp6D0SPisOe3f6aU5CcK29oZSTFaAWPZkNonwQR5eVGz0ZlueZDmH6c8yjpS5MtfstNOCP4iO5k44zMf_YePBfxTZ8ibJMdtD--_DT_217f7IeSztVPKhXUp7m-DEw3og32lWmyYte7JzacqYzmMIAbSoj9j4VjZjEP4tqR1cB0jLKC5Hl4xUX-61u1KvmctpkkxFDULgeo4C9xEPiyvD_AKJVixM_d5p-ftfuP7SMgaYpJjoLLGZuElqqfrXph5EOIoNzSIBnSYv19iSgjFzNS98uDWjBwUwbWgSVuaFLhii2GYvcbpfIB9Vbms_0IBnKcTZrK_q739CcGXZRBg3u_2zipBq0UxcEI4H8PmMYtolvviWNLqZXjNbcr6nLAt9y1bKDwRPSk8VN5Dle5zARP7yqTdZ7grmAv2MoFuo41naw77zAVoyXPZm9rQvY16nky70LlSwJG8lIhOjZBL3mmQLJXZLkDW0fhQiy41lIQvhZSaP4OHCL3hd2mFYV_Ctr58FmG3REshglzmXcz5qDpDk7HqUez-oV3FG5XPVYcf7LLFHB9R5auWH7Tt4__fvZD2uTnT2pMY7cu5DpM3ZzIKsP2Z0ecvQ_ODs7uGPTsvMUZuJ92hOQllbRxMZmQxf_V794YVGFwrxm4o-QsADXY0CLtqLoICrlrXfHELEyYChUTZM9ktcK_Id7NONTT-R2mJXU32e5Qykt3LUbtp9-KEIbN0DnoSheDY0L2tBkSkrzi_NKUSXB5kNpm_qBkbAsryuDveEHlhNCQ-cnrQAcXUixn3sBuL0auHmn0WF_xtWo1bzCgVESmfJJCauyUHjnVrifsYOOF_trjGsCOC6XhTeflkIDvhS_emiRwxScKHO-bYQ2W3c7X9F2WL0Ck3MdA3-FFRybeBkbvVIcP8UKg3QnSp1WIL2YTaRZCesSJdPx99JEo4jARdj3qrhy6NOVOlNiZNL81h2nL-afr-GjeF0FDfmyyol_7cWNje32Z2qplO7zdkIcURCHNHDU384-ddztAB_fVQiVKh1iGdQ-iLjTBSpn-XBhntMtmTg3aQxViEi-rD85klI5wWJmrPO0tkbJq7kV_4jUNEz1Fz7XYLfaGZLfCRQi-lII1QoRMPDEc67U-ZwqhRBzHiRs1VSk0dMV823CMODW0RhrrDGCUJfUa2-yXZILqnKMlhxcWbyR0Jl4Uzo30yQWzSjpWKbZkptpl5YSVkdW5q2MPXAuLS2YFv3J9czYTBuU-xYeiqC-atQJoOXj5f5-llX0_XgVMuoFNdHqtLDBJ6Oz5Fb3afmyqe1qkxHp16YcB3EQfDvHr6YRzAz2w4PKEuk62jHD4PQJlF7T_ZhUurar7gT9gJx6-8GoH5IPQyld_63-XMbz6wJlRk9XjHAIEg1dHFC_ztBYSDJcYZptoHlcrbeMBoVTRyIZECGchKtZNpB4nGTuehcO9aoWNOXDB80ITWptEwBQ35iL3R4jgL5rRKxsnQKxnOAEdYZjqO4NiyxXd7e3mz_avkizWgKfCUWGVTOSauzkdB0sh7ggkogH7KoWmcs9Yw8nY6UnA1_fhnk4SVvybxvZicmYR-PVz7b0aM6JRylDis6wUGZRigm3DL0JFHP-XWMVbyGVTU1nscgmffSBiMtVNqazFC5htKcvluPUBO8Tn79Q9fJf8kYrYhM6RtkcfmTDN1aPc1Ku4xtfLN28NBQYb5tZ224QqPN6ECZLAmZy45NOwR82dKC9XhGvR403iGaw9zmECcNejwnl9hQXr0vjR9GhC4L-BWfyl9Y2EExDqbH53IRw3MV2wZ5e4E6zJAXMyV5WrjSHETJqAly6b-7RbhGamYgoiU-oYp9dxsLEy5J-TbB_nELHmrX-H3vHUJ2wWgJYUmIDI6Ox-1spezb9sEDGuTCVMbHmxk937XtUPRq1PQt5SIdKWStmY4ArcXole3U4A0kg00vxOq4aadQLQdmxElbaOC9eIJVC9E8Vq9nUFfHMBymOMs7RsYTx0jtvtLvuaUAFfeyVjiAxrMrXX1Ngrk1ouvpJkILa4LiYKqahLS46j8CSLZUogVZ2iZw8S6Djk7LiWBkQ7j6FocJ4yK81qz9v9QiAKQ0dBDBgp-QvrFdtyTQ5viUJIv1GNuGZWhgMWKpkUvmNuihd5-HQ4CBe6S2mgcorFCfXRjFpOydDsIdi54nhseJicTrOOB7Lu3gMo7sGGSscFO_VJiHfLYT1WkGy24f6v9AQxdZSLOkQycQNgZ4LjP8SJGVWVKw7a8yuCRWtFi4lfwsiIu0Gak6D9D2_YO9zzW5revin-qzAKN5TIvDHfVPKHL1ukoz6vY23dYIwZ6TmfvwuKfVY0DDre814fQk_eiDxrmBec3o8aeDPmFOe_3-nQExJDlaUDjr8twKBFPl7H9s7bFP6xFov7XeBxmjmIDgGG-yBeKMkcYIHRl1DjYwdcT1rXIdI3u78e716UoLev97VCdTTb-w9IV2_ArNPunFf7IUY6Hr5fNO1VaiFA0qLuK8fiWebp5Vo3Sea2NJ8O9xDg34Utoc0yAO6hu1WHHFq-FjwI_g3pMW5tTp32VO3OpQ9ca87njdvQ7MD4wanaOGWbwOyAnhrYrMB7-i08fmUyYh0ktYU9UjhiuYRMoB2OCboopVUsYJu6yNX8a9nzA_fXjT2cn530R0kias137Fn-GeG3glehpJBIOaxhDTNk8qBGKn7NtFSKXSu5JEs_Xq1n2ddwxR9CCJVZrwGHWJWkkDAygMYXpG-pQpUIDAdEWkHHD3QDHTzdKbUh_zfcg83GBsH2Ypb3TnShztAtk84AhbSdTVW56wXo2Dlq1HSAUWl_3KiTqD-qw8EA7Box0-HBtS4kQc91Fb8EMY2Hx0dTqI2XB9n0Nep8IWu6ErAEstFzudonJuzeCy0xtzNsWjszergD9XK4V4ZQOwFiNU8YiHYJFkuMd5LImKHTG8U66CkK60AAkwmKOv8veMaUQUry45ZnaF0pjln_8YeRf1ywzyCbUGvlPPmroGDbdGTW_Y2oRMRvH2zf-bFNQTWVAddFw5xTV0O_YTLhKVHp4rlDl-4pTMlxW1UHQeJwyzWUAgHnWgqQ9GuKDikGBOmbRoX9_eyJcwk-T-ubP45kL3y3al42Tep4liduey5m46jYpwcTFvHu68s28uICq7gWI3ZCQGMjrAQmRMg7taVlJpZMTJoj-7yZfAhO2_P_NH9JZ1YG7Q4PkC6eu9sYtydwe9y-9l_NceRwexwcQu-DKd9Z70lmxJ34OZi4uMbaYQmDDN71on7ho5Cc18sb56X0QMA8kO2-b4rKOs1r9IfccHXBYPfODwWKH9PAOUn8IssgQDFSmxPmMyaJHeboBsXEC4VwgUZtBM4OZVZMc8RE8dD3wSitQIaR9cXM_nebDOsjnva0BsYSpO0fw0remBHGqFP-8zoFM-dEGTqk51MnrefgmoSY-NzLN3352Ua2gYy59j61UkMwQx17S_mogokFiYQdc-w6JX9FSB0vUDBvXIEKOPpelhXhRwNXPX2Y0N_8mpm8Vmw9aDO3w52nvspp2IXYDHwOvBFA1dR9rip2Gtzdvv3fsVwqcEH41tskpE-wJ0sB_tbKQrIh9zMgwJ2tSs4vmGs-Ux1jDTnhmvzgeqqlFWFJ8d3bJ1tIi4XmN-S9NJ_g13RxyO07RltOcTfjMTd5c538jew4favms8cgVEE9cDjPtwC6XA38nCS2OvLZGYYZhftFI7wStklOlWDSdQyENBS2bRu3JOiCYObkRT8K_YaghatOiLfJP6FSAqpF4mSQjGgASyiP3eC5YrWqiu3Jc5BINopKtGX0Fey3JzFhiuB-iJlVNaxWSiSg6ntv0ka04NwZt0sXztg68MU-xHf-F1HiFi-4xjPgMZV-IGyWoiOHkcGtRS5W1Dghxpq5fIFmHA4Y-mC0lm06g0qnDAExLxcHY65EIzN1sBJF2eqSo-z7fquZFpqrbX2cbCqjNYenYKqrnycZigMY-p1Z9xdPZPUv7xe0z32cXgTdiO54DfKoTnw3ht6I69e975olO2dIT-mDgnAH34LhS6a6a3BmsY5oqs88r9Bb-Uslk3c7rGXJ0Ya9r1al7aS_DCJzXrValSA4zSESzoefYNV6u71jaLBeJbGjscgsxrm1ofz8kMKvdQFQIx7AEkzW4NZbSZ-bjBAjjPNMGdgEA_zc8LrUuHB8Gnsc8aAEJRzK6ktouv49h7Dt9nsI0011ci1t3YZqzqnM0AQr7iLcDlcwnd3eH48VbfxNQbUiFgaUH5J7-T1qLs1INtQoL2BHoR3GuhgTSTPmhoz-T-ZhsgO4X52P23zOOAhPrEPNUdvQ5nIRnBS14JAej7n9rNz2JBe2w5NIRHJo-fEVVgcXiQZf9Zh9BfvCRQoREem6WNFhqy0Ii6BCHeeb1SkfScJALzL8ZvRVS-o8-5j0RYBwRa5Z5GPJNzP8UpHGwrPhvFBhvJaFtiDMDaTuhAVdeQAlbFXz53gjvcREVhyMGXRU8xYJfm503IwUaAyym4ffvBZ_QDx_p2Y6v-fdT8oAHgy-hxVJNiqwHk1HYRXYRJPLxoLsWEIF6KPWJaqjY5m2wyMrB-w_iWPfl9LOJlY-_Oetc_Z3rqhfUi5wFGdBk1JLeu1yMxeGBqwZWQ0UruAq1EzmLAd8d3SCXWzOf2IQgmbRK8muGMfrutznC0qfvmKfd4guHmg-oNS9NBmOSKdEx9VqDWBtL79-T3Kd03Ei7Kd8t2Y70IW7khv3luIoXnIo8WxchCojqDe9Wx8XQEQyNflfilxEVAhN_jGrVr9PYo_ltZ_DQaP7aemCaQPUJxrdF8bZMO5_Mwts-lS8TvoKX8qlK3cHHJ-6V7LS7BwRFR8F5Q4vxads0UMAjx7m6QLX-h872nOoLdate6qlRKtoYnlq82FAJflKXwmHOWfb4ZcvHbATzgwPDQAemcQHJOBwOD-1x8k61gJq594UKX31ihjk6yl_TpzXoXQ5uk7_mIvGRSpG_d9qhasBBVA1XLOkbFpX_fBosvFX32sYXi2Lz0axoIvh9or9z9kSgZ_tt4DiFqIwfTDxTGDH4s_Vip1C7C1lLzpnMQVBr2sHoqG0NVU5Mw4fVad1aYnFZbLYRItsTvh1NZAGr6c_u3UzbsnskTRSvhttqd_aGRKqBidnc4Ob1EqCPQbOeUSALSz1tjIAIyET04d_kbTFrVe4FZwejU4JaVzNaVfcmJYm1b83k93r1KW3PxwiBQSwkg4V-op0iL4lc2jMtfMXbPl3YRfMNzYNpTzgPNeUKZplJLMenJFm7rDepb7WW1K-j7e0j3WHTPyJrlAUF8i7RmQ0STE7v-KNmysnw5keLQmrK3TY4WZ9WR4sWBtsRfWCQVZRS4J2W6CRSiHlNcDGNPU6dGPJvqbh7TWAuYxzfPo2pCEjabDLAd8CeLiKcvdf_pWJ3kCfnQNBL-4XblTMhi_gmnvw7pHAfU6-QfAm5Js81jCr9s54JO8clwNJhtZWjRJSd7WvJfRVsDLkEayiPdknA6bNHmSvxaNZPk5KftIL6snWMHkgZhr_wJ3l5OYaWoezmDaZbYyXC_bmJib_MWZ86TpH1cPiSU2TTjF5riLNZPS1dH7wmyPnrkpir7m-Za8n3TSE1kf0poCf_Fx0n0xf3Q5PzLIWEmP3JQLP0cQKW7O4_o1NEyPZidqXaeBBdw_Vt3YPXJFwRcnkVptC_6YwZbKd3xNvAoH2CcEz8NIoa41fkyAqWaEr6VJ350kU0Qmv0GnbhV52KDEi0i8TPlBfECcXksYT-s0-42adznuouXKOPTOGKJ2_-MSu5nTJ0lgH50YRFN1VDfK2qBduP_Ar882oADaYWEs580a_oDR-JtQKs8YKaAIPU_acUQID04PqBgIdhe2o2w1GD3Mp0yl7WfTCRZxyVaLu59XP2u5rHHTtWahdqEE-gK2HR26mf_0_P5RWuWImKc0O9gK_Odav598h3uIJV0mhADZyRcfKnqM__Pi0O_MP8UD1L5Fr2zhW7CtcySbvg0W8-nZDqeXSkTuQon-oqekfsr8rTSUuibeszoGOe6Ulx9iJ1fd-GGZHXGSYJUM7zoDFtjaIFE1uuXFhQkwC64j5tE36sfkvb7XRKse2V__EPj1MTHnuwQSP9RbjAGkHJFcyTZoW5XnlcA_FgQeXW8Cs2oQ6q7f4glspI_7QApsC-6WuoRLv2xIzkU5d2toxjUcsDBtxEeeVu9mpXls3UOLIXt0kHONvM2vUxqqqelReXH70ZXePRrYz1KPiMP9I4W1AFKMxs6_58yixnA6JrWFc7Qe_HW7aiNT8f3SMGTgi_ORsKKfu1HF9hKSqMolG0hx5bRXFddMznWq1hJM4GtJmaP7UVzaOcvn5bRtMQcMVSQ5Ul34RU0Hk8uSP0aoozOcFeJXQpsAnOiZyNVR3feKUkBwOisFq9H563iM7z0R95Q7Ye3ypD_W4_WB2ERgHLWh62n2Wi9wpGAoJXyKtAWXb2453WkZFqk-JwSVAl1OEHQxxSZae6_0odA4sPbTeSxIL_hSqML42ydwm5NYk6dALNytJF00D1OhoKtBVijqzIP4em0BjPc9Oh2Nicv-aQ6u1ai2HmgeIQS0DHDvQ-O1a5OCUesN7AdEGSodpdi7dLGD9hMhSIyurC7SCg8qKQZFIgt5N3PvxzpfWDRNQM9euufrIjzQhhGEd-lJpYLkFGo1Tl-8QnqQtp_gNRzfsAUCrsqMlelsoKDfbMTworNa17MiMBynSSZHu1hk6S51jKhWiNdYJkd5wqzUEdl-VHgwTd3xo9ChZcbUGGm7XeqnuCs1sgcYd718hnz2xLsX5YUidxANRUT3s-X6EdTNsq8dqRWnMjzfdX4Wpm9xcjKmm73LpB5zDQWkrAsW7bBpj4W1FSM5rKdXVoOboxrG8dCMur2TmjE4TJ9zTstM01S2F_O__6_KPw5XU7BOU9p-6pGthg33stSg6QBsPieZrxHL_GhwNoY7uudMtDUHMZ0utIgMfD4Bn2Dbw0fEuh0GphIw5BO9lnnwWYlyx3IEo24wdzpuuGFlkW7-de7yDZen6y0plEird7I-3vuknk1epuzoYLKgRgv43stMAVasReVcvg0iMty-2Ko9x9hA5ySi7PBmksww6DpShZjuJ_tt7axwj5E8Xif4mJts3IdClAvW1T-TNID4i2YV9Q_fSWvbKG_uVK3pYiMhYg0AGwuZcgq0cbBIMMkRXjZ3lEuPfL2SpuHPe2-aPKT0PK8sQGWmRokChpoEdhGGuJL-jQ9Pr_VPYnBEufus7peUSDaD9VfSEACOnmgrL8CJ3wLG3Dt1mF7FzZUm7xxd5X4vPKFM3QvHiNH1TCjkotpVz-0PYOp-nXz4M4-Bmqp5p8CmoG5QJHOhLic-nVqDKxMvoa_jUzrrOvwaJzyntwHi39A1xqztCbdTE4zJrLQOsS1MJX_nArop2cZbvrJhj_XHpGmWyChFvLQ0xoFsuAW7irhcPTtf279zZ4y2xIVYOZRayW8E4hHK2cZUPBldfAd_P2EqtpnMyOIRzUQCheCisbEozDeVLW0bcaR3IVWKz--4B9UwE-n1YK0gUyMmqFNCv1eDeeu9ut7gBObS4SZMS0AnCqPbHxH7Ivu3C0WtD1RS9xPWwHZt1rV12aAzhjvYscDjuQMnPbllAhif4Ed4-ADQ0k6GKhxunfKaXDD2ocS_2p4rVw7osFPgXr3KB-G49rekBpJ8evtYKtO1jcFkvXOWNVwCtpVpqOyAc-y4JSFgY9864fwwy4nSlfeTgh_z4WfP3uo2wktON2FaUjuVNuP965gRtu9pPEpCdrS5GOvFCUn6MFIOtKgWDH0q_Zw9mtawYX6w200eBEjL-B5XPTThVuvcy6GA4YoMoyhKg3REbAL540-WE8-I8jzysbNZjWmMB4SLvway9Jas_OTQ4_DDvapjnr_UPg4MGhnP7koAN3IYbf_AKmwBAAQHD2I7ZJRf1XMHL7w1-CJX44eWvbqDUH-3yVR2R79tJLX703BJ9BH0baeYXDGqxVcLY4vKG2sMWR4g1e3rG_rQMTNTKzF1laCQCtBYXkhPpweuaov64CjoZ9MCbcw-5EBm7h2U-QmZj1swP5JTvv-566kzdcXd8KzHEfc0_mmdIdJbZSwURt6UMmpGS1Q0PmaYTZ-L8NrDvC0kVQw0LJgkee5zcQPXzjNzgFaA5AOsowQjccLCbn7X9QZ4n_nx9TlFstEYnZ-2mSNTF32HNGLiW8XlsoTiHpa4EOYAdr-LcXvmjOVJEGS3xRccRpoWmgZeKYL1W2paYd6q-1S_HKwHnKjx946jmLZ7bLyvJ6X7Lq2Fy3BK0JrFnjKkoF3TtoWvoDn8Hu_MkIModxeom2mHZK5rRJDZV0vFzxtEz9hJEWBn41vPF6IjdaUiga_5_pPRtKgvkXUg9IO0vi_jlihjQ5aYlLEikKKa06AuxJUqJR5q1pYOp_hP3pbOSMIrhXQ5r8rSMGv7XTB3t1XFrqM9YlrVXOx5xgYbmklNFwyaC_26s_TjWi9nCoY6Sx8bfK9MwRNphQMcfvFk5W_pX-t5CYbsMg28lUbumaT46plQiJ6qtQAVhZ87xnfPnjrbKjTmHDtNbABZUZby4Fwjxj4UNbVQ6RGWefh4Fo31OHcAa89PZnbuk4A2wEaIdoyBsmtpZEIx_RtBRuKraaaoVQVCH4JoISh6PRNKbiIs_y8rhkPJazSkhn0wcqNFXEGybpSqu750kEyWoisf4_uwQoh2udJPQup3Bv7J4s9k3zeWGHdipzeoKtQJdwC8IUSEf2jRlXL_yjcZQJVhy41LAgz6joDqXCEXhC-URWGdv0rAl537AVpyJDBe46_C8sobtRrQxEdg2mELHlYVFe4TazhM5vTy5gGkWwIAorkRB8pG_xoY4AircrdTnjvec9Nui3_PNGfzl97AQ_PdVB1UwBvnzXUW0DmI2m6lU2q83-joyzK_p0u5CAKK-o-Y9AWClwiTXLFdYlhpUYByjaJPtvnEbQQfvuJZU9a29AcFRlt3uP9DD6hI4CrV8fI2pUENQGhYAPKD-oj2as2Cf6dzeoJMyreK8D8Aadq26eLmhSdckOYn3QpHTQOApC6lfVmKq9JxoDnVyPy892p5TgKm43ESsbKAiZ_JpMPr1cIBEw9xMw175DOLcYtrDM28gZXdNF_tgsOACUitjC2m0d7VZ3GLrRpk44eke3Ph4ZzwlNORSyRXt6ckyt_qQqWN155pQeZPDhkf9DlMaJRuOyf2aGPXg6p2q9HnXgimQqnBJhMUk29J0vPqxQctJXcUvOXHPQWBmDPw59rbbyWDrKUGYOYU26RV_8o8_TvtkpLSe7RaWqBmA_jtwTaQh4tF4SPcMGZ4jglENEHysCRn_WCcf0uQ70CXKG4gB1Oft8OojGHdO1EEWyR-f5aMPqDxPt79ULWiQAQADsHSrgOnfDuYEY8eYj9gdIMPYmAwXtnJ5R5LIY6oUTHzUv0YtHRDm3t6om--XdTzQyuhRlzPD-A_ZJZFF4PrHhmQzFHIxN495Fmo6g7TvkjNxNHnzWCSwjBhJval2uR-cNxGI5G4a4GWD9Zusyt4O6PjD29CZYxuNe5rool091Ljmmwx2dhqpjyL6rbUPsTcvFgqZEFiJElfHPnhYYz7JwOwA5smc5HiG_fHHSTbNeF2w9HLgWydSMxO21kNLYL0yYW5Vshox6codhHrculu5jUwedv8n7EDgrT3hWXdI3cCyF_UIaCxqId4OklsfJBL2xmhfXB7bBMz6bV9oEkqlHu45tbQDPU8dfI20D-KUUAKZB3nb1sf0QJjBegk-EcYmpFUU-dlexftUUyeXdxp3yESCAx0ZK_LsBe12VZg-bqdVAL1rS71XdEGEeBVvhGxhuODAv0zqx_yzmEO2xZnWAxFQvaBOg_9Ps3YfPD24Ep1BtOqw8eXf8fiV8mRHtcZx7qdAhV7HHjmn-s2vsW-jvLE9voqJiHq2d3us90umk4gQYysUDYwjvWFkOEriip1wRsqokyr34tsAtGnB5te3zjNZRpFj2-3dPSlNkDeRu_XuZ5nJaZrCEbj4MMmbdxmoOzW-0VVE0IkvcaCmfbIerMcPqkEzrZYbFDXSRAHjheTGEuGiV3Ch0b8T5gHqzE0Zcma20pAyX_5Y7OfrjNmNxJK8Fr3eFlNy17KCVOb_L_eSNKzSWsv0RTisUnVEJXqrrdyLZ95HLAWi0lSlYflK1nXNE7gSwvILkFYnkO0oqs3j-bPoaU-mk__5DMHi-kOekAipf0vfixkAj0gSIjTZxt0MafBvR6a_52TV73absOuFo9Ktrja97PSe-cNs73yDicZOkv6eRTaFXrRefG2Ok14kBjc4A16_vAZ52ICKt4wDfFDqDsy5MS4fembOlPBEEMfBoEonEifvibbzRrIdmlY_fGASHwyTwJX-tWb1Tn_BlAYAyG1CWJDFUGJ-yF1qvLC_8bO26YXRXVHtSQ3GaSk04m6tIQqAqDiNWJvs6UEc6yWyJv9yIXFDHS1cBkTf9nX86hVbcf92GFKW0QG8OllDFCFRswfDIP0UDLy00ds0uhdzrigmK6UdNwlY8HqQ3YgwzXLEjX-bp98Zi7iGMPzgtMcIH_NY4h1D4s0mu6Upyn8V0pY0Bd_MjptqNqroNbXkpN8V47O9mzQFcAVW2hoMszK5mqCFHFq9hbjiUL5PdcmF64xSg_eTFC3Wtv4xNbInakp2o9u_x1XFJXCVL2Fsg0WFP0P20wi-IhZ44f-P7pDszpPzWp5b-HcLN95Em5JvfjpJXNbte9WXSP1lrCPJKSrha1NGu3pgi9hoFudFvtTI7vHbw-olcIMrJddZNhP33Qv6QeIjammHXw9WtS8K48R6WuYgK9wRpA1c3Y2lsQIfW-xMdN3ukwgKlFy09qSP34mp7wuCjVgal6jbG3HsxUOj3TY3K5glgdK9xz5My2lTaGHgybhcyqDgSYFF7a6ILBaNUuNFCq6ILTDStVt4C5cprgMTjSTEIC8OEZid0etkXAeFAn-0FktA4BOFzVrIyiRmo8NeuuJnseGLgC-IHnWLpQuc1npfqv3EGEIi02hg3rKn0mfZ6h0GcgAVOfpMB9qsrU2ZSrRq03khC00yhhxEV8byhwS0mmXh3PunrY1kb0D0aJfz_maoZM4xrgI4tVfzird__RqnRgmnPVPsmF5tn-VKyz6OTQY3KImtx77xeGJdda78Xw-05p-ZQ4kTEyZ12IoeddELLuSUUFvBminkGHz9v46v8_M6nlXr6Pwh1JZlQv_UyfeXBeaIuBFGFmd4K8sbpGyag7ZJjIuiP25pzQSUS05wwYWaZcET4ljwMC3Ji-gsG2u4T6YAOIAzALkuJEYa-Czf3t1q9lOGSn4JGPZmfQqqH-HwhZepLzy_rCsFbzELstDNdpEw3_EyWz49H2RmkGUBkZiYoTBGfmjEI2wQilAoKdsOHlks1MYZsZZuauYWtM75RpCi7_H4UlZJoVSP33C0DSyQvH-Efo7ZJtP2k1-miO-jAAy-cXmFyfLRKScMSti1P0EM8dyESzes6zhB3tqvBV6Bgl490FjluEvsGaqfU0s3bUTDIrp8U_7Rbm2kYkiBMT1_iVkOde13tcpe6YrhDxfvI6dRCvq-XZLK3EWUEgK6_pubJ9yk2g_uI4nKS4SXKmgYaof7MBgBXvh-Sp2RGRpa0EzyjnOnH_28wCmnfMYBZOxqI0cHgppQUePZ0tVUbBoHeP7AE2Q-O-dJSXbEz9NwE9k3jA1u52y1SQMAXbRdSkXERui0g7EFxLzuCP9s-j9wZ-ghk-ymz7XkuDSHQHRFRpPriRGOXLOZc-N9E5hMqAaEIFZjIgBF3vhvU_5Da6iADz-cJGUjO2PPi7HybhyLJwADGjzXjVSbZtYw6mZCkdAZGUuZyUmjO-5Z6A1xHWkklkaNOUfupgLSjTn9FLlsIW0bTPVFzXLue3iWeFh11JiseB3hs5KZhpD6bZX0c8IasPsp7z40EO82g0nkO_yBZNms44vV6KvNM8xJ6aWN-VXMtBAxAx5ceNHcL5kvMnw-VHNuAMVmlWI-xHn19Z8_yNZ1dlsLOG4ovRhMWGH448IYCDRUIKAEofc6YTdtiBkXE4u5zdRztE_Dion_YSNBy4Pe4q5ShlcXIiPMjyYyFV-pQ2XNJ7Geds0XZ-xxd2vdGcNeM_5hUdJX2QpMpcMYW3W2zybPzZKiS1FeREWOWf7M_t87ZaiIjgpeqC1LTmb4pnjQrZ5Z8bSxFt-Bso2fy7SsNumFh1iCD8VX_VtPWPzFekE6sgRtR6rqzPU3p2vHEjsRyPfjEINWEdpwvWaxH7NFqFjG0QWWjlh9x5QGOgK8hSn8IOWL5pqq1weMNp5tcUlXnmU6o4_KSSnmE3nKlvdqzIHtMDqqC-cV-WWeffNTFHGy5E93f4ly-2l7WVBd7AahyamL3DGP5Gv35u5ARK6yJNJ0zInzcVMmIqkpPBay3PplYEnwO7QzhZ2xi2gRJoKTYIej6kV7rbxudJLHUYUrQZK45IRPi4GUmgmOf6VJwOdECzE2oD6k1lZ4uEyEF8YELwM5KUSzVdwRXYfVW_o_gbrlz7GyWHkzIgynBVUSyWeLHNF7v2b2sdYEQPOgm0WN9i-VAhCIJJL1tpki9JuFb5dtJriivJVu7rgAoNshtvFHRzWlHRSabhK95pcp4xh-Pt-BYxWH7y41jplT1BB_-KRsjnMOGbh2le9iZRz9rfc-Fcfkr5NhWCsgbvwb_iMc83Bt5kPzdsdLtgSJx5kJ93_2YM59nHpBoq31UfT6dhvrEvKv0iGtauKoeQKMb8GZfuVL5FuXzJ0KX7XwRn-Ip4bScLCIssfpCQwxgt8WcwmK4Rg9DjwONrBmFPo7MiQQG3GWMSDPnxMGZ_m7LXuCVFcfoxDB7uNUvGBFh4L0r6XXyVmkp8AP155jlCrDuHw6ihYPbVpVCw1IpFJk2Xk-FHmHdabukkT0P3-b0GWW-2EzojxMzk59WjULrAKo-hDm049AixhhRvzOzljzj8qCncQuK0giFy9ijjtjhHSCtg53d6f78E5RIZ3vfcMcRFmc0mmZ3SGFdYM6vbi_ODpS9O5O6TkPJMQIiVM0XinLhs-0eoVeqgRiNy1XDFdph8m37ycMbmx9NNdJD8j_UDVSwcKxpM7kB_OuKV4221mOHVqhEPkUX8D5BRuRxXAtQu-aChFHcBtEU2Mo7otGIzeaxXbmpr9tAPYOB5O2DVr4KN5LD2jUM03GDUlIMk4kiMpG0hPIlAEnJdMyfc9zCM3wip6-fUVwi6nGCa0gufKssu4DJoCnv_GCZk5G9Poo95jT6qsTsQV02LNp4XMymMARA0gsUO0xHR8cpCtBB3beNznVF8iXuHu52xIN_V2BROGynK6NF1BCGltMPAa_bJZU9NDEgZHHHlMa4YgWvZ2fHg-t0vAsI0R4f-F87SU7pwmf1yM4Pyxre9wAqvJYckGE3XE4X1vW0RS1nmexRInwoRwv2_6PlRixdlMheSy7N4gXQu53ZEKWhpyebrqOanSKIc1wDQVPVy4ao_dUTGFbuxHfMsaDd8jTCdpgkkjSFYIpuRcxCjASPl9eR2hd_R16J-rjmpjOjZmzjGD3ToqzPwnjaw0MCWCfbFHIuv059vPyQwnOdMppogioaYTOKE-hTudDCRhFUVOigCa8PsUrUlWgltG_2N6unHmTrYyGP8s1k6k4s77m0pYFqTiRXc1Or2ddMfL34HTnlLHpTQ42a1IrBOsXlWho-nxWLUlBO4-MG5R07TuXYocVPM-XBsohwEKoyz-eSZvzlcZwdX6-g1150ZXNrycXEno_AuSLZ3humhukSZ0ksYAF6tPXV18xL3xURl6AH_l1eqTV-hI0qsOla7nqK8wzBp04K1AuizWkjKq_gsoLU4oAcBDACuZmqKHMFLOzDc5F91RVWvd8mgEgr4XkF9wQ3yBXljJ_e60EfssQBHpm3jcEKKEouZawZrYG67YOHRva23Q_Oy8GOmP_vfMpvtvzEokMsMUlK6Fxotl87ASMIe_9Cjhs2qsxP30COxr54xqAlBiL5t_2kD-ICDrnPAjD_0hhaR4WSGpmYRJt_sAKLX6JS2j6I-bb9gukIKREURniZx9QWsGSHZhlOwqklHn9EIzKadjVDJ1i7zRvW5SA_fBV0-g4LtuG_PWE5RmisvEfRYF0FVY5swHGQE2waQckx57zZMh0TbxIwMx03_5HoqNSnOhGUttEH2wT2eFF5zPuc3x_J7W9danDxNwhDXnxjYmhCTid08o2pGFG6aJTgHF81U9SSYPKADd4VF5N2P3dB2xkUE3tI_2f7jttL9RpLSO0iQCOkY-5IvMzvUncT2h5QlctVXqnv5GC0PcCUGbOZAM-B6Un0II0Xs-usTHfHrEk87BktzBs59RmyNhI_Wnz9EJCHqmL2s-chEEef2h09Rrwh2S45Vk6H08Hs6BCvwE8GZam6n2w0mx4nMknVCghzHf6MxyESPHZEU0zP1_Njg-okm9zSwm2poeSug2A4vN6AI95CRA77gffM5bVcqMeUrTGUNApHy1uf59eh6bf61DCymZieYwwNZihVw5V1zaovIWp1bilfuEBQFggwG1uzaM9Yo3QTRt9vem_ywaeTlS5SaPpwHDbasqM3S5mBDbJMTUF0yK9xc2Ngj11yYQSxvez-0YBpxdBGzKCBgCgisJiRrTUguXTmwggmKaqhoKMtdn-a-sttjit34jRFeyFhHrbqlJL6dZJPRaGDcCkEgxKUweFPXXxSjLJxogVy4_iroIkyahry01goJHN5a9u37ZnwuJTcoA0WHgiHiz-_9aXrZRXvIPYPdNyyBrpGUdADKD8c_O4S1NAijhCwoPZf5P8jTfbS_-la5qeB5fEwGN2qJI2ET5znAz3EfxzXx9U0dPdKh1om1YHnj_DCPXS75wCImxCa28YuY0vvyZO6jzLCuWyJ6QMnnTZO1a6MPpKGVToSHuN9sAS6ip2-9dUz3VTB4QaJtOwkUnPcqW_plENikjPIug42-N00nEI7t-znGgrNdTJyOUmNGc_ATCDFjpNybKib2aUaC_qy89ZhNNscFk98IsSxjtb4MAfTdZxVxXAIRxtXCc7uPQVP4dpTyIOj08lP1ubf3gefz_9a9dcAF57bXOo7AMj6URnDoHrPNb7HGm6CRwfkGWOd9M2XXTAC1p50ubhYBVdI_IFnGqxrlIShJidB3Fk8yaBLiRjsCMdrJ8eKTYGh2ylyqeNlwRHeGFUmHKRZIzidWYD9sJIxPW-7G0O-dh1csWDQcREI-24gemMfSHI-RtwKWBJWB5tg-FuInEi51ePE4xrc49yMN0DYk0-vWPoXiwolf4pkCY6-6pGxfEzWpCwcVA7KD-7ySkpf82UJpsTqrZAejTQpIz4mMOV8IQzrosHNwsS6y5sMRRybZ0Fb66f9h5Sks1janbviX9gW2EiGA-oPFzgMOx4I_lQ2-U6lKo0FD1ddtm6I7UJOeFAzlwYvViI4_3iFnwwc0dYWDYheA-EO80Qlu0jiqf7Me4N3wWdKD490Ee4LL4Z7h6eU_1RvG5watFJbhYwK0PfnvzexDKBxbPoAXPIjd3DLno0oa4Cc9MFNBDqChq8dTXLHzmnI9NXJmY9O7EZ91SoI19DD8Mj66Drs1egHeGpBWKhTRnFPB642XYnAWYaD1KSxqwDCs_U73TccvRpr-FV8KpWHNTKAnFzJkvjAIe6Amd1Q-AK1dDRtR5qmbgNkeuEj4ZoZoBzaY8tLti332SgNb2EqQE8tO1AggaakIo7iqJxJ1BxvLHPla9H30eLIPktlmF0XmRU_M1NzPjWw3CJcf-7wqwIYcaJ9IvZSlUFq4eejo2NJPG0FB8dAsW4SOvzUW4251dN1x5dq7L8ragF33s_aIeIZbmSQf68AZmXATWK_rn6nwn-flsLA2q7ktBMz663g4af1wTA17ncRbHBD_ahMIrQhNIX5zzf-0HssOWBt8EwYhW6AZgwhjjxce_g54QLFfjMFR4ONNe5IfkhOPo4IMmEI5MRNiPxTW4hn7ALgy2FxNEm9kVNiQyKg2xlcIjjA2Uk6Db6r7SfswbUQjt23agSXsBfB2a3S0zD54jZyE6lQngEqnkScSAKpzsg3Oody0EmmwJ22rJEZKjtklR9r1PwcHJW9DD91ZDzLW2FUwJZrhaD9q3fSsh8enZ0zPXHNx4wfJTtLQppx9chU_Y8-xaUa8nxaFyXRTdnk3Lq6gZW4mIaVYyphTvy1ScL146svkxndbc9u8xGXYkqRYHHpNRvxIStpniuwErZ8VWVjY2VOZhDmFRhFOIkCqwVM-MK7vPCLTnfeCnSOVSk_xLueNZt9mvLmTB9jO6blVrF_7fCkEWURp7n-mylkjKGjDJzdWcRqig0riawnNYscjiHbqjzef6M2T-xyAOpvKFSyMBenxbasZrbLj5vkTko8lTJqBAwykFVeQ7ZAaQ4_WtGF6g2zSOyUdItAgTQDU6Y0TitCEwzbIFg0lv8JyfdwSbmPdAOK3SU8vnQXiRjLmBNr5RJMJYALuXaDJSSdfhIaIRCKEEaWZi25qCVIGw_xhDmcEbniVDsxJ7QWjCJ9UCoRoJxrR_Rr7BZjkv8ZMkYdg9GqEv6mWfZ9F7l9nr6O8eti_ADSuyYedZ6BSb649QE5sck53vVIqHSIiQnrsLuRvczLYM5qYOvpOjphkme-wrjlyNe_AZ49IDHW8MPP6duN2w4cW3kbSvQy6qXSb2v7bviTgg-c0Zkc6NBI6XHuDbC7yZuclhSXwSmUJr5IiVOcqxCTg4T69pwLsXQkQ1WAfcGqY4Pc0SvpddO6a3dtU9V7J-gaILcdIaFasDLCzZsH7WvRdi5s0H8PnVuvXLDuIsadv1SFZz_x_nEYhmbcgBwEjeZHLljWLYuL4D8316I6hMj-nKpQ1PsRj1nZRo_6-Z1hgl15HS7F03C9vG2D6u5xna6IJ0-tKdHrzOiXuohC7GOxMXkNwKzmXqiHtEgaj0p98HDO2E-9KCwYW2WX0CgjJaDN77qHH5PFiWt9s7AkzUSEfKFR7AEC-fGhDrQ3mAgCIgE-R7AXY3qe3tll4Z-wYpzsHexyR5yEoukUxc-H5CeICsB6CQj_Hj4q7GQ_myYlSrStra7RH0QTuOA9vlC9HLZFWBLnMyUigrV8JAyf8O3lk0PzxefvTwvs2L832o9uEhfj6B7DuP3sl4gjBGIbomaq7Ad_Mi-jzDlEi65Cl83ZlX7TdebbXx172mw9QLteGMgfussWtGscP_0XAJF72b21wKnGE_R8U2M5gWsmtXDuPjbosPuKV9fQKzodnIoWeMWF0IhTxFJhHfC1Pp0kPeXhIVBuwutOk92UNbpczUndv0TLib46mLjOeHKEJdSEeGQk0_FD-BO1HoqNUv1IJ19czEZoBfxcQoJx3LIIJzZONI5syLYYNmzE5qZF_U66qG18YXYYX70rHbwxXaOh7CChj50BXN4MWbu-C9MZrRDlvhoqHd9YiEmi0O6DqqdVuvMCOM9RI70eQJVZHffAakff4ndiM0p1uG1DZ6Pc4NK93Loln4dbyty-kzUrqXBmanzAK8wqrEaiIYiRC2A9773WmL8E-r3Stqbs_9N32c75pPyJ3xEYF3smlk_kxAH_LSqK-olOFrQpziRY3OrfUbOaZUMHo4F0dIBm3uRdiRiscK84EFpzhLZHU_dDS9dXi5XN4igs56d8zUegIK3jZWxwBRiQifEbSeUMLIk5pp0EJB4taDdbEOSsD-9ONrpa4daISt7irLhkfUGLlBNPG4gn5NM4S2KhwbAiw8B5TxVyGMf8I3obRSsxwa08YfEMwHl-6qK8jNpCQpWl0m5ea_RRgX8nk0xHCq18QsXEiIiVQA1qOJqv5GT00xjU6BgNB4HylNs0MlQXnMrYx3QWcYz-7RIy0uja6khHT5b9Ap1-l3GGb9nDPDR7XBvnkLLH-XdBnv5FPIr08-CrxZaL3UGEgaPMgEmN7w1GgQn5rTvDdKpcgDjTZOO19T_TmBCDjT24cJHmlHXd2aW_xlXaIPAJpx_StgpEVo6jW0ap-ebmL91MqeukESiTSzuDY4qO9nnPb5JUGr_f9GhhL5WHCjmbTp_6Vvj5ZwyCsm4syKyqVZSGpdWJgilgAMPdtB0rSyycr6oFlgUrj8vzqHCaxD4GTiJfxGjo5oXlRGrBzxefw6VJBKMN3-Ja7CV3f5m-k5_xToBPE1dXAQuC43QNKZIJt8oZVxJnEYy9Nriv0iumzQmrvK8nsQzju4vaAzVK4w0fTO29_NP_pHMcKmwxVOS8_NDL4lu32GoDs9zISIsRd44WCBkcSsjFq2YQgR1B7CZLAln3BSXtReKpX00gP-oH8-Pb4dcxMIj83JLMBqcbMzqOmeGcGi2eX-4eoch4R9FdS71q2qOAq_bp28rETNTlIrxiCFQoAB9bBYIgvH4Si_cdoLwl65jyjkukvmQnZloobQdoK0wZaI0xNoNzNx6rWSwA3vXhcpB_7cf3cl-I37J59K8r_mDxxR-wDbPz-W8ESlPANpx2Vvn6w2upxKsN952Nq8xC66N3tHNfkQLRyh86wMeIqpHgl5z4xfISEwKyzWicxDm9PG11HANXHqT3UgYJyFZcfuz5oG7alJLV7qaLIvA4MDhQQD0gYPSsGfP1eNtAwWe8EA9_DfzbsFuOwTgEId1kgiZuOaDMMezS4C8GYXf8OcPUE7hef2dD0MQocxHNQyejNZTGUrrCFfYn-ltdz7i8eGoEWQbXvhI4BlPvZp_qa7BSpWF-wSm0kVvU5gfTFv3kNdcQjJ1WNmurwsDm0Cu68PLF75AGwh8zedPCG4nm97fO9lgPugskFnIECnIkSrVMO8mP_2G3TgKCu5ZIDRU0-spMEW4x19kjmlOCmH361mjImoogzrSm8VvNkkMlfPwJCs5MQSxYtbSdkMZl0YbgUYrV09YqW1EmU8Phio3xl_YoDQCwKcYRkgCf3dBcuD8FJaQXqLOKRh7xWK1Z5XbEDuHF26J1Kg4E5eLUc4aiiEBBkmiUJAWpHh1NsvQ9gcEHz0XtWf3rw1QCzIome093UbWZMQh56L-uEXgdLXcRu9I4_0sp5zLzQmc1S9qv8YbXCbSLuE1vKSVeJDEWVk0AboVtkLIuH-U-OzJoM7VhDhg7GUGh202-qcE2wJ-KzC_OCbZJ6TbK0omwekdf_J7Yovz-1jaHpXZbceqcEBhiXb8G5iYLFlvHaG5ViPu5V_hikowHK546Cqapj2SJFMMdPilWBNpXyWw-rLp7jzfycQ_HFFK6YwaTdnOQp8u5dplH2WXKL7BQwajSmwpTL8QyXzuMmn155EBhi795CwQCxpLt_oBPhMSYZAYIq5hextpzCXeP9R2UDDTlwlvelv2xhoxOgs2CAFigdZnazlaGBv96R-dLSsZ2oPJiCuLamM2tHocX2I3HQgT3r0_DSme1AS7v6bYyijsam6CbCAIQacitxBazio290ViiJo19scTq23pS3UZhbQODRvvW9DWGaegFw7PRvy_fVbBX5dlVZYcwPBj630QdljKkcUhj_I9huzQAtaTzZ_m146nyKo3Sq-servXWdY7xexxJAuOBjoneXHHNl1cDdz69HcqU79e2SlZ0x9QLHWw74bVwtu4mJ8SDIOct_WDfMFrZFQJv2tmuFn4l4ffXr5rSkfRSxNQr7VZ51rTj7LfsCMTPVg8yWqWMc1yysqxhQEtMW70Fu5qmznWNxG_R-WfY64B8jY4p0s-YLqExBai8jvE8eDNeehk7mhhshGLd5p3KVBbD3Ou3dHu_H7Cp0QPJo1eOXPeFu8ZjPGbYbrk-kinuoFUnf-xQfVHtN1BVZs_mBf7QqphyvDD9JvhEyrtorZB6PJ6FXp6Edw3dnwgfOYsrx8YG5egQM6xsHjjHgzLQ3nBmzVF45OezBppCNz2vEeIqT7xhdJJYUF07Ril-yBwkGPeUKdgIzNtvItyDivVnsQit0q9MwNdgN7kwHrTFpNdWy44V5t-AmEeLbDnX0zEALcVc0uVhmRcr7HS2gZ1eVGWHbikvbW3nmMmJbSanLfbJdtwknsdCav5u9FH4birPlmLAhPpVTu1VDArBXEfTCMS-ixL3xTBfAVJD-tiAConKQcsDLChXuKocC3rKnXpAM6zRG1NeKiVkfx68wpPUQrKfTt7SNMSDfryHKo3hdUPDMdLaOBdoj5afTQfpmhU1h8ZYTan2cgoXFWpB8Q4qw-XW7Ilg43G8Z85J26r7750OnOC8YfTEJ561_RBcAGXOk8Tg73hqAdOlhUPIhQB4weICjcnQDMm9RFaUMjJucjgg1JjCPCbE5G6tZnbwcCPNjXxdQpJ1w8MJyhpvJCHxazkTUyKWbEGISXlCzIcYX2dlcMBJlLTQ3moOiQ46bOiN90MguHR0wbZvxwi2ZyzGTScH_fmwzM8kd-Hjp0r8D56j6BMdOGGbepp5fTgcsDIytaqUnNqRl6kn5a0A_6daZOScP9sg7Sl2hH04Q1GoKS8QMr1fj3WfgaDtu8NjfhdQvS4XjcVwZgFPrfM1z49esC2MHedSpWxbIkasGP39R5y15Q5p8ISVCWNNy-xd8f62o5FkCeHcpdy1YKpFVHYURZq_6IAHiH2WSdjSr7mlnCW5BrdwZB11Eh5ubyQbr58l2z_ej80nSp5X8MCABI4I4t1R57x-FoLYZijksPaZvnz2Fy1YEztuhYs9F9Kwr30G_ONvFA8_oJT6s6tmknulu3a67j10S_ker7eFBxQL9A7jk7AE9i1D1ISHu4IT_q793kvAaTWPNOH82JGf1juHh9nVqgsCWOxuCBhy_oTocGvGo1iL3NJbbQPKHLmXEt-JEZgCplu_pEOYiNQkPv39Muo8GfveR5pqRc07_vPJnsphyGQgNyrC1wMOn3GNbO9hk4NO2LblB_xzZarDOVKLAcdcdErkwWLGY4Xsw1L_O10KrdLnuiYquNKc9QxEqJAABgJ-XwRBrBZ6OgwGgdayPeVrYesFPNlKd9fEfW81U9-aUiUOWs9_YiGwDNwTyjWBkDnqV2Zf30rQCPa_SjIMoJGKXvC2knvrvmVodlka3STgQvoFRO4ry47-pA822vZBHx2AHzmInbFS9rAfDi6CmG1SpR2t10LhUkY4ict1IV_TiY0hVScsm-esSCv6ukRnKYuznBHOOxZlPG7yh9rRtFOoiS03uc4ZhiC7bYhFuBPP8n26GAcIA2Hpb-8RRQwsbYPO2INAP6UfH8v3DsIDDFzN5MVMfeaVxfeNBjZoVA2vOEsFzssJu1QhqVSS0XBvSgxsxArCz37ryd1l-hvfE8qfExnR6YYuEvrHuyGTD7wDApaBjGZkEtPl52uDSYWfqwcisxFH6Z8XkjuwCqTjycQ1g4fDXkBxu8lmWT-kiWDggGAAEiUVBD4u_5D-2N2peiOZRbKArOQ1XXj9Ed4j_JwA7PwQjR6LkAATIKDUgFGUZxutLAloKbMw0J9BdsSG9bbBnUGbcfrERYTLRjpr3mFGR1CfErJtsTZSVfv02fQdgCJ5bFYzPs_8UZ0bo4b4CoFQKThzzvdvqHrumE0EoLsH1BRu__ViQaoS7WPCzZ9r0kHSkFLpf0tWj_dGP68xP2iA2Ar4bKhLJTCcGRrbGFipQFQGREYC40JXGzLR1SgLvjgl29Z2HlrNxLO2YmmA-2XA6gAcyCaz5gGCvEFHrdTwu0vWWyW8DC2mrKvEYgNER4qVlUVNCUeNjhAv9WEHF0XkzRHYr4utLdslvRUNsSVkiJICeyqkbV2zyrJ3jGPftEyLMvD7yviADD6Dg8umqU8C1ZVCTdKAXF6KUDuoGS64UCWt-cKYIIDhyygYdjNggXZxRY27gbnHt32264I_VkJ-JaVMKAfaUiAzbI8KaAL66k24guQMopCVvXYlS7SoxD9V77O0uGQh8OBLBsZBRnHpA4tulKo1Pj_rMkCLdHm-fQlHmcjZW_KWX_2WG6FWRx42TEaWbIcmj9_TmMmR_3dUO68wm0epU7vcrZSW4Q8SDlzC-uoIsZ6OTS9agfYdP3DIfUACb8y1o8_T0k-c0FFS-Ue39b6CDbRfh3qih8jn_S_qedTBK_dr3FnksOnJT_wd3eeqXB-jw3nPDzCnhOkQ-lsv-Shcmbp1t7eV_qkrz1TVB5k6sJyuW_4rm_VUwMdlLfcGUIs8r5AxjJThRQiqOi7uy1un4dcrf3-RnA44_3Lm-IQIgZafGebUxr4_FvOlTT8qziJYNuMYZpT04BUQ7NAIapLP9zJOkwsEuHLGxKCZBhUhkxoIPz_LhPyQQQ6od3YlrNwJYGCaF3qgQqE3Q_7wurtq6oE5BqcDpcnQvMa6QWq1Vo5czlp8mmrEq4V4hVnKP39Gd9Kpc9Wie68nIBxEDSvPZ_I4QTQbYnsuIzTu9vh8ikT4bEhFqDETEtaPnDASMHihIEFeYlkQUIauh19J8EoQ5SA-2uGPWV8y0noP2L5bNoWlC6Z3ShHKnZ9Ll2mjLj_EAS_GX_pYfWeReCxSNjU-PxVB0belOlytYX1MTv1goGtUPgYuHWqSVwJwLGRAGa3mqkn4oFBJK7LCHMT0_AQqQoyfX2C5HznTpPY8uNr5d73WSgHVxbeMKIoHf0wtJe-EDidc0KP7Gplxcs-62JUmKHpeG0rgnoocnbEBMrZN2hoL5s8PhfyayPx8yGloDrjl6eGcWV6svvIfUyeludIXgmrlbgmUjTUAPliQKmHtcODYrDKljiBT25edEKRhj4jj9N28F_-vtWpbOdeFGNijJVvL21jwkZD-kJlk2paQAtUxnqGQZIbacTPqfn8trdiyS30o1w34IyHTEMNno_a41kyUqzB4V7liEgvMPzCQWuRBQhuSfd0vAW6F_yDBRUrcLSZzro7diuDDzxSEr96ODZFZUennq4zh8kSKMZ1idi4yFPij7YVYTdnHqogRPxa-NERgTZA-ZXsfNOpEYHWLytdSLTkZu_BoLoq55X0zDD53OaagzGT8rN70aOBgc3Jqa3iYdYDn8FHKK8UXllI8LhCsSTOxE8Tpz-LOrGKc0tOxwC-3arTlRt75N8BNKGEwkpgf9x77e7BT1VR9wqnXkl31HiS2WODH97paBffhdOSvYSh7uL6ypmUJamdxHmrGRGhj2g5vWJYeqwISwiYBjQwvIiEPL9MJEvABWKLgkd52BAO6hdJBypTBWD3SBnXXMWmlPwbbXZaHkLCuJw3K2OfmHdxApJdVFjuYqELkz2PQ1JRzLmOAsUyZwFj-4O23ESgI1ns8LqjAGrD-biv2rKT8sgB-v9KW8kGlY8We8tpoj826wNokUOhBJ3uOOXZxk6QWpLQwEuSBI1uaZISnldapNcvAn2fa0quVkC-Iu0ZSqIyu0uktGNq5AugsUHemdojz4amIbdaIc5RamF1fcZFlsXi3xYJoEIZdKTYD8l2UaVJz2gSYHvZ64SEr6xYOoDJJhnOlRM41C_4wELFqRqvMpYtE0lWEElYm-QkmE3srG6j6yizlLOPw9OMrJ3IYoteIJlwzkKp_fLm7ouifckM15Chf1xyvtAJ7mgk2yilmgwdtfLHR2wAPlP-4xu2SjLK7aydh_O5fM4QWffiOE6yMpijueg_0MbT1FV15NLM1m5hug0fAmFLe2KzE9uTy2GXWAKO-o9M1eAEsxc1pTWTgMoTH1JMIdF6cljURScTYgfjYAbyj-rC_WSlAan7k3F7y7EFTvZtNkdxRvcS-4Z6ULJOV1kA2ODHqh0zZs8N6iDrMiYNfWeQvR4O2qg5XThTse_SNo81hZLALCoOImvod4kAjEctRUx7lRz9_BSCN7cD3vnpqzMG0UbLuHRma7-IbmlFllp3gTG5aOzOoSJsiDwxjoQ_k2YBmyYkoy1xf63hW3d0k1K1_rbA8fM2ivoH5raF5IyP3DI8vpc66iy40wok8y5hpbVbhMo9t7Ff-ghUT_VEAlzLAzKM2pnn6IFrn9W_GROHuAwAhwTZyueRcQw1d_pyDG0tqZDOTDOFNg9D0616o7ufW_aZz4JvMxogWmyfyxb9HEch0JMZxT9UiXyqJUlmGm4R_9lK6hTio5Dj0mglj6pNXImgbn-glol_j1-pj9pqFcFU6NgnMV5n0nEwg6R7RNM2tdxQnDdJA02i09IYJWIRrHirvsAVK0ncxKdPIrVnQsK2-ux9GSAmcG_Hf8k2DCiy7w4Fb8VPtHwtuLBeisqlRfiHdMdl26_vZY9KzA1D7FR0tLgHtdTRAe06MKOZScNRE8QDSX9gYAGmqDBlTCURtjbYyxNLvyYtdwcchkztn9gZvn_PtbT5oIwp7NUCCxLZLEAb1EHExRLWKTpxneGG_lsthxI8TYoKLS_ryYByirMCv4OntnjoaGdO3UqIJOjW6jh8WXx0CRulYWhF2PYMlOt6KeFxyBBirDDkM7J8G2FFRuFho5-0iQyBm7O5wVVn7IlVxqg3g9ccjuDCGx7lCXkEoHdk8En7AW7euX2NuMO-ypPVCltOtSnhcmz8eV0odnDdmJRhyOC5uAG4nyJt7zHj734XD4JbOfcpN7NFgWMwqZDIiS_5fjCYTRgQH9uYTqTG_D5zL-7imi-OFJxf_QsxflRButga0a1ewUqhvf8FHhdRXbFBFr5zh33KD10CEipgwr6d81356K4PMU_VCwr_u2Ef3vTTWgA42SK7h0Y7tmxqkPxn8_nvveqC0LU1DnlpFmbtCtorTLZmNkYVjk151VR3dR6zTFgEnQmES57H4FSPpPAjtNei4mjLHUBSlaSa1nZ1Uaww4j_ZAhOC3VWvdIig4EzQShtVfyaZc_E3cD_2R5wlTjzqrVmwpq7wYDhOMoBgvlwkr5H9WMPDaX4Y8IEc53TOo3Y7JEVI0-ms_tgG1Ay-0ixY7BUtflTQNz-mPSKa_7FO7FoaPh3V4hc05TtYkLoBg_dZoZdFhg1qOoVHB7m7CISjFZmBvdsHmukI8NsRllHZ3yUpOMcVZJDkGAks2Eece2etCytogCNk_1dM8A-u7rlPI0q4pxSmzU1wuoHQD_EZ227b4qheQlDWb-iJlOGHzCaMdXo_5I7oOTyfFlk5LGhZXspAuK3Le4hf9zODSb6tMEGLN5LHa_wrcHm3lsIz6JQU5xe8GVgoX76fv1KPN0-fQQ3Mdvp-VQW49w_7xfTYacc_Cogx0_dUIywNGnER_75rtywXyMmkFiu_qS92jsKiudgeHaz5u1qzAOJCx-nuJywAqJPNhQKbOQ8vEGwr12XRDQi7hQjncN-rE-3wPA-zqz4Exin8ZUhW_qsFPtJ9IV87mPD2nlajFI7ETCDckAB1g851dBkFHq2znhVBjtLO22qJau8iDcuzjkc0vnU2zmKEEHiJusdJxqKxTUEwB-9-X5IccAHZoQgrkmPH7JiLIWjK6cvwpn6MYZ1vWnKiLQmAlHJW-TNfOU7kixoSvIZBxNkgAt63LYCNFvpmQEeKUiI0pd9qHEBHmeVxFAmdmO-Cl2vxylXn96oHpqHiIEMz_NOkkyEU8mmv4rTXXCu_DBGdUfzSw5HQbL4hAmY_D4Axew435oySU6XRPBufJdyRBrqFEyEn9Xc-8vLu4uFkJ_cYKiMXIzwuB8XXal_IaKUIulwyaJRVRQGFQ707KEQPiJM1aKoe8VkiH6DEB_OS1_Uxug54zMj4rwI8NwnHbT9vvwdGLVP9ySoOvNXazK8C0m5GQXOTMGqE99Rv6Fnnl-1QUp68BnA38Is9EzsTBbdqRQ6l5214tNomRePXfns_L3mjPVuIeuYvdD1jbjgUcvTSzwOjJYSypuEPQJk-Y1hVIsVnw7u8Ftx7YY_D1jzAhXBOgdah-Ir4rBMUTZJLcwzYWp-cxqjOPbAI9_p4abdzrAMpTnKo68Cs0kFKZoA0YQQo5Sh3UFHgPCb_GujB_sqXHVUEYhmIP_j9SZcSJNjJ45eP8gcjno1PlaJk7jiwAF7ezTcFnB5Ger6K199KtQYbL5TXbN3c7newo5eoOkn8_kWwbxe2n0QJgUPkBVkoy-n0uJ23Sz9DgPxu8COuwDVt4579rfkFChloh3nienco9n7f06nyjeE_RU3edna9Z6lgc7UKCSNFRKZg4W9Kch8m0dRGxeeGVHdqykaBhyu-Go7cpYWH6hvEN7rwLS2SUjtAiWOFlamfMhFQgUseifCUqPd8xXgKeZN-UT-1O5Zy05U9TMYFhMXHb2_Bi7Z9qfeVCdRxX4Vo3YYtGy2oRRJLSXWNuHgcHDlHyFdr-46vrxxuJ5YhByBGuJLCP7Xi7v5Txh9oqh0X8ZRFoOXFN_IZBxNujGn0adVNV8uXyYO0xWyhMUPcuA3XcConwFmJ-WuPEJvYybpAELXxB_lxZBnXWsComkvrRB-kKeTC4IoWiLpiRsjcBVceIDrKLIqHCIVE351lyUBgBJBdCV2DQkmJB4kfcFX_VBI3bjpTGGflC4TnAqXmHEbz7B6gnKqEttGFfXxrBOkBKPTbHjlLrEb-wMKx6XUa3U7Bm9hJVK5A1_4bl0VRm1V3amkJZ5me4PAcXbqSsjZ2SJu6qWWvr_Idh5zWLm3oUTUea7RBAnnyyTcJp-zUvcRCJdCVlLUoTt_vzxsqpg3s2LykaZotJSFNgTtBUwrDu0aH7C3geOEcszEmMx16bmeIdsn4sALH0w2IZuKZYRGlcToHjkiPPZv_RM4CJQyN1aHZUOD8DZ8piMHFsx882UFKnPH0YlNfA6WC7G-3jlW5uiabdzhTTA_xQXLiBAtjC-Gf8VwewNqfq1RLmPskeg7XzLCC_DoKWo0BmZXZdxKavK5OxkIIm3OiuqsG9yaxJ-YPk7aTNdPrqjP9gfwLa_QG83q2HolcsWqe0NcxO86cHN8DyhxpTZ25QoafVJM8ULL_a50P3zyqiLQVUUikkC8gxGWgUNKVXZCxU9fbhJNNBHX7St9dkx7oydy81he9SID8Ytap5eiju4P0RiJBYrfUlM684TDTh_311BuWYXXLnznOJ6ik49AOMvLKYpL4ze46fD3PXc_JJ0rqQnFPw7orz1djho39ppLlU5rT8h7DDC74nG9C6pWVxso5I_aS_UX6CEAPy7azljpqgbA-93S_grHqGAFwfwksEslSAUd0KnKc9Z-GfyO5-9BOpTAFH-EdIktNMSbSOMxKqIaEqp-WXUEoScJzwqMoIW3jw_UlTi-R899w_F1KTGuZr-cwW4WGzg3ZC7Drl5KHZE1KB8NiVa3Ff1VoDRRBcg_Uu4mrImrfP7bqdpXi_035EIN-QO53iZcfjIiw0MudxuOE2D8td7J06ob-rFJJ-JyTBGrOtbrSHYqYig3CYfPa0e6AV6GbMdiSYoaiqDtWBBuCbLDW_jcfsLtd5uPgckm08KaW2dSRvzHCMiwysKMqEdcx7FVfg5FgHx6AdMiwPZMMABJuFPG1ABbW_Bv1IqnWP3vx1IIpMAz3InrIbf9DzdRygiOzbo1_u9sqCvCLs0so3Ib3yfnyPn45CA9DbDjY9oQo5LfAhv8n43RIq5UgFNtGwpzitZr0JKKMxGch8A9KjXFwloKXljxtx_aMPAtO4OmnU3NAwKG9DAWE_2ette0LwMIfiZsC24WV181Jj8CEibcR90egksp-B1Pxh1-5ZMHsZ2qJIKrq7Dena0lLsMX8YqbVztv-ayCpMW2vPI13DAxDvd2xAkNAe7gXGkCmLk2-r04K-MQjBxQ3mgHr4J4Rqtb9wYLsupkl2JfRIJDpILTvbvNHa2ewqC64foBZpwftItDdZAs5tHBkIX_RMRn5xgI4MIvFOUzrEjvAKXjWYs6pIpLSujKHTsj16DByu5lGNliJU34NI7XL9_vHuggqzTGDpOrNDSh4LB1HzTs7WBagws4oCqhS9ya3qzGM9S-P-UyEu5--S__PMv_6MKHzSy0aH3-Cm8z-fWzI-1hqCfwouY5B1KCrF_XwRhqpn-qTy5N6a5ocZmtdUmI6ig7Y6GGVX7qR2HS5myPvqCwTMkFqyiKUP7uLiT1pkCeBoVUTdqdbYYxQcsZH6AoNiN-GlLRimkfr0oWNK6NRH59piDtHH1pxKXezl2q-UWSK-noU06t_Vp3A5lxiN9jC3R_alD-TXqzRRTuO66PGjobgKFBySitvJPm8UOrL3im4wqtWXFnmzgPnYwH0uiyIwSGERS9Q5nnT7jyw1szrhWMurf41WXZsbbzxorWXbX24WREK3PaQQVHPa3F9YU-Wjt2fpRTntsIB1gr_q7MEsGnQ30xEcPC_OTH12J1k9XPYaoyl0EqCnSy_Rs5x5SW62W_Q7BP_309hRXVT4fLWPs5xndovfb9u3oMnj6Q5c_z_wJgWnnjp5LOuwU1R1BihHDKgobz1nTJ3hhjUNksRBxdVsoj7wheH1t_P2NdObqhzMmFzHjEO4zy0D4s78ouu9N_IN1K3lMtR-hk9LMN9cmpRN6B8nTkTjz027KrCkLrK2ddL3QnMW_MZxQLpL.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LW1pbmktMjAyNS0wOC0wN3xvcGVuYWkifQ",
+       "format": "openai-responses-v1",
+       "id": "rs_011cd801455e4c19016adbf13fb0f487d1ac9958659c900687",
+       "index": 1
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 12783,
+   "completion_tokens": 6388,
+   "total_tokens": 19171,
+   "cost": 0.01597175,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.01597175,
+    "upstream_inference_prompt_cost": 0.00319575,
+    "upstream_inference_completions_cost": 0.012776
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3008,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-9-01",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "risks should be continually identified, assessed and managed.",
+    "explanation": "Both UK guidance and principles expect a risk management approach for AI systems with continual identification and assessment of risks, differing only in wording and framing as a principles-based expectation rather than the EU's phrasing of a formal established system."
+   },
+   {
+    "requirement_id": "REQ-9-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK guidance requires implementing appropriate and proportionate technical and organisational measures to mitigate AI risks, which corresponds to implementing a risk management system, differing only in being framed as good practice and proportional guidance rather than the EU's mandatory wording."
+   },
+   {
+    "requirement_id": "REQ-9-03",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "providing documentation on key decisions throughout the AI system life cycle",
+    "explanation": "UK guidance expects documentation of key decisions and governance across the AI life cycle, which aligns with documenting a risk management system and differs only in being presented as regulatory guidance and good practice rather than the EU's prescriptive requirement."
+   },
+   {
+    "requirement_id": "REQ-9-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+    ],
+    "uk_quote": "regularly test or carry out due diligence on the functioning, resilience and security of a system.",
+    "explanation": "The UK expects ongoing testing, due diligence and senior-management-aligned governance to manage AI risks, which aligns with maintaining a risk management system and differs only in tone as guidance rather than as a statutory maintenance obligation."
+   },
+   {
+    "requirement_id": "REQ-9-05",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23"
+    ],
+    "uk_quote": "throughout the AI life cycle",
+    "explanation": "The UK principle explicitly requires risks to be continually identified, assessed and managed throughout the AI life cycle, which aligns with the EU's continuous iterative lifecycle requirement and differs only in being framed as a principle and guidance."
+   },
+   {
+    "requirement_id": "REQ-9-06",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence",
+    "explanation": "UK guidance expects regular testing and due diligence on AI systems, aligning with regular systematic review and updating of a risk management system and differing only in being advisory and proportionate rather than a prescriptive EU duty."
+   },
+   {
+    "requirement_id": "REQ-9-07",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c24",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c4"
+    ],
+    "uk_quote": "assess the likelihood that AI could pose a risk to safety in their sector or domain",
+    "explanation": "UK guidance requires assessing risks to safety and recognises impacts on rights across domains, aligning with identifying known and reasonably foreseeable risks to health, safety or fundamental rights while differing in being framed as sectoral/regulatory assessment rather than an EU-rule for 'high-risk' systems."
+   },
+   {
+    "requirement_id": "REQ-9-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "assessing the risks to the rights and freedoms of individuals that may arise when you use AI",
+    "explanation": "The ICO guidance requires assessing risks to rights and freedoms arising from AI use, which aligns with estimating and evaluating risks in intended use and differs only in framing as general data-protection risk assessment guidance."
+   },
+   {
+    "requirement_id": "REQ-9-09",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "ico_ai_guidance:about-this-guidance:c11"
+    ],
+    "uk_quote": "risks should be continually identified, assessed and managed.",
+    "explanation": "UK materials expect continual identification and assessment of risks (which would encompass foreseeable misuse), aligning with the EU requirement to estimate risks from foreseeable misuse and differing only because the UK text does not explicitly use the phrase 'reasonably foreseeable misuse.'"
+   },
+   {
+    "requirement_id": "REQ-9-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75"
+    ],
+    "uk_quote": "use the outcomes of this monitoring to improve your system or decide to withdraw it",
+    "explanation": "The ICO guidance expects monitoring outcomes to be used to evaluate and improve systems post-deployment, aligning with evaluating other arising risks based on post-market monitoring data and differing only in being presented as guidance rather than the EU's formal post-market evaluation provision."
+   },
+   {
+    "requirement_id": "REQ-9-11",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK expects appropriate and proportionate technical and organisational measures to mitigate AI risks, aligning with adopting appropriate and targeted risk-management measures and differing only in style as guidance rather than an EU prescriptive command."
+   },
+   {
+    "requirement_id": "REQ-9-12",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "consider providing guidance in a way that is coordinated and coherent with the activities of other regulators.",
+    "explanation": "The UK expects coordinated, coherent guidance and consideration of standards across regulators, aligning with the EU requirement to consider combined effects of multiple requirements and differing only in emphasis on inter-regulatory coordination rather than explicit interactions of Section requirements."
+   },
+   {
+    "requirement_id": "REQ-9-13",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "UK guidance requires mitigating risks through appropriate measures which implies judging residual risk acceptability, aligning with the EU requirement and differing only in not using the explicit 'residual risk judged to be acceptable' formulation."
+   },
+   {
+    "requirement_id": "REQ-9-14",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "The UK principle of managing risks via appropriate measures supports assessing overall residual risk of systems, aligning with the EU's overall residual risk acceptability requirement and differing only in phrasing and non-statutory framing."
+   },
+   {
+    "requirement_id": "REQ-9-15",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "embed resilience to these threats into their systems.",
+    "explanation": "The UK expects developers to embed resilience and security into system design to mitigate threats, aligning with eliminating or reducing risks through design and development and differing only in wording and principle-based framing."
+   },
+   {
+    "requirement_id": "REQ-9-16",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:about-this-guidance:c10",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54"
+    ],
+    "uk_quote": "implementing appropriate and proportionate technical and organisational measures to mitigate these risks.",
+    "explanation": "UK guidance expects implementation of appropriate mitigation measures (and use of approval/testing processes where needed), aligning with the EU's requirement to implement mitigation for non-eliminable risks and differing only in presentation as guidance rather than a prescriptive EU duty."
+   },
+   {
+    "requirement_id": "REQ-9-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the provided UK passages establishes an expectation that information equivalent to Article 13 should be provided to deployers; the UK texts discuss informing individuals and lawful bases but do not require providing Article 13 information to deployers."
+   },
+   {
+    "requirement_id": "REQ-9-18",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5",
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c35"
+    ],
+    "uk_quote": "training requirements, policies and incentives",
+    "explanation": "UK guidance and the white paper expect upskilling and training requirements as part of governance and accountability for AI, aligning with providing training to deployers and differing only in being framed as guidance for regulators and firms rather than the EU's prescriptive 'shall'."
+   },
+   {
+    "requirement_id": "REQ-9-19",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c50"
+    ],
+    "uk_quote": "must understand the needs, thought processes, and behaviours of human reviewers",
+    "explanation": "UK guidance explicitly requires designers to consider human reviewers' capabilities and to test assumptions, aligning with giving due consideration to deployers' expected knowledge and context and differing only in being phrased as recommended good practice and design guidance."
+   },
+   {
+    "requirement_id": "REQ-9-20",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26",
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54"
+    ],
+    "uk_quote": "regulators’ implementation of this principle may require the corresponding AI life cycle actors to regularly test or carry out due diligence",
+    "explanation": "The UK expects regular testing and due diligence to verify functioning and resilience, aligning with testing to identify appropriate risk-management measures and differing only in being guidance rather than an EU-mandated testing regime."
+   },
+   {
+    "requirement_id": "REQ-9-21",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c75"
+    ],
+    "uk_quote": "monitor the statistical accuracy of “hybrid” AI systems",
+    "explanation": "The ICO guidance requires monitoring statistical accuracy and using results to improve or withdraw systems, aligning with testing to ensure consistent performance for intended purpose and differing only in being guidance on monitoring rather than the EU's explicit testing mandate."
+   },
+   {
+    "requirement_id": "REQ-9-22",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01",
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c26"
+    ],
+    "uk_quote": "technical standards addressing safety, robustness and security to benchmark the safe and robust performance of AI systems",
+    "explanation": "The UK expects testing and standards to benchmark safe and robust performance and comply with principle-based requirements, aligning with testing to ensure compliance with Section requirements and differing only in being framed around guidance and standards rather than the EU's prescriptive Section-level testing language."
+   },
+   {
+    "requirement_id": "REQ-9-23",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c54"
+    ],
+    "uk_quote": "testing and final validation of the system before it is deployed.",
+    "explanation": "The ICO guidance requires testing and final validation prior to deployment, which aligns with testing before placing on the market or putting into service and differs only in presentation as guidance and data-protection-focused accountability rather than the EU's high-risk-specific mandate."
+   },
+   {
+    "requirement_id": "REQ-9-24",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c23",
+     "ico_ai_guidance:annex-a-fairness-in-the-ai-lifecycle:c14"
+    ],
+    "uk_quote": "throughout the AI life cycle",
+    "explanation": "The UK principle requires consideration of risks and related processes throughout the AI life cycle and the ICO guidance requires testing and validation at multiple stages, aligning with testing at any time during development and differing only in being framed as principles and good practice."
+   },
+   {
+    "requirement_id": "REQ-9-25",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14"
+    ],
+    "uk_quote": "You should prioritise avoiding certain kinds of error based on the severity and nature of the risks.",
+    "explanation": "The ICO guidance expects defining and prioritising accuracy measures based on risk (a related expectation) but does not require testing against prior defined probabilistic thresholds as the EU text does, so it departs on the specificity and strength of the metric/threshold requirement."
+   },
+   {
+    "requirement_id": "REQ-9-26",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-do-we-need-to-know-about-accuracy-and-statistical-accur:c14"
+    ],
+    "uk_quote": "statistical accuracy as a measure depends on how possible it is to compare the performance of a system’s outputs to some ‘ground truth’",
+    "explanation": "The ICO guidance requires that metrics be appropriate to the intended purpose (e.g. comparison to ground truth), aligning with the EU requirement that metrics and thresholds be appropriate to intended purpose and differing only in framing as guidance rather than a prescriptive EU rule."
+   },
+   {
+    "requirement_id": "REQ-9-27",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "None of the provided UK passages explicitly establishes an expectation to consider whether AI is likely to have an adverse impact specifically on persons under the age of 18, so there is no shown counterpart."
+   },
+   {
+    "requirement_id": "REQ-9-28",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03",
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c32"
+    ],
+    "uk_quote": "rules protecting vulnerable consumers and individuals.",
+    "explanation": "The UK white paper and guidance require consideration of vulnerable people and sector-specific protections, aligning with considering adverse impacts on other vulnerable groups and differing only in being set out as principles and guidance rather than the EU's specific 'shall' provision."
+   }
+  ]
+ }
+}
