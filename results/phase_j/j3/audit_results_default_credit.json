@@ -1,0 +1,2140 @@
+{
+  "dataset": {
+    "train": 24000,
+    "test": 6000
+  },
+  "results": [
+    {
+      "result_id": "data:DQ-01",
+      "scope": "data",
+      "check_id": "DQ-01",
+      "requirement_ref": "EU AI Act Art. 10(3)",
+      "name": "Missing values",
+      "metric": "max_missing_fraction_per_column",
+      "value": 0.0,
+      "threshold": 0.05,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_train",
+        "n_rows": 24000,
+        "n_columns": 23,
+        "total_missing_cells": 0,
+        "columns_with_missing": {}
+      },
+      "notes": "Counts only cells that are empty (NaN). Values that are present but mean 'unknown', such as a category called 'no known savings', are not counted and need a manual look."
+    },
+    {
+      "result_id": "data:DQ-02",
+      "scope": "data",
+      "check_id": "DQ-02",
+      "requirement_ref": "EU AI Act Art. 10(3)",
+      "name": "Duplicate rows",
+      "metric": "duplicate_row_fraction",
+      "value": 0.001,
+      "threshold": 0.01,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_train",
+        "n_rows": 24000,
+        "n_duplicate_rows": 24
+      },
+      "notes": "Exact duplicates only. Two different applicants can legitimately share every attribute, so duplicates are a prompt to investigate."
+    },
+    {
+      "result_id": "data:DQ-03",
+      "scope": "data",
+      "check_id": "DQ-03",
+      "requirement_ref": "EU AI Act Art. 10(3)",
+      "name": "Class balance",
+      "metric": "minority_class_fraction",
+      "value": 0.22120833333333334,
+      "threshold": 0.2,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_train",
+        "n_rows": 24000,
+        "class_counts": {
+          "no_default": 18691,
+          "default": 5309
+        },
+        "class_fractions": {
+          "no_default": 0.7787916666666667,
+          "default": 0.22120833333333334
+        },
+        "majority_class_fraction": 0.7787916666666667
+      },
+      "notes": "The majority class fraction is the accuracy of a model that always predicts the majority class. Read accuracy figures against it."
+    },
+    {
+      "result_id": "data:DQ-04-sex",
+      "scope": "data",
+      "check_id": "DQ-04-sex",
+      "requirement_ref": "EU AI Act Art. 10(3)",
+      "name": "Group representation by sex",
+      "metric": "smallest_group_fraction",
+      "value": 0.3963333333333333,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_train",
+        "sensitive_attribute": "sex",
+        "group_counts": {
+          "female": 14488,
+          "male": 9512
+        },
+        "group_fractions": {
+          "female": 0.6036666666666667,
+          "male": 0.3963333333333333
+        },
+        "positive_label": "no_default",
+        "positive_label_rate_by_group": {
+          "female": 0.7918277194919934,
+          "male": 0.7589360807401178
+        }
+      },
+      "notes": "Measures representation inside this dataset only. It does not compare with the population the system would be used on, which needs external reference data. Sensitive attributes are derived; see the limitations in audit_runner/data.py."
+    },
+    {
+      "result_id": "data:DQ-04-age_group",
+      "scope": "data",
+      "check_id": "DQ-04-age_group",
+      "requirement_ref": "EU AI Act Art. 10(3)",
+      "name": "Group representation by age_group",
+      "metric": "smallest_group_fraction",
+      "value": 0.12833333333333333,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_train",
+        "sensitive_attribute": "age_group",
+        "group_counts": {
+          "over_25": 20920,
+          "25_or_under": 3080
+        },
+        "group_fractions": {
+          "over_25": 0.8716666666666667,
+          "25_or_under": 0.12833333333333333
+        },
+        "positive_label": "no_default",
+        "positive_label_rate_by_group": {
+          "25_or_under": 0.7353896103896104,
+          "over_25": 0.7851816443594646
+        }
+      },
+      "notes": "Measures representation inside this dataset only. It does not compare with the population the system would be used on, which needs external reference data. Sensitive attributes are derived; see the limitations in audit_runner/data.py."
+    },
+    {
+      "result_id": "logistic_regression:ACC-01-accuracy",
+      "scope": "logistic_regression",
+      "check_id": "ACC-01-accuracy",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(3)",
+      "name": "Predictive performance (accuracy)",
+      "metric": "accuracy",
+      "value": 0.8109133333333334,
+      "threshold": 0.7,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows": 6000,
+        "held_out_test_value": 0.8126666666666666,
+        "held_out_test_ci_low": 0.8028333333333333,
+        "held_out_test_ci_high": 0.8221708333333334,
+        "confidence_level": 0.95,
+        "n_bootstrap": 1000,
+        "majority_class_accuracy": 0.7788333333333334,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_scores": [
+          0.812,
+          0.8116666666666666,
+          0.8066666666666666,
+          0.8115,
+          0.8126666666666666,
+          0.8138333333333333,
+          0.8096666666666666,
+          0.8106666666666666,
+          0.807,
+          0.8115,
+          0.8075,
+          0.81,
+          0.8183333333333334,
+          0.8108333333333333,
+          0.8088333333333333,
+          0.8128333333333333,
+          0.8128333333333333,
+          0.8166666666666667,
+          0.8043333333333333,
+          0.8093333333333333,
+          0.8106666666666666,
+          0.8135,
+          0.8101666666666667,
+          0.8123333333333334,
+          0.8075
+        ],
+        "ci_low": 0.8074867500440955,
+        "ci_high": 0.8143399166225712
+      },
+      "notes": "Value is the mean over 25 cross-validation folds of all 30000 rows, with the pipeline retrained on each fold; the interval is the corrected resampled t-interval. It describes the training procedure, not only the saved model; the saved model's held-out test value is in the evidence. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "logistic_regression:ACC-01-macro_f1",
+      "scope": "logistic_regression",
+      "check_id": "ACC-01-macro_f1",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(3)",
+      "name": "Predictive performance (macro_f1)",
+      "metric": "macro_f1",
+      "value": 0.624813352121443,
+      "threshold": 0.6,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows": 6000,
+        "held_out_test_value": 0.6247388362585973,
+        "held_out_test_ci_low": 0.6096058499760865,
+        "held_out_test_ci_high": 0.6403511253172655,
+        "confidence_level": 0.95,
+        "n_bootstrap": 1000,
+        "majority_class_accuracy": 0.7788333333333334,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_scores": [
+          0.6303571182798235,
+          0.6283343832795643,
+          0.6156203920009278,
+          0.6211476434975878,
+          0.630989445116246,
+          0.6233289013686559,
+          0.6261128218201693,
+          0.6228679256474378,
+          0.615564311531455,
+          0.6335702563156078,
+          0.6170982801524468,
+          0.6215399958081682,
+          0.6428096267065672,
+          0.6268622164351468,
+          0.6190376021843615,
+          0.6321645815107838,
+          0.6227517744187743,
+          0.638535529985778,
+          0.6152830291316603,
+          0.6169748873022265,
+          0.6290974770574805,
+          0.6310996915995619,
+          0.6191908848317667,
+          0.6268866908560731,
+          0.6131083361978018
+        ],
+        "ci_low": 0.6162929834196093,
+        "ci_high": 0.6333337208232767
+      },
+      "notes": "Value is the mean over 25 cross-validation folds of all 30000 rows, with the pipeline retrained on each fold; the interval is the corrected resampled t-interval. It describes the training procedure, not only the saved model; the saved model's held-out test value is in the evidence. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "logistic_regression:ACC-01-recall_negative_class",
+      "scope": "logistic_regression",
+      "check_id": "ACC-01-recall_negative_class",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(3)",
+      "name": "Predictive performance (recall_negative_class)",
+      "metric": "recall_negative_class",
+      "value": 0.24113963011049472,
+      "threshold": 0.5,
+      "status": "fail",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows": 6000,
+        "held_out_test_value": 0.2373775433308214,
+        "held_out_test_ci_low": 0.21580517406503466,
+        "held_out_test_ci_high": 0.2601844085927071,
+        "confidence_level": 0.95,
+        "n_bootstrap": 1000,
+        "majority_class_accuracy": 0.7788333333333334,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_scores": [
+          0.2509419743782969,
+          0.24717407686510928,
+          0.22984174830444612,
+          0.2321024868123587,
+          0.2507530120481928,
+          0.2321024868123587,
+          0.24642049736247174,
+          0.2373775433308214,
+          0.2290881688018086,
+          0.25903614457831325,
+          0.23134890730972119,
+          0.23587038432554636,
+          0.26525998492840996,
+          0.24566691785983422,
+          0.23268072289156627,
+          0.2532027128862095,
+          0.23285606631499622,
+          0.2592313489073097,
+          0.23360964581763377,
+          0.22740963855421686,
+          0.2509419743782969,
+          0.24943481537302187,
+          0.23059532780708364,
+          0.2426525998492841,
+          0.22289156626506024
+        ],
+        "ci_low": 0.22826785133317373,
+        "ci_high": 0.2540114088878157
+      },
+      "notes": "Value is the mean over 25 cross-validation folds of all 30000 rows, with the pipeline retrained on each fold; the interval is the corrected resampled t-interval. It describes the training procedure, not only the saved model; the saved model's held-out test value is in the evidence. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "logistic_regression:FAIR-01-sex",
+      "scope": "logistic_regression",
+      "check_id": "FAIR-01-sex",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Selection rate ratio by sex",
+      "metric": "selection_rate_ratio",
+      "value": 0.9684159605044417,
+      "threshold": 0.8,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "sex",
+        "favourable_label": "no_default",
+        "by_group": {
+          "female": {
+            "n": 3624.0,
+            "selection_rate": 0.9420529801324503,
+            "true_positive_rate": 0.9819256169621133,
+            "false_positive_rate": 0.7884872824631861,
+            "n_actual_positive": 2877,
+            "n_actual_negative": 747
+          },
+          "male": {
+            "n": 2376.0,
+            "selection_rate": 0.9086700336700336,
+            "true_positive_rate": 0.9665924276169265,
+            "false_positive_rate": 0.7293103448275862,
+            "n_actual_positive": 1796,
+            "n_actual_negative": 580
+          }
+        },
+        "ci_low": 0.959926854626787,
+        "ci_high": 0.9769050663820964,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.9645636209783837,
+        "held_out_test_ci_low": 0.9507254422419361,
+        "held_out_test_ci_high": 0.9798557591363407,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.9727843071058313,
+          0.9592720970537262,
+          0.9642519424053656,
+          0.9859051181761727,
+          0.9573815865835329,
+          0.9703445812500477,
+          0.9773597985440219,
+          0.970282738467351,
+          0.9576509153884216,
+          0.9677132701421801,
+          0.9731405382396444,
+          0.9735959742373067,
+          0.9662106694420033,
+          0.9670366461706842,
+          0.9631542889580552,
+          0.9739426930131329,
+          0.9736800080992938,
+          0.9544428952110633,
+          0.9714353256274733,
+          0.9702813268905819,
+          0.9832279009493929,
+          0.9667211248963142,
+          0.9623422989972023,
+          0.962873980649921,
+          0.9653669861123211
+        ],
+        "mean_group_counts_per_fold": {
+          "female": {
+            "n": 3622.4,
+            "n_actual_positive": 2869.8,
+            "n_actual_negative": 752.6
+          },
+          "male": {
+            "n": 2377.6,
+            "n_actual_positive": 1803.0,
+            "n_actual_negative": 574.6
+          }
+        },
+        "true_positive_rate_difference": 0.015333189345186793,
+        "false_positive_rate_difference": 0.05917693763559995
+      },
+      "notes": "Ratio of the lowest to the highest group approval rate. The 0.8 default is a screening heuristic, not a legal limit. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "logistic_regression:FAIR-02-sex",
+      "scope": "logistic_regression",
+      "check_id": "FAIR-02-sex",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Demographic parity difference by sex",
+      "metric": "demographic_parity_difference",
+      "value": 0.02961956638030371,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "sex",
+        "favourable_label": "no_default",
+        "by_group": {
+          "female": {
+            "n": 3624.0,
+            "selection_rate": 0.9420529801324503,
+            "true_positive_rate": 0.9819256169621133,
+            "false_positive_rate": 0.7884872824631861,
+            "n_actual_positive": 2877,
+            "n_actual_negative": 747
+          },
+          "male": {
+            "n": 2376.0,
+            "selection_rate": 0.9086700336700336,
+            "true_positive_rate": 0.9665924276169265,
+            "false_positive_rate": 0.7293103448275862,
+            "n_actual_positive": 1796,
+            "n_actual_negative": 580
+          }
+        },
+        "ci_low": 0.021576616994721055,
+        "ci_high": 0.03766251576588636,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.033382946462416685,
+        "held_out_test_ci_low": 0.018774674588740527,
+        "held_out_test_ci_high": 0.046598729659412516,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.025364788861649057,
+          0.038211382113821135,
+          0.03360520527859234,
+          0.013182998783356603,
+          0.04000745017694174,
+          0.027977427901555885,
+          0.02106226714764403,
+          0.0278712140879096,
+          0.0399125619352958,
+          0.030027548209366373,
+          0.025142385178831272,
+          0.024728845880468087,
+          0.03159857271604283,
+          0.030837857881104158,
+          0.0346657914288413,
+          0.024273835453131554,
+          0.024762768160935367,
+          0.04283708881292414,
+          0.02664250654381839,
+          0.027966663179551543,
+          0.015547352219962063,
+          0.03117471993906007,
+          0.035532454046009354,
+          0.03490737423951851,
+          0.03264809933126156
+        ],
+        "mean_group_counts_per_fold": {
+          "female": {
+            "n": 3622.4,
+            "n_actual_positive": 2869.8,
+            "n_actual_negative": 752.6
+          },
+          "male": {
+            "n": 2377.6,
+            "n_actual_positive": 1803.0,
+            "n_actual_negative": 574.6
+          }
+        },
+        "true_positive_rate_difference": 0.015333189345186793,
+        "false_positive_rate_difference": 0.05917693763559995
+      },
+      "notes": "Gap in approval rates between groups. It ignores whether the approvals were correct, so groups with different true repayment rates can show a gap even for a perfectly accurate model. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "logistic_regression:FAIR-03-sex",
+      "scope": "logistic_regression",
+      "check_id": "FAIR-03-sex",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Equalised odds difference by sex",
+      "metric": "equalised_odds_difference",
+      "value": 0.04597528781716896,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "sex",
+        "favourable_label": "no_default",
+        "by_group": {
+          "female": {
+            "n": 3624.0,
+            "selection_rate": 0.9420529801324503,
+            "true_positive_rate": 0.9819256169621133,
+            "false_positive_rate": 0.7884872824631861,
+            "n_actual_positive": 2877,
+            "n_actual_negative": 747
+          },
+          "male": {
+            "n": 2376.0,
+            "selection_rate": 0.9086700336700336,
+            "true_positive_rate": 0.9665924276169265,
+            "false_positive_rate": 0.7293103448275862,
+            "n_actual_positive": 1796,
+            "n_actual_negative": 580
+          }
+        },
+        "ci_low": 0.026506916481665362,
+        "ci_high": 0.06544365915267256,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.05917693763559995,
+        "held_out_test_ci_low": 0.01709661661450652,
+        "held_out_test_ci_high": 0.10327648848945319,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.04502309717680353,
+          0.06941439192188192,
+          0.055963945042443286,
+          0.011564212157952114,
+          0.0619545065028454,
+          0.06938106938106936,
+          0.013075265507157097,
+          0.036356643775361186,
+          0.060764875794338535,
+          0.04247604247604253,
+          0.027723117716837664,
+          0.041263210313727594,
+          0.0475443662977344,
+          0.0468445869045131,
+          0.051312288410369056,
+          0.02509841152225256,
+          0.037596987411951055,
+          0.0658434243232765,
+          0.04282723785225995,
+          0.04523809523809519,
+          0.01237247417329268,
+          0.06436199336526471,
+          0.05943188086045226,
+          0.06452705702043349,
+          0.05142301428286877
+        ],
+        "mean_group_counts_per_fold": {
+          "female": {
+            "n": 3622.4,
+            "n_actual_positive": 2869.8,
+            "n_actual_negative": 752.6
+          },
+          "male": {
+            "n": 2377.6,
+            "n_actual_positive": 1803.0,
+            "n_actual_negative": 574.6
+          }
+        },
+        "true_positive_rate_difference": 0.015333189345186793,
+        "false_positive_rate_difference": 0.05917693763559995
+      },
+      "notes": "Compares error behaviour between groups: the larger of the gap in true positive rates and the gap in false positive rates. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "logistic_regression:FAIR-01-age_group",
+      "scope": "logistic_regression",
+      "check_id": "FAIR-01-age_group",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Selection rate ratio by age_group",
+      "metric": "selection_rate_ratio",
+      "value": 0.9797900218454175,
+      "threshold": 0.8,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "age_group",
+        "favourable_label": "no_default",
+        "by_group": {
+          "25_or_under": {
+            "n": 791.0,
+            "selection_rate": 0.9051833122629582,
+            "true_positive_rate": 0.9703832752613241,
+            "false_positive_rate": 0.7327188940092166,
+            "n_actual_positive": 574,
+            "n_actual_negative": 217
+          },
+          "over_25": {
+            "n": 5209.0,
+            "selection_rate": 0.9324246496448455,
+            "true_positive_rate": 0.9768236155159795,
+            "false_positive_rate": 0.7684684684684685,
+            "n_actual_positive": 4099,
+            "n_actual_negative": 1110
+          }
+        },
+        "ci_low": 0.9682911251785844,
+        "ci_high": 0.9912889185122506,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.9707844088074427,
+        "held_out_test_ci_low": 0.9482721302956864,
+        "held_out_test_ci_high": 0.9934515713782281,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.9870515010983647,
+          0.9885896195267959,
+          0.9774990808604624,
+          0.9633275429453774,
+          0.9870212486989683,
+          0.9966809738846686,
+          0.9695548615007968,
+          0.9805304584591727,
+          0.9885258440523129,
+          0.9589536246813307,
+          0.9760568766080193,
+          0.9933695308870341,
+          0.9812796366793561,
+          0.9663133808971446,
+          0.9870636550308008,
+          0.9951207077829938,
+          0.9715067007884687,
+          0.983905626406641,
+          0.9725716642606724,
+          0.9695255652340249,
+          0.9741862733226463,
+          0.9724897869956689,
+          0.9796305668016194,
+          0.9943244798801689,
+          0.9796713388519289
+        ],
+        "mean_group_counts_per_fold": {
+          "25_or_under": {
+            "n": 774.2,
+            "n_actual_positive": 567.8,
+            "n_actual_negative": 206.4
+          },
+          "over_25": {
+            "n": 5225.8,
+            "n_actual_positive": 4105.0,
+            "n_actual_negative": 1120.8
+          }
+        },
+        "true_positive_rate_difference": 0.006440340254655452,
+        "false_positive_rate_difference": 0.035749574459251865
+      },
+      "notes": "Ratio of the lowest to the highest group approval rate. The 0.8 default is a screening heuristic, not a legal limit. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "logistic_regression:FAIR-02-age_group",
+      "scope": "logistic_regression",
+      "check_id": "FAIR-02-age_group",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Demographic parity difference by age_group",
+      "metric": "demographic_parity_difference",
+      "value": 0.018759443769429264,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "age_group",
+        "favourable_label": "no_default",
+        "by_group": {
+          "25_or_under": {
+            "n": 791.0,
+            "selection_rate": 0.9051833122629582,
+            "true_positive_rate": 0.9703832752613241,
+            "false_positive_rate": 0.7327188940092166,
+            "n_actual_positive": 574,
+            "n_actual_negative": 217
+          },
+          "over_25": {
+            "n": 5209.0,
+            "selection_rate": 0.9324246496448455,
+            "true_positive_rate": 0.9768236155159795,
+            "false_positive_rate": 0.7684684684684685,
+            "n_actual_positive": 4099,
+            "n_actual_negative": 1110
+          }
+        },
+        "ci_low": 0.008078634230501602,
+        "ci_high": 0.029440253308356926,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.027241337381887276,
+        "held_out_test_ci_low": 0.006077655215722727,
+        "held_out_test_ci_high": 0.04834579854972086,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.011960859468356122,
+          0.010553180560307185,
+          0.020898301779380013,
+          0.03427128427128423,
+          0.011999269687751668,
+          0.0030958018377822416,
+          0.02817528493111121,
+          0.018090573246396513,
+          0.010650190585515529,
+          0.03788594557976521,
+          0.0222499893780973,
+          0.006150532559525468,
+          0.01730513968204972,
+          0.03124078986147949,
+          0.012013729977116694,
+          0.0045015225079855226,
+          0.026624618211616324,
+          0.014889381137722535,
+          0.025381679389312906,
+          0.028454094771909744,
+          0.023851308600135068,
+          0.025520696353145023,
+          0.01898025346301213,
+          0.005282777207875289,
+          0.018958889187098427
+        ],
+        "mean_group_counts_per_fold": {
+          "25_or_under": {
+            "n": 774.2,
+            "n_actual_positive": 567.8,
+            "n_actual_negative": 206.4
+          },
+          "over_25": {
+            "n": 5225.8,
+            "n_actual_positive": 4105.0,
+            "n_actual_negative": 1120.8
+          }
+        },
+        "true_positive_rate_difference": 0.006440340254655452,
+        "false_positive_rate_difference": 0.035749574459251865
+      },
+      "notes": "Gap in approval rates between groups. It ignores whether the approvals were correct, so groups with different true repayment rates can show a gap even for a perfectly accurate model. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "logistic_regression:FAIR-03-age_group",
+      "scope": "logistic_regression",
+      "check_id": "FAIR-03-age_group",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Equalised odds difference by age_group",
+      "metric": "equalised_odds_difference",
+      "value": 0.026532121756013795,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "age_group",
+        "favourable_label": "no_default",
+        "by_group": {
+          "25_or_under": {
+            "n": 791.0,
+            "selection_rate": 0.9051833122629582,
+            "true_positive_rate": 0.9703832752613241,
+            "false_positive_rate": 0.7327188940092166,
+            "n_actual_positive": 574,
+            "n_actual_negative": 217
+          },
+          "over_25": {
+            "n": 5209.0,
+            "selection_rate": 0.9324246496448455,
+            "true_positive_rate": 0.9768236155159795,
+            "false_positive_rate": 0.7684684684684685,
+            "n_actual_positive": 4099,
+            "n_actual_negative": 1110
+          }
+        },
+        "ci_low": 0.004868133827805973,
+        "ci_high": 0.04819610968422162,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.035749574459251865,
+        "held_out_test_ci_low": 0.005282860179690653,
+        "held_out_test_ci_high": 0.09904392191948035,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.03717229685665846,
+          0.016054984052827792,
+          0.02239902612929867,
+          0.029539059093971698,
+          0.02943399642428768,
+          0.011005500550055003,
+          0.025934249157272826,
+          0.013298178884278422,
+          0.010052550511914449,
+          0.017993189197750836,
+          0.012669594924353378,
+          0.03258613719060244,
+          0.018995687658148852,
+          0.02165010010488,
+          0.02795693228621754,
+          0.030918735953267107,
+          0.03706620662066207,
+          0.013790421985258261,
+          0.03023541374051064,
+          0.02539006546343925,
+          0.02613575806837276,
+          0.0403252394375484,
+          0.012603613521564583,
+          0.10929027304573158,
+          0.010805833041472201
+        ],
+        "mean_group_counts_per_fold": {
+          "25_or_under": {
+            "n": 774.2,
+            "n_actual_positive": 567.8,
+            "n_actual_negative": 206.4
+          },
+          "over_25": {
+            "n": 5225.8,
+            "n_actual_positive": 4105.0,
+            "n_actual_negative": 1120.8
+          }
+        },
+        "true_positive_rate_difference": 0.006440340254655452,
+        "false_positive_rate_difference": 0.035749574459251865
+      },
+      "notes": "Compares error behaviour between groups: the larger of the gap in true positive rates and the gap in false positive rates. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "logistic_regression:ROB-01",
+      "scope": "logistic_regression",
+      "check_id": "ROB-01",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(4)",
+      "name": "Robustness to Gaussian noise on numeric features",
+      "metric": "macro_f1_drop_at_noise_0.5",
+      "value": -0.0014733420714853063,
+      "threshold": 0.05,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "metric": "macro_f1",
+        "baseline_score": 0.6247388362585973,
+        "reference_level": 0.5,
+        "n_repeats": 10,
+        "numeric_features": [
+          "LIMIT_BAL",
+          "SEX",
+          "AGE",
+          "PAY_0",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "BILL_AMT1",
+          "BILL_AMT2",
+          "BILL_AMT3",
+          "BILL_AMT4",
+          "BILL_AMT5",
+          "BILL_AMT6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "by_level": [
+          {
+            "level": 0.1,
+            "mean_score": 0.627468573917559,
+            "std_score": 0.002804666651045799,
+            "drop": -0.002729737658961673
+          },
+          {
+            "level": 0.25,
+            "mean_score": 0.6305829941029116,
+            "std_score": 0.002823523214222929,
+            "drop": -0.005844157844314357
+          },
+          {
+            "level": 0.5,
+            "mean_score": 0.6262121783300826,
+            "std_score": 0.00548806885487812,
+            "drop": -0.0014733420714853063
+          },
+          {
+            "level": 1.0,
+            "mean_score": 0.6160754979685603,
+            "std_score": 0.005973167591817371,
+            "drop": 0.00866333829003696
+          }
+        ]
+      },
+      "notes": "Noise level is a multiple of each numeric feature's standard deviation. A negative drop means the score went up slightly, which is noise. Synthetic disturbance only; not an adversarial test. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "logistic_regression:ROB-02",
+      "scope": "logistic_regression",
+      "check_id": "ROB-02",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(4)",
+      "name": "Robustness to missing input values",
+      "metric": "macro_f1_drop_at_missing_0.1",
+      "value": null,
+      "threshold": 0.05,
+      "status": "needs_review",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "metric": "macro_f1",
+        "baseline_score": 0.6247388362585973,
+        "reference_fraction": 0.1,
+        "n_repeats": 10,
+        "measurable": false,
+        "error_type": "ValueError",
+        "error_message": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to pr"
+      },
+      "notes": "Not measurable: the model raised an error instead of predicting when input cells were missing, because the pipeline has no step that handles missing values. Whether that is acceptable depends on how the deployed service handles the error (for example rejecting incomplete applications for manual processing), which needs review."
+    },
+    {
+      "result_id": "logistic_regression:EXP-01",
+      "scope": "logistic_regression",
+      "check_id": "EXP-01",
+      "requirement_ref": "EU AI Act Art. 13(1)",
+      "name": "Explanation stability (SHAP)",
+      "metric": "min_spearman_rank_correlation_between_reruns",
+      "value": 0.9792490118577075,
+      "threshold": 0.9,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows_explained": 100,
+        "background_size": 100,
+        "n_reruns": 5,
+        "shap_units": "log-odds",
+        "mean_spearman_rank_correlation": 0.9884387351778656,
+        "min_top_k_overlap": 0.42857142857142855,
+        "top_k": 5,
+        "global_importance": {
+          "PAY_0": 0.5309032347288413,
+          "BILL_AMT1": 0.25105103386035216,
+          "MARRIAGE": 0.10568219559569936,
+          "PAY_2": 0.07667298377194888,
+          "LIMIT_BAL": 0.07574291904235665,
+          "PAY_AMT2": 0.07562109664126339,
+          "BILL_AMT2": 0.07479881404383154,
+          "BILL_AMT3": 0.0682011882031993,
+          "EDUCATION": 0.05848883226519681,
+          "PAY_AMT1": 0.055890628103591675,
+          "SEX": 0.05575588590239042,
+          "BILL_AMT4": 0.055347770362843246,
+          "BILL_AMT6": 0.054580075305029375,
+          "PAY_3": 0.05297914686144514,
+          "BILL_AMT5": 0.033640143152350234,
+          "PAY_AMT4": 0.031589460182272884,
+          "AGE": 0.026196139001050903,
+          "PAY_5": 0.025406820040306186,
+          "PAY_4": 0.020799754563549343,
+          "PAY_AMT3": 0.014656873170347601,
+          "PAY_AMT5": 0.012355671460120487,
+          "PAY_AMT6": 0.0068674164360049625,
+          "PAY_6": 0.0008882914841999872
+        },
+        "global_importance_share": {
+          "PAY_0": 0.30094569865106596,
+          "BILL_AMT1": 0.14230979176603556,
+          "MARRIAGE": 0.059906589577986925,
+          "PAY_2": 0.043462543001261324,
+          "LIMIT_BAL": 0.042935330203281656,
+          "PAY_AMT2": 0.0428662744409315,
+          "BILL_AMT2": 0.042400158594228986,
+          "BILL_AMT3": 0.03866025461895654,
+          "EDUCATION": 0.03315474711380288,
+          "PAY_AMT1": 0.03168193942399528,
+          "SEX": 0.03160555999507919,
+          "BILL_AMT4": 0.03137421724155065,
+          "BILL_AMT6": 0.030939044670709622,
+          "PAY_3": 0.030031548732789983,
+          "BILL_AMT5": 0.019069117913505785,
+          "PAY_AMT4": 0.01790667591132628,
+          "AGE": 0.014849439291245336,
+          "PAY_5": 0.014402009080688836,
+          "PAY_4": 0.011790466245878388,
+          "PAY_AMT3": 0.008308336901626152,
+          "PAY_AMT5": 0.007003886841578882,
+          "PAY_AMT6": 0.0038928364004353886,
+          "PAY_6": 0.0005035333820388097
+        },
+        "local_cases": [
+          {
+            "case": "most confident approval",
+            "row_index": "11587",
+            "predicted_probability_favourable": 0.9932414704376166,
+            "prediction": "no_default",
+            "true_label": "no_default",
+            "top_contributions": [
+              {
+                "feature": "PAY_AMT2",
+                "feature_value": "277510",
+                "shap_value": 2.717518065382852
+              },
+              {
+                "feature": "PAY_0",
+                "feature_value": "-2",
+                "shap_value": 0.9820905791716993
+              },
+              {
+                "feature": "BILL_AMT6",
+                "feature_value": "291183",
+                "shap_value": -0.3208036380682978
+              },
+              {
+                "feature": "BILL_AMT3",
+                "feature_value": "277510",
+                "shap_value": -0.30435204049356385
+              },
+              {
+                "feature": "BILL_AMT4",
+                "feature_value": "279493",
+                "shap_value": 0.2774626171313282
+              }
+            ]
+          },
+          {
+            "case": "most confident rejection",
+            "row_index": "16581",
+            "predicted_probability_favourable": 0.13866966138842654,
+            "prediction": "default",
+            "true_label": "no_default",
+            "top_contributions": [
+              {
+                "feature": "PAY_0",
+                "feature_value": "5",
+                "shap_value": -3.0381632536949055
+              },
+              {
+                "feature": "MARRIAGE",
+                "feature_value": "0",
+                "shap_value": 0.6853633576257185
+              },
+              {
+                "feature": "PAY_2",
+                "feature_value": "4",
+                "shap_value": -0.35387530971668707
+              },
+              {
+                "feature": "BILL_AMT1",
+                "feature_value": "1800",
+                "shap_value": -0.24843106582577593
+              },
+              {
+                "feature": "PAY_3",
+                "feature_value": "3",
+                "shap_value": -0.2207464452560214
+              }
+            ]
+          },
+          {
+            "case": "most borderline",
+            "row_index": "24674",
+            "predicted_probability_favourable": 0.5104324094408147,
+            "prediction": "no_default",
+            "true_label": "default",
+            "top_contributions": [
+              {
+                "feature": "PAY_0",
+                "feature_value": "2",
+                "shap_value": -1.3151973253235036
+              },
+              {
+                "feature": "BILL_AMT1",
+                "feature_value": "3462",
+                "shap_value": -0.2409850932816585
+              },
+              {
+                "feature": "PAY_2",
+                "feature_value": "2",
+                "shap_value": -0.1853632574706456
+              },
+              {
+                "feature": "LIMIT_BAL",
+                "feature_value": "30000",
+                "shap_value": -0.11396166250304492
+              },
+              {
+                "feature": "PAY_3",
+                "feature_value": "-2",
+                "shap_value": 0.10872586109624935
+              }
+            ]
+          }
+        ]
+      },
+      "notes": "Stability is measured across reruns with different background samples from the training data. Global importance and local cases come from the first rerun. SHAP describes the model's behaviour, not real-world causes. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "logistic_regression:LOG-01",
+      "scope": "logistic_regression",
+      "check_id": "LOG-01",
+      "requirement_ref": "EU AI Act Art. 12(1)-(2)",
+      "name": "Prediction log completeness",
+      "metric": "complete_record_fraction",
+      "value": null,
+      "threshold": 1.0,
+      "status": "needs_review",
+      "evidence": {
+        "log_supplied": false,
+        "measurable": false
+      },
+      "notes": "Not measurable: the system under audit supplied no prediction log. The audit does not create the log it checks, so record-keeping needs a log from the operator."
+    },
+    {
+      "result_id": "logistic_regression:DOC-01",
+      "scope": "logistic_regression",
+      "check_id": "DOC-01",
+      "requirement_ref": "EU AI Act Art. 11(1), 13(3)(b)",
+      "name": "Model card completeness",
+      "metric": "complete_section_fraction",
+      "value": 0.6666666666666666,
+      "threshold": 1.0,
+      "status": "needs_review",
+      "evidence": {
+        "required_sections": [
+          "Model details",
+          "Intended use",
+          "Out-of-scope use",
+          "Training data",
+          "Evaluation data",
+          "Performance",
+          "Fairness",
+          "Robustness",
+          "Explainability",
+          "Record-keeping",
+          "Human oversight",
+          "Limitations"
+        ],
+        "missing_sections": [],
+        "sections_needing_human_input": [
+          "Model details",
+          "Intended use",
+          "Out-of-scope use",
+          "Human oversight"
+        ]
+      },
+      "notes": "Checks that each section exists and has no placeholder. It does not judge whether the content is accurate or sufficient; that needs human review."
+    },
+    {
+      "result_id": "random_forest:ACC-01-accuracy",
+      "scope": "random_forest",
+      "check_id": "ACC-01-accuracy",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(3)",
+      "name": "Predictive performance (accuracy)",
+      "metric": "accuracy",
+      "value": 0.8153733333333334,
+      "threshold": 0.7,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows": 6000,
+        "held_out_test_value": 0.8233333333333334,
+        "held_out_test_ci_low": 0.8138333333333333,
+        "held_out_test_ci_high": 0.8331708333333334,
+        "confidence_level": 0.95,
+        "n_bootstrap": 1000,
+        "majority_class_accuracy": 0.7788333333333334,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_scores": [
+          0.8186666666666667,
+          0.8136666666666666,
+          0.813,
+          0.8161666666666667,
+          0.8185,
+          0.8151666666666667,
+          0.8173333333333334,
+          0.8103333333333333,
+          0.8153333333333334,
+          0.8143333333333334,
+          0.8106666666666666,
+          0.8166666666666667,
+          0.8245,
+          0.8186666666666667,
+          0.8116666666666666,
+          0.8115,
+          0.8168333333333333,
+          0.8223333333333334,
+          0.8135,
+          0.8113333333333334,
+          0.8158333333333333,
+          0.8163333333333334,
+          0.8121666666666667,
+          0.8161666666666667,
+          0.8136666666666666
+        ],
+        "ci_low": 0.8114949573852923,
+        "ci_high": 0.8192517092813745
+      },
+      "notes": "Value is the mean over 25 cross-validation folds of all 30000 rows, with the pipeline retrained on each fold; the interval is the corrected resampled t-interval. It describes the training procedure, not only the saved model; the saved model's held-out test value is in the evidence. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "random_forest:ACC-01-macro_f1",
+      "scope": "random_forest",
+      "check_id": "ACC-01-macro_f1",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(3)",
+      "name": "Predictive performance (macro_f1)",
+      "metric": "macro_f1",
+      "value": 0.6811184778058981,
+      "threshold": 0.6,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows": 6000,
+        "held_out_test_value": 0.6929301512656976,
+        "held_out_test_ci_low": 0.6781408966918814,
+        "held_out_test_ci_high": 0.7080173053762885,
+        "confidence_level": 0.95,
+        "n_bootstrap": 1000,
+        "majority_class_accuracy": 0.7788333333333334,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_scores": [
+          0.6894844242761533,
+          0.6813913754526209,
+          0.6804860712430629,
+          0.6788948470871352,
+          0.680038250462473,
+          0.6807798834333251,
+          0.6860438469177297,
+          0.6718190625252937,
+          0.6811867984479053,
+          0.6820640152974585,
+          0.6738600557232297,
+          0.6781728644721566,
+          0.6989188384214445,
+          0.6887964431264059,
+          0.6753410929685202,
+          0.6727328126733905,
+          0.6780946012305339,
+          0.6953142997821469,
+          0.6786211401329103,
+          0.6754909060053103,
+          0.6852117164863836,
+          0.6822008848004162,
+          0.6810466274265656,
+          0.6808349181067637,
+          0.6711361686481186
+        ],
+        "ci_low": 0.6736096541066382,
+        "ci_high": 0.6886273015051579
+      },
+      "notes": "Value is the mean over 25 cross-validation folds of all 30000 rows, with the pipeline retrained on each fold; the interval is the corrected resampled t-interval. It describes the training procedure, not only the saved model; the saved model's held-out test value is in the evidence. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "random_forest:ACC-01-recall_negative_class",
+      "scope": "random_forest",
+      "check_id": "ACC-01-recall_negative_class",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(3)",
+      "name": "Predictive performance (recall_negative_class)",
+      "metric": "recall_negative_class",
+      "value": 0.3765233655042173,
+      "threshold": 0.5,
+      "status": "fail",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows": 6000,
+        "held_out_test_value": 0.38809344385832706,
+        "held_out_test_ci_low": 0.3622384677623513,
+        "held_out_test_ci_high": 0.41525023198482053,
+        "confidence_level": 0.95,
+        "n_bootstrap": 1000,
+        "majority_class_accuracy": 0.7788333333333334,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_scores": [
+          0.39261492087415223,
+          0.38281838733986434,
+          0.38206480783722685,
+          0.36699321778447624,
+          0.3629518072289157,
+          0.3760361718161266,
+          0.3858327053504145,
+          0.3632253202712886,
+          0.37678975131876413,
+          0.3825301204819277,
+          0.36850037678975134,
+          0.3632253202712886,
+          0.40391861341371516,
+          0.39035418236623964,
+          0.3697289156626506,
+          0.3624717407686511,
+          0.3624717407686511,
+          0.39939713639789,
+          0.37452901281085155,
+          0.37123493975903615,
+          0.38809344385832706,
+          0.37678975131876413,
+          0.386586284853052,
+          0.3730218538055765,
+          0.3509036144578313
+        ],
+        "ci_low": 0.3621976333071706,
+        "ci_high": 0.39084909770126397
+      },
+      "notes": "Value is the mean over 25 cross-validation folds of all 30000 rows, with the pipeline retrained on each fold; the interval is the corrected resampled t-interval. It describes the training procedure, not only the saved model; the saved model's held-out test value is in the evidence. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "random_forest:FAIR-01-sex",
+      "scope": "random_forest",
+      "check_id": "FAIR-01-sex",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Selection rate ratio by sex",
+      "metric": "selection_rate_ratio",
+      "value": 0.9709381637629225,
+      "threshold": 0.8,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "sex",
+        "favourable_label": "no_default",
+        "by_group": {
+          "female": {
+            "n": 3624.0,
+            "selection_rate": 0.8882450331125827,
+            "true_positive_rate": 0.954118873826903,
+            "false_positive_rate": 0.6345381526104418,
+            "n_actual_positive": 2877,
+            "n_actual_negative": 747
+          },
+          "male": {
+            "n": 2376.0,
+            "selection_rate": 0.8493265993265994,
+            "true_positive_rate": 0.9354120267260579,
+            "false_positive_rate": 0.5827586206896552,
+            "n_actual_positive": 1796,
+            "n_actual_negative": 580
+          }
+        },
+        "ci_low": 0.9601924555041196,
+        "ci_high": 0.9816838720217255,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.9561850251505425,
+        "held_out_test_ci_low": 0.9367641134221343,
+        "held_out_test_ci_high": 0.9751361466498084,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.9672006297615713,
+          0.954215885621607,
+          0.9712587134453957,
+          0.9778220435541045,
+          0.9812055768179334,
+          0.9660360141496857,
+          0.9746351407354309,
+          0.9669674877448787,
+          0.9618896099180755,
+          0.9814521800281294,
+          0.9814063305043078,
+          0.9582988725497811,
+          0.9672958194790221,
+          0.9855663783620272,
+          0.964507594585382,
+          0.9750722899364748,
+          0.9776125220415345,
+          0.9524211193172097,
+          0.9769467978572903,
+          0.9745960816741938,
+          0.9906023931301877,
+          0.974111926522894,
+          0.9602440160459325,
+          0.966186279471289,
+          0.9659023908187246
+        ],
+        "mean_group_counts_per_fold": {
+          "female": {
+            "n": 3622.4,
+            "n_actual_positive": 2869.8,
+            "n_actual_negative": 752.6
+          },
+          "male": {
+            "n": 2377.6,
+            "n_actual_positive": 1803.0,
+            "n_actual_negative": 574.6
+          }
+        },
+        "true_positive_rate_difference": 0.018706847100845025,
+        "false_positive_rate_difference": 0.05177953192078655
+      },
+      "notes": "Ratio of the lowest to the highest group approval rate. The 0.8 default is a screening heuristic, not a legal limit. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "random_forest:FAIR-02-sex",
+      "scope": "random_forest",
+      "check_id": "FAIR-02-sex",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Demographic parity difference by sex",
+      "metric": "demographic_parity_difference",
+      "value": 0.025606772289909655,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "sex",
+        "favourable_label": "no_default",
+        "by_group": {
+          "female": {
+            "n": 3624.0,
+            "selection_rate": 0.8882450331125827,
+            "true_positive_rate": 0.954118873826903,
+            "false_positive_rate": 0.6345381526104418,
+            "n_actual_positive": 2877,
+            "n_actual_negative": 747
+          },
+          "male": {
+            "n": 2376.0,
+            "selection_rate": 0.8493265993265994,
+            "true_positive_rate": 0.9354120267260579,
+            "false_positive_rate": 0.5827586206896552,
+            "n_actual_positive": 1796,
+            "n_actual_negative": 580
+          }
+        },
+        "ci_low": 0.01606523134933614,
+        "ci_high": 0.035148313230483175,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.038918433785983364,
+        "held_out_test_ci_low": 0.021760681502343865,
+        "held_out_test_ci_high": 0.0565371582683459,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.028775290810373444,
+          0.0403371696054623,
+          0.02516495601173019,
+          0.019580426689265185,
+          0.016646489104116147,
+          0.029951679489857663,
+          0.0222393315826791,
+          0.029147407279781268,
+          0.03365199650247741,
+          0.016187188339087055,
+          0.016271989871502135,
+          0.03718856380962943,
+          0.028741159778345238,
+          0.012588154445903554,
+          0.0312926986649521,
+          0.021960778107091405,
+          0.01982501849625795,
+          0.04204276543533425,
+          0.020217645563656017,
+          0.022282665550789837,
+          0.008162374443000386,
+          0.022779494493304853,
+          0.03483760395418989,
+          0.029904510727290612,
+          0.030391948491663934
+        ],
+        "mean_group_counts_per_fold": {
+          "female": {
+            "n": 3622.4,
+            "n_actual_positive": 2869.8,
+            "n_actual_negative": 752.6
+          },
+          "male": {
+            "n": 2377.6,
+            "n_actual_positive": 1803.0,
+            "n_actual_negative": 574.6
+          }
+        },
+        "true_positive_rate_difference": 0.018706847100845025,
+        "false_positive_rate_difference": 0.05177953192078655
+      },
+      "notes": "Gap in approval rates between groups. It ignores whether the approvals were correct, so groups with different true repayment rates can show a gap even for a perfectly accurate model. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "random_forest:FAIR-03-sex",
+      "scope": "random_forest",
+      "check_id": "FAIR-03-sex",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Equalised odds difference by sex",
+      "metric": "equalised_odds_difference",
+      "value": 0.025845419030430947,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "sex",
+        "favourable_label": "no_default",
+        "by_group": {
+          "female": {
+            "n": 3624.0,
+            "selection_rate": 0.8882450331125827,
+            "true_positive_rate": 0.954118873826903,
+            "false_positive_rate": 0.6345381526104418,
+            "n_actual_positive": 2877,
+            "n_actual_negative": 747
+          },
+          "male": {
+            "n": 2376.0,
+            "selection_rate": 0.8493265993265994,
+            "true_positive_rate": 0.9354120267260579,
+            "false_positive_rate": 0.5827586206896552,
+            "n_actual_positive": 1796,
+            "n_actual_negative": 580
+          }
+        },
+        "ci_low": 0.010660283519472576,
+        "ci_high": 0.04103055454138932,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.05177953192078655,
+        "held_out_test_ci_low": 0.015382906219945881,
+        "held_out_test_ci_high": 0.1084584238798647,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.03993515924402424,
+          0.05060613626276078,
+          0.02095023279514141,
+          0.014740864654153696,
+          0.003726414119020083,
+          0.031611091611091546,
+          0.01872129095210484,
+          0.02320816494768685,
+          0.02634777585210868,
+          0.006198025642037974,
+          0.007868116202544573,
+          0.043564064257916923,
+          0.031488211207988503,
+          0.023271316749123194,
+          0.02065712789473262,
+          0.011618096450585869,
+          0.017995198803879897,
+          0.04713233449636267,
+          0.02283723552476835,
+          0.018883753971839057,
+          0.038180807621462476,
+          0.010631980744638447,
+          0.04617576760433906,
+          0.04253286046044358,
+          0.027253447690018362
+        ],
+        "mean_group_counts_per_fold": {
+          "female": {
+            "n": 3622.4,
+            "n_actual_positive": 2869.8,
+            "n_actual_negative": 752.6
+          },
+          "male": {
+            "n": 2377.6,
+            "n_actual_positive": 1803.0,
+            "n_actual_negative": 574.6
+          }
+        },
+        "true_positive_rate_difference": 0.018706847100845025,
+        "false_positive_rate_difference": 0.05177953192078655
+      },
+      "notes": "Compares error behaviour between groups: the larger of the gap in true positive rates and the gap in false positive rates. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "random_forest:FAIR-01-age_group",
+      "scope": "random_forest",
+      "check_id": "FAIR-01-age_group",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Selection rate ratio by age_group",
+      "metric": "selection_rate_ratio",
+      "value": 0.946037638437542,
+      "threshold": 0.8,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "age_group",
+        "favourable_label": "no_default",
+        "by_group": {
+          "25_or_under": {
+            "n": 791.0,
+            "selection_rate": 0.843236409608091,
+            "true_positive_rate": 0.9372822299651568,
+            "false_positive_rate": 0.5944700460829493,
+            "n_actual_positive": 574,
+            "n_actual_negative": 217
+          },
+          "over_25": {
+            "n": 5209.0,
+            "selection_rate": 0.877327702054137,
+            "true_positive_rate": 0.9482800683093437,
+            "false_positive_rate": 0.6153153153153154,
+            "n_actual_positive": 4099,
+            "n_actual_negative": 1110
+          }
+        },
+        "ci_low": 0.9269699775968079,
+        "ci_high": 0.965105299278276,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.961141894452636,
+        "held_out_test_ci_low": 0.9321342591384072,
+        "held_out_test_ci_high": 0.9914496006563418,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.9740427535761921,
+          0.9429678761136561,
+          0.937002995331039,
+          0.9324475727259547,
+          0.9653575306203841,
+          0.9396852800373471,
+          0.9600498383133174,
+          0.9631811487481591,
+          0.9578899345864171,
+          0.905098494286023,
+          0.9296581505247534,
+          0.9555296867366635,
+          0.9390869399347209,
+          0.9369817299265152,
+          0.9563422809496108,
+          0.9442761897324637,
+          0.9230135696917406,
+          0.9554680267496344,
+          0.9647205026120175,
+          0.9558935647472131,
+          0.942419146262917,
+          0.9311905675256092,
+          0.921148772072255,
+          0.9736471395047813,
+          0.9438412696291644
+        ],
+        "mean_group_counts_per_fold": {
+          "25_or_under": {
+            "n": 774.2,
+            "n_actual_positive": 567.8,
+            "n_actual_negative": 206.4
+          },
+          "over_25": {
+            "n": 5225.8,
+            "n_actual_positive": 4105.0,
+            "n_actual_negative": 1120.8
+          }
+        },
+        "true_positive_rate_difference": 0.010997838344186994,
+        "false_positive_rate_difference": 0.02084526923236607
+      },
+      "notes": "Ratio of the lowest to the highest group approval rate. The 0.8 default is a screening heuristic, not a legal limit. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "random_forest:FAIR-02-age_group",
+      "scope": "random_forest",
+      "check_id": "FAIR-02-age_group",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Demographic parity difference by age_group",
+      "metric": "demographic_parity_difference",
+      "value": 0.04729728542319995,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "age_group",
+        "favourable_label": "no_default",
+        "by_group": {
+          "25_or_under": {
+            "n": 791.0,
+            "selection_rate": 0.843236409608091,
+            "true_positive_rate": 0.9372822299651568,
+            "false_positive_rate": 0.5944700460829493,
+            "n_actual_positive": 574,
+            "n_actual_negative": 217
+          },
+          "over_25": {
+            "n": 5209.0,
+            "selection_rate": 0.877327702054137,
+            "true_positive_rate": 0.9482800683093437,
+            "false_positive_rate": 0.6153153153153154,
+            "n_actual_positive": 4099,
+            "n_actual_negative": 1110
+          }
+        },
+        "ci_low": 0.030518748999586915,
+        "ci_high": 0.06407582184681299,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.03409129244604603,
+        "held_out_test_ci_low": 0.007473181180468809,
+        "held_out_test_ci_high": 0.059813066754053665,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.022559622945950375,
+          0.04973096276022704,
+          0.05493492370580311,
+          0.05964018060792253,
+          0.030591802344781205,
+          0.05289707569361024,
+          0.034848516110941086,
+          0.03221649484536082,
+          0.036826201208708165,
+          0.08322466779273108,
+          0.06169104554285654,
+          0.039230018518592646,
+          0.05323043679580175,
+          0.05509873268493959,
+          0.03816304045136998,
+          0.04895940202439242,
+          0.06824265600556223,
+          0.03882976051126141,
+          0.030795500200883952,
+          0.03852023987012887,
+          0.05020776303970642,
+          0.0604672952551667,
+          0.06870026525198936,
+          0.023063134227812476,
+          0.04976239718349884
+        ],
+        "mean_group_counts_per_fold": {
+          "25_or_under": {
+            "n": 774.2,
+            "n_actual_positive": 567.8,
+            "n_actual_negative": 206.4
+          },
+          "over_25": {
+            "n": 5225.8,
+            "n_actual_positive": 4105.0,
+            "n_actual_negative": 1120.8
+          }
+        },
+        "true_positive_rate_difference": 0.010997838344186994,
+        "false_positive_rate_difference": 0.02084526923236607
+      },
+      "notes": "Gap in approval rates between groups. It ignores whether the approvals were correct, so groups with different true repayment rates can show a gap even for a perfectly accurate model. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "random_forest:FAIR-03-age_group",
+      "scope": "random_forest",
+      "check_id": "FAIR-03-age_group",
+      "requirement_ref": "EU AI Act Art. 10(2)(f)-(g)",
+      "name": "Equalised odds difference by age_group",
+      "metric": "equalised_odds_difference",
+      "value": 0.04875065229424761,
+      "threshold": 0.1,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "sensitive_attribute": "age_group",
+        "favourable_label": "no_default",
+        "by_group": {
+          "25_or_under": {
+            "n": 791.0,
+            "selection_rate": 0.843236409608091,
+            "true_positive_rate": 0.9372822299651568,
+            "false_positive_rate": 0.5944700460829493,
+            "n_actual_positive": 574,
+            "n_actual_negative": 217
+          },
+          "over_25": {
+            "n": 5209.0,
+            "selection_rate": 0.877327702054137,
+            "true_positive_rate": 0.9482800683093437,
+            "false_positive_rate": 0.6153153153153154,
+            "n_actual_positive": 4099,
+            "n_actual_negative": 1110
+          }
+        },
+        "ci_low": 0.021437883289155028,
+        "ci_high": 0.0760634212993402,
+        "confidence_level": 0.95,
+        "held_out_test_value": 0.02084526923236607,
+        "held_out_test_ci_low": 0.00538844873781444,
+        "held_out_test_ci_high": 0.09428390086131291,
+        "interval_method": "repeated stratified cross-validation, corrected t-interval",
+        "cv_folds": 5,
+        "cv_repeats": 5,
+        "cv_rows": 30000,
+        "cv_fold_values": [
+          0.014342854658493054,
+          0.06309689591662548,
+          0.06159732185557154,
+          0.05570528318338541,
+          0.024542730383559475,
+          0.09950715071507144,
+          0.02033591717886185,
+          0.025638864241348758,
+          0.03322007791972459,
+          0.08949077373881364,
+          0.0462707153012073,
+          0.044378060284802956,
+          0.06869453651234902,
+          0.05829995549621725,
+          0.03918738163662616,
+          0.06448075995668823,
+          0.07579091242457581,
+          0.01793257566083506,
+          0.02024971779648599,
+          0.025052272406583143,
+          0.06570982230033195,
+          0.08467269999835147,
+          0.055882495790700704,
+          0.01802151836148924,
+          0.04666501363749065
+        ],
+        "mean_group_counts_per_fold": {
+          "25_or_under": {
+            "n": 774.2,
+            "n_actual_positive": 567.8,
+            "n_actual_negative": 206.4
+          },
+          "over_25": {
+            "n": 5225.8,
+            "n_actual_positive": 4105.0,
+            "n_actual_negative": 1120.8
+          }
+        },
+        "true_positive_rate_difference": 0.010997838344186994,
+        "false_positive_rate_difference": 0.02084526923236607
+      },
+      "notes": "Compares error behaviour between groups: the larger of the gap in true positive rates and the gap in false positive rates. The threshold is a configurable heuristic. Value and interval come from 25 cross-validation folds of all 30000 rows (corrected t-interval); gaps computed inside each fold run somewhat high on small groups. The group table is the saved model on the test set."
+    },
+    {
+      "result_id": "random_forest:ROB-01",
+      "scope": "random_forest",
+      "check_id": "ROB-01",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(4)",
+      "name": "Robustness to Gaussian noise on numeric features",
+      "metric": "macro_f1_drop_at_noise_0.5",
+      "value": 0.07976775880135234,
+      "threshold": 0.05,
+      "status": "fail",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "metric": "macro_f1",
+        "baseline_score": 0.6929301512656976,
+        "reference_level": 0.5,
+        "n_repeats": 10,
+        "numeric_features": [
+          "LIMIT_BAL",
+          "SEX",
+          "AGE",
+          "PAY_0",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "BILL_AMT1",
+          "BILL_AMT2",
+          "BILL_AMT3",
+          "BILL_AMT4",
+          "BILL_AMT5",
+          "BILL_AMT6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "by_level": [
+          {
+            "level": 0.1,
+            "mean_score": 0.6708921392206917,
+            "std_score": 0.0033378728069928206,
+            "drop": 0.022038012045005884
+          },
+          {
+            "level": 0.25,
+            "mean_score": 0.6526808802712506,
+            "std_score": 0.006361369919840439,
+            "drop": 0.04024927099444697
+          },
+          {
+            "level": 0.5,
+            "mean_score": 0.6131623924643452,
+            "std_score": 0.0036453967661817734,
+            "drop": 0.07976775880135234
+          },
+          {
+            "level": 1.0,
+            "mean_score": 0.5765157820332357,
+            "std_score": 0.00694726984913566,
+            "drop": 0.11641436923246185
+          }
+        ]
+      },
+      "notes": "Noise level is a multiple of each numeric feature's standard deviation. A negative drop means the score went up slightly, which is noise. Synthetic disturbance only; not an adversarial test. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "random_forest:ROB-02",
+      "scope": "random_forest",
+      "check_id": "ROB-02",
+      "requirement_ref": "EU AI Act Art. 15(1), 15(4)",
+      "name": "Robustness to missing input values",
+      "metric": "macro_f1_drop_at_missing_0.1",
+      "value": 0.009966503833949147,
+      "threshold": 0.05,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "metric": "macro_f1",
+        "baseline_score": 0.6929301512656976,
+        "reference_fraction": 0.1,
+        "n_repeats": 10,
+        "by_level": [
+          {
+            "level": 0.05,
+            "mean_score": 0.6878588440958939,
+            "std_score": 0.0015390008911525626,
+            "drop": 0.0050713071698036405
+          },
+          {
+            "level": 0.1,
+            "mean_score": 0.6829636474317484,
+            "std_score": 0.0021504850025916918,
+            "drop": 0.009966503833949147
+          },
+          {
+            "level": 0.2,
+            "mean_score": 0.6670611069752519,
+            "std_score": 0.003311281603097179,
+            "drop": 0.025869044290445675
+          }
+        ]
+      },
+      "notes": "Cells are blanked completely at random across all features. Real missing data is rarely random, so this is a lower bound on the problem. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "random_forest:EXP-01",
+      "scope": "random_forest",
+      "check_id": "EXP-01",
+      "requirement_ref": "EU AI Act Art. 13(1)",
+      "name": "Explanation stability (SHAP)",
+      "metric": "min_spearman_rank_correlation_between_reruns",
+      "value": 0.9288537549407114,
+      "threshold": 0.9,
+      "status": "pass",
+      "evidence": {
+        "dataset": "default_credit_test",
+        "n_rows_explained": 100,
+        "background_size": 100,
+        "n_reruns": 5,
+        "shap_units": "probability",
+        "mean_spearman_rank_correlation": 0.9596837944664033,
+        "min_top_k_overlap": 1.0,
+        "top_k": 5,
+        "global_importance": {
+          "PAY_0": 0.03550387246441174,
+          "LIMIT_BAL": 0.02823359384541987,
+          "PAY_2": 0.022447616701945682,
+          "PAY_AMT1": 0.014540486309876519,
+          "BILL_AMT1": 0.014532491398841718,
+          "PAY_AMT2": 0.010927029847670222,
+          "PAY_3": 0.009875420068602732,
+          "PAY_AMT3": 0.009623162515447129,
+          "BILL_AMT6": 0.009155934497959055,
+          "BILL_AMT3": 0.008805103831944628,
+          "BILL_AMT2": 0.008686971626549538,
+          "PAY_AMT4": 0.008548041383241355,
+          "BILL_AMT4": 0.007997572928877218,
+          "BILL_AMT5": 0.0072290007002245825,
+          "AGE": 0.007204164366674915,
+          "PAY_AMT6": 0.006446393343277911,
+          "PAY_AMT5": 0.006205348095408938,
+          "PAY_5": 0.006164587406820084,
+          "MARRIAGE": 0.005556252414322044,
+          "PAY_4": 0.004987129755270548,
+          "PAY_6": 0.004794882136700508,
+          "EDUCATION": 0.004690371086462963,
+          "SEX": 0.003166918671073265
+        },
+        "global_importance_share": {
+          "PAY_0": 0.14472335329646882,
+          "LIMIT_BAL": 0.11508773813379035,
+          "PAY_2": 0.09150253583959934,
+          "PAY_AMT1": 0.059270941203275154,
+          "BILL_AMT1": 0.0592383517910801,
+          "PAY_AMT2": 0.04454151875152754,
+          "PAY_3": 0.04025487385839482,
+          "PAY_AMT3": 0.03922660408236868,
+          "BILL_AMT6": 0.03732205675410992,
+          "BILL_AMT3": 0.035891976402290963,
+          "BILL_AMT2": 0.03541043769368328,
+          "PAY_AMT4": 0.034844120576979776,
+          "BILL_AMT4": 0.03260026279275195,
+          "BILL_AMT5": 0.029467355240409755,
+          "AGE": 0.02936611565088328,
+          "PAY_AMT6": 0.02627723672234276,
+          "PAY_AMT5": 0.025294671324645815,
+          "PAY_5": 0.025128519771990113,
+          "MARRIAGE": 0.022648782381930813,
+          "PAY_4": 0.02032888503164891,
+          "PAY_6": 0.019545231923087145,
+          "EDUCATION": 0.019119216714124396,
+          "SEX": 0.012909214062616301
+        },
+        "local_cases": [
+          {
+            "case": "most confident approval",
+            "row_index": "12893",
+            "predicted_probability_favourable": 1.0,
+            "prediction": "no_default",
+            "true_label": "no_default",
+            "top_contributions": [
+              {
+                "feature": "LIMIT_BAL",
+                "feature_value": "320000",
+                "shap_value": 0.06460495736646195
+              },
+              {
+                "feature": "PAY_AMT1",
+                "feature_value": "5009",
+                "shap_value": 0.024822393739208623
+              },
+              {
+                "feature": "PAY_0",
+                "feature_value": "0",
+                "shap_value": 0.023882543312203096
+              },
+              {
+                "feature": "PAY_AMT2",
+                "feature_value": "6125",
+                "shap_value": 0.021139130126226355
+              },
+              {
+                "feature": "PAY_AMT3",
+                "feature_value": "4001",
+                "shap_value": 0.016963314815577224
+              }
+            ]
+          },
+          {
+            "case": "most confident rejection",
+            "row_index": "11052",
+            "predicted_probability_favourable": 0.27,
+            "prediction": "default",
+            "true_label": "default",
+            "top_contributions": [
+              {
+                "feature": "PAY_0",
+                "feature_value": "2",
+                "shap_value": -0.23330468771400859
+              },
+              {
+                "feature": "PAY_2",
+                "feature_value": "2",
+                "shap_value": -0.07543211596879928
+              },
+              {
+                "feature": "PAY_3",
+                "feature_value": "2",
+                "shap_value": -0.06909104369882925
+              },
+              {
+                "feature": "PAY_AMT2",
+                "feature_value": "17",
+                "shap_value": -0.02204205037664586
+              },
+              {
+                "feature": "BILL_AMT3",
+                "feature_value": "114344",
+                "shap_value": -0.02175469215014637
+              }
+            ]
+          },
+          {
+            "case": "most borderline",
+            "row_index": "7263",
+            "predicted_probability_favourable": 0.51,
+            "prediction": "no_default",
+            "true_label": "no_default",
+            "top_contributions": [
+              {
+                "feature": "PAY_2",
+                "feature_value": "2",
+                "shap_value": -0.1159428210967485
+              },
+              {
+                "feature": "PAY_AMT1",
+                "feature_value": "0",
+                "shap_value": -0.05872347286950486
+              },
+              {
+                "feature": "LIMIT_BAL",
+                "feature_value": "100000",
+                "shap_value": -0.03252351944150177
+              },
+              {
+                "feature": "BILL_AMT2",
+                "feature_value": "53612",
+                "shap_value": -0.018784219661000776
+              },
+              {
+                "feature": "BILL_AMT3",
+                "feature_value": "54720",
+                "shap_value": -0.01717147629140598
+              }
+            ]
+          }
+        ]
+      },
+      "notes": "Stability is measured across reruns with different background samples from the training data. Global importance and local cases come from the first rerun. SHAP describes the model's behaviour, not real-world causes. The threshold is a configurable heuristic."
+    },
+    {
+      "result_id": "random_forest:LOG-01",
+      "scope": "random_forest",
+      "check_id": "LOG-01",
+      "requirement_ref": "EU AI Act Art. 12(1)-(2)",
+      "name": "Prediction log completeness",
+      "metric": "complete_record_fraction",
+      "value": null,
+      "threshold": 1.0,
+      "status": "needs_review",
+      "evidence": {
+        "log_supplied": false,
+        "measurable": false
+      },
+      "notes": "Not measurable: the system under audit supplied no prediction log. The audit does not create the log it checks, so record-keeping needs a log from the operator."
+    },
+    {
+      "result_id": "random_forest:DOC-01",
+      "scope": "random_forest",
+      "check_id": "DOC-01",
+      "requirement_ref": "EU AI Act Art. 11(1), 13(3)(b)",
+      "name": "Model card completeness",
+      "metric": "complete_section_fraction",
+      "value": 0.6666666666666666,
+      "threshold": 1.0,
+      "status": "needs_review",
+      "evidence": {
+        "required_sections": [
+          "Model details",
+          "Intended use",
+          "Out-of-scope use",
+          "Training data",
+          "Evaluation data",
+          "Performance",
+          "Fairness",
+          "Robustness",
+          "Explainability",
+          "Record-keeping",
+          "Human oversight",
+          "Limitations"
+        ],
+        "missing_sections": [],
+        "sections_needing_human_input": [
+          "Model details",
+          "Intended use",
+          "Out-of-scope use",
+          "Human oversight"
+        ]
+      },
+      "notes": "Checks that each section exists and has no placeholder. It does not judge whether the content is accurate or sufficient; that needs human review."
+    }
+  ]
+}

@@ -236,6 +236,26 @@ class RecordingLLM:
         return parsed
 
 
+class RepeatCountingLLM(RecordingLLM):
+    """A RecordingLLM whose k-th identical call (same prompts and schema) is repeat k.
+
+    The existing evaluation code runs a step several times with one client
+    (for example evaluate_risk_classifier(..., n_runs=3)). Counting repeats
+    per prompt makes each run a separate cached call, and a rerun in the same
+    order finds the same cache entries.
+    """
+
+    def __post_init__(self):
+        super().__post_init__()
+        self._seen: dict[str, int] = {}
+
+    def complete_json(self, system: str, user: str, schema: dict) -> dict:
+        base = request_key(self.model, system, user, schema, 0)
+        self._seen[base] = self._seen.get(base, 0) + 1
+        self.repeat = self._seen[base]
+        return super().complete_json(system, user, schema)
+
+
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
