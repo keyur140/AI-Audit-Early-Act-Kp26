@@ -1,0 +1,8 @@
+id,question,top_hit,hit@1,recall@1,hit@3,recall@3,hit@5,recall@5,hit@10,recall@10,reciprocal_rank
+RQ-01,Do we have to think about how our AI could affect kids or other vulnerable people?,eu_ai_act:art_5:par_1:p2,False,0.0,True,0.5,True,0.5,True,0.5,0.5
+RQ-02,Do we have to check our data for bias?,eu_ai_act:art_10:par_2:p2,True,0.5,True,1.0,True,1.0,True,1.0,1.0
+RQ-03,"When do the technical documents have to be ready, and do we update them?",eu_ai_act:art_11:par_1:p1,True,0.5,True,1.0,True,1.0,True,1.0,1.0
+RQ-04,"What kinds of events should the logs capture, and why?",eu_ai_act:art_12:par_2,False,0.0,True,1.0,True,1.0,True,1.0,0.5
+RQ-05,"Do we have to give the business a user manual, and what should it be like?",eu_ai_act:art_11:par_1:p2,False,0.0,False,0.0,False,0.0,False,0.0,0.0
+RQ-06,"Can the person supervising ignore the AI's answer, or press stop?",eu_ai_act:art_14:par_4:p2,True,0.5,True,0.5,True,0.5,True,0.5,1.0
+RQ-07,Do we have to tell users how accurate our AI is?,eu_ai_act:art_13:par_3:p1,True,0.5,True,1.0,True,1.0,True,1.0,1.0

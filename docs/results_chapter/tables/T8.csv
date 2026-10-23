@@ -1,4 +1,8 @@
 stage,metric,mean,std,min,max,runs
+risk classifier,accuracy,0.7,0.0,0.7,0.7,3
+risk classifier,ungrounded_rate,0.0,,,,3
+risk classifier,share_of_cases_stable_across_runs,1.0,,,,3
+risk classifier,evidence_retrieved_rate,0.9,,,,3
 requirement extractor,requirements_per_run,118.8,1.3266499161421599,117.0,121.0,5
 requirement extractor,hallucination_rate,0.0,0.0,0.0,0.0,5
 requirement extractor,unverifiable_rate,0.02188007466716793,0.004093262878976737,0.01680672268907563,0.02564102564102564,5

@@ -592,3 +592,9 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
   - RC-03, social scoring (gold prohibited_practice): classified insufficient_context. Retrieval did not return the Article 5(1)(c) passage, so this is a retrieval failure feeding the classifier.
   - RC-04, game enemies (gold high_risk) and RC-08, spam filter (gold transparency_obligations): classified not_covered_by_retrieved. These are the two cases where Keyur kept his tier although no Act passage supports it (see the previous entry).
 - Sensitivity (reported separately, not as the headline): on the 8 cases whose gold tier is supported by an Act passage, accuracy is 7 of 8; the one miss is the retrieval failure.
+
+### Results chapter rebuilt from Keyur's gold data (2026-10-23)
+
+- `python -m evaluation.results_chapter` now writes T9, T13, T14, T16, T16b (new: testability and applicability agreement with kappa) and T17 again, from Keyur's labels. Captions give the actual number of runs (the risk classifier had 3).
+- T16 reports the precision interval and the estimated recall for a sample.
+- T18 (time) is generated only from timer sessions labelled as audit work. The one recorded session (24.4 minutes, writing retrieval questions and risk cases) is not audit time, so T18 is not generated and SQ4 has no valid manual-time figure yet.

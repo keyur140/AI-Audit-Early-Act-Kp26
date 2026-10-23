@@ -42,3 +42,17 @@ def test_stale_tables_are_removed_and_withdrawn_results_noted(tmp_path):
     assert not (stale / "T16.md").exists()
     index = (tmp_path / "docs" / "results_chapter" / "INDEX.md").read_text(encoding="utf-8")
     assert "## Withdrawn results" in index
+
+
+def test_only_audit_sessions_count_as_manual_audit_time(tmp_path):
+    from evaluation.results_chapter import _manual_audit_minutes
+
+    log = tmp_path / "manual_audit_time.csv"
+    log.write_text(
+        "started,ended,minutes,label\n"
+        "a,b,24.4,retrieval questions and risk cases\n"
+        "a,b,10.0,manual audit sample\n",
+        encoding="utf-8",
+    )
+    assert _manual_audit_minutes(log) == 10.0
+    assert _manual_audit_minutes(tmp_path / "missing.csv") == 0.0

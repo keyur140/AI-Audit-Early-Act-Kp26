@@ -81,7 +81,8 @@ class Chapter:
             "gold standard, the manual audit, the retrieval questions and the risk cases had been drafted by "
             "the coding assistant. The affected files were moved to `results/evaluation/withdrawn_ai_draft_gold/` "
             "and are not valid evidence. Tables on gold-standard agreement, manual-audit agreement, time, "
-            "retrieval and risk classification are generated again only from Keyur's own gold data.",
+            "retrieval and risk classification are generated again only from Keyur's own gold data "
+            "(labelled 2026-10-23; see the research log for how each file was made).",
             "",
         ]
         (self.out / "INDEX.md").write_text("\n".join(lines), encoding="utf-8")
@@ -89,6 +90,18 @@ class Chapter:
 
 def _json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _manual_audit_minutes(path: Path) -> float:
+    """Total minutes of timer sessions whose label mentions an audit."""
+    if not path.exists():
+        return 0.0
+    log = pd.read_csv(path)
+    if log.empty:
+        return 0.0
+    # .str.contains works on every label at once; na=False treats a blank label as no match.
+    is_audit = log["label"].astype(str).str.contains("audit", case=False, na=False)
+    return float(log.loc[is_audit, "minutes"].sum())
 
 
 def build(project_root: str | Path = ".") -> Chapter:
@@ -212,7 +225,8 @@ def build(project_root: str | Path = ".") -> Chapter:
                 rows.append({"stage": name, "metric": metric, "mean": value, "std": None, "min": None, "max": None,
                              "runs": data.get("n_runs")})
     if rows:
-        ch.table("8", "LLM stages over five runs.", pd.DataFrame(rows), "results/evaluation/*_summary.json")
+        ch.table("8", "LLM stages over repeated runs (the runs column gives the number of runs).",
+                 pd.DataFrame(rows), "results/evaluation/*_summary.json")
 
     src = "results/evaluation/risk_classifier_runs.csv"
     if ch.path(src).exists():
@@ -221,7 +235,8 @@ def build(project_root: str | Path = ".") -> Chapter:
                                           correct_runs=("correct", "sum"),
                                           runs=("correct", "size"),
                                           evidence_retrieved=("evidence_retrieved", "mean")).reset_index()
-        ch.table("9", "Risk classification per gold case over five runs.", per_case, src)
+        n_runs = runs["run"].nunique()
+        ch.table("9", f"Risk classification per gold case over {n_runs} runs.", per_case, src)
     else:
         ch.skip("T9", src)
 
@@ -295,20 +310,34 @@ def build(project_root: str | Path = ".") -> Chapter:
         h = _json(ch.path(src))
         req = h.get("requirements_vs_gold", {})
         if "precision" in req:
-            ch.table("16", "Extractor against the gold standard.",
-                     pd.DataFrame([{k: req.get(k) for k in ("n_judged", "precision", "recall", "unsupported_rate",
-                                                             "precision_grounded_only")}]), src)
+            ci = req.get("precision_ci95") or [None, None]
+            ch.table("16", "Extractor against the gold standard (recall_estimated applies when only a sample was judged).",
+                     pd.DataFrame([{"n_extracted": req.get("n_extracted"), "n_judged": req.get("n_judged"),
+                                    "precision": req.get("precision"), "precision_ci95_low": ci[0],
+                                    "precision_ci95_high": ci[1], "recall": req.get("recall"),
+                                    "recall_estimated": req.get("recall_estimated"),
+                                    "n_missed_listed": req.get("n_missed_listed")}]), src)
+            agreement_rows = [{"label": name, "n": req[name].get("n"), "agreement": req[name].get("agreement"),
+                               "cohen_kappa": req[name].get("cohen_kappa")}
+                              for name in ("testability", "applicability") if isinstance(req.get(name), dict)]
+            if agreement_rows:
+                ch.table("16b", "Extractor labels against the gold standard: agreement and Cohen's kappa.",
+                         pd.DataFrame(agreement_rows), src)
         manual = h.get("manual_audit_agreement", {})
         if manual.get("n_compared"):
             ch.table("17", "Automated against manual audit statuses.",
                      pd.DataFrame([{k: manual.get(k) for k in ("n_compared", "agreement", "cohen_kappa")}]), src)
+        # Only timer sessions labelled as audit work count as manual audit time: other
+        # sessions (for example writing retrieval questions) are not comparable with the
+        # automated audit.
         t = h.get("time", {})
-        if t.get("manual_minutes"):   # only once manual time has been recorded with the timer
+        audit_minutes = _manual_audit_minutes(ch.path("data/gold/manual_audit_time.csv"))
+        if audit_minutes:
             ch.table("18", "Time: manual audit against automated steps (minutes).",
-                     pd.DataFrame([{"manual_minutes": t.get("manual_minutes"),
+                     pd.DataFrame([{"manual_audit_minutes": audit_minutes,
                                     "automated_minutes": t.get("automated_minutes_total")}]), src)
         else:
-            ch.skip("T18", "data/gold/manual_audit_time.csv (no manual time recorded yet)")
+            ch.skip("T18", "data/gold/manual_audit_time.csv (no timer session labelled as audit work)")
     else:
         ch.skip("T16 to T18", src)
 

@@ -1,0 +1,2 @@
+n_extracted,n_judged,precision,precision_ci95_low,precision_ci95_high,recall,recall_estimated,n_missed_listed
+120,40,0.925,0.8013546984090248,0.9741644432281419,,1.0,0
