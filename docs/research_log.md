@@ -583,3 +583,12 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 - Retrieval (7 questions): hit@1 0.57, hit@3 and hit@5 0.86, MRR 0.71. Seven questions give very wide uncertainty.
 - Time: the harness compares the 24.4 recorded minutes with 5.1 automated minutes, but that comparison is NOT valid for SQ4: the 24.4 minutes were spent writing retrieval questions and risk cases, not doing a manual audit. The requirement and manual-audit sessions were not timed.
 - The risk classifier has not been rerun on the new cases yet (it needs the API).
+
+### Risk classifier on Keyur's risk cases (2026-10-23)
+
+- Run: Opus (claude-opus-5-5), 3 runs of the 10 cases (30 calls), spending cap $0.85, estimated cost $0.81. Three runs instead of five because only about $1 of API credit was left. Run with a one-off script calling `evaluation.pipeline_eval.evaluate_risk_classifier`; no project code changed. Outputs: `results/evaluation/risk_classifier_runs.csv`, `risk_classifier_summary.json`, `risk_classifier_usage.json`.
+- Accuracy against Keyur's tiers: 0.70 in every run (7 of 10); all answers identical across the 3 runs; no ungrounded answers.
+- The 3 misses:
+  - RC-03, social scoring (gold prohibited_practice): classified insufficient_context. Retrieval did not return the Article 5(1)(c) passage, so this is a retrieval failure feeding the classifier.
+  - RC-04, game enemies (gold high_risk) and RC-08, spam filter (gold transparency_obligations): classified not_covered_by_retrieved. These are the two cases where Keyur kept his tier although no Act passage supports it (see the previous entry).
+- Sensitivity (reported separately, not as the headline): on the 8 cases whose gold tier is supported by an Act passage, accuracy is 7 of 8; the one miss is the retrieval failure.
