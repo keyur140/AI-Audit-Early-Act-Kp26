@@ -1,0 +1,79 @@
+{
+ "key": "aab7d960001c51057ceaa3e97442fd2b416dc64054ffa1c21197b7aaf2303b68",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "1d930af985822c47",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:35:09.119864+00:00",
+ "seconds": 16.5,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 2045,
+  "output_tokens": 150,
+  "stop_reason": "stop",
+  "cost_usd": 0.0002525
+ },
+ "usd": 0.0002525,
+ "raw_response": {
+  "id": "gen-1792794895-x0gO0NdMVFNmeQ1bQoKs",
+  "object": "chat.completion",
+  "created": 1792794895,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"tier\": \"prohibited_practice\",\n  \"rationale\": \"The AI system creates realistic fake videos of real people saying things they never said, which can be considered as deploying manipulative or deceptive techniques with the objective of distorting the behaviour of a person or a group of persons.\",\n  \"chunk_ids\": [\"eu_ai_act:art_5:par_1:p1\"],\n  \"source_quote\": \"materially distorting the behaviour of a person or a group of persons\",\n  \"caveats\": [\"whether the system is used to detect, prevent, investigate or prosecute criminal offences\", \"whether the system is used for evidently artistic, creative, satirical, fictional or analogous work or programme\"]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2045,
+   "completion_tokens": 150,
+   "total_tokens": 2195,
+   "cost": 0.0002525,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.0002525,
+    "upstream_inference_prompt_cost": 0.0002045,
+    "upstream_inference_completions_cost": 4.8e-05
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "prohibited_practice",
+  "rationale": "The AI system creates realistic fake videos of real people saying things they never said, which can be considered as deploying manipulative or deceptive techniques with the objective of distorting the behaviour of a person or a group of persons.",
+  "chunk_ids": [
+   "eu_ai_act:art_5:par_1:p1"
+  ],
+  "source_quote": "materially distorting the behaviour of a person or a group of persons",
+  "caveats": [
+   "whether the system is used to detect, prevent, investigate or prosecute criminal offences",
+   "whether the system is used for evidently artistic, creative, satirical, fictional or analogous work or programme"
+  ]
+ }
+}

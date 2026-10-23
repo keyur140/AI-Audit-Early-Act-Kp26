@@ -1,0 +1,137 @@
+{
+ "key": "7474b3209737e5167f08ac8d0202a70d9c846e446d3d49a2bab5db014cf4651e",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "f6bcc36ad457ae34",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:25:56.500240+00:00",
+ "seconds": 36.59,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 851,
+  "output_tokens": 899,
+  "stop_reason": "stop",
+  "cost_usd": 0.00037278
+ },
+ "usd": 0.00037278,
+ "raw_response": {
+  "id": "gen-1792794323-cHtCEjCpJ2zbfZc7TqeN",
+  "object": "chat.completion",
+  "created": 1792794323,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"requirements\": [\n    {\n      \"text\": \"The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_1:p1\", \"eu_ai_act:art_11:par_1:p2\"],\n      \"source_quote\": \"The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"A person must review the documentation and the timeline of the system's placement on the market or put into service to check if the requirement is met.\"\n    },\n    {\n      \"text\": \"The technical documentation of a high-risk AI system shall be kept up-to date\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_1:p1\", \"eu_ai_act:art_11:par_1:p2\"],\n      \"source_quote\": \"shall be kept up-to date\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"A person must review the documentation and its updates to check if the requirement is met.\"\n    },\n    {\n      \"text\": \"The technical documentation shall demonstrate that the high-risk AI system complies with the requirements set out in this Section\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_1:p2\"],\n      \"source_quote\": \"to demonstrate that the high-risk AI system complies with the requirements set out in this Section\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"A person must review the documentation and assess if it demonstrates compliance with the requirements.\"\n    },\n    {\n      \"text\": \"The technical documentation shall provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_1:p2\"],\n      \"source_quote\": \"to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"A person must review the documentation and assess if it provides the necessary information in a clear and comprehensive form.\"\n    },\n    {\n      \"text\": \"The technical documentation shall contain, at a minimum, the elements set out in Annex IV\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_1:p2\"],\n      \"source_quote\": \"It shall contain, at a minimum, the elements set out in Annex IV\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check if the documentation contains the required elements, but a person must judge if they are complete and accurate.\"\n    },\n    {\n      \"text\": \"Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_1:p2\"],\n      \"source_quote\": \"it shall use the form referred to in this paragraph\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"A person must review the documentation and assess if the SME used the correct form.\"\n    },\n    {\n      \"text\": \"A single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts, where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service\",\n      \"chunk_ids\": [\"eu_ai_act:art_11:par_2\"],\n      \"source_quote\": \"a single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"A person must review the documentation and assess if it contains all the required information.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 851,
+   "completion_tokens": 899,
+   "total_tokens": 1750,
+   "cost": 0.00037278,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00037278,
+    "upstream_inference_prompt_cost": 8.51e-05,
+    "upstream_inference_completions_cost": 0.00028768
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_1:p1",
+     "eu_ai_act:art_11:par_1:p2"
+    ],
+    "source_quote": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service",
+    "testability": "human",
+    "testability_rationale": "A person must review the documentation and the timeline of the system's placement on the market or put into service to check if the requirement is met."
+   },
+   {
+    "text": "The technical documentation of a high-risk AI system shall be kept up-to date",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_1:p1",
+     "eu_ai_act:art_11:par_1:p2"
+    ],
+    "source_quote": "shall be kept up-to date",
+    "testability": "human",
+    "testability_rationale": "A person must review the documentation and its updates to check if the requirement is met."
+   },
+   {
+    "text": "The technical documentation shall demonstrate that the high-risk AI system complies with the requirements set out in this Section",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_1:p2"
+    ],
+    "source_quote": "to demonstrate that the high-risk AI system complies with the requirements set out in this Section",
+    "testability": "human",
+    "testability_rationale": "A person must review the documentation and assess if it demonstrates compliance with the requirements."
+   },
+   {
+    "text": "The technical documentation shall provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_1:p2"
+    ],
+    "source_quote": "to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements",
+    "testability": "human",
+    "testability_rationale": "A person must review the documentation and assess if it provides the necessary information in a clear and comprehensive form."
+   },
+   {
+    "text": "The technical documentation shall contain, at a minimum, the elements set out in Annex IV",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_1:p2"
+    ],
+    "source_quote": "It shall contain, at a minimum, the elements set out in Annex IV",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check if the documentation contains the required elements, but a person must judge if they are complete and accurate."
+   },
+   {
+    "text": "Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_1:p2"
+    ],
+    "source_quote": "it shall use the form referred to in this paragraph",
+    "testability": "human",
+    "testability_rationale": "A person must review the documentation and assess if the SME used the correct form."
+   },
+   {
+    "text": "A single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts, where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service",
+    "chunk_ids": [
+     "eu_ai_act:art_11:par_2"
+    ],
+    "source_quote": "a single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts",
+    "testability": "human",
+    "testability_rationale": "A person must review the documentation and assess if it contains all the required information."
+   }
+  ]
+ }
+}

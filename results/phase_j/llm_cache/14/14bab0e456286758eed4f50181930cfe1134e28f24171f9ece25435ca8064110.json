@@ -1,0 +1,162 @@
+{
+ "key": "14bab0e456286758eed4f50181930cfe1134e28f24171f9ece25435ca8064110",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "08882611e0e63b30",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:23:12.537384+00:00",
+ "seconds": 21.53,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 961,
+  "output_tokens": 1116,
+  "stop_reason": "stop",
+  "cost_usd": 0.00073732
+ },
+ "usd": 0.00073732,
+ "raw_response": {
+  "id": "gen-1792794174-VjsnF6D4XWOSgBZFTknD",
+  "object": "chat.completion",
+  "created": 1792794174,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "AkashML",
+  "system_fingerprint": "vllm-0.31.0-tp2-260b81aa",
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"requirements\": [\n    {\n      \"text\": \"High-risk AI systems shall be designed and developed to achieve an appropriate level of accuracy, robustness, and cybersecurity.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_1\"],\n      \"source_quote\": \"achieve an appropriate level of accuracy, robustness, and cybersecurity\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the design and development process, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"High-risk AI systems shall perform consistently in terms of accuracy, robustness, and cybersecurity throughout their lifecycle.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_1\"],\n      \"source_quote\": \"perform consistently in those respects throughout their lifecycle\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the performance of the system over time, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_3\"],\n      \"source_quote\": \"declared in the accompanying instructions of use\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check if the instructions of use contain the required information, but a person must judge whether it is accurate and complete.\"\n    },\n    {\n      \"text\": \"High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_4\"],\n      \"source_quote\": \"as resilient as possible regarding errors, faults or inconsistencies\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the resilience of the system, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"Technical and organisational measures shall be taken to ensure the resilience of high-risk AI systems.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_4\"],\n      \"source_quote\": \"Technical and organisational measures shall be taken\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the implementation of technical and organisational measures, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_4\"],\n      \"source_quote\": \"eliminate or reduce as far as possible the risk of possibly biased outputs\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the development process and the potential risks of biased outputs, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"High-risk AI systems shall be developed to ensure that any feedback loops are duly addressed with appropriate mitigation measures.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_4\"],\n      \"source_quote\": \"duly addressed with appropriate mitigation measures\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the development process and the implementation of mitigation measures, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_5\"],\n      \"source_quote\": \"resilient against attempts by unauthorised third parties to alter their use, outputs or performance\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the resilience of the system against unauthorized attempts, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"The technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_5\"],\n      \"source_quote\": \"appropriate to the relevant circumstances and the risks\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The requirement concerns the appropriateness of the technical solutions, which can only be reviewed by a person.\"\n    },\n    {\n      \"text\": \"The technical solutions to address AI specific vulnerabilities shall include measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set or pre-trained components used in training.\",\n      \"chunk_ids\": [\"eu_ai_act:art_15:par_5\"],\n      \"source_quote\": \"include measures to prevent, detect, respond to, resolve and control for attacks\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can check if the technical solutions include the required measures, but a person must judge whether they are effective and complete.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 961,
+   "completion_tokens": 1116,
+   "total_tokens": 2077,
+   "cost": 0.00073732,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 352,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00073732,
+    "upstream_inference_prompt_cost": 0.000157,
+    "upstream_inference_completions_cost": 0.00058032
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "High-risk AI systems shall be designed and developed to achieve an appropriate level of accuracy, robustness, and cybersecurity.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_1"
+    ],
+    "source_quote": "achieve an appropriate level of accuracy, robustness, and cybersecurity",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the design and development process, which can only be reviewed by a person."
+   },
+   {
+    "text": "High-risk AI systems shall perform consistently in terms of accuracy, robustness, and cybersecurity throughout their lifecycle.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_1"
+    ],
+    "source_quote": "perform consistently in those respects throughout their lifecycle",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the performance of the system over time, which can only be reviewed by a person."
+   },
+   {
+    "text": "The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_3"
+    ],
+    "source_quote": "declared in the accompanying instructions of use",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check if the instructions of use contain the required information, but a person must judge whether it is accurate and complete."
+   },
+   {
+    "text": "High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_4"
+    ],
+    "source_quote": "as resilient as possible regarding errors, faults or inconsistencies",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the resilience of the system, which can only be reviewed by a person."
+   },
+   {
+    "text": "Technical and organisational measures shall be taken to ensure the resilience of high-risk AI systems.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_4"
+    ],
+    "source_quote": "Technical and organisational measures shall be taken",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the implementation of technical and organisational measures, which can only be reviewed by a person."
+   },
+   {
+    "text": "High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_4"
+    ],
+    "source_quote": "eliminate or reduce as far as possible the risk of possibly biased outputs",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the development process and the potential risks of biased outputs, which can only be reviewed by a person."
+   },
+   {
+    "text": "High-risk AI systems shall be developed to ensure that any feedback loops are duly addressed with appropriate mitigation measures.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_4"
+    ],
+    "source_quote": "duly addressed with appropriate mitigation measures",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the development process and the implementation of mitigation measures, which can only be reviewed by a person."
+   },
+   {
+    "text": "High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_5"
+    ],
+    "source_quote": "resilient against attempts by unauthorised third parties to alter their use, outputs or performance",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the resilience of the system against unauthorized attempts, which can only be reviewed by a person."
+   },
+   {
+    "text": "The technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_5"
+    ],
+    "source_quote": "appropriate to the relevant circumstances and the risks",
+    "testability": "human",
+    "testability_rationale": "The requirement concerns the appropriateness of the technical solutions, which can only be reviewed by a person."
+   },
+   {
+    "text": "The technical solutions to address AI specific vulnerabilities shall include measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set or pre-trained components used in training.",
+    "chunk_ids": [
+     "eu_ai_act:art_15:par_5"
+    ],
+    "source_quote": "include measures to prevent, detect, respond to, resolve and control for attacks",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can check if the technical solutions include the required measures, but a person must judge whether they are effective and complete."
+   }
+  ]
+ }
+}

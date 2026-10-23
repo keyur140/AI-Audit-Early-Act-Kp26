@@ -1,0 +1,78 @@
+{
+ "key": "a150656ca9231929788c9a88c454a23bdaa1d0e02147c5f0d4365b539f2cfec0",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "a2300e734dfd9fed",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:33:34.020231+00:00",
+ "seconds": 4.42,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 2406,
+  "output_tokens": 168,
+  "stop_reason": "stop",
+  "cost_usd": 0.00061332
+ },
+ "usd": 0.00061332,
+ "raw_response": {
+  "id": "gen-1792794812-CtonzBsF9fbQuao5ocQg",
+  "object": "chat.completion",
+  "created": 1792794812,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"tier\": \"prohibited_practice\", \n  \"rationale\": \"The system gives every citizen a score for their social behaviour, and low scores result in the loss of access to some public services. This matches the description of a prohibited AI practice in Article 5(1) of the EU AI Act, specifically the evaluation or classification of natural persons based on their social behaviour, leading to a social score that causes harm.\", \n  \"chunk_ids\": [\"eu_ai_act:art_5:par_1:p2\"], \n  \"source_quote\": \"with the social score leading to either or both of the following\", \n  \"caveats\": [\"The system's specific implementation and the nature of the public services being restricted are not fully detailed, which could potentially affect the classification.\"] \n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2406,
+   "completion_tokens": 168,
+   "total_tokens": 2574,
+   "cost": 0.00061332,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00061332,
+    "upstream_inference_prompt_cost": 0.00052932,
+    "upstream_inference_completions_cost": 8.4e-05
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "prohibited_practice",
+  "rationale": "The system gives every citizen a score for their social behaviour, and low scores result in the loss of access to some public services. This matches the description of a prohibited AI practice in Article 5(1) of the EU AI Act, specifically the evaluation or classification of natural persons based on their social behaviour, leading to a social score that causes harm.",
+  "chunk_ids": [
+   "eu_ai_act:art_5:par_1:p2"
+  ],
+  "source_quote": "with the social score leading to either or both of the following",
+  "caveats": [
+   "The system's specific implementation and the nature of the public services being restricted are not fully detailed, which could potentially affect the classification."
+  ]
+ }
+}

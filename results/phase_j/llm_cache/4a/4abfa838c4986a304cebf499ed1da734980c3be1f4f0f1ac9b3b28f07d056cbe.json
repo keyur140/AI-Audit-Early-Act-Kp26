@@ -1,0 +1,78 @@
+{
+ "key": "4abfa838c4986a304cebf499ed1da734980c3be1f4f0f1ac9b3b28f07d056cbe",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 3,
+ "prompt_hash": "6240263e3f464f85",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:37:01.159135+00:00",
+ "seconds": 2.54,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 2334,
+  "output_tokens": 148,
+  "stop_reason": "stop",
+  "cost_usd": 0.00058748
+ },
+ "usd": 0.00058748,
+ "raw_response": {
+  "id": "gen-1792795021-ONKkjK6J2GMZx8oTkYvG",
+  "object": "chat.completion",
+  "created": 1792795021,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "Parasail",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"tier\": \"high_risk\",\n  \"rationale\": \"The system is used to evaluate the creditworthiness of natural persons, which is listed as a high-risk area in Annex III of the EU AI Act.\",\n  \"chunk_ids\": [\"eu_ai_act:anx_III:p4\"],\n  \"source_quote\": \"AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score\",\n  \"caveats\": [\"The system may be exempt from the high-risk classification if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, as stated in Article 6(3) of the EU AI Act.\"]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2334,
+   "completion_tokens": 148,
+   "total_tokens": 2482,
+   "cost": 0.00058748,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00058748,
+    "upstream_inference_prompt_cost": 0.00051348,
+    "upstream_inference_completions_cost": 7.4e-05
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "high_risk",
+  "rationale": "The system is used to evaluate the creditworthiness of natural persons, which is listed as a high-risk area in Annex III of the EU AI Act.",
+  "chunk_ids": [
+   "eu_ai_act:anx_III:p4"
+  ],
+  "source_quote": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score",
+  "caveats": [
+   "The system may be exempt from the high-risk classification if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, as stated in Article 6(3) of the EU AI Act."
+  ]
+ }
+}

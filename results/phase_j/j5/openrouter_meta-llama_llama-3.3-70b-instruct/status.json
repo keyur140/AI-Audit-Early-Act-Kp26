@@ -1,0 +1,25 @@
+{
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+  "steps": {
+    "extraction": "done",
+    "risk_classifier": "done",
+    "uk_mapping": "done"
+  },
+  "seconds": 1629.8,
+  "verification": {
+    "ok": true,
+    "errors": 0,
+    "checked": {
+      "citations": 496,
+      "table_rows": 33,
+      "summary_rows": 3,
+      "number_pairs": 133,
+      "quotes": 26,
+      "narrative_sentences": 33,
+      "requirement_lines": 75,
+      "comparison_quotes": 38,
+      "comparison_rows": 7,
+      "summary_counts": 8
+    }
+  }
+}

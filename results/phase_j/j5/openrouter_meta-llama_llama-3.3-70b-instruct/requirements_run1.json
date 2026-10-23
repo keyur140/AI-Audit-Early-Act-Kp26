@@ -1,0 +1,1625 @@
+[
+  {
+    "status": "ok",
+    "article": "9",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_9:par_1",
+      "eu_ai_act:art_9:par_2",
+      "eu_ai_act:art_9:par_3",
+      "eu_ai_act:art_9:par_4",
+      "eu_ai_act:art_9:par_5:p1",
+      "eu_ai_act:art_9:par_5:p2",
+      "eu_ai_act:art_9:par_6",
+      "eu_ai_act:art_9:par_7",
+      "eu_ai_act:art_9:par_8",
+      "eu_ai_act:art_9:par_9",
+      "eu_ai_act:art_9:par_10"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-9-01",
+        "text": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_1"
+        ],
+        "source_quote": "A risk management system shall be established, implemented, documented and maintained",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-02",
+        "text": "The risk management system shall be a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_2"
+        ],
+        "source_quote": "a continuous iterative process",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-03",
+        "text": "The risk management system shall include the identification and analysis of known and reasonably foreseeable risks to health, safety or fundamental rights.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_2"
+        ],
+        "source_quote": "identification and analysis of the known and the reasonably foreseeable risks",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-04",
+        "text": "The risk management system shall include the estimation and evaluation of risks that may emerge when the high-risk AI system is used in accordance with its intended purpose or under conditions of reasonably foreseeable misuse.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_2"
+        ],
+        "source_quote": "estimation and evaluation of the risks that may emerge",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-05",
+        "text": "The risk management system shall include the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_2"
+        ],
+        "source_quote": "evaluation of other risks possibly arising",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-06",
+        "text": "Appropriate and targeted risk management measures shall be adopted to address the risks identified.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_2"
+        ],
+        "source_quote": "adoption of appropriate and targeted risk management measures",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-07",
+        "text": "The risk management measures shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_4"
+        ],
+        "source_quote": "give due consideration to the effects and possible interaction",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-08",
+        "text": "The risk management measures shall be such that the relevant residual risk associated with each hazard is judged to be acceptable.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_5:p1"
+        ],
+        "source_quote": "the relevant residual risk associated with each hazard is judged to be acceptable",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote does not occur in the cited passages"
+        ]
+      },
+      {
+        "requirement_id": "REQ-9-09",
+        "text": "The risk management measures shall include the elimination or reduction of risks identified and evaluated, in as far as technically feasible, through adequate design and development of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_5:p1"
+        ],
+        "source_quote": "elimination or reduction of risks identified and evaluated",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-10",
+        "text": "The risk management measures shall include the implementation of adequate mitigation and control measures addressing risks that cannot be eliminated.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_5:p1"
+        ],
+        "source_quote": "implementation of adequate mitigation and control measures",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-11",
+        "text": "The risk management measures shall include the provision of information required and, where appropriate, training to deployers.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_5:p1"
+        ],
+        "source_quote": "provision of information required",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-12",
+        "text": "Due consideration shall be given to the technical knowledge, experience, education, and training to be expected by the deployer, and the presumable context in which the system is intended to be used.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_5:p2"
+        ],
+        "source_quote": "due consideration shall be given to the technical knowledge, experience, education",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-13",
+        "text": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "6"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_6"
+        ],
+        "source_quote": "High-risk AI systems shall be tested",
+        "testability": "semi_automatic",
+        "testability_rationale": "This requirement can be checked by a program, but a person must judge whether the testing is sufficient.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-14",
+        "text": "Testing shall ensure that high-risk AI systems perform consistently for their intended purpose and comply with the requirements set out in this Section.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "6"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_6"
+        ],
+        "source_quote": "Testing shall ensure that high-risk AI systems perform consistently",
+        "testability": "semi_automatic",
+        "testability_rationale": "This requirement can be checked by a program, but a person must judge whether the testing is sufficient.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-15",
+        "text": "Testing procedures may include testing in real-world conditions.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "7"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_7"
+        ],
+        "source_quote": "testing in real-world conditions",
+        "testability": "semi_automatic",
+        "testability_rationale": "This requirement can be checked by a program, but a person must judge whether the testing is sufficient.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-16",
+        "text": "The testing of high-risk AI systems shall be performed at any time throughout the development process, and prior to their being placed on the market or put into service.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "8"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_8"
+        ],
+        "source_quote": "The testing of high-risk AI systems shall be performed",
+        "testability": "semi_automatic",
+        "testability_rationale": "This requirement can be checked by a program, but a person must judge whether the testing is sufficient.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-17",
+        "text": "Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "8"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_8"
+        ],
+        "source_quote": "against prior defined metrics and probabilistic thresholds",
+        "testability": "semi_automatic",
+        "testability_rationale": "This requirement can be checked by a program, but a person must judge whether the testing is sufficient.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-9-18",
+        "text": "When implementing the risk management system, providers shall give consideration to whether the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and other vulnerable groups.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "9",
+        "paragraphs": [
+          "9"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_9:par_9"
+        ],
+        "source_quote": "give consideration to whether the high-risk AI system is likely to have an adverse impact",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns an organisational process that only a person can review.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote does not occur in the cited passages"
+        ]
+      }
+    ]
+  },
+  {
+    "status": "ok",
+    "article": "10",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_10:par_1",
+      "eu_ai_act:art_10:par_2:p1",
+      "eu_ai_act:art_10:par_2:p2",
+      "eu_ai_act:art_10:par_3",
+      "eu_ai_act:art_10:par_4",
+      "eu_ai_act:art_10:par_5:p1",
+      "eu_ai_act:art_10:par_5:p2",
+      "eu_ai_act:art_10:par_6"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-10-01",
+        "text": "High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_1"
+        ],
+        "source_quote": "meet the quality criteria",
+        "testability": "human",
+        "testability_rationale": "The quality criteria are not explicitly defined in the passage, requiring human judgment to determine if the criteria are met.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-02",
+        "text": "Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p1",
+          "eu_ai_act:art_10:par_2:p2"
+        ],
+        "source_quote": "data governance and management practices",
+        "testability": "human",
+        "testability_rationale": "The appropriateness of the data governance and management practices requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-03",
+        "text": "Data governance and management practices shall concern the relevant design choices.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p1"
+        ],
+        "source_quote": "relevant design choices",
+        "testability": "human",
+        "testability_rationale": "The relevance of the design choices requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-04",
+        "text": "Data governance and management practices shall concern data collection processes and the origin of data.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p1"
+        ],
+        "source_quote": "data collection processes",
+        "testability": "human",
+        "testability_rationale": "The adequacy of the data collection processes requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-05",
+        "text": "Data governance and management practices shall concern the formulation of assumptions about the information that the data are supposed to measure and represent.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p1"
+        ],
+        "source_quote": "formulation of assumptions",
+        "testability": "human",
+        "testability_rationale": "The appropriateness of the assumptions requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-06",
+        "text": "Data governance and management practices shall concern an assessment of the availability, quantity and suitability of the data sets.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p1"
+        ],
+        "source_quote": "availability, quantity and suitability",
+        "testability": "human",
+        "testability_rationale": "The adequacy of the assessment requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-07",
+        "text": "Data governance and management practices shall concern examination in view of possible biases that are likely to affect the health and safety of persons.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p2"
+        ],
+        "source_quote": "possible biases",
+        "testability": "human",
+        "testability_rationale": "The identification of possible biases requires human judgment.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote too short to verify"
+        ]
+      },
+      {
+        "requirement_id": "REQ-10-08",
+        "text": "Appropriate measures shall be taken to detect, prevent and mitigate possible biases identified.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p2"
+        ],
+        "source_quote": "detect, prevent and mitigate",
+        "testability": "human",
+        "testability_rationale": "The adequacy of the measures requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-09",
+        "text": "The identification of relevant data gaps or shortcomings that prevent compliance with this Regulation shall be addressed.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_2:p2"
+        ],
+        "source_quote": "relevant data gaps or shortcomings",
+        "testability": "human",
+        "testability_rationale": "The identification and addressing of data gaps or shortcomings requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-10",
+        "text": "Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_3"
+        ],
+        "source_quote": "relevant, sufficiently representative",
+        "testability": "human",
+        "testability_rationale": "The relevance, representativeness, and completeness of the data sets require human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-11",
+        "text": "Data sets shall have the appropriate statistical properties, including, where applicable, as regards the persons or groups of persons in relation to whom the high-risk AI system is intended to be used.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_3"
+        ],
+        "source_quote": "appropriate statistical properties",
+        "testability": "human",
+        "testability_rationale": "The appropriateness of the statistical properties requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-12",
+        "text": "Data sets shall take into account the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting within which the high-risk AI system is intended to be used.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_4"
+        ],
+        "source_quote": "characteristics or elements",
+        "testability": "human",
+        "testability_rationale": "The consideration of the characteristics or elements requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-13",
+        "text": "Providers of high-risk AI systems may exceptionally process special categories of personal data, subject to appropriate safeguards for the fundamental rights and freedoms of natural persons.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_5:p1",
+          "eu_ai_act:art_10:par_5:p2"
+        ],
+        "source_quote": "special categories of personal data",
+        "testability": "human",
+        "testability_rationale": "The appropriateness of the safeguards requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-14",
+        "text": "The processing of special categories of personal data shall be subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures, including pseudonymisation.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_5:p1"
+        ],
+        "source_quote": "technical limitations",
+        "testability": "human",
+        "testability_rationale": "The adequacy of the technical limitations and security measures requires human judgment.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-15",
+        "text": "The special categories of personal data shall be subject to measures to ensure that the personal data processed are secured, protected, subject to suitable safeguards, including strict controls and documentation of the access.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_5:p2"
+        ],
+        "source_quote": "measures to ensure",
+        "testability": "human",
+        "testability_rationale": "The adequacy of the measures requires human judgment.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote too short to verify"
+        ]
+      },
+      {
+        "requirement_id": "REQ-10-16",
+        "text": "The special categories of personal data shall not be transmitted, transferred or otherwise accessed by other parties.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_5:p2"
+        ],
+        "source_quote": "not be transmitted",
+        "testability": "human",
+        "testability_rationale": "The restriction on transmission requires human judgment to ensure compliance.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote does not occur in the cited passages"
+        ]
+      },
+      {
+        "requirement_id": "REQ-10-17",
+        "text": "The special categories of personal data shall be deleted once the bias has been corrected or the personal data has reached the end of its retention period, whichever comes first.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_5:p2"
+        ],
+        "source_quote": "deleted once the bias has been corrected",
+        "testability": "human",
+        "testability_rationale": "The deletion of the personal data requires human judgment to ensure compliance.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-10-18",
+        "text": "The records of processing activities shall include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "10",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_10:par_5:p2"
+        ],
+        "source_quote": "records of processing activities",
+        "testability": "human",
+        "testability_rationale": "The inclusion of the reasons in the records requires human judgment to ensure compliance.",
+        "grounded": true,
+        "grounding_problems": []
+      }
+    ]
+  },
+  {
+    "status": "ok",
+    "article": "11",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_11:par_1:p1",
+      "eu_ai_act:art_11:par_1:p2",
+      "eu_ai_act:art_11:par_2",
+      "eu_ai_act:art_11:par_3"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-11-01",
+        "text": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_1:p1",
+          "eu_ai_act:art_11:par_1:p2"
+        ],
+        "source_quote": "The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service",
+        "testability": "human",
+        "testability_rationale": "A person must review the documentation and the system's deployment to check if the documentation was drawn up before the system was placed on the market or put into service.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-11-02",
+        "text": "The technical documentation of a high-risk AI system shall be kept up-to date.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_1:p1",
+          "eu_ai_act:art_11:par_1:p2"
+        ],
+        "source_quote": "shall be kept up-to date",
+        "testability": "human",
+        "testability_rationale": "A person must review the documentation and its updates to check if it is kept up-to-date.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote too short to verify"
+        ]
+      },
+      {
+        "requirement_id": "REQ-11-03",
+        "text": "The technical documentation shall demonstrate that the high-risk AI system complies with the requirements set out in this Section.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_1:p2"
+        ],
+        "source_quote": "to demonstrate that the high-risk AI system complies with the requirements set out in this Section",
+        "testability": "human",
+        "testability_rationale": "A person must review the documentation and the system to check if the documentation demonstrates compliance with the requirements.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-11-04",
+        "text": "The technical documentation shall provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_1:p2"
+        ],
+        "source_quote": "to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements",
+        "testability": "human",
+        "testability_rationale": "A person must review the documentation to check if it provides the necessary information in a clear and comprehensive form.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-11-05",
+        "text": "The technical documentation shall contain, at a minimum, the elements set out in Annex IV.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_1:p2"
+        ],
+        "source_quote": "It shall contain, at a minimum, the elements set out in Annex IV",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the documentation contains the required elements, but a person must judge if they are complete and accurate.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-11-06",
+        "text": "Where an SME, including a start-up, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_1:p2"
+        ],
+        "source_quote": "it shall use the form referred to in this paragraph",
+        "testability": "human",
+        "testability_rationale": "A person must review the documentation to check if the SME used the correct form.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-11-07",
+        "text": "A single set of technical documentation shall be drawn up containing all the information set out in paragraph 1, as well as the information required under those legal acts, where a high-risk AI system related to a product covered by the Union harmonisation legislation listed in Section A of Annex I is placed on the market or put into service.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "11",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_11:par_2"
+        ],
+        "source_quote": "a single set of technical documentation shall be drawn up",
+        "testability": "human",
+        "testability_rationale": "A person must review the documentation and the system to check if a single set of technical documentation is drawn up and contains all the required information.",
+        "grounded": true,
+        "grounding_problems": []
+      }
+    ]
+  },
+  {
+    "status": "ok",
+    "article": "12",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_12:par_1",
+      "eu_ai_act:art_12:par_2",
+      "eu_ai_act:art_12:par_3"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-12-01",
+        "text": "High-risk AI systems shall technically allow for the automatic recording of events over the lifetime of the system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_1"
+        ],
+        "source_quote": "automatic recording of events",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the system has logging capabilities, but a person must judge whether it is technically allowing for automatic recording of events.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-02",
+        "text": "Logging capabilities shall enable the recording of events relevant for identifying situations that may result in the high-risk AI system presenting a risk.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_2"
+        ],
+        "source_quote": "identifying situations that may result in the high-risk AI system presenting a risk",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can produce evidence of logged events, but a person must judge whether they are relevant for identifying risk situations.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-03",
+        "text": "Logging capabilities shall enable the recording of events relevant for facilitating the post-market monitoring.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_2"
+        ],
+        "source_quote": "facilitating the post-market monitoring",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can produce evidence of logged events, but a person must judge whether they facilitate post-market monitoring.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-04",
+        "text": "Logging capabilities shall enable the recording of events relevant for monitoring the operation of high-risk AI systems.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_2"
+        ],
+        "source_quote": "monitoring the operation of high-risk AI systems",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can produce evidence of logged events, but a person must judge whether they are relevant for monitoring the operation of high-risk AI systems.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-05",
+        "text": "For high-risk AI systems, the logging capabilities shall provide the recording of the period of each use of the system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_3"
+        ],
+        "source_quote": "recording of the period of each use of the system",
+        "testability": "automatic",
+        "testability_rationale": "A program can check if the system logs the period of each use, including start and end dates and times.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-06",
+        "text": "For high-risk AI systems, the logging capabilities shall provide the reference database against which input data has been checked by the system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_3"
+        ],
+        "source_quote": "reference database against which input data has been checked by the system",
+        "testability": "automatic",
+        "testability_rationale": "A program can check if the system logs the reference database used for input data checks.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-07",
+        "text": "For high-risk AI systems, the logging capabilities shall provide the input data for which the search has led to a match.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_3"
+        ],
+        "source_quote": "input data for which the search has led to a match",
+        "testability": "automatic",
+        "testability_rationale": "A program can check if the system logs the input data that led to a match.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-12-08",
+        "text": "For high-risk AI systems, the logging capabilities shall provide the identification of the natural persons involved in the verification of the results.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "12",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_12:par_3"
+        ],
+        "source_quote": "identification of the natural persons involved in the verification of the results",
+        "testability": "automatic",
+        "testability_rationale": "A program can check if the system logs the identification of natural persons involved in result verification.",
+        "grounded": true,
+        "grounding_problems": []
+      }
+    ]
+  },
+  {
+    "status": "ok",
+    "article": "13",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_13:par_1",
+      "eu_ai_act:art_13:par_2",
+      "eu_ai_act:art_13:par_3:p1",
+      "eu_ai_act:art_13:par_3:p2",
+      "eu_ai_act:art_13:par_3:p3"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-13-01",
+        "text": "High-risk AI systems shall be designed and developed to ensure their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_1"
+        ],
+        "source_quote": "sufficiently transparent",
+        "testability": "human",
+        "testability_rationale": "The transparency of an AI system's operation is a complex property that requires human judgement to assess.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-02",
+        "text": "High-risk AI systems shall be accompanied by instructions for use in an appropriate digital format or otherwise.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_2"
+        ],
+        "source_quote": "instructions for use",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if instructions for use are present, but a person must judge whether they are in an appropriate format.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote too short to verify"
+        ]
+      },
+      {
+        "requirement_id": "REQ-13-03",
+        "text": "The instructions for use shall include concise, complete, correct and clear information that is relevant, accessible and comprehensible to deployers.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_2"
+        ],
+        "source_quote": "concise, complete, correct and clear information",
+        "testability": "human",
+        "testability_rationale": "The quality of the information in the instructions for use requires human judgement to assess.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-04",
+        "text": "The instructions for use shall contain the identity and the contact details of the provider and, where applicable, of its authorised representative.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p1"
+        ],
+        "source_quote": "identity and the contact details",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the required information is present, but a person must judge whether it is correct and up-to-date.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-05",
+        "text": "The instructions for use shall contain the characteristics, capabilities and limitations of performance of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p1"
+        ],
+        "source_quote": "characteristics, capabilities and limitations",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the required information is present, but a person must judge whether it is complete and accurate.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-06",
+        "text": "The instructions for use shall contain information on the level of accuracy, including its metrics, robustness and cybersecurity of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p1"
+        ],
+        "source_quote": "level of accuracy",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the required information is present, but a person must judge whether it is complete and accurate.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote too short to verify"
+        ]
+      },
+      {
+        "requirement_id": "REQ-13-07",
+        "text": "The instructions for use shall contain information on any known or foreseeable circumstance that may lead to risks to the health and safety or fundamental rights of individuals.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p1"
+        ],
+        "source_quote": "known or foreseeable circumstance",
+        "testability": "human",
+        "testability_rationale": "The identification of potential risks requires human judgement and expertise.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-08",
+        "text": "The instructions for use shall contain information to enable deployers to interpret the output of the high-risk AI system and use it appropriately.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p2"
+        ],
+        "source_quote": "information to enable deployers",
+        "testability": "human",
+        "testability_rationale": "The quality of the information and its ability to enable deployers to interpret the output requires human judgement to assess.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-09",
+        "text": "The instructions for use shall contain specifications for the input data, or any other relevant information in terms of the training, validation and testing data sets used.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p2"
+        ],
+        "source_quote": "specifications for the input data",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the required information is present, but a person must judge whether it is complete and accurate.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-10",
+        "text": "The instructions for use shall contain information on the human oversight measures, including the technical measures put in place to facilitate the interpretation of the outputs of the high-risk AI systems.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p3"
+        ],
+        "source_quote": "human oversight measures",
+        "testability": "human",
+        "testability_rationale": "The description and implementation of human oversight measures requires human judgement and expertise.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-11",
+        "text": "The instructions for use shall contain information on the computational and hardware resources needed, the expected lifetime of the high-risk AI system and any necessary maintenance and care measures.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p3"
+        ],
+        "source_quote": "computational and hardware resources",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the required information is present, but a person must judge whether it is complete and accurate.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-13-12",
+        "text": "The instructions for use shall contain a description of the mechanisms included within the high-risk AI system that allows deployers to properly collect, store and interpret the logs.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "13",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_13:par_3:p3"
+        ],
+        "source_quote": "mechanisms included within the high-risk AI system",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the required information is present, but a person must judge whether it is complete and accurate.",
+        "grounded": true,
+        "grounding_problems": []
+      }
+    ]
+  },
+  {
+    "status": "ok",
+    "article": "14",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_14:par_1",
+      "eu_ai_act:art_14:par_2",
+      "eu_ai_act:art_14:par_3",
+      "eu_ai_act:art_14:par_4:p1",
+      "eu_ai_act:art_14:par_4:p2",
+      "eu_ai_act:art_14:par_5"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-14-01",
+        "text": "High-risk AI systems shall be designed and developed to be effectively overseen by natural persons during the period in which they are in use.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_1"
+        ],
+        "source_quote": "effectively overseen by natural persons",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the design and development process of high-risk AI systems, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-02",
+        "text": "Human oversight shall aim to prevent or minimise the risks to health, safety or fundamental rights that may emerge when a high-risk AI system is used.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "2"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_2"
+        ],
+        "source_quote": "prevent or minimise the risks",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the goal of human oversight, which can only be judged by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-03",
+        "text": "The oversight measures shall be commensurate with the risks, level of autonomy and context of use of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_3"
+        ],
+        "source_quote": "commensurate with the risks",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the assessment of risks and measures, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-04",
+        "text": "The high-risk AI system shall be provided to the deployer in such a way that natural persons can properly understand the relevant capacities and limitations of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_4:p1"
+        ],
+        "source_quote": "properly understand the relevant capacities",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the provision of information to natural persons, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-05",
+        "text": "The high-risk AI system shall be provided to the deployer in such a way that natural persons can duly monitor its operation, including detecting and addressing anomalies, dysfunctions and unexpected performance.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_4:p1"
+        ],
+        "source_quote": "duly monitor its operation",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the monitoring of the system's operation, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-06",
+        "text": "The high-risk AI system shall be provided to the deployer in such a way that natural persons can remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_4:p1"
+        ],
+        "source_quote": "remain aware of the possible tendency",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the awareness of natural persons, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-07",
+        "text": "The high-risk AI system shall be provided to the deployer in such a way that natural persons can correctly interpret the high-risk AI system’s output.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_4:p1"
+        ],
+        "source_quote": "correctly interpret the high-risk AI system’s output",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the interpretation of the system's output, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-08",
+        "text": "The high-risk AI system shall be provided to the deployer in such a way that natural persons can decide not to use the high-risk AI system or to otherwise disregard, override or reverse the output of the high-risk AI system.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_4:p2"
+        ],
+        "source_quote": "decide not to use the high-risk AI system",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the decision-making of natural persons, which can only be reviewed by a person.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote does not occur in the cited passages"
+        ]
+      },
+      {
+        "requirement_id": "REQ-14-09",
+        "text": "The high-risk AI system shall be provided to the deployer in such a way that natural persons can intervene in the operation of the high-risk AI system or interrupt the system through a ‘stop’ button or a similar procedure.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_4:p2"
+        ],
+        "source_quote": "intervene in the operation of the high-risk AI system",
+        "testability": "semi_automatic",
+        "testability_rationale": "This requirement concerns the functionality of the system, which can be partially checked by a program, but requires human judgement to ensure it is correctly implemented.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-14-10",
+        "text": "For high-risk AI systems referred to in point 1(a) of Annex III, no action or decision shall be taken by the deployer on the basis of the identification resulting from the system unless that identification has been separately verified and confirmed by at least two natural persons.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "14",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_14:par_5"
+        ],
+        "source_quote": "separately verified and confirmed by at least two natural persons",
+        "testability": "human",
+        "testability_rationale": "This requirement concerns the verification and confirmation process, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      }
+    ]
+  },
+  {
+    "status": "ok",
+    "article": "15",
+    "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+    "passage_chunk_ids": [
+      "eu_ai_act:art_15:par_1",
+      "eu_ai_act:art_15:par_2",
+      "eu_ai_act:art_15:par_3",
+      "eu_ai_act:art_15:par_4",
+      "eu_ai_act:art_15:par_5"
+    ],
+    "requirements": [
+      {
+        "requirement_id": "REQ-15-01",
+        "text": "High-risk AI systems shall be designed and developed to achieve an appropriate level of accuracy, robustness, and cybersecurity.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_1"
+        ],
+        "source_quote": "achieve an appropriate level of accuracy, robustness, and cybersecurity",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the design and development process, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-02",
+        "text": "High-risk AI systems shall perform consistently in terms of accuracy, robustness, and cybersecurity throughout their lifecycle.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "1"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_1"
+        ],
+        "source_quote": "perform consistently in those respects throughout their lifecycle",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the performance of the system over time, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-03",
+        "text": "The levels of accuracy and the relevant accuracy metrics of high-risk AI systems shall be declared in the accompanying instructions of use.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "3"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_3"
+        ],
+        "source_quote": "declared in the accompanying instructions of use",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the instructions of use contain the required information, but a person must judge whether it is accurate and complete.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-04",
+        "text": "High-risk AI systems shall be as resilient as possible regarding errors, faults or inconsistencies that may occur within the system or the environment in which the system operates.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_4"
+        ],
+        "source_quote": "as resilient as possible regarding errors, faults or inconsistencies",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the resilience of the system, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-05",
+        "text": "Technical and organisational measures shall be taken to ensure the resilience of high-risk AI systems.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_4"
+        ],
+        "source_quote": "Technical and organisational measures shall be taken",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the implementation of technical and organisational measures, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-06",
+        "text": "High-risk AI systems that continue to learn after being placed on the market or put into service shall be developed to eliminate or reduce as far as possible the risk of possibly biased outputs influencing input for future operations.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_4"
+        ],
+        "source_quote": "eliminate or reduce as far as possible the risk of possibly biased outputs",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the development process and the potential risks of biased outputs, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-07",
+        "text": "High-risk AI systems shall be developed to ensure that any feedback loops are duly addressed with appropriate mitigation measures.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "4"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_4"
+        ],
+        "source_quote": "duly addressed with appropriate mitigation measures",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the development process and the implementation of mitigation measures, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-08",
+        "text": "High-risk AI systems shall be resilient against attempts by unauthorised third parties to alter their use, outputs or performance by exploiting system vulnerabilities.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_5"
+        ],
+        "source_quote": "resilient against attempts by unauthorised third parties to alter their use, outputs or performance",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the resilience of the system against unauthorized attempts, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-09",
+        "text": "The technical solutions aiming to ensure the cybersecurity of high-risk AI systems shall be appropriate to the relevant circumstances and the risks.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_5"
+        ],
+        "source_quote": "appropriate to the relevant circumstances and the risks",
+        "testability": "human",
+        "testability_rationale": "The requirement concerns the appropriateness of the technical solutions, which can only be reviewed by a person.",
+        "grounded": true,
+        "grounding_problems": []
+      },
+      {
+        "requirement_id": "REQ-15-10",
+        "text": "The technical solutions to address AI specific vulnerabilities shall include measures to prevent, detect, respond to, resolve and control for attacks trying to manipulate the training data set or pre-trained components used in training.",
+        "source": "eu_ai_act",
+        "jurisdiction": "EU",
+        "article": "15",
+        "paragraphs": [
+          "5"
+        ],
+        "chunk_ids": [
+          "eu_ai_act:art_15:par_5"
+        ],
+        "source_quote": "include measures to prevent, detect, respond to, resolve and control for attacks",
+        "testability": "semi_automatic",
+        "testability_rationale": "A program can check if the technical solutions include the required measures, but a person must judge whether they are effective and complete.",
+        "grounded": false,
+        "grounding_problems": [
+          "source_quote does not occur in the cited passages"
+        ]
+      }
+    ]
+  }
+]

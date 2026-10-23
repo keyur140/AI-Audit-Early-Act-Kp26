@@ -1,0 +1,270 @@
+{
+ "key": "564bae08ebe9ffb14fb6889e81aa41ad837548aa5659818ac6911e2cbea65def",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "14b21ce9dc22ea59",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:23:37.898819+00:00",
+ "seconds": 24.4,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 1550,
+  "output_tokens": 2182,
+  "stop_reason": "stop",
+  "cost_usd": 0.00264972
+ },
+ "usd": 0.00264972,
+ "raw_response": {
+  "id": "gen-1792794196-adU2HTZQEuxAUi47s1az",
+  "object": "chat.completion",
+  "created": 1792794197,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "CoreWeave",
+  "system_fingerprint": null,
+  "service_tier": null,
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"requirements\": [\n    {\n      \"text\": \"A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_1\"],\n      \"source_quote\": \"A risk management system shall be established, implemented, documented and maintained\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management system shall be a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n      \"source_quote\": \"a continuous iterative process\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management system shall include the identification and analysis of known and reasonably foreseeable risks.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n      \"source_quote\": \"identification and analysis of the known and the reasonably foreseeable risks\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management system shall include the estimation and evaluation of risks that may emerge when the high-risk AI system is used in accordance with its intended purpose.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n      \"source_quote\": \"estimation and evaluation of the risks\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management system shall include the estimation and evaluation of risks that may emerge when the high-risk AI system is used under conditions of reasonably foreseeable misuse.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n      \"source_quote\": \"estimation and evaluation of the risks\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management system shall include the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n      \"source_quote\": \"evaluation of other risks possibly arising\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"Appropriate and targeted risk management measures shall be adopted to address the risks identified.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_2\"],\n      \"source_quote\": \"adoption of appropriate and targeted risk management measures\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management measures shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_4\"],\n      \"source_quote\": \"give due consideration to the effects and possible interaction\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management measures shall be such that the relevant residual risk associated with each hazard is judged to be acceptable.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n      \"source_quote\": \"the relevant residual risk associated with each hazard, as well as the overall residual risk\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The risk management measures shall be such that the overall residual risk of the high-risk AI systems is judged to be acceptable.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n      \"source_quote\": \"the relevant residual risk associated with each hazard, as well as the overall residual risk\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"Risks identified and evaluated shall be eliminated or reduced in as far as technically feasible through adequate design and development of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n      \"source_quote\": \"elimination or reduction of risks identified and evaluated\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"Adequate mitigation and control measures shall be implemented to address risks that cannot be eliminated.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n      \"source_quote\": \"implementation of adequate mitigation and control measures\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"Information required pursuant to Article 13 shall be provided to deployers.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n      \"source_quote\": \"provision of information required pursuant to Article 13\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can produce evidence of the information provided, but a person must judge whether it is enough.\"\n    },\n    {\n      \"text\": \"Training shall be provided to deployers where appropriate.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p1\"],\n      \"source_quote\": \"training to deployers\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"A program can produce evidence of the training provided, but a person must judge whether it is enough.\"\n    },\n    {\n      \"text\": \"Due consideration shall be given to the technical knowledge, experience, education, and training to be expected by the deployer, and the presumable context in which the system is intended to be used.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_5:p2\"],\n      \"source_quote\": \"due consideration shall be given to the technical knowledge, experience, education\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_6\"],\n      \"source_quote\": \"High-risk AI systems shall be tested\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check if the high-risk AI system has been tested.\"\n    },\n    {\n      \"text\": \"Testing shall ensure that high-risk AI systems perform consistently for their intended purpose.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_6\"],\n      \"source_quote\": \"Testing shall ensure that high-risk AI systems perform consistently\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check if the high-risk AI system performs consistently for its intended purpose.\"\n    },\n    {\n      \"text\": \"Testing shall ensure that high-risk AI systems are in compliance with the requirements set out in this Section.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_6\"],\n      \"source_quote\": \"Testing shall ensure that high-risk AI systems are in compliance\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check if the high-risk AI system is in compliance with the requirements.\"\n    },\n    {\n      \"text\": \"Testing procedures may include testing in real-world conditions in accordance with Article 60.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_7\"],\n      \"source_quote\": \"Testing procedures may include testing in real-world conditions\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"The testing of high-risk AI systems shall be performed at any time throughout the development process, and prior to their being placed on the market or put into service.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_8\"],\n      \"source_quote\": \"The testing of high-risk AI systems shall be performed\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    },\n    {\n      \"text\": \"Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_8\"],\n      \"source_quote\": \"Testing shall be carried out against prior defined metrics\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"A program can check if the testing is carried out against prior defined metrics and probabilistic thresholds.\"\n    },\n    {\n      \"text\": \"When implementing the risk management system, providers shall give consideration to whether the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and other vulnerable groups.\",\n      \"chunk_ids\": [\"eu_ai_act:art_9:par_9\"],\n      \"source_quote\": \"providers shall give consideration to whether\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"This requirement concerns an organisational process that only a person can review.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1550,
+   "completion_tokens": 2182,
+   "total_tokens": 3732,
+   "cost": 0.00264972,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00264972,
+    "upstream_inference_prompt_cost": 0.0011005,
+    "upstream_inference_completions_cost": 0.00154922
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_1"
+    ],
+    "source_quote": "A risk management system shall be established, implemented, documented and maintained",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management system shall be a continuous iterative process planned and run throughout the entire lifecycle of a high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "a continuous iterative process",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management system shall include the identification and analysis of known and reasonably foreseeable risks.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "identification and analysis of the known and the reasonably foreseeable risks",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management system shall include the estimation and evaluation of risks that may emerge when the high-risk AI system is used in accordance with its intended purpose.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "estimation and evaluation of the risks",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management system shall include the estimation and evaluation of risks that may emerge when the high-risk AI system is used under conditions of reasonably foreseeable misuse.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "estimation and evaluation of the risks",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management system shall include the evaluation of other risks possibly arising, based on the analysis of data gathered from the post-market monitoring system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "evaluation of other risks possibly arising",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "Appropriate and targeted risk management measures shall be adopted to address the risks identified.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_2"
+    ],
+    "source_quote": "adoption of appropriate and targeted risk management measures",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management measures shall give due consideration to the effects and possible interaction resulting from the combined application of the requirements.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_4"
+    ],
+    "source_quote": "give due consideration to the effects and possible interaction",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management measures shall be such that the relevant residual risk associated with each hazard is judged to be acceptable.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "the relevant residual risk associated with each hazard, as well as the overall residual risk",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The risk management measures shall be such that the overall residual risk of the high-risk AI systems is judged to be acceptable.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "the relevant residual risk associated with each hazard, as well as the overall residual risk",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "Risks identified and evaluated shall be eliminated or reduced in as far as technically feasible through adequate design and development of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "elimination or reduction of risks identified and evaluated",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "Adequate mitigation and control measures shall be implemented to address risks that cannot be eliminated.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "implementation of adequate mitigation and control measures",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "Information required pursuant to Article 13 shall be provided to deployers.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "provision of information required pursuant to Article 13",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can produce evidence of the information provided, but a person must judge whether it is enough."
+   },
+   {
+    "text": "Training shall be provided to deployers where appropriate.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p1"
+    ],
+    "source_quote": "training to deployers",
+    "testability": "semi_automatic",
+    "testability_rationale": "A program can produce evidence of the training provided, but a person must judge whether it is enough."
+   },
+   {
+    "text": "Due consideration shall be given to the technical knowledge, experience, education, and training to be expected by the deployer, and the presumable context in which the system is intended to be used.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_5:p2"
+    ],
+    "source_quote": "due consideration shall be given to the technical knowledge, experience, education",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "High-risk AI systems shall be tested for the purpose of identifying the most appropriate and targeted risk management measures.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_6"
+    ],
+    "source_quote": "High-risk AI systems shall be tested",
+    "testability": "automatic",
+    "testability_rationale": "A program can check if the high-risk AI system has been tested."
+   },
+   {
+    "text": "Testing shall ensure that high-risk AI systems perform consistently for their intended purpose.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_6"
+    ],
+    "source_quote": "Testing shall ensure that high-risk AI systems perform consistently",
+    "testability": "automatic",
+    "testability_rationale": "A program can check if the high-risk AI system performs consistently for its intended purpose."
+   },
+   {
+    "text": "Testing shall ensure that high-risk AI systems are in compliance with the requirements set out in this Section.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_6"
+    ],
+    "source_quote": "Testing shall ensure that high-risk AI systems are in compliance",
+    "testability": "automatic",
+    "testability_rationale": "A program can check if the high-risk AI system is in compliance with the requirements."
+   },
+   {
+    "text": "Testing procedures may include testing in real-world conditions in accordance with Article 60.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_7"
+    ],
+    "source_quote": "Testing procedures may include testing in real-world conditions",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "The testing of high-risk AI systems shall be performed at any time throughout the development process, and prior to their being placed on the market or put into service.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_8"
+    ],
+    "source_quote": "The testing of high-risk AI systems shall be performed",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   },
+   {
+    "text": "Testing shall be carried out against prior defined metrics and probabilistic thresholds that are appropriate to the intended purpose of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_8"
+    ],
+    "source_quote": "Testing shall be carried out against prior defined metrics",
+    "testability": "automatic",
+    "testability_rationale": "A program can check if the testing is carried out against prior defined metrics and probabilistic thresholds."
+   },
+   {
+    "text": "When implementing the risk management system, providers shall give consideration to whether the high-risk AI system is likely to have an adverse impact on persons under the age of 18 and other vulnerable groups.",
+    "chunk_ids": [
+     "eu_ai_act:art_9:par_9"
+    ],
+    "source_quote": "providers shall give consideration to whether",
+    "testability": "human",
+    "testability_rationale": "This requirement concerns an organisational process that only a person can review."
+   }
+  ]
+ }
+}

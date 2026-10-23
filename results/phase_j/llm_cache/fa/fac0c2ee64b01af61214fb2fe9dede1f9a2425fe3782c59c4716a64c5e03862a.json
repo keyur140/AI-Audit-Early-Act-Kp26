@@ -1,0 +1,234 @@
+{
+ "key": "fac0c2ee64b01af61214fb2fe9dede1f9a2425fe3782c59c4716a64c5e03862a",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 2,
+ "prompt_hash": "de4c3f27d8ce34d4",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:25:19.897905+00:00",
+ "seconds": 101.98,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 1511,
+  "output_tokens": 1753,
+  "stop_reason": "stop",
+  "cost_usd": 0.00071206
+ },
+ "usd": 0.00071206,
+ "raw_response": {
+  "id": "gen-1792794221-qolhp8Me3g7lkUsOCxVs",
+  "object": "chat.completion",
+  "created": 1792794221,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"status\": \"ok\",\n  \"requirements\": [\n    {\n      \"text\": \"High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_1\"],\n      \"source_quote\": \"meet the quality criteria\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The quality criteria are not explicitly defined in the passage, and a human reviewer is needed to determine if the data sets meet the criteria.\"\n    },\n    {\n      \"text\": \"Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n      \"source_quote\": \"data governance and management practices\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The appropriateness of the data governance and management practices can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data governance and management practices shall concern the relevant design choices.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n      \"source_quote\": \"relevant design choices\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The relevance of the design choices can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data governance and management practices shall concern data collection processes and the origin of data.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n      \"source_quote\": \"data collection processes\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the data collection processes can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data governance and management practices shall concern the formulation of assumptions about the information that the data are supposed to measure and represent.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n      \"source_quote\": \"formulation of assumptions\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the assumptions can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data governance and management practices shall concern an assessment of the availability, quantity and suitability of the data sets.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p1\"],\n      \"source_quote\": \"availability, quantity and suitability\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the assessment can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data governance and management practices shall concern examination in view of possible biases that are likely to affect the health and safety of persons.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p2\"],\n      \"source_quote\": \"examination in view of possible biases\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the examination can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Appropriate measures shall be taken to detect, prevent and mitigate possible biases identified.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p2\"],\n      \"source_quote\": \"detect, prevent and mitigate\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the measures can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"The identification of relevant data gaps or shortcomings that prevent compliance with this Regulation shall be addressed.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_2:p2\"],\n      \"source_quote\": \"identification of relevant data gaps\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The identification and addressing of data gaps can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_3\"],\n      \"source_quote\": \"relevant, sufficiently representative\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The relevance, representativeness, and completeness of the data sets can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data sets shall have the appropriate statistical properties.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_3\"],\n      \"source_quote\": \"appropriate statistical properties\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"While statistical properties can be checked automatically, the appropriateness of those properties can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Data sets shall take into account the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_4\"],\n      \"source_quote\": \"characteristics or elements\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the consideration of characteristics or elements can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Providers of high-risk AI systems may exceptionally process special categories of personal data, subject to appropriate safeguards for the fundamental rights and freedoms of natural persons.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p1\"],\n      \"source_quote\": \"appropriate safeguards\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The appropriateness of the safeguards can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Special categories of personal data shall be subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p1\"],\n      \"source_quote\": \"technical limitations\",\n      \"testability\": \"semi_automatic\",\n      \"testability_rationale\": \"While technical limitations and security measures can be checked automatically, the state-of-the-art nature of those measures can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Special categories of personal data shall be subject to measures to ensure that the personal data processed are secured, protected, and subject to suitable safeguards.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n      \"source_quote\": \"measures to ensure\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the measures can only be determined by a human reviewer.\"\n    },\n    {\n      \"text\": \"Special categories of personal data shall not be transmitted, transferred or otherwise accessed by other parties.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n      \"source_quote\": \"not be transmitted\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"The transmission or access of personal data can be automatically checked.\"\n    },\n    {\n      \"text\": \"Special categories of personal data shall be deleted once the bias has been corrected or the personal data has reached the end of its retention period.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n      \"source_quote\": \"shall be deleted\",\n      \"testability\": \"automatic\",\n      \"testability_rationale\": \"The deletion of personal data can be automatically checked.\"\n    },\n    {\n      \"text\": \"Records of processing activities shall include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases.\",\n      \"chunk_ids\": [\"eu_ai_act:art_10:par_5:p2\"],\n      \"source_quote\": \"include the reasons\",\n      \"testability\": \"human\",\n      \"testability_rationale\": \"The adequacy of the reasons can only be determined by a human reviewer.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 1511,
+   "completion_tokens": 1753,
+   "total_tokens": 3264,
+   "cost": 0.00071206,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00071206,
+    "upstream_inference_prompt_cost": 0.0001511,
+    "upstream_inference_completions_cost": 0.00056096
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "status": "ok",
+  "requirements": [
+   {
+    "text": "High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_1"
+    ],
+    "source_quote": "meet the quality criteria",
+    "testability": "human",
+    "testability_rationale": "The quality criteria are not explicitly defined in the passage, and a human reviewer is needed to determine if the data sets meet the criteria."
+   },
+   {
+    "text": "Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "data governance and management practices",
+    "testability": "human",
+    "testability_rationale": "The appropriateness of the data governance and management practices can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data governance and management practices shall concern the relevant design choices.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "relevant design choices",
+    "testability": "human",
+    "testability_rationale": "The relevance of the design choices can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data governance and management practices shall concern data collection processes and the origin of data.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "data collection processes",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the data collection processes can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data governance and management practices shall concern the formulation of assumptions about the information that the data are supposed to measure and represent.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "formulation of assumptions",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the assumptions can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data governance and management practices shall concern an assessment of the availability, quantity and suitability of the data sets.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p1"
+    ],
+    "source_quote": "availability, quantity and suitability",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the assessment can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data governance and management practices shall concern examination in view of possible biases that are likely to affect the health and safety of persons.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "examination in view of possible biases",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the examination can only be determined by a human reviewer."
+   },
+   {
+    "text": "Appropriate measures shall be taken to detect, prevent and mitigate possible biases identified.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "detect, prevent and mitigate",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the measures can only be determined by a human reviewer."
+   },
+   {
+    "text": "The identification of relevant data gaps or shortcomings that prevent compliance with this Regulation shall be addressed.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_2:p2"
+    ],
+    "source_quote": "identification of relevant data gaps",
+    "testability": "human",
+    "testability_rationale": "The identification and addressing of data gaps can only be determined by a human reviewer."
+   },
+   {
+    "text": "Training, validation and testing data sets shall be relevant, sufficiently representative, and to the best extent possible, free of errors and complete.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_3"
+    ],
+    "source_quote": "relevant, sufficiently representative",
+    "testability": "human",
+    "testability_rationale": "The relevance, representativeness, and completeness of the data sets can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data sets shall have the appropriate statistical properties.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_3"
+    ],
+    "source_quote": "appropriate statistical properties",
+    "testability": "semi_automatic",
+    "testability_rationale": "While statistical properties can be checked automatically, the appropriateness of those properties can only be determined by a human reviewer."
+   },
+   {
+    "text": "Data sets shall take into account the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_4"
+    ],
+    "source_quote": "characteristics or elements",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the consideration of characteristics or elements can only be determined by a human reviewer."
+   },
+   {
+    "text": "Providers of high-risk AI systems may exceptionally process special categories of personal data, subject to appropriate safeguards for the fundamental rights and freedoms of natural persons.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p1"
+    ],
+    "source_quote": "appropriate safeguards",
+    "testability": "human",
+    "testability_rationale": "The appropriateness of the safeguards can only be determined by a human reviewer."
+   },
+   {
+    "text": "Special categories of personal data shall be subject to technical limitations on the re-use of the personal data, and state-of-the-art security and privacy-preserving measures.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p1"
+    ],
+    "source_quote": "technical limitations",
+    "testability": "semi_automatic",
+    "testability_rationale": "While technical limitations and security measures can be checked automatically, the state-of-the-art nature of those measures can only be determined by a human reviewer."
+   },
+   {
+    "text": "Special categories of personal data shall be subject to measures to ensure that the personal data processed are secured, protected, and subject to suitable safeguards.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "measures to ensure",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the measures can only be determined by a human reviewer."
+   },
+   {
+    "text": "Special categories of personal data shall not be transmitted, transferred or otherwise accessed by other parties.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "not be transmitted",
+    "testability": "automatic",
+    "testability_rationale": "The transmission or access of personal data can be automatically checked."
+   },
+   {
+    "text": "Special categories of personal data shall be deleted once the bias has been corrected or the personal data has reached the end of its retention period.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "shall be deleted",
+    "testability": "automatic",
+    "testability_rationale": "The deletion of personal data can be automatically checked."
+   },
+   {
+    "text": "Records of processing activities shall include the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases.",
+    "chunk_ids": [
+     "eu_ai_act:art_10:par_5:p2"
+    ],
+    "source_quote": "include the reasons",
+    "testability": "human",
+    "testability_rationale": "The adequacy of the reasons can only be determined by a human reviewer."
+   }
+  ]
+ }
+}

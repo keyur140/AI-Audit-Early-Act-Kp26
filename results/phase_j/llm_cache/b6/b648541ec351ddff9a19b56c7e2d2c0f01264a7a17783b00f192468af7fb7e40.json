@@ -1,0 +1,215 @@
+{
+ "key": "b648541ec351ddff9a19b56c7e2d2c0f01264a7a17783b00f192468af7fb7e40",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/meta-llama/llama-3.3-70b-instruct",
+ "model_reported": "meta-llama/llama-3.3-70b-instruct",
+ "repeat": 1,
+ "prompt_hash": "6c4ba7b28ed5abf7",
+ "sampling": "temperature 0.0",
+ "batch": false,
+ "timestamp": "2026-10-23T22:39:56.938415+00:00",
+ "seconds": 86.02,
+ "usage": {
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "input_tokens": 13004,
+  "output_tokens": 1713,
+  "stop_reason": "stop",
+  "cost_usd": 0.00184856
+ },
+ "usd": 0.00184856,
+ "raw_response": {
+  "id": "gen-1792795114-t0LL4bDEw40hToT1MrCd",
+  "object": "chat.completion",
+  "created": 1792795114,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "provider": "DeepInfra",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "stop",
+    "message": {
+     "role": "assistant",
+     "content": "{ \n  \"mappings\": [\n    { \n      \"requirement_id\": \"REQ-10-01\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on the quality criteria for training, validation and testing data sets for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-02\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-04\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5\"], \n      \"uk_quote\": \"You cannot delegate these issues to data scientists or engineering teams\", \n      \"explanation\": \"The UK principle of accountability and governance aligns with the EU requirement for data governance and management practices, with a minor difference in scope as the UK principle is more focused on organisational responsibilities.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-03\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on data governance and management practices concerning relevant design choices for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-04\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-04\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c4\"], \n      \"uk_quote\": \"If used well, AI has the potential to make organisations more efficient, effective and innovative\", \n      \"explanation\": \"The UK principle of accountability and governance aligns with the EU requirement for data governance and management practices concerning data collection processes and the origin of data, with a minor difference in wording as the UK principle is more focused on organisational responsibilities.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-05\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on data governance and management practices concerning the formulation of assumptions about the information that the data are supposed to measure and represent for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-06\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on data governance and management practices concerning an assessment of the availability, quantity and suitability of the data sets for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-08\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-03\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30\"], \n      \"uk_quote\": \"AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes\", \n      \"explanation\": \"The UK principle of fairness aligns with the EU requirement for measures to detect, prevent and mitigate possible biases, with a minor difference in scope as the UK principle is more focused on organisational responsibilities.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-09\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on addressing the identification of relevant data gaps or shortcomings that prevent compliance with the Regulation for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-10\", \n      \"label\": \"align\", \n      \"principle_ids\": [\"UKP-01\"], \n      \"uk_chunk_ids\": [\"uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25\"], \n      \"uk_quote\": \"AI systems should be technically secure and should reliably function as intended and described\", \n      \"explanation\": \"The UK principle of safety, security and robustness aligns with the EU requirement for training, validation and testing data sets to be relevant, sufficiently representative, and to the best extent possible, free of errors and complete, with a minor difference in wording as the UK principle is more focused on technical security.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-11\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on data sets having appropriate statistical properties for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-12\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on data sets taking into account the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-13\", \n      \"label\": \"differ\", \n      \"principle_ids\": [\"UKP-04\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c4\"], \n      \"uk_quote\": \"Under data protection law individuals have a number of rights relating to their personal data\", \n      \"explanation\": \"The UK principle of accountability and governance differs from the EU requirement for processing special categories of personal data, as the UK principle is more focused on individual rights and data protection law, whereas the EU requirement is more focused on the processing of special categories of personal data with appropriate safeguards.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-14\", \n      \"label\": \"differ\", \n      \"principle_ids\": [\"UKP-04\"], \n      \"uk_chunk_ids\": [\"ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c58\"], \n      \"uk_quote\": \"There are conceptual and technical similarities between data minimisation and anonymisation\", \n      \"explanation\": \"The UK principle of accountability and governance differs from the EU requirement for technical limitations on the re-use of personal data and state-of-the-art security and privacy-preserving measures, as the UK principle is more focused on data minimisation and anonymisation, whereas the EU requirement is more focused on technical limitations and security measures.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-17\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on the deletion of special categories of personal data once the bias has been corrected or the personal data has reached the end of its retention period for high-risk AI systems.\"\n    },\n    { \n      \"requirement_id\": \"REQ-10-18\", \n      \"label\": \"no_counterpart\", \n      \"principle_ids\": [], \n      \"uk_chunk_ids\": [], \n      \"uk_quote\": \"\", \n      \"explanation\": \"No UK passage sets an expectation on the records of processing activities including the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases for high-risk AI systems.\"\n    }\n  ]\n}",
+     "refusal": null,
+     "reasoning": null
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 13004,
+   "completion_tokens": 1713,
+   "total_tokens": 14717,
+   "cost": 0.00184856,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00184856,
+    "upstream_inference_prompt_cost": 0.0013004,
+    "upstream_inference_completions_cost": 0.00054816
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "mappings": [
+   {
+    "requirement_id": "REQ-10-01",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on the quality criteria for training, validation and testing data sets for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-02",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c5"
+    ],
+    "uk_quote": "You cannot delegate these issues to data scientists or engineering teams",
+    "explanation": "The UK principle of accountability and governance aligns with the EU requirement for data governance and management practices, with a minor difference in scope as the UK principle is more focused on organisational responsibilities."
+   },
+   {
+    "requirement_id": "REQ-10-03",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on data governance and management practices concerning relevant design choices for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-04",
+    "label": "align",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:what-are-the-accountability-and-governance-implications-of-a:c4"
+    ],
+    "uk_quote": "If used well, AI has the potential to make organisations more efficient, effective and innovative",
+    "explanation": "The UK principle of accountability and governance aligns with the EU requirement for data governance and management practices concerning data collection processes and the origin of data, with a minor difference in wording as the UK principle is more focused on organisational responsibilities."
+   },
+   {
+    "requirement_id": "REQ-10-05",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on data governance and management practices concerning the formulation of assumptions about the information that the data are supposed to measure and represent for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-06",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on data governance and management practices concerning an assessment of the availability, quantity and suitability of the data sets for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-08",
+    "label": "align",
+    "principle_ids": [
+     "UKP-03"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c30"
+    ],
+    "uk_quote": "AI systems should not undermine the legal rights of individuals or organisations, discriminate unfairly against individuals or create unfair market outcomes",
+    "explanation": "The UK principle of fairness aligns with the EU requirement for measures to detect, prevent and mitigate possible biases, with a minor difference in scope as the UK principle is more focused on organisational responsibilities."
+   },
+   {
+    "requirement_id": "REQ-10-09",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on addressing the identification of relevant data gaps or shortcomings that prevent compliance with the Regulation for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-10",
+    "label": "align",
+    "principle_ids": [
+     "UKP-01"
+    ],
+    "uk_chunk_ids": [
+     "uk_ai_white_paper:part-3-an-innovative-and-iterative-approach:c25"
+    ],
+    "uk_quote": "AI systems should be technically secure and should reliably function as intended and described",
+    "explanation": "The UK principle of safety, security and robustness aligns with the EU requirement for training, validation and testing data sets to be relevant, sufficiently representative, and to the best extent possible, free of errors and complete, with a minor difference in wording as the UK principle is more focused on technical security."
+   },
+   {
+    "requirement_id": "REQ-10-11",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on data sets having appropriate statistical properties for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-12",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on data sets taking into account the characteristics or elements that are particular to the specific geographical, contextual, behavioural or functional setting for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-13",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-do-we-ensure-individual-rights-in-our-ai-systems:c4"
+    ],
+    "uk_quote": "Under data protection law individuals have a number of rights relating to their personal data",
+    "explanation": "The UK principle of accountability and governance differs from the EU requirement for processing special categories of personal data, as the UK principle is more focused on individual rights and data protection law, whereas the EU requirement is more focused on the processing of special categories of personal data with appropriate safeguards."
+   },
+   {
+    "requirement_id": "REQ-10-14",
+    "label": "differ",
+    "principle_ids": [
+     "UKP-04"
+    ],
+    "uk_chunk_ids": [
+     "ico_ai_guidance:how-should-we-assess-security-and-data-minimisation-in-ai:c58"
+    ],
+    "uk_quote": "There are conceptual and technical similarities between data minimisation and anonymisation",
+    "explanation": "The UK principle of accountability and governance differs from the EU requirement for technical limitations on the re-use of personal data and state-of-the-art security and privacy-preserving measures, as the UK principle is more focused on data minimisation and anonymisation, whereas the EU requirement is more focused on technical limitations and security measures."
+   },
+   {
+    "requirement_id": "REQ-10-17",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on the deletion of special categories of personal data once the bias has been corrected or the personal data has reached the end of its retention period for high-risk AI systems."
+   },
+   {
+    "requirement_id": "REQ-10-18",
+    "label": "no_counterpart",
+    "principle_ids": [],
+    "uk_chunk_ids": [],
+    "uk_quote": "",
+    "explanation": "No UK passage sets an expectation on the records of processing activities including the reasons why the processing of special categories of personal data was strictly necessary to detect and correct biases for high-risk AI systems."
+   }
+  ]
+ }
+}

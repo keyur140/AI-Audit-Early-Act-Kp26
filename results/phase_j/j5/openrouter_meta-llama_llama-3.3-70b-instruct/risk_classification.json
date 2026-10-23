@@ -1,0 +1,28 @@
+{
+  "tier": "high_risk",
+  "llm_tier": "high_risk",
+  "rationale": "The AI system is used to evaluate the creditworthiness of natural persons, which is listed as a high-risk area in Annex III (eu_ai_act:anx_III:p4).",
+  "chunk_ids": [
+    "eu_ai_act:anx_III:p4"
+  ],
+  "source_quote": "AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score",
+  "caveats": [
+    "The system is not deployed, but this does not affect the classification as high-risk.",
+    "The exception for AI systems used for the purpose of detecting financial fraud does not apply to this system."
+  ],
+  "grounded": true,
+  "grounding_problems": [],
+  "passage_chunk_ids": [
+    "eu_ai_act:art_6:par_5",
+    "eu_ai_act:art_5:par_1:p3",
+    "eu_ai_act:art_6:par_4",
+    "eu_ai_act:anx_III:p1",
+    "eu_ai_act:art_5:par_1:p2",
+    "eu_ai_act:anx_III:p2",
+    "eu_ai_act:anx_III:p4",
+    "eu_ai_act:art_6:par_2",
+    "eu_ai_act:anx_III:p3",
+    "eu_ai_act:art_6:par_3:p2"
+  ],
+  "model": "openrouter/meta-llama/llama-3.3-70b-instruct"
+}
