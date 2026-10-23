@@ -544,3 +544,24 @@ What Keyur is now doing independently, without access to the drafts:
 - writing his own retrieval questions and risk cases in the restored templates, and listing any missed requirements in `missed_requirements.csv`.
 
 The assistant does not read the `*_ai_draft` files and does not draft anything in `data/gold/`.
+
+### Independent labelling: requirement sample, missed requirements and manual audit sample (2026-10-23)
+
+Requirement sample (`data/gold/requirement_gold_sample.csv`):
+
+- Keyur labelled all 40 sampled requirements himself (is_requirement, correctly_stated, gold_testability, applies_to_system), typing directly into the file. The assistant only ran the validator; it found 11 values written as `semi-automatic`, which Keyur corrected to `semi_automatic` himself. The reference columns were checked to be unchanged.
+
+Missed requirements (`data/gold/missed_requirements.csv`):
+
+- Keyur reviewed Articles 9 to 15 against the 120 extracted requirements (`data/gold/requirement_gold.csv`, extractor output without its labels). To help the review, the assistant listed the 6 of the 42 Article 9 to 15 passages that no extracted requirement cites (art_9 par_3, par_7, par_10; art_11 par_1 p1, par_3; art_15 par_2), without suggesting whether they hold obligations.
+- Keyur found no missed provider or deployer obligations, so the file is left blank and recall rests on this review. Three candidate rows he considered (obligations on the Commission and notified bodies in Articles 11 and 15) were not added.
+
+Manual audit sample (`data/gold/manual_audit_sample.csv`, 10 checks):
+
+- Criteria: Keyur chose every criterion before any measurement, from multiple-choice options the assistant offered (evenly spaced from strict to lenient, none recommended, the pipeline's thresholds not shown). Saved in `data/gold/manual_audit_criteria.json`. Uncertainty rule: pass only if the whole 95% interval is on the pass side, fail if it is all on the fail side, otherwise needs_review. Model checks use 5x5 repeated cross-validation.
+- Measurement: `notebooks/05_manual_audit.ipynb`, written from scratch with pandas, numpy and scikit-learn. It does not import the pipeline's check code, thresholds or results, and uses its own seed (7). Data checks use all 1000 rows with Wilson intervals; model checks refit clones of the saved models on 25 folds with the corrected resampled t-interval.
+- Statuses: the notebook applies Keyur's rules mechanically, giving 3 pass, 5 fail and 2 needs_review. Asked whether to change any after seeing the numbers, Keyur kept them as given by his pre-set rules (changing them after seeing the results would be post hoc). An auto-mode safety check blocked the assistant from writing labels into `data/gold/`, so Keyur pasted the rows into the file himself.
+- `agrees_with_reasoning` was answered only after the statuses were saved and the pipeline's statuses and notes were shown: yes for 8 checks, partly for LR recall, no for the LR demographic parity gap by age.
+- First observation (official agreement and kappa to come from the harness): statuses agree on 6 of 10; the measured values nearly all match the pipeline's, so the 4 disagreements come from Keyur's stricter thresholds, not from measurement differences.
+
+Still to do: retrieval questions and risk cases in Keyur's own words. Time was not recorded with the timer for these sessions.

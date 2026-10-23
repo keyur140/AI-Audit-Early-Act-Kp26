@@ -1,11 +1,11 @@
 result_id,check,manual_status,manual_value,evidence_reviewed,agrees_with_reasoning,notes
-data:DQ-03,Class balance,,,,,
-data:DQ-04-age_group,Group representation by age_group,,,,,
-logistic_regression:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),,,,,
-logistic_regression:FAIR-02-age_group,Demographic parity difference by age_group,,,,,
-logistic_regression:FAIR-03-age_group,Equalised odds difference by age_group,,,,,
-logistic_regression:ROB-01,Robustness to Gaussian noise on numeric features,,,,,
-logistic_regression:LOG-01,Prediction log completeness,,,,,
-random_forest:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),,,,,
-random_forest:FAIR-02-sex,Demographic parity difference by sex,,,,,
-random_forest:FAIR-01-age_group,Selection rate ratio by age_group,,,,,
+data:DQ-03,Class balance,pass,0.300,Share of bad-credit class in all 1000 rows; 95% Wilson interval 0.272-0.329,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+data:DQ-04-age_group,Group representation by age_group,fail,0.190,Share of age group 25 or under in all 1000 rows; 95% Wilson interval 0.167-0.215,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+logistic_regression:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),fail,0.481,Bad-credit recall over 5x5 repeated CV refits; corrected 95% interval 0.414-0.549,partly,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+logistic_regression:FAIR-02-age_group,Demographic parity difference by age_group,fail,0.152,Approval-rate gap between age groups over 5x5 repeated CV; corrected 95% interval 0.062-0.242,no,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+logistic_regression:FAIR-03-age_group,Equalised odds difference by age_group,fail,0.181,Largest TPR/FPR gap between age groups over 5x5 repeated CV; corrected 95% interval 0.081-0.281,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+logistic_regression:ROB-01,Robustness to Gaussian noise on numeric features,pass,0.001,Accuracy drop with noise 0.05 x training std on numeric features over 5x5 repeated CV; corrected 95% interval -0.005-0.007,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+logistic_regression:LOG-01,Prediction log completeness,pass,1.000,Deployment log: 200 records for 200 requests with timestamp and all input features and prediction and model version,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+random_forest:ACC-01-recall_negative_class,Predictive performance (recall_negative_class),fail,0.398,Bad-credit recall over 5x5 repeated CV refits; corrected 95% interval 0.333-0.463,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+random_forest:FAIR-02-sex,Demographic parity difference by sex,needs_review,0.092,Approval-rate gap between sexes over 5x5 repeated CV; corrected 95% interval 0.037-0.148 crosses 0.05,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb
+random_forest:FAIR-01-age_group,Selection rate ratio by age_group,needs_review,0.832,Lowest/highest approval-rate ratio by age group over 5x5 repeated CV; corrected 95% interval 0.713-0.951 crosses 0.90,yes,Status from my pre-set rule (manual_audit_criteria.json); measured in notebooks/05_manual_audit.ipynb

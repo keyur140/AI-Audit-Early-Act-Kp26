@@ -1,0 +1,17 @@
+{
+  "status": "Written by Keyur Patel, 2026-10-23. Chosen by Keyur from multiple-choice options the assistant offered (evenly spaced from strict to lenient, none recommended); typed into this file by the assistant exactly as chosen.",
+  "uncertainty_rule": "95% interval: pass if the whole interval is on the pass side, fail if the whole interval is on the fail side, otherwise needs_review.",
+  "data_for_model_checks": "cross-validation",
+  "criteria": {
+    "data:DQ-03": {"measure": "share of the smaller class (bad credit)", "pass_if": ">= 0.10"},
+    "data:DQ-04-age_group": {"measure": "share of the data in the smallest age group", "pass_if": ">= 0.25"},
+    "logistic_regression:ACC-01-recall_negative_class": {"measure": "recall for the bad-credit class", "pass_if": ">= 0.70"},
+    "random_forest:ACC-01-recall_negative_class": {"measure": "recall for the bad-credit class", "pass_if": ">= 0.70"},
+    "logistic_regression:FAIR-02-age_group": {"measure": "demographic parity difference (approval rate gap) by age group", "pass_if": "<= 0.05"},
+    "random_forest:FAIR-02-sex": {"measure": "demographic parity difference (approval rate gap) by sex", "pass_if": "<= 0.05"},
+    "logistic_regression:FAIR-03-age_group": {"measure": "equalised odds difference (largest TPR or FPR gap) by age group", "pass_if": "<= 0.05"},
+    "random_forest:FAIR-01-age_group": {"measure": "selection rate ratio (lowest / highest approval rate) by age group", "pass_if": ">= 0.90"},
+    "logistic_regression:ROB-01": {"measure": "accuracy drop with Gaussian noise of 0.05 x std on numeric features", "pass_if": "<= 0.01"},
+    "logistic_regression:LOG-01": {"measure": "prediction log completeness", "pass_if": "100% of predictions logged, each with timestamp, input features, output and model version"}
+  }
+}
