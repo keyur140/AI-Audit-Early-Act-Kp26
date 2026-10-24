@@ -1,0 +1,93 @@
+{
+ "key": "5638f2b7227d8fce060ca15e7e7bf9d21697036e43ee5d87f6d8d474837c437d",
+ "experiment": "J5",
+ "provider": "openrouter",
+ "model": "openrouter/openai/gpt-5-mini",
+ "model_reported": "openai/gpt-5-mini",
+ "repeat": 1,
+ "prompt_hash": "1d930af985822c47",
+ "sampling": "provider default (temperature not supported)",
+ "batch": false,
+ "timestamp": "2026-10-24T00:00:14.494913+00:00",
+ "seconds": 8.73,
+ "usage": {
+  "model": "openai/gpt-5-mini",
+  "input_tokens": 2123,
+  "output_tokens": 1002,
+  "stop_reason": "stop",
+  "cost_usd": 0.00253475
+ },
+ "usd": 0.00253475,
+ "raw_response": {
+  "id": "gen-1792800009-wVVUF0MnWDBCPhJSV46t",
+  "object": "chat.completion",
+  "created": 1792800009,
+  "model": "openai/gpt-5-mini",
+  "provider": "OpenAI",
+  "system_fingerprint": null,
+  "service_tier": "default",
+  "choices": [
+   {
+    "index": 0,
+    "logprobs": null,
+    "finish_reason": "stop",
+    "native_finish_reason": "completed",
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"tier\": \"transparency_obligations\",\n  \"rationale\": \"The system generates realistic manipulated image/audio/video of real people (deep fakes). Article 50(4) requires deployers of AI systems that generate or manipulate image, audio or video content constituting a deep fake to disclose that the content has been artificially generated or manipulated, and Article 50(2) requires providers of systems generating synthetic audio/image/video to mark outputs in a machine-readable way.\",\n  \"chunk_ids\": [\n    \"eu_ai_act:art_50:par_4:p1\",\n    \"eu_ai_act:art_50:par_2\"\n  ],\n  \"source_quote\": \"Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.\",\n  \"caveats\": [\n    \"Whether the content produced by the app qualifies as a \\\"deep fake\\\" under any definition used by the Act (the passage assumes it does).\",\n    \"Whether the app provider is considered the 'provider' and/or the user is considered the 'deployer' under the Act.\",\n    \"Whether any exception applies (e.g., use authorised by law to detect, prevent, investigate or prosecute criminal offences).\",\n    \"Whether the content is \\\"evidently artistic, creative, satirical, fictional or analogous\\\" which limits the disclosure obligation.\",\n    \"Whether the system performs an assistive function or does not substantially alter input data (which could exempt the provider marking obligation).\",\n    \"Whether the AI-generated content has undergone human review or editorial control that might affect obligations.\"\n  ]\n}",
+     "refusal": null,
+     "reasoning": null,
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "gAAAAABq2_UOFs718qIMt3ZzXxyvsUC3MNuldnZY3jNHHagKz-xa23oWcINSYN1J8KJnPoT0EOJlcYgkWXieNz8eyEs42xxa0GQZa8FF1KJ51m9S-6ZzdYD9Twdcod1dfS3X7l_c48Tj3iyMqd__gnCUwKb6ZC0HP7h7SKa4FqKr3-ucdOQwmM7nU6_JmQ6vgFKUbeRAmCkmPUUWpu7uxrAzDg7XBkHr2DDSp9nes1jamjkG2zszHBO1_wRhfFDk9T9yRvRnfh4yBdBZqxGBHw4QA9sD93g9bFGp3lwGjos2eG98qzoT1-0Nb2S8KmKLx6mPTcyjQfpr65dclfHHFdgY93FbthxUvCd07evVxzv9HrjyaONvVd5Tsg-Oi2rXjrhKAWFf7lb0Y2PjEb3PDtxOikKqD5osKCT9oO5yQBTwTdhbpKqct6LHzil6xs9q5HL3iDZHDttZmEGizJjHb49bwFzDV-VP3GnnO52fF0lkCB3VUDTvDqAidKz3cPz2dF72Gh6RbbBnIzxzkxUEybQogqLCAnXML3kP4195C4D2WHoTsQ6HTk-Ioqha3WoPLdzhuOM6Te-C7oK1sWGOwLV5DQ-ybbmfNSXKcK8dPtsrl5yZzQEZjNzG93QtQG2TPKORXYud9umZCm7LJ37GL-I86koGMcE-bWrNIHmqy30x2soJOz0SYiBAl4q0BWPbD5Zgq_lmOTh-JArE9MM74fwu4_HLa7ea70rqzlHHvEdOS9FMvA67_S7Tvm4AQ_Hi1sG6N6zHfxGExU2hnGl57R1-4pD_4TdvdIyGD7cchg8PSM2URFw3ve3oIpZZnKeBqtTYvE4KKbylorrrALZqBM7pqpjXnhiYMs-I3CpcaGLYtVkNwwOrVWhilRlvXzFNgzKcdvwFrA5uIlv8cwa6ZGa5DXXsfAAhdZ0Bg_LKsa9RT7bFfmkjrr6HlFtk3nBY1ektMfW9JABSl38flN2foTkUrA6djWbbMDNZOqKmlUNLIQomuAlVoFYa7NUkzCUFfnPdaaoAGhGVsvUgdFvV-N0USJS2f1yx09eRZGFppOP0QrOnnLhpQXFnpfLpSjkZcQMluRaquCXz-CdZQoBYA2hlotVw0FraDgC3642vUAZERwAPHFWh-1xP9Xa6xT9DRt7qlVCI6i_ZDsTvayZrIgIS17MQtv0l_bHx1YxcUliNp0axG09_CNcll7tGgulHHElAC2mHR6ddAsDRWHh_CwAlsbX0Rv4FmlCAall3jT4q7di6QBbnhBlAFoVHcjDQ7SUpiLNLA5Xgbp7KfXek71jvs1vYhOnfIUvo_mwM3gOk5l8VRM6hUsYQmwQFLklz9E3PmQB6sxHFVy1Kk6YGIx4lOzlAiIQpS0YxVHyRYpEszGoQ0NMnJ7u0sxcPtRVZREVzyjoM6P5xYwTnQucItM6f4mxQlqDmYM2wEApmNEbSlfS7wzsBXC4kS3_eyTuEZ--rIz1d_gNAQKxoD8rSDfIpJIXjU4DqI3EZU9j-A9iDSjcIxNvWoYTWH4-f86g-_HPSrxtn33qVXAg7brvveI3811WL5UN_-oO79mq3ivvDnW1brKGnofjVg1UmM3DGW1u95slyHs374TDgfIcMHELd_Bp9gCuKgdmgwvGETIdJOtdq3j4uKbDkK8ZVdExe5PGoguJP84vakR7jyIcpzwsCEs8DWCD3OmaDBf9HVeDROw8aMF27r-M8aTWrtIh9-VCm30Kw0UgW-DxPp0dw8UcjaHv2NOw3ItrGWOjLIZaOo6Tja2btgoiLXPbAxxXbn7YZ3g_S3Brjz2U2I3t2D3rDBwz2tH03qlFRrnT9wDmwzGzb0SS0qcBt9E4kVqmrIjlxaS3HX37agSlz0gUmbJkAJJ0NAZh68FFLqyM3UoWEJ9g1wvZEGoQAElJqqguhWcN0XveKLk3rHJOxqH99LTdvU31CT9KBvcGNBdt9_AmQxFNmrlELvDxhvqosa_o8FW7N73YbLP6akKfD-DiRk30JN4tSg1yHVKyaWeaZaiv28UAVGVDgyTzq8K8uT7NTYBZMKyxhaGeQ_y-EQMPbplswSq8_zFpbIZhFmer4UdoOiXbrasgDBMWacm48JOVCvALaKMuM-W_gdAfVfjW6FlV9T-xAW0MuaWzrRIwzi8GFsveMXwCntjYM0IaHcqpHsvGNolx59cyDWyMJzzHC2S8b_p3aY6Ge2-Xbxgw5yQilLgcHim9_dW5QSfxUm8yazufIzdE_JPsyPeDetnyGaZ6VuLDHDbgkiiG0oh0tV8w7-iDZAtMiTL271VhZ20wCRZrtwfef7WHjebD9aRrcs6rdXU5oV1YK8O0-K6OpFwRO71_QFz4BOjN17YYddESoPF4smc1swYM4_euaOulp_TrOCdoI7fd56uDZy1J-JYq9WKO5jI4AtddHO7Y6y9D_id9ZjKs7glgK_UxSKJTMRanlh-Zs2yL3bDIA6jw0A2bH4IB1cedcuczbRoon4fpqhdrLyEpJr9EBHuVVmSj4hX2KDOZFAtMKz1iGhUuc91OC9Gz7s0o5jWxY9Z-GWJrbyCqbHQosJpi2dUyldWyXXP8Bq040PNHRZixEJ9giIstyD4UAlVN8EKV5C4boVi6uemi4O7Oc7RVQB1H17peWEAJwuA_gBMg8a3kJjV3XmVHPB4uJDjONjHuFFV-dPDAx4XF98wcxBFvnM7rIfYflXkNJ6Xc0RlozT6gCG1K181sSaG51hBIXgj-UTbpNIBnnwPgKAADrrWk-qIZZzqXEUpwsDM6EPZec9phSW1byy_U-JREdumhmPLM_1a3kjTSvx_AbL2Gu4d03HEERL9PLvogAV8e1GeKODw5Zhn_FS9aq9PjIH1Q4cQ4SM7f6ifL3CpnCdMxToCS08nMlI8Z6owhHllkdu10_PG65I0WKYjOl-yrk8Lzi9iUzRQY3-YziYAtWwIgkY0yrc7RIFZdILiVtUq1NR5sARsTW2a_Yz5rAjXiSiL4IL8f81L6w0tWTgz0fs5KxjsV6-2TB9vIV6haSnPcGSCd23vkmbMw8Lagzyqe5Pv2Mg1Ngc6zJakCOnso2mvvYrz1pTBVBoRr2KU0E7MvO7ejavAgFXcCmIrH-omXsPC0FQbJtF9uplbz3CIi6tg60gMPdQOGVh2bSEYlBMmd8thnozkOAFgi5io4GYUQRbRT_TEPykpqCUNhrxfazYLeL18TmtdfR_pTtzFnr59bFA0NPXPFt6B9kRlZORKgfnOgyn59YreFmE64j3xw32zc2oOwePW8jPGXMRiUxLV23zkrFkF9Pu__twfm9WF-mVWXNWpNzkKtYeG4UoBBpZSJAdaTl8HYsNQZ2bt_iOVyL5qwsTPNOZMxBJJG4rTE-BO8vJN9VwJcODjGn2p3THXauDOTnX3zY7iV9LSD-0eIyswGEZ_fAPn-NUwdDSKqX1RVq5Mi35kiZC1Jlyh94oEwY5NKB-B0SqxU32oRvU3XDP68QVowlBAbshAWKqCaUghad7VHHgnIKWwIV9j0fZN3_mleD3gEhPJTLFnXakniKhXNj5chtbwX8g1fayUGD97y-sIroIXz3KpJB4pRFpbQ9GzSdMbdF4-w8-A4Yonhi3MKqtdw_OKmLlAe_ZlOiZjFMbkzNAYr8CwR9-esBl624UG8SunRINSEa6z080XV9aPwvsBW7jzvygqagdoBVT9o2x2oJOohKzj-8Ah1fuxmJ1wcLS4N4imvlh1u-0c4bICqC_M8yU02yalJq1tlDR7-FS28lztXwkDpt618r6m-MKg5E5w0UC2zgx-4sHUIUqtKCOqwWFgRapMqbhvX6nJKMawQxl69oVgr9z7ia8v-nSl19izCLLDYxC8L2hv-MVnTgfzlTYVV4LdNygFLPZpI2djyFgpOYWWHGfFoIfN8Hp4Zgv-_Gw11WLeeqwsvY2jYEVQBccZjhufPVwnXmyY-W7XcdbgWod_njFryGV58LeoAcDQOfNykg6pFktJ1H_dSjGNXr_3ZjaTtoDXo2-Nk3yPiRnjC1hzy53lj3UjmCN6QuOA1wloXZ42YHARJzjA9NR-izC5n0lU6iVF66NxZoilc-Wru5cqp_1sK6uC6PJnwBqixBAY8MCIUcZb1WTdyOj4Wb3AcUHNgHB-xrzbo8LyBFq8xevE-7EgDNiZ-T4Yvrc2odkE9bW57BwEDnB4xTWonKL4UeMH_Yyl3WQj-13u18n5DUD_8QXyqLchcz7qXBmnHQNEopCX6TKh-pPTA7s_w0q8Hw8P4DGTOdSCp2rG3KxKBEextIVnpcfZOXH9nF91CNByjOeDXkdMrSm9DvyS_XNoD3fb2RRM2-8iso5BFctOSvsASdJA1X13_uZiuL66Z9LjjPe8CYiA_p-Irj-wxjgSlwdiVIrRfRvjc0Bavww7TKBtYA3AgnQraNjmNS1B9UCYFdB0ROGsdarrt8FXCcaQp8iTv5LSqfEnOHd9v9XONpTHdfq59hCS99boAqINElFpbTbo35WcVUXSTDfpnq94CHN1TjY_Je4z-r9FtbQaJCf9ot78avhKPpvcAoQVgoVnqaFkOr4OFMXm4SJgtUERLkqOhmi87lC5akfPAZz-Yy2PaFB9rcM6S_MFVRY86WL7wbJ4khvsbNxUcmuKyKn4xzHxxLsvWViO_5TCEWV3Pvi_p5iHwOJfTv1mKLi9gC6PLmVQbMiiZpYEvxEuI5Cwh4Xm9nBxm0NgsUScwxgum4vyjS0gw88GmE-cHwPm1hKMU1z9t4iX6nQKCsT9mGHYcqwAxO7Z_0jJSa1EI9sUjdWgJ9UVbzbmP87c1xjKe7VareCjh2ceFvx9ab6zInTcvin5ELBQEeqcm2LSrYPdjcu0uPX5kr2LsyllgtAT7OgoKkTxKiI5u4L4oFgW2XLbjgQa3QCUHBZOndUu13OOufyTRpx2KkzSXoDSThpiV4xehVyLLSq43UGm36UgqXXbnRv9kmG-8ackclnAGZ3t_6PLU2iwmPqafinFo0LmM5XtDhFKZ0qOHSFes6B4jL3gB4AcJPzIIJjK9sMsXPKYB7iPmrjs_vxgqvmm2AgPTwlbaPyrj6MgC5ehYavMYW5PlQidNZT5G9xBhgBWhxI2Dwej-xen-RtWep4jDlZvW_yWrt1llRR1UO95wF5iLfbqEC_FLojyfdRauEllEIzrgcoebU4at5TVAJKElV1RhBSDePpUwExFxhVU2jikuCZkllMFlbaWD8m4crLkMphwOGKAluuEpBca4jdZ9lWwZMHFq5HH15_dPbsARUPlqmsyfloHF0-aX4Z6DY5vm8wericiUpLAcfWzRWObTMoVjrhxYQptBuk0oN3Fx8RcDGxq25ExL8vsJvAc-cwlmvApFRJufXsEj5j3EvMTWYvIeS5ky3k1Y8bexmFNTkxd_lQyZH7I9JWr0u6CarW8YSESuEo-QkLREX1FJNcitjiDefBsNTGA82OGajFXD4Y3eTbx5VnjGK_bCjYEMesR3IBlCc95daKlNO-irVg3hksk1mG8hps6CO2aXPb4XGswxjRdBQB4HFxTGM08pMDZMbzcPN1qdPdkW9BOYSl-7JM09xNR9Ejx_JUaBWMpFp5CwdulmSsH7RwABZYoP_-m_XPWNQL0uNeg1j0ZiiYwDxeDvRr1ssLc1L45W85vDOL9h3-f3Lsy91ECy-UybDpLOpz3gbvB9ttlwmn5sbNPfEJl-YP44Swcj2NM55ZSZHkroa3F5Lyb_ZAdx7Y8PLRxCGpCTuG61wmXQ2wXerQAy2EqNsgdSJCUOcMw6YSqXExt0D9Yfhmdp6ZXrmBTiREapJ0cmshAlyVaBLvFdvrw-vRa9pAE-1X7PNR7jT_cqLo7yUwytpDlQLDC_qsBZN2z09GH7_Sp7f6-nXaBplbGxUF2UyyJeP5v-HCy4US_frQ-blGDVNrZFI2jBg_-ASGJrJI82rHjycEF0Fid6Eb8Wfou1yC3YbqxE15ArflXEK8-fbPNHvQW3RCm5Cbq7UEUdKcRG4wvFt26fPztDGdfb0Sv0N5rnvDhXqMlpHeZWrW6vj3yDdZIhsLhK_QGTLNo9hQ0CFN27UFzKPXv7hLYUPPA7_rtAZ4CilbJqgxz81MdDr8Z7KUYgEbEVJzStdiCS8XEE1Dr0AhTqghdzDBTIm2DAl41cpCpXRKBVZwp762QWUbg5pTBDsT6b4lZK44QuDmrCw6rz7ydrVixz8mQ9EX5bPrDmH52ATCm6P7p1x2QkP0wk40MNWtNAxyVuKVbjrTtQmKOZaerarrmUDUPSWmgJ26yApkO7Wvr1CIZOYbNeEcvH2VUo6F2NGvgg7n3aoQKMFAWLw-gyQ3wjlewjHB8g7GBnyAwB8OkrRwU6aNdkLlhCvda5Jgu9Zp-Ra1AKc0hkGUQWPsGT_6avniNQWIYVCEV9BoBlMEMByCM6Lv1-Gs4J16eupc0ykWNGvzkGy9T6gX73-tNIIkMUkkfS9BBy1dzLTTZu-_w0x7JpyFDX_6ApHpu_mVXWbN0nweoqscB8LJSO-7VK5LBn79sgVgGAKsL3b1dfaI9y8f54fDCiE7y-gEUx37g96tfB97mPQ6AeE6dOX8BYi98fB1uen2LFP0KjlGUUEJ83DihfM1-ploUmnPpDW4mju68-Y4up0hcKR2qpl-xm4HxGQo0W16CdCzvaLXKUxSjXQV1kr0-KgYpcFMWEuQsKGNgOsFPfZjxELHNNbjijsrw0AUyDe6bkH1ld8VJVsgq_Bzes13e4QXHo9CkcxQtMWj9qHJp0Zmhko8ZC71UhkWhAiQX8w-NXkubh7gSvZ8v1WhZbF-xF79gRmmkvix1i_H0hCgy1Q5-UqWZ5cevQrsTA_xUH3LE4t-aEfXp-2DwOwlP4GxS2oExi_Fxp9vXyHmi136yKZyXFZM7KW7PDsJAhUSe_pmH-Uz-qdWYc-5zKMfXH7m9gcYKN_qOs1C8DgakQfOUQrNEyzU1WG34I_Pazuot11Gyp0iWg_cH30Puw160Dwt74vH_dd2jOF4l6cENhNWW7WJ0gqTbpQbCbqQY3bk1nKb-v81e75I6jTse9geD51rnwYG6o9KCR4FEHLF-iAX83vK3jD4L0jxZdC4nDZTdyTLWtWnUnBXk__I3vDwrNbCP3v6IjLR-VtJe_lhHDsJXiuF9Vw6WCnCDemGkpAL05CyVWL9u5jj-l4gv1q601SRXyuTIPNer3t_Vymrl7Bck5pXU7F5G_W5jpaJXskb7ZkqUsUbCCWMGxnP31yEuyR3aWpr6KaEhSUGEXNQfGY5yufEhiWjpeLyiy9iS4mi4kiDDB-ct1aVVaSQOuB58XBhNY9qW5qSWB_HtnfKFInvX45pvu1wztRLQQqNuAc25Y8aZeOFBtp1X5PdzfM-5M-4Zkp_LgiMakmiDn-Shu6XhRBhO-2u2q1yofP1TRYLpJWK19YFAEUUti-5ai3QlIlIBfhOfB7NSKjYCSh19y5nRa9MCeEmDJCvskUd6FG9kTn6zzNRtTJ4zyzJTVLzA8xOq81_uz9njQK3XCbY367JJcm0JWz6O8ZHE7Oxqrifr-WJTSDhss5TOrU4KFbzKUfwcywpGs-EgkvIN10cAQQeAgJWKJUmXnu_QvJFOsIflAcfarg6D414q0At-YgguWn-I-x1hfQohdTge3RchCzTYYo0h8pXwV52NlNe_trlq9oRJ7ARdpFGPVVmpB1Tug_zedmevcn3NxTfyvLXwTkg3xQa__7XV6cMp5n7tpy1E7tteOAGLp7xsOCQAiFnDh5Xv6cOFz3xuHvGMJ5YcNR0ZL0zZTM0zvt-jzfaDZapFtJU63AJVvH4uVkQlp1P6FX6JtXdAW2jdqDZrSLz1S8MZyl45ZZ4S4bfeyP-vp0gKEwAuaVCulTxQy0iTtXQJetYiaP1TtBUT8aBglxBDUB2JdryuRWgGX4VDxLrGexwgtJtsec5PrLz3x8kSXzI1g-bR2KTGoVwulTlDOu0ee1qVSAx6hufw7h_nrXPovNsLQ45RkFpEzhWbPRIN64zvzOwSaDXEZEYH01cyvPkP2CMwl1sibNLieLG8570jyOq2vq4_BAOGHXUmxbHNwuF_JqDasSvBgWU5pK0myfMqNo4R2Wdk6RkXuTczxCvcM24xayfEfQQvNba9dKHHZI9uUXYQwl7HwjqQDQPD3dCJbmV3SAscH-G79cg7d3fbGF0e4jCq3v2kwAuPB2OJ95Fm2EL1ZZThdX1sFDUgn0tHpvNaPKNeBMlp7a9RP4C1QHQLCKwooT8Hm3DyHQJd_eKBS12ii4dIVV9ylJA7GudnwMwTb85SjubKe2_IYT46Ezu-MTTmk3TvU6bvdB_xkedt-iI7WnPRwAAZdR7pZ6efG23Nf-p9xemkcHjttURyaT-3F5nlcJCs7hXDotqHXTCzMlOxC0Dv94NrEhmKI2zqvkvXnNnHKelQXayyhzxFyD4XkAMBEhke_x7tPaN-C6ej2bN0vsOlf7Z4m19TP9DdqsBU2NqEvn6FA2cNVwr5q-0vSagTbGXJ8JuynKyJr9xQJZEh0oeJdBWX3IuaIsgesoZ4D3S6MTCkA-mdAOJ0liKkqBqRPdDZMIRq2tGgd2Qd1CdmNrtRzEarp4W-Mh1B-LEUP-pkaBbaiOQrCpaonJVp8rc4GZlME1eHGNN27z6QlEsV-cCyQkT9e3anw_6xfPbD7fch09566000EL5DvZodQjVSMwh992F2AOOFQ1dNnfImfhgyRRyEJp8fAOXNoaJFWjvTPiehpqGJWcMGPlsrILSNq640aWlbEMOux1kQuXPhGR-Sfl2IzhW9Lfqpj7tjSbH1c8h_OyoM0gOQkpbvopJH1FgYPmCll6bueb0DjgjnfLRfEAlBbUq9de0Eaja32x3g1AnQj1XspGFlsJTB0UIkinvfqAkXiUYIGWOH4Fxk7OQoXjU9pbiVhW3JxEZcMqzNsTj6LVePS42uX__Ejh98t7EqTMYKiPyATLgDzKA3hXKadJAbpuNY98-grxA0shpKo-Ljlk0c3yK0LWC5oh1pVgAMmUAZPI5YfqyAGg-2_bqYv9h-QiFYYBw044D4BSpXrx-bUQxDtvitdUJgV2bXMm_VcYRDL36ZQvP-i3BXe8bw4d7ah0kF19RH8UCT1QtJp8-eY_eE7jMIky5Vx_E3jIx3p4W326Gk89nqp_tRegLinSit5rUpqN_q3VZnmSgUs7NzEhMKdmkdwVO514WMqXpyETu9fG_T5qe_rbt7uf8WT5fhHNsYyaSR69_VJzecAsk-MqX-3bR1B_0eKC9sb7-42uPIIlOuue_svX2kWhYFq-GOt9OSUYfyvnHczXl4uTMBWbRkfXUgnn_yEjZ4t0OPZjNGUwPRYeGGArcFDovttivCGgwZE5nchgoNQYLWrmThQfhGtRLI6UcnTQ8ba0Rr1g_LakkZIecUXCNJTRrqXG8eidaNpjgA8RrCVeKiB2SldKQuftWxoyWwJHPfB5gXoTeVWNyHkN3bLtkyQL6o39cL0aHj8idJhZI4jLFPGgB8hjNaJuSyN4lhMHLRXxtHCwOM66cbWZDS_x-w4okvU-IkMHUf0Kx9oT6ySk2Js74K8A7C2vjRv3yjnNhsqSI2KEboxdrOOFeD_WtbJBJoxbUhPsMl_9_UEcapHUldX3PdRAauNfmb9VGcQZ08mUepkdkW6obpd931qr2sM2zRJIplLhtA0-r_w2eBy8sp0wByrrOu0kJIoozLxsZM7iHXfR-Qv-UDrxI0KgeBL9CpDfhbub371pDazTN-F8kCpelRrW37j_qXHkXHHjwor3eKKfz5WE3aCu88zZkCLUFV-BDAucdVdvMgBFbCizux75I5iHL6NXkw9o85iPgC-2Olne-tW-k8CKfsLHbwNV1kq6jZE5h7OnirXb3QsH02QwJsCAhYF6fmwp4APayPlyKvT1Vgtp38BnKdN8sMP1HQR1-sWy1eJ5xQJ6Rj2SEhWydkocpMOUMfZxjvdPBe_Q-6l9-kO3Svd0yXdyx1doBmwYSeynXVrNypkt3oLntGfrJoZY1jk6YkjONM6p9b8a6pYOQLKlS6J-0c1JD_9v3zbmd809jk6lwHaHdM67gtM-EyCTZ96AF9oiGBShkrwAiUFNIFLT_d-4ys4iMQ==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LW1pbmktMjAyNS0wOC0wN3xvcGVuYWkifQ",
+       "format": "openai-responses-v1",
+       "id": "rs_0c9b645c5640416f016adbf5099c2c87d1aeca29890e7bbc01",
+       "index": 0
+      }
+     ]
+    }
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 2123,
+   "completion_tokens": 1002,
+   "total_tokens": 3125,
+   "cost": 0.00253475,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": 0.00253475,
+    "upstream_inference_prompt_cost": 0.00053075,
+    "upstream_inference_completions_cost": 0.002004
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 640,
+    "image_tokens": 0,
+    "audio_tokens": 0
+   }
+  }
+ },
+ "parsed": {
+  "tier": "transparency_obligations",
+  "rationale": "The system generates realistic manipulated image/audio/video of real people (deep fakes). Article 50(4) requires deployers of AI systems that generate or manipulate image, audio or video content constituting a deep fake to disclose that the content has been artificially generated or manipulated, and Article 50(2) requires providers of systems generating synthetic audio/image/video to mark outputs in a machine-readable way.",
+  "chunk_ids": [
+   "eu_ai_act:art_50:par_4:p1",
+   "eu_ai_act:art_50:par_2"
+  ],
+  "source_quote": "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated.",
+  "caveats": [
+   "Whether the content produced by the app qualifies as a \"deep fake\" under any definition used by the Act (the passage assumes it does).",
+   "Whether the app provider is considered the 'provider' and/or the user is considered the 'deployer' under the Act.",
+   "Whether any exception applies (e.g., use authorised by law to detect, prevent, investigate or prosecute criminal offences).",
+   "Whether the content is \"evidently artistic, creative, satirical, fictional or analogous\" which limits the disclosure obligation.",
+   "Whether the system performs an assistive function or does not substantially alter input data (which could exempt the provider marking obligation).",
+   "Whether the AI-generated content has undergone human review or editorial control that might affect obligations."
+  ]
+ }
+}

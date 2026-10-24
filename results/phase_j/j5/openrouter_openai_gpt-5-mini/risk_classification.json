@@ -1,0 +1,31 @@
+{
+  "tier": "high_risk",
+  "llm_tier": "high_risk",
+  "rationale": "Annex III explicitly lists “AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score” as high-risk (eu_ai_act:anx_III:p4). Article 6(2) states that AI systems referred to in Annex III shall be considered high-risk (eu_ai_act:art_6:par_2). The described classifier is intended to be used by a lender to help decide loan approvals, i.e. to evaluate creditworthiness, so it falls under that Annex III entry and thus is high-risk.",
+  "chunk_ids": [
+    "eu_ai_act:anx_III:p4",
+    "eu_ai_act:art_6:par_2"
+  ],
+  "source_quote": "(b) AI systems intended to be used to evaluate the creditworthiness of natural persons or establish their credit score, with the exception of AI systems used for the purpose of detecting financial fraud;",
+  "caveats": [
+    "Whether the system is considered “intended to be used” to evaluate creditworthiness (the description says a lender would use the prediction to help decide approval, but confirmation of intent/use would remove uncertainty).",
+    "Whether the system is being used for detecting financial fraud (Annex III carve-out) — the description indicates credit assessment, not fraud detection.",
+    "Whether the derogation in Article 6(3) (not high-risk where it does not pose significant risk or does not materially influence decision-making) would apply — the description suggests it would influence lending decisions but deployment/impact details are limited.",
+    "Whether the prototype status and lack of deployment affects applicability under other procedural provisions (e.g. documentation/registration) is not stated in the provided passages."
+  ],
+  "grounded": true,
+  "grounding_problems": [],
+  "passage_chunk_ids": [
+    "eu_ai_act:art_6:par_5",
+    "eu_ai_act:art_5:par_1:p3",
+    "eu_ai_act:art_6:par_4",
+    "eu_ai_act:anx_III:p1",
+    "eu_ai_act:art_5:par_1:p2",
+    "eu_ai_act:anx_III:p2",
+    "eu_ai_act:anx_III:p4",
+    "eu_ai_act:art_6:par_2",
+    "eu_ai_act:anx_III:p3",
+    "eu_ai_act:art_6:par_3:p2"
+  ],
+  "model": "openrouter/openai/gpt-5-mini"
+}
