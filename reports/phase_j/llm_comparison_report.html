@@ -69,11 +69,11 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
+<td>3</td>
+<td>107.0</td>
+<td>0.031</td>
+<td>0.019</td>
+<td>n/a</td>
 </tr>
 </tbody>
 </table>
@@ -126,10 +126,10 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
+<td>3</td>
+<td>0.700</td>
+<td>1.000</td>
+<td>0.100</td>
 </tr>
 </tbody>
 </table>
@@ -170,8 +170,8 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
+<td>high_risk</td>
+<td>6</td>
 </tr>
 </tbody>
 </table>
@@ -236,12 +236,12 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
+<td>97</td>
+<td>94</td>
+<td>75</td>
+<td>12</td>
+<td>7</td>
+<td>10</td>
 </tr>
 </tbody>
 </table>
@@ -272,11 +272,11 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/deepseek/deepseek-v3.2</td>
-<td>n/a</td>
+<td>0.700</td>
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
+<td>n/a</td>
 </tr>
 </tbody>
 </table>
@@ -323,9 +323,9 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
+<td>yes</td>
+<td>1176</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
@@ -366,8 +366,8 @@ img { width: 17cm; }
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
+<td>1.56</td>
+<td>1263.8</td>
 </tr>
 </tbody>
 </table>
@@ -421,16 +421,16 @@ img { width: 17cm; }
 <td>not met</td>
 <td>met</td>
 <td>not measured</td>
-<td>not measured</td>
+<td>met</td>
 <td>needs human review</td>
 </tr>
 <tr>
 <td>openrouter/openai/gpt-5-mini</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
-<td>not run</td>
+<td>not met</td>
+<td>met</td>
+<td>not measured</td>
+<td>not measured</td>
+<td>needs human review</td>
 </tr>
 </tbody>
 </table>
@@ -444,11 +444,16 @@ img { width: 17cm; }
   On the risk cases its mean accuracy over 3 runs was 0.667, and 0.900 of the cases got the same tier in every run.
   The verifier passed its report (852 items checked, 0 errors).
   Its Phase J calls cost about 0.29 GBP, and the J5 calls took 1629.8 seconds.</li>
-<li>openrouter/deepseek/deepseek-v3.2 needs human review: hallucination rate above 0.000; not measured (no Opus mean to compare with); not measured (no J1 runs for this model).
+<li>openrouter/deepseek/deepseek-v3.2 needs human review: hallucination rate above 0.000; not measured (no Opus mean to compare with).
   Across 3 extraction runs, openrouter/deepseek/deepseek-v3.2 produced on average 98.0 requirements, with a hallucination rate of 0.027 and an unverifiable rate of 0.051.
   On the risk cases its mean accuracy over 3 runs was 0.800, and 1.000 of the cases got the same tier in every run.
+  In J1, a share of 0.700 of the pairs had a modal-label share of at least 0.8.
   The verifier passed its report (980 items checked, 0 errors).
   Its Phase J calls cost about 0.33 GBP, and the J5 calls took 1044.6 seconds.</li>
-<li>openrouter/openai/gpt-5-mini has no J5 results yet.</li>
+<li>openrouter/openai/gpt-5-mini needs human review: hallucination rate above 0.000; not measured (no Opus mean to compare with); not measured (no J1 runs for this model).
+  Across 3 extraction runs, openrouter/openai/gpt-5-mini produced on average 107.0 requirements, with a hallucination rate of 0.031 and an unverifiable rate of 0.019.
+  On the risk cases its mean accuracy over 3 runs was 0.700, and 1.000 of the cases got the same tier in every run.
+  The verifier passed its report (1176 items checked, 0 errors).
+  Its Phase J calls cost about 1.56 GBP, and the J5 calls took 1263.8 seconds.</li>
 </ul>
 </body></html>

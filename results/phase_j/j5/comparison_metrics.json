@@ -55,8 +55,40 @@
       "verifier_ok": true,
       "verifier_errors": 0,
       "verifier_checked": 980,
+      "uk_stability_share": 0.7,
       "gbp": 0.32924955584290005,
       "seconds": 1044.6,
+      "criteria": {
+        "hallucination": false,
+        "verifier": true,
+        "extraction_count": null,
+        "uk_label_stability": true
+      },
+      "decision": "needs human review"
+    },
+    "openrouter/openai/gpt-5-mini": {
+      "model": "openrouter/openai/gpt-5-mini",
+      "extraction_runs": 3,
+      "mean_count": 107.0,
+      "hallucination": 0.031152647975077843,
+      "unverifiable": 0.018691588785046658,
+      "risk_runs": 3,
+      "risk_accuracy": 0.7,
+      "risk_stable": 1.0,
+      "risk_ungrounded": 0.09999999999999998,
+      "system_tier": "high_risk",
+      "not_applicable": 6,
+      "uk_mapped": 97,
+      "uk_grounded": 94,
+      "uk_align": 75,
+      "uk_differ": 12,
+      "uk_no_counterpart": 7,
+      "uk_flagged": 10,
+      "verifier_ok": true,
+      "verifier_errors": 0,
+      "verifier_checked": 1176,
+      "gbp": 1.5634137749999997,
+      "seconds": 1263.8,
       "criteria": {
         "hallucination": false,
         "verifier": true,
@@ -64,8 +96,7 @@
         "uk_label_stability": null
       },
       "decision": "needs human review"
-    },
-    "openrouter/openai/gpt-5-mini": null
+    }
   },
   "not_tested": {},
   "opus_mean_count": null
