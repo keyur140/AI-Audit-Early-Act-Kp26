@@ -90,6 +90,15 @@ def commit(message: str) -> None:
                         f"{message}\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"], check=True)
 
 
+def j2_sources(root: Path) -> dict[str, Path]:
+    """Run 1 extraction of EVERY model that has J5 results (J2 always covers them all)."""
+    from .j5_pipeline import safe_name
+    from .llm_layer import available_models
+
+    models = dict.fromkeys(list(settings.CLAUDE_MODELS) + list(available_models()[0]))
+    return {f"j5_{m}": root / settings.RESULTS_DIR / "j5" / safe_name(m) / "requirements_run1.json" for m in models}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="phase_j")
     for flag in ("all", "j1", "j1b", "j2", "j3", "j4", "j5", "labelling", "tables", "dry_run"):
@@ -130,8 +139,7 @@ def main() -> None:
         from . import j2_quote_verifier
         from .j5_pipeline import safe_name
 
-        extra = {f"j5_{m}": root / settings.RESULTS_DIR / "j5" / safe_name(m) / "requirements_run1.json"
-                 for m in settings.CLAUDE_MODELS}
+        extra = j2_sources(root)
         step("J2 quote verifier", lambda: j2_quote_verifier.run(root, extra))
 
     llm_wanted = args.all or args.j1 or args.j5
@@ -148,8 +156,7 @@ def main() -> None:
             from . import j2_quote_verifier
             from .j5_pipeline import safe_name
 
-            extra = {f"j5_{m}": root / settings.RESULTS_DIR / "j5" / safe_name(m) / "requirements_run1.json"
-                     for m in plan.models}
+            extra = j2_sources(root)
             step("J2 quote verifier on the J5 extractions", lambda: j2_quote_verifier.run(root, extra))
         if plan.haiku_only_fallback:
             print("Cost cap: Haiku-only fallback. J5 was not run. Stopping, as preregistered.")

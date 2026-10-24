@@ -1,0 +1,10 @@
+experiment_model,usd,gbp
+smoke|openrouter/meta-llama/llama-3.3-70b-instruct,0.00025884,0.00019930679999999998
+smoke|openrouter/deepseek/deepseek-v3.2,0.00078106,0.0006014162
+smoke|openrouter/openai/gpt-5-mini,0.00313125,0.0024110625
+J1|openrouter/meta-llama/llama-3.3-70b-instruct,0.32854296999999993,0.25297808689999995
+J5|openrouter/meta-llama/llama-3.3-70b-instruct,0.04232682,0.032591651400000005
+J1|openrouter/deepseek/deepseek-v3.2,0.36579842594000006,0.28166478797380007
+J5|openrouter/deepseek/deepseek-v3.2,0.06101733983,0.046983351669100004
+J1|openrouter/openai/gpt-5-mini,1.6221211999999996,1.2490333239999998
+J5|openrouter/openai/gpt-5-mini,0.40515505000000007,0.31196938850000006

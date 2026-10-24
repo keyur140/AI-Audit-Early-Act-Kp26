@@ -183,7 +183,7 @@ def model_agreement(df: pd.DataFrame) -> pd.DataFrame:
         rows.append({"model_a": a, "model_b": b, "n": len(both),
                      "agreement": float((both[a] == both[b]).mean()) if len(both) else float("nan"),
                      "kappa": cohen_kappa(list(both[a]), list(both[b])) if len(both) else float("nan")})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=["model_a", "model_b", "n", "agreement", "kappa"])
 
 
 # ---------------------------------------------------------------------------

@@ -1,2 +1,4 @@
 model,n,agreement_with_baseline,kappa_with_baseline
+openrouter/deepseek/deepseek-v3.2,110,0.41818181818181815,0.12503107133979613
+openrouter/meta-llama/llama-3.3-70b-instruct,110,0.4636363636363636,0.19178082191780826
 openrouter/openai/gpt-5-mini,110,0.4090909090909091,0.1119115637808968

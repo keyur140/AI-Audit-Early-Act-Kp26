@@ -1,0 +1,11 @@
+scope,alpha
+all runs,0.3767444298647239
+within wording W0_reference,0.3077600878299396
+within wording W1_plain,0.4090081247614374
+within wording W2_questions,0.3410185958036748
+within wording W3_terse,0.4404004338503592
+within wording W4_choose_when,0.3981415124933439
+within wording W5_formal,0.3291103806668108
+within model openrouter/deepseek/deepseek-v3.2,0.6874796167281565
+within model openrouter/meta-llama/llama-3.3-70b-instruct,0.6066898469229833
+within model openrouter/openai/gpt-5-mini,0.6250566731848131

@@ -24,13 +24,14 @@
       "verifier_ok": true,
       "verifier_errors": 0,
       "verifier_checked": 852,
+      "uk_stability_share": 0.7363636363636363,
       "gbp": 0.28576904509999995,
       "seconds": 1629.8,
       "criteria": {
         "hallucination": false,
         "verifier": true,
         "extraction_count": null,
-        "uk_label_stability": null
+        "uk_label_stability": true
       },
       "decision": "needs human review"
     },
@@ -87,13 +88,14 @@
       "verifier_ok": true,
       "verifier_errors": 0,
       "verifier_checked": 1176,
+      "uk_stability_share": 0.7454545454545455,
       "gbp": 1.5634137749999997,
       "seconds": 1263.8,
       "criteria": {
         "hallucination": false,
         "verifier": true,
         "extraction_count": null,
-        "uk_label_stability": null
+        "uk_label_stability": true
       },
       "decision": "needs human review"
     }

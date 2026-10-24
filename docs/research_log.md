@@ -656,3 +656,37 @@ For Keyur:
 
 - Label the 42 EU-UK pairs blind (`data/phase_j/eu_uk_pairs_for_labelling.csv`, instructions in `data/phase_j/README.md`), before looking at any J1 output.
 - Then approve the LLM run: `python -m phase_j --all --confirm-spend --commit` (estimate 15.27 GBP, hard cap 20 GBP).
+
+### Phase J: OpenRouter LLM run (2026-10-23 to 2026-10-24)
+
+What was run:
+
+- Amendment 1.1 (before any LLM call): `meta-llama/llama-3.3-70b-instruct`, `deepseek/deepseek-v3.2` and `openai/gpt-5-mini` through OpenRouter, with a hard OpenRouter cap of 5.50 USD. Each model got the full design: J1 with 6 wordings x 3 repeats x 7 articles (126 calls), and J5 with 3 extraction runs, 3 risk-classifier runs, the system description, UK principles and the W0 mapping.
+- Actual spend: 2.83 USD, from the spend ledger (estimate 4.85 USD). There were no API errors. The session was interrupted once; the resumed run reused the 104 cached calls and paid only for the missing ones.
+- The Claude models were not run (no Anthropic credit), so they show "not run" in every Phase J table.
+
+Bugs found and fixed during the run (no effect on any response; everything rebuilt from the cache, at no cost):
+
+- The comparison report crashed when it formatted a text value (the risk tier).
+- A run limited with `--models` rewrote the J1 labels table and the J2 sources with only that model. The table and J2 now always cover every model with cached responses.
+
+Results (`docs/phase_j/CONCLUSION.md`, `reports/phase_j/llm_comparison_report.md`):
+
+- **C1, supported (preregistered rule).**
+  - Repeat-only disagreement: 0.136.
+  - Model-only disagreement exceeds it by 0.281 (95% interval 0.237 to 0.323).
+  - Wording-only disagreement exceeds it by only 0.054 (0.042 to 0.067): real, but below the 0.10 bar.
+  - So the model matters much more than the wording.
+  - Krippendorff's alpha: 0.377 over all runs, 0.61 to 0.69 within a model.
+  - Agreement between models' modal labels: 0.52 to 0.63 (kappa 0.21 to 0.35).
+  - The label mix differs sharply: for example, at W0 GPT-5 mini labelled 73% align, Llama 42% align and 57% no_counterpart, and DeepSeek 51% align. The v2 Opus run labelled 10 of 110 align.
+- **C2, supported.** Across the v2 Opus file and the three OpenRouter extractions, every altered, swapped and invented quote was detected, and no genuine or shortened quote was called not found.
+- **C4, partly supported.**
+  - All three models ran the whole pipeline with no code change, and all three audit reports and the comparison report passed verification (102 numbers checked, 0 unmatched).
+  - All three are "needs human review": requirement hallucination rates were 0.066 (Llama), 0.027 (DeepSeek) and 0.031 (GPT-5 mini), against the preregistered 0.000.
+  - The Opus extraction-count criterion cannot be measured until Opus is run.
+  - UK-label stability met the criterion for all three (0.70 to 0.75 of pairs stable).
+- **Risk classifier on Keyur's 10 cases (3 runs):** accuracy 0.667 (Llama), 0.800 (DeepSeek) and 0.700 (GPT-5 mini). All three classified the German Credit system as high_risk.
+- **Embedding baseline:** agreement with each model's modal label was 0.41 to 0.46 (kappa 0.11 to 0.19).
+
+Still open: the Claude models (estimate 15.27 GBP, once credit is topped up), Keyur's blind labels for the 42 pairs, and a timed manual audit.

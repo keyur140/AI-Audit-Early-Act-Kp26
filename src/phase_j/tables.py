@@ -191,7 +191,7 @@ def j1(docs: Docs) -> None:
     }
     for number, (name, caption) in enumerate(captions.items(), start=1):
         path = base / f"{name}.csv"
-        if path.exists():
+        if path.exists() and path.stat().st_size > 2:   # an empty table has no columns to read
             docs.table(f"TJ1-{number}", caption, pd.read_csv(path), f"results/phase_j/j1/analysis/{name}.csv")
         elif name == "human_accuracy":
             docs.skip(f"TJ1-{number}", "waiting for data/phase_j/eu_uk_pairs_human_labels.csv (Keyur's blind labels)")

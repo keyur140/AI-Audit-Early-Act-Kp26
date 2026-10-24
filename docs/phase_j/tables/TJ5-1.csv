@@ -1,0 +1,4 @@
+model,extraction_runs,mean_count,hallucination,unverifiable,risk_runs,risk_accuracy,risk_stable,risk_ungrounded,system_tier,not_applicable,uk_mapped,uk_grounded,uk_align,uk_differ,uk_no_counterpart,uk_flagged,verifier_ok,verifier_errors,verifier_checked,uk_stability_share,gbp,seconds,decision
+openrouter/meta-llama/llama-3.3-70b-instruct,3,85.66666666666667,0.06614785992217893,0.06614785992217893,3,0.6666666666666666,0.9,0.1333333333333333,high_risk,6,67,59,29,4,26,0,True,0,852,0.7363636363636363,0.28576904509999995,1629.8,needs human review
+openrouter/deepseek/deepseek-v3.2,3,98.0,0.027210884353741485,0.05102040816326529,3,0.8,1.0,0.0,high_risk,6,80,78,34,23,21,0,True,0,980,0.7,0.32924955584290005,1044.6,needs human review
+openrouter/openai/gpt-5-mini,3,107.0,0.031152647975077843,0.018691588785046658,3,0.7,1.0,0.09999999999999998,high_risk,6,97,94,75,12,7,10,True,0,1176,0.7454545454545455,1.5634137749999997,1263.8,needs human review

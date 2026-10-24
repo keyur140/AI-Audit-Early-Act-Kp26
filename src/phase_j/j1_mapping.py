@@ -173,7 +173,12 @@ def run(root=".", plan: Plan | None = None, fetch_missing: bool = True) -> dict:
     ledger = SpendLedger(root / settings.RESULTS_DIR / "spend_ledger.json")
     inputs = load_inputs(root)
     report = fetch(plan, inputs, store, ledger) if fetch_missing else {}
-    table = labels_table(plan, inputs, store, ledger)
+    # The table covers EVERY model with cached responses, not only the models fetched in this run
+    # (a run with --models fetches one model, but the analysis compares them all).
+    from .llm_layer import available_models
+
+    all_models = tuple(dict.fromkeys(list(available_models()[0]) + list(plan.models)))
+    table = labels_table(full_plan(all_models), inputs, store, ledger)
     out_dir = root / settings.RESULTS_DIR / "j1"
     out_dir.mkdir(parents=True, exist_ok=True)
     table.to_csv(out_dir / "labels.csv", index=False)
