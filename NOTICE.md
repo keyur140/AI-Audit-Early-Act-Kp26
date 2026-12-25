@@ -1,7 +1,7 @@
 # Licence notice
 
-**AUDIT-ACT KP26**, a KP26 Research Lab project
-AUDIT-ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
+**AI AUDIT ACT KP26**, a KP26 Research Lab project
+AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
 Copyright (C) 2026 KEYUR SHAILESHKUMAR PATEL
 ORCID: https://orcid.org/0009-0008-5261-043X · Contact: kp26.research.lab@gmail.com
 *Conducted independently; not an official Brunel University London project.*

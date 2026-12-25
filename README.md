@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AUDIT-ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AUDIT-ACT KP26" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AI%20AUDIT%20ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AI AUDIT ACT KP26" width="100%"/>
 </p>
 
-# AUDIT-ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
+# AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
 
 **Author:** KEYUR SHAILESHKUMAR PATEL · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
 **Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
@@ -185,8 +185,8 @@ The prototype gives technical evidence, not a legal opinion. It was tested on on
 
 See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-> PATEL, K. S. (2026). *AUDIT-ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (software and results, tag `dissertation-results-v1`). KP26 Research Lab. https://github.com/keyur140/ai-audit-dissertation
+> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (software and results, tag `dissertation-results-v1`). KP26 Research Lab. https://github.com/keyur140/ai-audit-dissertation
 
 ---
 
-<p align="center"><sub>AUDIT-ACT KP26 · KEYUR SHAILESHKUMAR PATEL · KP26 Research Lab · 2026</sub></p>
+<p align="center"><sub>AI AUDIT ACT KP26 · KEYUR SHAILESHKUMAR PATEL · KP26 Research Lab · 2026</sub></p>

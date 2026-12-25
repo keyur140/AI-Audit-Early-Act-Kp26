@@ -1,4 +1,4 @@
-# AUDIT-ACT KP26 against the KP26 checklist
+# AI AUDIT ACT KP26 against the KP26 checklist
 
 **Author:** KEYUR SHAILESHKUMAR PATEL · ORCID 0009-0008-5261-043X · checked 2026-12-25 against
 [KP26 checklist 1.1.0](https://github.com/keyur140/kp26-method/blob/main/CHECKLIST.md)

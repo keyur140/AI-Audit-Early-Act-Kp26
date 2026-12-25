@@ -1,4 +1,4 @@
-# AUDIT-ACT KP26: copies the pages in wiki/ to the GitHub wiki, by hand (Actions > wiki-sync > Run workflow).
+# AI AUDIT ACT KP26: copies the pages in wiki/ to the GitHub wiki, by hand (Actions > wiki-sync > Run workflow).
 # The wiki must exist first: open the Wiki tab once and save any first page; this workflow then replaces it.
 name: wiki-sync
 on:

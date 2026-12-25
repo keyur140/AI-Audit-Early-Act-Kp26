@@ -1,4 +1,4 @@
-# AUDIT-ACT KP26: results of the frozen run
+# AI AUDIT ACT KP26: results of the frozen run
 
 **Author:** KEYUR SHAILESHKUMAR PATEL (ORCID in [`CITATION.cff`](../CITATION.cff))
 *Conducted independently; not an official Brunel University London project.*

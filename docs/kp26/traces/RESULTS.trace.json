@@ -4,551 +4,551 @@
   "spec": "",
   "value": 800,
   "shown": "800",
-  "start": 939,
-  "end": 942
+  "start": 942,
+  "end": 945
  },
  {
   "fact": "data_test_rows",
   "spec": "",
   "value": 200,
   "shown": "200",
-  "start": 958,
-  "end": 961
+  "start": 961,
+  "end": 964
  },
  {
   "fact": "data_features",
   "spec": "",
   "value": 20,
   "shown": "20",
-  "start": 973,
-  "end": 975
+  "start": 976,
+  "end": 978
  },
  {
   "fact": "audit_checks",
   "spec": "",
   "value": 33,
   "shown": "33",
-  "start": 1061,
-  "end": 1063
+  "start": 1064,
+  "end": 1066
  },
  {
   "fact": "audit_check_families",
   "spec": "",
   "value": 7,
   "shown": "7",
-  "start": 1083,
-  "end": 1084
+  "start": 1086,
+  "end": 1087
  },
  {
   "fact": "audit_pass",
   "spec": "",
   "value": 19,
   "shown": "19",
-  "start": 1230,
-  "end": 1232
+  "start": 1233,
+  "end": 1235
  },
  {
   "fact": "audit_needs_review",
   "spec": "",
   "value": 13,
   "shown": "13",
-  "start": 1254,
-  "end": 1256
+  "start": 1257,
+  "end": 1259
  },
  {
   "fact": "audit_fail",
   "spec": "",
   "value": 1,
   "shown": "1",
-  "start": 1270,
-  "end": 1271
+  "start": 1273,
+  "end": 1274
  },
  {
   "fact": "req_first_article",
   "spec": "",
   "value": 9,
   "shown": "9",
-  "start": 1564,
-  "end": 1565
+  "start": 1567,
+  "end": 1568
  },
  {
   "fact": "req_last_article",
   "spec": "",
   "value": 15,
   "shown": "15",
-  "start": 1569,
-  "end": 1571
+  "start": 1572,
+  "end": 1574
  },
  {
   "fact": "req_extracted",
   "spec": "",
   "value": 120,
   "shown": "120",
-  "start": 1584,
-  "end": 1587
+  "start": 1587,
+  "end": 1590
  },
  {
   "fact": "ext_per_run_mean",
   "spec": ".1f",
   "value": 118.8,
   "shown": "118.8",
-  "start": 1609,
-  "end": 1614
+  "start": 1612,
+  "end": 1617
  },
  {
   "fact": "ext_runs",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 1628,
-  "end": 1629
+  "start": 1631,
+  "end": 1632
  },
  {
   "fact": "ext_per_run_min",
   "spec": ".0f",
   "value": 117.0,
   "shown": "117",
-  "start": 1641,
-  "end": 1644
+  "start": 1644,
+  "end": 1647
  },
  {
   "fact": "ext_per_run_max",
   "spec": ".0f",
   "value": 121.0,
   "shown": "121",
-  "start": 1648,
-  "end": 1651
+  "start": 1651,
+  "end": 1654
  },
  {
   "fact": "gold_req_judged",
   "spec": "",
   "value": 40,
   "shown": "40",
-  "start": 1816,
-  "end": 1818
+  "start": 1819,
+  "end": 1821
  },
  {
   "fact": "gold_req_extracted",
   "spec": "",
   "value": 120,
   "shown": "120",
-  "start": 1822,
-  "end": 1825
+  "start": 1825,
+  "end": 1828
  },
  {
   "fact": "gold_precision",
   "spec": ".1%",
   "value": 0.925,
   "shown": "92.5%",
-  "start": 1844,
-  "end": 1849
+  "start": 1847,
+  "end": 1852
  },
  {
   "fact": "gold_precision_lo",
   "spec": ".1%",
   "value": 0.8013546984090248,
   "shown": "80.1%",
-  "start": 1873,
-  "end": 1878
+  "start": 1876,
+  "end": 1881
  },
  {
   "fact": "gold_precision_hi",
   "spec": ".1%",
   "value": 0.9741644432281419,
   "shown": "97.4%",
-  "start": 1882,
-  "end": 1887
+  "start": 1885,
+  "end": 1890
  },
  {
   "fact": "gold_correct_yes",
   "spec": ".1%",
   "value": 0.7027027027027027,
   "shown": "70.3%",
-  "start": 1926,
-  "end": 1931
+  "start": 1929,
+  "end": 1934
  },
  {
   "fact": "gold_correct_partly",
   "spec": ".1%",
   "value": 0.2972972972972973,
   "shown": "29.7%",
-  "start": 1934,
-  "end": 1939
+  "start": 1937,
+  "end": 1942
  },
  {
   "fact": "gold_recall_est",
   "spec": ".1%",
   "value": 1.0,
   "shown": "100.0%",
-  "start": 2011,
-  "end": 2017
+  "start": 2014,
+  "end": 2020
  },
  {
   "fact": "ext_hallucination",
   "spec": ".1%",
   "value": 0.0,
   "shown": "0.0%",
-  "start": 2056,
-  "end": 2060
+  "start": 2059,
+  "end": 2063
  },
  {
   "fact": "ext_unverifiable",
   "spec": ".1%",
   "value": 0.02188007466716793,
   "shown": "2.2%",
-  "start": 2110,
-  "end": 2114
+  "start": 2113,
+  "end": 2117
  },
  {
   "fact": "gold_testability_n",
   "spec": "",
   "value": 37,
   "shown": "37",
-  "start": 2158,
-  "end": 2160
+  "start": 2161,
+  "end": 2163
  },
  {
   "fact": "gold_testability_agree",
   "spec": ".1%",
   "value": 0.21621621621621623,
   "shown": "21.6%",
-  "start": 2170,
-  "end": 2175
+  "start": 2173,
+  "end": 2178
  },
  {
   "fact": "gold_testability_kappa",
   "spec": ".2f",
   "value": 0.008317929759704242,
   "shown": "0.01",
-  "start": 2180,
-  "end": 2184
+  "start": 2183,
+  "end": 2187
  },
  {
   "fact": "gold_applicability_agree",
   "spec": ".1%",
   "value": 0.918918918918919,
   "shown": "91.9%",
-  "start": 2233,
-  "end": 2238
+  "start": 2236,
+  "end": 2241
  },
  {
   "fact": "gold_applicability_kappa",
   "spec": ".2f",
   "value": 0.0,
   "shown": "0.00",
-  "start": 2241,
-  "end": 2245
+  "start": 2244,
+  "end": 2248
  },
  {
   "fact": "ext_share_human",
   "spec": ".1%",
   "value": 0.5185185185185185,
   "shown": "51.9%",
-  "start": 2295,
-  "end": 2300
+  "start": 2298,
+  "end": 2303
  },
  {
   "fact": "ext_share_semi",
   "spec": ".1%",
   "value": 0.4377104377104377,
   "shown": "43.8%",
-  "start": 2319,
-  "end": 2324
+  "start": 2322,
+  "end": 2327
  },
  {
   "fact": "ext_share_auto",
   "spec": ".1%",
   "value": 0.04377104377104377,
   "shown": "4.4%",
-  "start": 2340,
-  "end": 2344
+  "start": 2343,
+  "end": 2347
  },
  {
   "fact": "ret_questions",
   "spec": "",
   "value": 7,
   "shown": "7",
-  "start": 2609,
-  "end": 2610
+  "start": 2612,
+  "end": 2613
  },
  {
   "fact": "ret_mrr",
   "spec": ".2f",
   "value": 0.7142857142857143,
   "shown": "0.71",
-  "start": 2669,
-  "end": 2673
+  "start": 2672,
+  "end": 2676
  },
  {
   "fact": "ret_hit1",
   "spec": ".1%",
   "value": 0.5714285714285714,
   "shown": "57.1%",
-  "start": 2709,
-  "end": 2714
+  "start": 2712,
+  "end": 2717
  },
  {
   "fact": "ret_hit3",
   "spec": ".1%",
   "value": 0.8571428571428571,
   "shown": "85.7%",
-  "start": 2787,
-  "end": 2792
+  "start": 2790,
+  "end": 2795
  },
  {
   "fact": "ret_recall3",
   "spec": ".1%",
   "value": 0.7142857142857143,
   "shown": "71.4%",
-  "start": 2795,
-  "end": 2800
+  "start": 2798,
+  "end": 2803
  },
  {
   "fact": "ret_hit10",
   "spec": ".1%",
   "value": 0.8571428571428571,
   "shown": "85.7%",
-  "start": 2871,
-  "end": 2876
+  "start": 2874,
+  "end": 2879
  },
  {
   "fact": "ret_recall10",
   "spec": ".1%",
   "value": 0.7142857142857143,
   "shown": "71.4%",
-  "start": 2879,
-  "end": 2884
+  "start": 2882,
+  "end": 2887
  },
  {
   "fact": "risk_accuracy",
   "spec": ".0%",
   "value": 0.7,
   "shown": "70%",
-  "start": 2952,
-  "end": 2955
+  "start": 2955,
+  "end": 2958
  },
  {
   "fact": "risk_cases",
   "spec": "",
   "value": 10,
   "shown": "10",
-  "start": 2970,
-  "end": 2972
+  "start": 2973,
+  "end": 2975
  },
  {
   "fact": "risk_runs",
   "spec": "",
   "value": 3,
   "shown": "3",
-  "start": 2997,
-  "end": 2998
+  "start": 3000,
+  "end": 3001
  },
  {
   "fact": "risk_stable",
   "spec": ".0%",
   "value": 1.0,
   "shown": "100%",
-  "start": 3005,
-  "end": 3009
+  "start": 3008,
+  "end": 3012
  },
  {
   "fact": "risk_ungrounded",
   "spec": ".0%",
   "value": 0.0,
   "shown": "0%",
-  "start": 3027,
-  "end": 3029
+  "start": 3030,
+  "end": 3032
  },
  {
   "fact": "risk_evidence",
   "spec": ".0%",
   "value": 0.9,
   "shown": "90%",
-  "start": 3073,
-  "end": 3076
+  "start": 3076,
+  "end": 3079
  },
  {
   "fact": "risk_correct_cases",
   "spec": "",
   "value": 7,
   "shown": "7",
-  "start": 3112,
-  "end": 3113
+  "start": 3115,
+  "end": 3116
  },
  {
   "fact": "manual_compared",
   "spec": "",
   "value": 10,
   "shown": "10",
-  "start": 3230,
-  "end": 3232
+  "start": 3233,
+  "end": 3235
  },
  {
   "fact": "manual_agreement",
   "spec": ".0%",
   "value": 0.6,
   "shown": "60%",
-  "start": 3265,
-  "end": 3268
+  "start": 3268,
+  "end": 3271
  },
  {
   "fact": "manual_kappa",
   "spec": ".2f",
   "value": 0.4520547945205479,
   "shown": "0.45",
-  "start": 3298,
-  "end": 3302
+  "start": 3301,
+  "end": 3305
  },
  {
   "fact": "manual_reason_yes",
   "spec": "",
   "value": 8,
   "shown": "8",
-  "start": 3352,
-  "end": 3353
+  "start": 3355,
+  "end": 3356
  },
  {
   "fact": "manual_reason_partly",
   "spec": "",
   "value": 1,
   "shown": "1",
-  "start": 3372,
-  "end": 3373
+  "start": 3375,
+  "end": 3376
  },
  {
   "fact": "manual_reason_no",
   "spec": "",
   "value": 1,
   "shown": "1",
-  "start": 3385,
-  "end": 3386
+  "start": 3388,
+  "end": 3389
  },
  {
   "fact": "time_automated_min",
   "spec": ".1f",
   "value": 5.078333333333333,
   "shown": "5.1",
-  "start": 3507,
-  "end": 3510
+  "start": 3510,
+  "end": 3513
  },
  {
   "fact": "time_manual_min_not_audit",
   "spec": ".1f",
   "value": 24.4,
   "shown": "24.4",
-  "start": 3617,
-  "end": 3621
+  "start": 3620,
+  "end": 3624
  },
  {
   "fact": "fault_biased_sample_severity",
   "spec": ".0%",
   "value": 0.9,
   "shown": "90%",
-  "start": 3849,
-  "end": 3852
+  "start": 3852,
+  "end": 3855
  },
  {
   "fact": "fault_biased_sample_best_detection",
   "spec": ".0%",
   "value": 1.0,
   "shown": "100%",
-  "start": 3888,
-  "end": 3892
+  "start": 3891,
+  "end": 3895
  },
  {
   "fact": "fault_biased_sample_runs",
   "spec": "",
   "value": 20,
   "shown": "20",
-  "start": 3896,
-  "end": 3898
+  "start": 3899,
+  "end": 3901
  },
  {
   "fact": "fault_degraded_accuracy_severity",
   "spec": ".0%",
   "value": 0.5,
   "shown": "50%",
-  "start": 3934,
-  "end": 3937
+  "start": 3937,
+  "end": 3940
  },
  {
   "fact": "fault_degraded_accuracy_best_detection",
   "spec": ".0%",
   "value": 1.0,
   "shown": "100%",
-  "start": 3958,
-  "end": 3962
+  "start": 3961,
+  "end": 3965
  },
  {
   "fact": "fault_degraded_accuracy_runs",
   "spec": "",
   "value": 20,
   "shown": "20",
-  "start": 3966,
-  "end": 3968
+  "start": 3969,
+  "end": 3971
  },
  {
   "fact": "fault_logging_scenarios",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 4002,
-  "end": 4003
+  "start": 4005,
+  "end": 4006
  },
  {
   "fact": "fault_logging_detected",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 4016,
-  "end": 4017
+  "start": 4019,
+  "end": 4020
  },
  {
   "fact": "fault_logging_scenarios",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 4021,
-  "end": 4022
+  "start": 4024,
+  "end": 4025
  },
  {
   "fact": "fault_logging_clean_false_alarm",
   "spec": ".0%",
   "value": 0.0,
   "shown": "0%",
-  "start": 4031,
-  "end": 4033
+  "start": 4034,
+  "end": 4036
  },
  {
   "fact": "fault_clean_false_alarm_max",
   "spec": ".0%",
   "value": 0.5,
   "shown": "50%",
-  "start": 4125,
-  "end": 4128
+  "start": 4128,
+  "end": 4131
  },
  {
   "fact": "gold_testability_kappa",
   "spec": ".2f",
   "value": 0.008317929759704242,
   "shown": "0.01",
-  "start": 4290,
-  "end": 4294
+  "start": 4293,
+  "end": 4297
  },
  {
   "fact": "ret_questions",
   "spec": "",
   "value": 7,
   "shown": "7",
-  "start": 4489,
-  "end": 4490
+  "start": 4492,
+  "end": 4493
  },
  {
   "fact": "manual_compared",
   "spec": "",
   "value": 10,
   "shown": "10",
-  "start": 4733,
-  "end": 4735
+  "start": 4736,
+  "end": 4738
  }
 ]

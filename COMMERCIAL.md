@@ -1,6 +1,6 @@
 # Commercial licence
 
-**AUDIT-ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations**
+**AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations**
 A KP26 Research Lab project
 Author: KEYUR SHAILESHKUMAR PATEL, KP26 Research Lab (independent), London, UK · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
 Contact: [kp26.research.lab@gmail.com](mailto:kp26.research.lab@gmail.com)
