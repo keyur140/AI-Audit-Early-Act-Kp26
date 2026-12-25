@@ -1,0 +1,74 @@
+[
+ {
+  "fact": "law_touched",
+  "spec": "",
+  "value": 15,
+  "shown": "15",
+  "start": 552,
+  "end": 554
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 562,
+  "end": 565
+ },
+ {
+  "fact": "law_untouched",
+  "spec": "",
+  "value": 105,
+  "shown": "105",
+  "start": 1289,
+  "end": 1292
+ },
+ {
+  "fact": "law_touched",
+  "spec": "",
+  "value": 15,
+  "shown": "15",
+  "start": 1344,
+  "end": 1346
+ },
+ {
+  "fact": "law_moved",
+  "spec": "",
+  "value": 9,
+  "shown": "9",
+  "start": 1354,
+  "end": 1355
+ },
+ {
+  "fact": "law_replaced",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 1383,
+  "end": 1384
+ },
+ {
+  "fact": "law_checks_touched",
+  "spec": "",
+  "value": 0,
+  "shown": "0",
+  "start": 1714,
+  "end": 1715
+ },
+ {
+  "fact": "law_touched_judged",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 1775,
+  "end": 1776
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 1784,
+  "end": 1786
+ }
+]

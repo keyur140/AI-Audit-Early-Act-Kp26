@@ -1,0 +1,29 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "AI AUDIT ACT KP26",
+  "description": "An LLM-based pipeline that turns Articles 9 to 15 of the EU AI Act into a checklist with checked quotations, runs technical checks on two credit-scoring models, compares the duties with UK expectations and writes an audit report, evaluated against the author's own labels, a hand-made audit and planted faults.",
+  "codeRepository": "https://github.com/keyur140/AI-Audit-Early-Act-Kp26",
+  "license": "https://spdx.org/licenses/AGPL-3.0-only.html",
+  "author": {
+    "@type": "Person",
+    "givenName": "KEYUR SHAILESHKUMAR",
+    "familyName": "PATEL",
+    "@id": "https://orcid.org/0009-0008-5261-043X",
+    "affiliation": "KP26 Research Lab (independent)"
+  },
+  "keywords": [
+    "EU AI Act",
+    "AI auditing",
+    "large language models",
+    "algorithmic fairness",
+    "AI regulation",
+    "reproducibility",
+    "kp26"
+  ],
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python 3.11 or newer",
+  "relatedLink": [
+    "https://github.com/keyur140/kp26-method"
+  ]
+}

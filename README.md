@@ -15,6 +15,7 @@
 
 ![Status](https://img.shields.io/badge/results-frozen%20(dissertation--results--v1)-257de0)
 ![Python](https://img.shields.io/badge/python-3.11%2B-257de0)
+[![Read the guided tour](https://img.shields.io/badge/start%20here-guided%20tour-f47230)](docs/GUIDE.md)
 [![tests](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-00b894)
 ![Docs licence](https://img.shields.io/badge/docs%20%26%20data-CC%20BY%204.0-00b894)
@@ -22,6 +23,21 @@
 ![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Articles%209%E2%80%9315-f47230)
 ![LLM](https://img.shields.io/badge/LLM-Claude%20Opus%205.5-6c5ce7)
 ![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
+
+## 👋 Start here
+
+| You are... | Read this |
+|---|---|
+| 🙂 **Anyone**, no computer knowledge needed | [The guided tour](docs/GUIDE.md), layer one: a few minutes, with pictures |
+| 🎓 **A student, auditor or policy person** | [The guided tour](docs/GUIDE.md), layer two, then [what we claim and what we do not](docs/CLAIMS.md) |
+| 🔬 **A reviewer or researcher** | [All results](docs/RESULTS.md), [how solid they are](docs/ROBUSTNESS.md), [attack tests](docs/ATTACKS.md), [how to repeat the study](REPRODUCE.md) |
+| 💻 **A developer** | [Quick start](#quick-start) and [project layout](#project-layout) |
+
+![How it works in seven steps](docs/img/how_it_works.png)
+
+> ⚖️ **Which law?** The study read the EU AI Act as first published on 12 July 2024. Parts of it changed on 27 July 2026. Before you quote a duty as today's law, see [which law did we read?](docs/LAW_VERSION.md)
+
+**The same in more detail.** Blue is ordinary code, orange is the language model, green is a person.
 
 ```mermaid
 flowchart LR
@@ -34,9 +50,9 @@ flowchart LR
     E --> F["🧑‍⚖️ Evaluation<br/>against the author's labels,<br/>manual audit,<br/>planted faults"]:::eval
     classDef sys fill:#ffffff,stroke:#5f6b7a,color:#123
     classDef run fill:#257de0,stroke:#257de0,color:#fff
-    classDef src fill:#ffffff,stroke:#f47230,color:#123
-    classDef llm fill:#6c5ce7,stroke:#6c5ce7,color:#fff
-    classDef rep fill:#f47230,stroke:#f47230,color:#fff
+    classDef src fill:#ffffff,stroke:#5f6b7a,color:#123
+    classDef llm fill:#f47230,stroke:#f47230,color:#fff
+    classDef rep fill:#257de0,stroke:#257de0,color:#fff
     classDef eval fill:#00b894,stroke:#00b894,color:#fff
 ```
 
@@ -47,7 +63,7 @@ timeline
     16 Oct : Report, verifier, app : First real LLM runs : Version 2 (interval-based statuses)
     17 Oct : AI-drafted gold data withdrawn : Independent labelling set up
     23 Oct : Author's own gold labels : Risk classifier on the author's cases : Results frozen
-    25 Dec : KP26 standards : checksums, freeze, traced numbers, CI, wiki
+    25 Dec : KP26 standards : Second checker and attack tests : Check against the changed law
 ```
 
 ---
@@ -59,8 +75,8 @@ The EU AI Act sets legal duties for high-risk AI systems (risk management, data 
 ## In easy words
 
 - **The problem:** checking an AI system against a law is slow, expert work, and the law rarely says "accuracy must be above X".
-- **What we do:** a pipeline reads the law, turns it into a checklist, tests the AI system against it and writes the report, showing its evidence at every step.
-- **What we found:** the pipeline is good at finding and quoting the requirements, but poor at judging which of them a machine can test. Its audit agrees only moderately with a human auditor, and it catches strong planted faults but often misses moderate ones. Every result, including the failures, is below.
+- **What we do:** a program reads the law, turns it into a checklist, tests the AI system against it and writes the report, showing its evidence at every step.
+- **What we found:** the program is good at finding and quoting the requirements, but poor at judging which of them a machine can test. Its audit agrees only moderately with a human auditor, and it catches strong planted faults but often misses moderate ones. Every result, including the failures, is below.
 
 <!-- kp26:results:start -->
 ## Results at a glance
@@ -71,25 +87,42 @@ The EU AI Act sets legal duties for high-risk AI systems (risk management, data 
 |---|---|---|---|
 | 🔧 Technical audit | 33 check results on the data and 2 models (German Credit, 800 training and 200 test rows) | 19 pass · 13 needs review · 1 fail | 🟢 runs end to end |
 | 📜 Requirement extraction | 120 requirements from Articles 9 to 15; precision on 40 that Keyur judged | **92.5%** (95% Wilson interval 80.1% to 97.4%) | 🟢 strong |
+| 🧭 Reach of the tests | 110 requirements that apply to this system | 31 have some automated evidence · 79 need a person | 🟡 tests cover a part |
 | 🔎 Grounding | Quotes that do not occur in the cited passage, over 5 runs | **0.0%** invented · 2.2% too short to verify | 🟢 strong |
 | 🏷️ Testability labels | Agreement with Keyur on 37 requirements | 21.6% · Cohen's kappa **0.01** | 🔴 no better than chance |
 | 📚 Retrieval | 7 gold questions over the Act | MRR **0.71** · right passage first 57% · in top three 86% | 🟡 mixed, few questions |
+| 🇬🇧 EU beside UK | 110 requirements compared by the LLM, not checked by a person | 10 align · 74 differ · 26 no counterpart found | 🟡 depends on the prompt |
 | ⚖️ Risk tier | 10 cases × 3 runs (Opus) | **70%** accuracy · 100% of cases identical across runs · 0% ungrounded | 🟡 mixed |
 | 🧑‍⚖️ Against a manual audit | 10 checks that Keyur audited by hand | 60% agreement · kappa **0.45** · Keyur agreed with the reasoning on 8 of 10 | 🟡 moderate |
 | 🧪 Planted faults | Biased sample and flipped labels, 20 runs per cell | strongest faults caught in 100% and 100% of runs; moderate faults often missed | 🟡 strong faults only |
 | 📝 Prediction log faults | 5 broken-log scenarios | 5 caught · 0% false alarms on the clean log | 🟢 strong |
 | ✍️ LLM narrative | Sentences rejected by the number checker, 5 runs | 16.8% rejected, all for a number the model wrote | 🟢 guard works |
 
+**Is the evidence sound?** A second checker works the results out again with its own formulas. We also changed the evidence on purpose 1,144 times, one change at a time, and the content checks noticed 1,019: see [`docs/ATTACKS.md`](docs/ATTACKS.md).
+
 **Against simple baselines** (chosen after the freeze, so context rather than a test): risk tier 70% against 40% for always giving the most common label · retrieval MRR 0.71 against 0.50 for keyword search · manual-audit agreement 60% against 50% · testability labels 21.6% against 62.2%, **worse than the baseline**. The question sets are small and the intervals wide: see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
-![Headline results of the LLM stages](docs/img/scoreboard.png)
+![Exam results, one dot per answer](docs/img/exam_results.png)
+
+![How well each stage did](docs/img/scoreboard.png)
 
 ![Each stage against a simple baseline](docs/img/benchmarks.png)
 
 ![Planted faults: share of runs in which each check fails](docs/img/seeded_faults.png)
 
-More charts: [check results by status](docs/img/audit_status.png) · [requirements per article](docs/img/requirements_by_article.png) · [retrieval](docs/img/retrieval.png) · [agreement and kappa](docs/img/agreement_kappa.png) · [risk cases](docs/img/risk_cases.png)
+More charts: [fairness](docs/img/fairness.png) · [reach of the tests](docs/img/coverage.png) · [EU beside UK](docs/img/uk_comparison.png) · [attack tests](docs/img/attacks.png) · [check results by status](docs/img/audit_status.png) · [requirements per article](docs/img/requirements_by_article.png) · [retrieval](docs/img/retrieval.png) · [agreement and kappa](docs/img/agreement_kappa.png) · [risk cases](docs/img/risk_cases.png)
 <!-- kp26:results:end -->
+
+## Check it yourself in one minute
+
+You need Python and nothing else. No account, no key, no installation:
+
+```bash
+git clone https://github.com/keyur140/AI-Audit-Early-Act-Kp26 && cd AI-Audit-Early-Act-Kp26
+python verify.py
+```
+
+It compares every file with its fingerprint, and a second program works out the results again with its own formulas. It must end with `ALL CHECKS PASSED`. More ways to check: [`REPRODUCE.md`](REPRODUCE.md).
 
 ## Quick start
 
@@ -98,7 +131,7 @@ Python 3.11 or newer. macOS or Linux:
 ```bash
 git clone https://github.com/keyur140/AI-Audit-Early-Act-Kp26 && cd AI-Audit-Early-Act-Kp26
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt "git+https://github.com/keyur140/kp26-method@v1.2.3"
 pytest                                          # the whole test suite, no API key needed
 python -m kp26kit status freeze/FREEZE.json     # MATCHES_FREEZE: you have the frozen state of the study
 streamlit run src/app/app.py                    # the app in your browser
@@ -109,7 +142,7 @@ Windows (PowerShell):
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements.txt "git+https://github.com/keyur140/kp26-method@v1.2.3"
 $env:PYTHONPATH = "src"
 ```
 
@@ -133,7 +166,7 @@ All commands run from the project root with the virtual environment active.
 | 9. Open the app | `streamlit run src/app/app.py` | browser page |
 | 10. Run the evaluation | `python -m evaluation` (add `--llm` for the LLM stages) | `results/evaluation/` |
 | 11. Rebuild the results chapter | `python -m evaluation.results_chapter` | `docs/results_chapter/` |
-| 12. Rebuild this README's numbers and charts | `python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py` | `docs/kp26/`, `docs/img/`, `docs/RESULTS.md` |
+| 12. Rebuild the numbers and charts of all pages | `python tools/kp26_facts.py && python tools/attack_tests.py && python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py` | `docs/kp26/`, `docs/img/`, `docs/RESULTS.md` |
 
 Step 2a stands in for the operator of a deployed system handing over its prediction log. The audit only reads that log; it never writes the log it checks. Notebooks 01 to 05 show each stage with explanations. Rerunning steps 6, 7 or 10 with `--llm` changes the frozen results: do it on a separate branch (see [Frozen state](#-frozen-state-and-how-to-check-it)).
 
@@ -142,12 +175,26 @@ Step 2a stands in for the operator of a deployed system handing over its predict
 The frozen state of the study is the git tag **`dissertation-results-v1`**. [`freeze/FREEZE.json`](freeze/FREEZE.json) fingerprints, with SHA-256 and a Merkle root, every file that produced or holds a result: `src/`, `tests/`, `data/gold/`, `data/processed/`, `regulations/`, `results/`, `reports/`, `docs/results_chapter/`, `notebooks/`, `requirements.txt` and `pyproject.toml`. A file changed, removed or added in those folders shows up at once:
 
 ```bash
+python verify.py                                 # everything below in one go, plus the second checker
 python -m kp26kit status freeze/FREEZE.json      # MATCHES_FREEZE, or the list of what changed
 python -m kp26kit verify . --strict              # every tracked file against SHA256SUMS.txt
-python tools/make_docs.py --check                # every README and RESULTS number traced to a fact
+python tools/make_docs.py --check                # every number on the rendered pages traced to a fact
 ```
 
-CI runs all three, plus the tests, on every push. New experiments go on a branch, never on the frozen files.
+CI runs all of them, the tests and the attack tests on every push. New experiments go on a branch, never on the frozen files.
+
+## 📚 All documents
+
+| Page | What it answers |
+|---|---|
+| [Guided tour](docs/GUIDE.md) | What is this, from easy words to the details |
+| [Results](docs/RESULTS.md) · [Benchmarks](docs/BENCHMARKS.md) | What came out, and is it better than a very simple method? |
+| [Claims](docs/CLAIMS.md) · [Robustness](docs/ROBUSTNESS.md) | What may I conclude, and how solid is it? |
+| [Attack tests](docs/ATTACKS.md) · [Threat model](docs/THREAT_MODEL.md) | Would a mistake or a fake be noticed? |
+| [Law version](docs/LAW_VERSION.md) | Is this still the law today? |
+| [Repeat the study](REPRODUCE.md) · [Responsible use](RESPONSIBLE_USE.md) | How do I check it, and what must I not use it for? |
+| [Audit report](reports/audit_report.md) | The report the program wrote |
+| [Research log](docs/research_log.md) · [Decisions](DECISIONS.md) · [Deviations](DEVIATIONS.md) · [Issues](ISSUES.md) | How it was made, and what went wrong |
 
 ## Project layout
 
@@ -163,7 +210,8 @@ CI runs all three, plus the tests, on every push. New experiments go on a branch
 | `regulations/` | Raw downloads (byte-identical, hashed in `raw/manifest.json`), clean chunks and `SOURCES.md` |
 | `results/`, `reports/` | Frozen outputs; `v1/` folders keep version 1 for comparison; `withdrawn_ai_draft_gold/` keeps withdrawn results as a record |
 | `docs/` | Research log, results chapter tables and figures, [`RESULTS.md`](docs/RESULTS.md), charts, KP26 facts and traces |
-| `tools/` | KP26 tools: facts, charts, rendered documents |
+| `tools/`, `verify.py` | Facts, charts, rendered pages, second checker, attack tests, law check, packaging |
+| `checks/` | Tests of the checkers themselves |
 | `freeze/`, `SHA256SUMS.txt` | Freeze lock and file fingerprints |
 | `wiki/` | Pages for the GitHub wiki (synced by the `wiki-sync` workflow) |
 | `tests/` | pytest tests for everything in `src/` |
@@ -176,14 +224,14 @@ CI runs all three, plus the tests, on every push. New experiments go on a branch
 | 🎲 One master seed | `random_state` in `AuditConfig`, saved in every `audit_results.json`; sample seeds written in the research log |
 | 🔏 Fingerprint everything | `SHA256SUMS.txt`, `freeze/FREEZE.json`, `regulations/raw/manifest.json`, model fingerprints in every run |
 | 🧮 Code writes every number | Report numbers by placeholder (D19), results chapter by `evaluation.results_chapter`, README and `RESULTS.md` by `tools/make_docs.py` with a trace |
-| ✅ Proof it works first | Planted faults with a clean control run, a pytest suite for every stage, the verifier on every report |
+| ✅ Proof it works first | Planted faults with a clean control run, a pytest suite for every stage, the verifier on every report, attack tests on the evidence |
 | 📢 Report everything | [`ISSUES.md`](ISSUES.md), [`DECISIONS.md`](DECISIONS.md), [`DEVIATIONS.md`](DEVIATIONS.md), withdrawn results kept and labelled |
 
 The item-by-item score against the KP26 checklist, with a pointer for every item, is in [`docs/KP26_CHECKLIST.md`](docs/KP26_CHECKLIST.md).
 
 ## Limits
 
-The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, and the gold labels come from one person. **How the labels were made:** every judgement is the author's, but the AI assistant offered the wording of the retrieval questions, the risk-case descriptions and the options for the manual-audit criteria, from which the author chose. After seeing the Act's passages the author changed the expected tier of some risk cases; the status line of each file in `data/gold/` says which. The full register (L1 to L27) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
+The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, the law has changed in part since ([`docs/LAW_VERSION.md`](docs/LAW_VERSION.md)), and the gold labels come from one person. **How the labels were made:** every judgement is the author's, but the AI assistant offered the wording of the retrieval questions, the risk-case descriptions and the options for the manual-audit criteria, from which the author chose. After seeing the Act's passages the author changed the expected tier of some risk cases; the status line of each file in `data/gold/` says which. The full register (L1 to L27) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
 
 ## Cite
 

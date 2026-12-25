@@ -1,0 +1,35 @@
+# AI AUDIT ACT KP26, KP26 Research Lab. Author: KEYUR SHAILESHKUMAR PATEL (ORCID 0009-0008-5261-043X).
+# Conducted independently; not an official Brunel University London project.
+name: I found a mistake
+description: A wrong number, a wrong reading of the law, a bug, or a wrong sentence on a page.
+title: "[mistake] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A confirmed mistake is written into [ISSUES.md](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/blob/main/ISSUES.md) and stays there, also after it is fixed.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where is it?
+      options:
+        - A number or a claim
+        - How a duty from the EU AI Act or the UK texts was read
+        - The program
+        - A page or a picture
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it be?
+      description: A link, a file name with the line, a duty number such as REQ-10-15, or the text itself helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do you know?
+      description: A source, a calculation, or the commands you ran and what came out.

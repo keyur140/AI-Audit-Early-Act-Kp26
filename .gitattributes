@@ -1,3 +1,6 @@
+# Text files keep the same line endings on every computer, so that their fingerprints match everywhere.
+* text=auto eol=lf
+
 # Raw downloads must stay byte-identical so their SHA-256 hashes in manifest.json keep matching.
 regulations/raw/** -text
 

@@ -1,0 +1,562 @@
+[
+ {
+  "fact": "atk_tried",
+  "spec": "",
+  "value": 1144,
+  "shown": "1144",
+  "start": 630,
+  "end": 634
+ },
+ {
+  "fact": "atk_kinds",
+  "spec": "",
+  "value": 26,
+  "shown": "26",
+  "start": 646,
+  "end": 648
+ },
+ {
+  "fact": "atk_before_seal",
+  "spec": "",
+  "value": 1019,
+  "shown": "1019",
+  "start": 728,
+  "end": 732
+ },
+ {
+  "fact": "atk_value_tried",
+  "spec": "",
+  "value": 32,
+  "shown": "32",
+  "start": 1444,
+  "end": 1446
+ },
+ {
+  "fact": "atk_value_content",
+  "spec": "",
+  "value": 32,
+  "shown": "32",
+  "start": 1449,
+  "end": 1451
+ },
+ {
+  "fact": "atk_verdict_tried",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1496,
+  "end": 1498
+ },
+ {
+  "fact": "atk_verdict_content",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1501,
+  "end": 1503
+ },
+ {
+  "fact": "atk_limit_tried",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1542,
+  "end": 1544
+ },
+ {
+  "fact": "atk_limit_content",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1547,
+  "end": 1549
+ },
+ {
+  "fact": "atk_fold_tried",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 1592,
+  "end": 1593
+ },
+ {
+  "fact": "atk_fold_content",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 1596,
+  "end": 1597
+ },
+ {
+  "fact": "atk_report_value_tried",
+  "spec": "",
+  "value": 32,
+  "shown": "32",
+  "start": 1634,
+  "end": 1636
+ },
+ {
+  "fact": "atk_report_value_content",
+  "spec": "",
+  "value": 32,
+  "shown": "32",
+  "start": 1639,
+  "end": 1641
+ },
+ {
+  "fact": "atk_report_verdict_tried",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1680,
+  "end": 1682
+ },
+ {
+  "fact": "atk_report_verdict_content",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1685,
+  "end": 1687
+ },
+ {
+  "fact": "atk_fact_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 1740,
+  "end": 1742
+ },
+ {
+  "fact": "atk_fact_content",
+  "spec": "",
+  "value": 50,
+  "shown": "50",
+  "start": 1745,
+  "end": 1747
+ },
+ {
+  "fact": "atk_gold_label_tried",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 1794,
+  "end": 1796
+ },
+ {
+  "fact": "atk_gold_label_content",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 1799,
+  "end": 1801
+ },
+ {
+  "fact": "atk_hand_label_tried",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1849,
+  "end": 1851
+ },
+ {
+  "fact": "atk_hand_label_content",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1854,
+  "end": 1856
+ },
+ {
+  "fact": "atk_risk_answer_tried",
+  "spec": "",
+  "value": 30,
+  "shown": "30",
+  "start": 1897,
+  "end": 1899
+ },
+ {
+  "fact": "atk_risk_answer_content",
+  "spec": "",
+  "value": 30,
+  "shown": "30",
+  "start": 1902,
+  "end": 1904
+ },
+ {
+  "fact": "atk_fault_run_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 1949,
+  "end": 1951
+ },
+ {
+  "fact": "atk_fault_run_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 1954,
+  "end": 1956
+ },
+ {
+  "fact": "atk_run_label_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 1994,
+  "end": 1996
+ },
+ {
+  "fact": "atk_run_label_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 1999,
+  "end": 2001
+ },
+ {
+  "fact": "atk_quote_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2042,
+  "end": 2044
+ },
+ {
+  "fact": "atk_quote_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2047,
+  "end": 2049
+ },
+ {
+  "fact": "atk_uk_quote_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2093,
+  "end": 2095
+ },
+ {
+  "fact": "atk_uk_quote_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2098,
+  "end": 2100
+ },
+ {
+  "fact": "atk_wrong_article_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2145,
+  "end": 2147
+ },
+ {
+  "fact": "atk_wrong_article_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2150,
+  "end": 2152
+ },
+ {
+  "fact": "atk_law_text_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2201,
+  "end": 2203
+ },
+ {
+  "fact": "atk_law_text_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2206,
+  "end": 2208
+ },
+ {
+  "fact": "atk_uk_label_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2272,
+  "end": 2274
+ },
+ {
+  "fact": "atk_uk_label_content",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2277,
+  "end": 2279
+ },
+ {
+  "fact": "atk_shall_may_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2817,
+  "end": 2819
+ },
+ {
+  "fact": "atk_shall_may_content",
+  "spec": "",
+  "value": 20,
+  "shown": "20",
+  "start": 2822,
+  "end": 2824
+ },
+ {
+  "fact": "atk_shall_may_meaning",
+  "spec": "",
+  "value": 49,
+  "shown": "49",
+  "start": 2827,
+  "end": 2829
+ },
+ {
+  "fact": "atk_role_tried",
+  "spec": "",
+  "value": 44,
+  "shown": "44",
+  "start": 2867,
+  "end": 2869
+ },
+ {
+  "fact": "atk_role_content",
+  "spec": "",
+  "value": 14,
+  "shown": "14",
+  "start": 2872,
+  "end": 2874
+ },
+ {
+  "fact": "atk_role_meaning",
+  "spec": "",
+  "value": 44,
+  "shown": "44",
+  "start": 2877,
+  "end": 2879
+ },
+ {
+  "fact": "atk_no_condition_tried",
+  "spec": "",
+  "value": 9,
+  "shown": "9",
+  "start": 2931,
+  "end": 2932
+ },
+ {
+  "fact": "atk_no_condition_content",
+  "spec": "",
+  "value": 2,
+  "shown": "2",
+  "start": 2935,
+  "end": 2936
+ },
+ {
+  "fact": "atk_no_condition_meaning",
+  "spec": "",
+  "value": 9,
+  "shown": "9",
+  "start": 2939,
+  "end": 2940
+ },
+ {
+  "fact": "atk_not_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 2984,
+  "end": 2986
+ },
+ {
+  "fact": "atk_not_content",
+  "spec": "",
+  "value": 19,
+  "shown": "19",
+  "start": 2989,
+  "end": 2991
+ },
+ {
+  "fact": "atk_not_meaning",
+  "spec": "",
+  "value": 58,
+  "shown": "58",
+  "start": 2994,
+  "end": 2996
+ },
+ {
+  "fact": "atk_always_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 3027,
+  "end": 3029
+ },
+ {
+  "fact": "atk_always_content",
+  "spec": "",
+  "value": 17,
+  "shown": "17",
+  "start": 3032,
+  "end": 3034
+ },
+ {
+  "fact": "atk_always_meaning",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 3037,
+  "end": 3039
+ },
+ {
+  "fact": "atk_number_tried",
+  "spec": "",
+  "value": 60,
+  "shown": "60",
+  "start": 3075,
+  "end": 3077
+ },
+ {
+  "fact": "atk_number_content",
+  "spec": "",
+  "value": 22,
+  "shown": "22",
+  "start": 3080,
+  "end": 3082
+ },
+ {
+  "fact": "atk_number_meaning",
+  "spec": "",
+  "value": 54,
+  "shown": "54",
+  "start": 3085,
+  "end": 3087
+ },
+ {
+  "fact": "atk_other_word_tried",
+  "spec": "",
+  "value": 42,
+  "shown": "42",
+  "start": 3128,
+  "end": 3130
+ },
+ {
+  "fact": "atk_other_word_content",
+  "spec": "",
+  "value": 20,
+  "shown": "20",
+  "start": 3133,
+  "end": 3135
+ },
+ {
+  "fact": "atk_other_word_meaning",
+  "spec": "",
+  "value": 0,
+  "shown": "0",
+  "start": 3138,
+  "end": 3139
+ },
+ {
+  "fact": "mean_warned",
+  "spec": "",
+  "value": 17,
+  "shown": "17",
+  "start": 3438,
+  "end": 3440
+ },
+ {
+  "fact": "mean_duties",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 3444,
+  "end": 3447
+ },
+ {
+  "fact": "mean_good_warned",
+  "spec": "",
+  "value": 4,
+  "shown": "4",
+  "start": 3512,
+  "end": 3513
+ },
+ {
+  "fact": "mean_good",
+  "spec": "",
+  "value": 26,
+  "shown": "26",
+  "start": 3521,
+  "end": 3523
+ },
+ {
+  "fact": "mean_other_warned",
+  "spec": "",
+  "value": 3,
+  "shown": "3",
+  "start": 3579,
+  "end": 3580
+ },
+ {
+  "fact": "mean_other",
+  "spec": "",
+  "value": 14,
+  "shown": "14",
+  "start": 3594,
+  "end": 3596
+ },
+ {
+  "fact": "atk_two_files_tried",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 3800,
+  "end": 3802
+ },
+ {
+  "fact": "atk_two_files_content",
+  "spec": "",
+  "value": 0,
+  "shown": "0",
+  "start": 3844,
+  "end": 3845
+ },
+ {
+  "fact": "atk_two_files_meaning",
+  "spec": "",
+  "value": 0,
+  "shown": "0",
+  "start": 3866,
+  "end": 3867
+ },
+ {
+  "fact": "atk_two_files_seal",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 3882,
+  "end": 3884
+ },
+ {
+  "fact": "atk_new_lock_seal",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 3966,
+  "end": 3968
+ },
+ {
+  "fact": "atk_new_lock_tried",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 3972,
+  "end": 3974
+ }
+]

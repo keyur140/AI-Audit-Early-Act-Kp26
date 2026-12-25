@@ -5,6 +5,17 @@
 The frozen results never change in place. Anything after `dissertation-results-v1` is listed here with what it
 touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen files are still as they were.
 
+## 2026-12-25: stronger checks (frozen code, data and results unchanged)
+- A second checker with its own formulas (`tools/recheck.py`, standard library only) and one command for everything (`verify.py`).
+- Attack tests (`tools/attack_tests.py`, [`docs/ATTACKS.md`](docs/ATTACKS.md)) and a word screen for changed meaning (`tools/meaning.py`).
+- The law check: which duties the 2026 amendment touches (`tools/law_check.py`, [`docs/LAW_VERSION.md`](docs/LAW_VERSION.md)).
+- [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md), [`docs/CLAIMS.md`](docs/CLAIMS.md) and [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
+- [`REPRODUCE.md`](REPRODUCE.md), [`RESPONSIBLE_USE.md`](RESPONSIBLE_USE.md), `CODE_OF_CONDUCT.md`, `AUTHORS.yaml`, `codemeta.json`, `.zenodo.json`,
+  `Dockerfile`, a parts list (`sbom.cdx.json`), forms for issues and pull requests.
+- Workflows: CodeQL and OpenSSF Scorecard (they start when the repository is public), a monthly look-up of known package
+  problems, and a release started by hand with a signed statement of where it was built.
+- Eight new pictures; the older charts redrawn with plain words. The sentence on clean models in `docs/RESULTS.md` corrected (ISSUES #20).
+
 ## 2026-12-25: KP26 standards (repository only; frozen code, data and results unchanged)
 - The tag `dissertation-results-v1` named in the research log is now on GitHub, on commit `e60fc30`, published by the
   author as the release "AI AUDIT ACT KP26: frozen results v1" with the freeze's Merkle root (ISSUES #9). CI checks

@@ -1,0 +1,250 @@
+[
+ {
+  "fact": "rob_limits_n",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 750,
+  "end": 752
+ },
+ {
+  "fact": "rob_limits_before",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 800,
+  "end": 801
+ },
+ {
+  "fact": "rob_limits_same",
+  "spec": "",
+  "value": 9,
+  "shown": "9",
+  "start": 996,
+  "end": 997
+ },
+ {
+  "fact": "rob_limits_n",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1001,
+  "end": 1003
+ },
+ {
+  "fact": "rob_measured",
+  "spec": "",
+  "value": 32,
+  "shown": "32",
+  "start": 1289,
+  "end": 1291
+ },
+ {
+  "fact": "rob_stricter_10",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 1447,
+  "end": 1448
+ },
+ {
+  "fact": "rob_looser_10",
+  "spec": "",
+  "value": 2,
+  "shown": "2",
+  "start": 1451,
+  "end": 1452
+ },
+ {
+  "fact": "rob_stricter_20",
+  "spec": "",
+  "value": 11,
+  "shown": "11",
+  "start": 1467,
+  "end": 1469
+ },
+ {
+  "fact": "rob_looser_20",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 1472,
+  "end": 1473
+ },
+ {
+  "fact": "rob_loo_precision_lo",
+  "spec": ".1%",
+  "value": 0.9230769230769231,
+  "shown": "92.3%",
+  "start": 1594,
+  "end": 1599
+ },
+ {
+  "fact": "rob_loo_precision_hi",
+  "spec": ".1%",
+  "value": 0.9487179487179487,
+  "shown": "94.9%",
+  "start": 1602,
+  "end": 1607
+ },
+ {
+  "fact": "rob_loo_risk_lo",
+  "spec": ".0%",
+  "value": 0.6666666666666666,
+  "shown": "67%",
+  "start": 1643,
+  "end": 1646
+ },
+ {
+  "fact": "rob_loo_risk_hi",
+  "spec": ".0%",
+  "value": 0.7777777777777778,
+  "shown": "78%",
+  "start": 1649,
+  "end": 1652
+ },
+ {
+  "fact": "rob_loo_manual_lo",
+  "spec": ".0%",
+  "value": 0.5555555555555556,
+  "shown": "56%",
+  "start": 1695,
+  "end": 1698
+ },
+ {
+  "fact": "rob_loo_manual_hi",
+  "spec": ".0%",
+  "value": 0.6666666666666666,
+  "shown": "67%",
+  "start": 1701,
+  "end": 1704
+ },
+ {
+  "fact": "rob_loo_testability_lo",
+  "spec": ".1%",
+  "value": 0.19444444444444445,
+  "shown": "19.4%",
+  "start": 1748,
+  "end": 1753
+ },
+ {
+  "fact": "rob_loo_testability_hi",
+  "spec": ".1%",
+  "value": 0.2222222222222222,
+  "shown": "22.2%",
+  "start": 1756,
+  "end": 1761
+ },
+ {
+  "fact": "rob_loo_mrr_lo",
+  "spec": ".2f",
+  "value": 0.6666666666666666,
+  "shown": "0.67",
+  "start": 1806,
+  "end": 1810
+ },
+ {
+  "fact": "rob_loo_mrr_hi",
+  "spec": ".2f",
+  "value": 0.8333333333333334,
+  "shown": "0.83",
+  "start": 1813,
+  "end": 1817
+ },
+ {
+  "fact": "rob_risk_only_program",
+  "spec": "",
+  "value": 4,
+  "shown": "4",
+  "start": 2218,
+  "end": 2219
+ },
+ {
+  "fact": "rob_risk_only_simple",
+  "spec": "",
+  "value": 1,
+  "shown": "1",
+  "start": 2222,
+  "end": 2223
+ },
+ {
+  "fact": "rob_risk_p_holm",
+  "spec": ".2f",
+  "value": 0.75,
+  "shown": "0.75",
+  "start": 2226,
+  "end": 2230
+ },
+ {
+  "fact": "rob_manual_only_program",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 2278,
+  "end": 2279
+ },
+ {
+  "fact": "rob_manual_only_simple",
+  "spec": "",
+  "value": 4,
+  "shown": "4",
+  "start": 2282,
+  "end": 2283
+ },
+ {
+  "fact": "rob_manual_p_holm",
+  "spec": ".2f",
+  "value": 1.0,
+  "shown": "1.00",
+  "start": 2286,
+  "end": 2290
+ },
+ {
+  "fact": "rob_testability_only_program",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 2340,
+  "end": 2341
+ },
+ {
+  "fact": "rob_testability_only_simple",
+  "spec": "",
+  "value": 20,
+  "shown": "20",
+  "start": 2344,
+  "end": 2346
+ },
+ {
+  "fact": "rob_testability_p_holm",
+  "spec": ".3f",
+  "value": 0.012231945991516113,
+  "shown": "0.012",
+  "start": 2349,
+  "end": 2354
+ },
+ {
+  "fact": "rob_need_10_points",
+  "spec": "",
+  "value": 97,
+  "shown": "97",
+  "start": 2481,
+  "end": 2483
+ },
+ {
+  "fact": "rob_need_5_points",
+  "spec": "",
+  "value": 385,
+  "shown": "385",
+  "start": 2524,
+  "end": 2527
+ },
+ {
+  "fact": "rob_need_risk",
+  "spec": "",
+  "value": 24,
+  "shown": "24",
+  "start": 2639,
+  "end": 2641
+ }
+]

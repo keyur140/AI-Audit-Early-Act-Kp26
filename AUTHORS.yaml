@@ -1,0 +1,19 @@
+# Single source of authorship for this project.
+project: "AI AUDIT ACT KP26"
+title: "AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations"
+authors:
+  - name: "KEYUR SHAILESHKUMAR PATEL"
+    given_names: "KEYUR SHAILESHKUMAR"
+    family_names: "PATEL"
+    orcid: "https://orcid.org/0009-0008-5261-043X"
+    affiliations:
+      - "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK"
+      - "KP26 Research Lab, London, UK"
+    contact: "kp26.research.lab@gmail.com"
+note: "Conducted independently; not an official Brunel University London project."
+ai_use: >-
+  The research idea, questions, design and every key decision are the author's. An AI assistant (Claude, by Anthropic)
+  helped write and test code and draft documents under the author's direction; the author takes full responsibility for
+  the work. Separately, the pipeline itself calls a language model (claude-opus-5-5) to extract requirements, classify
+  the risk tier and map EU requirements to UK expectations.
+licence: "Code: AGPL-3.0-only or a commercial licence. Documents, figures, results and gold labels: CC BY 4.0. Source texts keep their own terms (NOTICE.md)."

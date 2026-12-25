@@ -17,3 +17,6 @@ Decisions made after the results were frozen:
 | K4 | 2026-12-25 | CI checks the freeze on the frozen commit `e60fc30` (tag `dissertation-results-v1`), not on `main`. | Work continues on `main`; the tag is the frozen state. |
 | K5 | 2026-12-25 | Code AGPL-3.0-only or a commercial licence; documents, results and gold labels CC BY 4.0. | The author's licensing across KP26 repositories. |
 | K6 | 2026-12-25 | Add simple baselines (most common label, untuned BM25, random order) for the headline scores, labelled as chosen after the freeze. | A score without a baseline is hard to read. They are context, not a preregistered test, and change no frozen file. |
+| K7 | 2026-12-25 | Add a second checker that shares no code with the study, attack tests, a robustness page, a claims page and a law check. All are post hoc and change no frozen file. | One program can repeat its own mistake, and a check that never failed proves little. |
+| K8 | 2026-12-25 | Keep the frozen results on the 2024 text of the Act and mark the changed duties, instead of running again on the new text. | A new text needs new model answers and new labels: that is a new version, not a correction. |
+| K9 | 2026-12-25 | Tests of the new tools live in `checks/`, not in `tests/`. | `tests/` is frozen, and a file added there would break the freeze. |

@@ -1,0 +1,650 @@
+[
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 2800,
+  "end": 2802
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 2806,
+  "end": 2808
+ },
+ {
+  "fact": "gold_testability_right",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 2914,
+  "end": 2915
+ },
+ {
+  "fact": "gold_testability_n",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 2919,
+  "end": 2921
+ },
+ {
+  "fact": "manual_right",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 3043,
+  "end": 3044
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 3048,
+  "end": 3050
+ },
+ {
+  "fact": "cov_with_evidence",
+  "spec": "",
+  "value": 31,
+  "shown": "31",
+  "start": 3110,
+  "end": 3112
+ },
+ {
+  "fact": "cov_applicable",
+  "spec": "",
+  "value": 110,
+  "shown": "110",
+  "start": 3120,
+  "end": 3123
+ },
+ {
+  "fact": "cov_no_evidence",
+  "spec": "",
+  "value": 79,
+  "shown": "79",
+  "start": 3146,
+  "end": 3148
+ },
+ {
+  "fact": "chk_rf_acc01_recall_negative_class",
+  "spec": ".0%",
+  "value": 0.39,
+  "shown": "39%",
+  "start": 3251,
+  "end": 3254
+ },
+ {
+  "fact": "ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 3616,
+  "end": 3617
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 3621,
+  "end": 3623
+ },
+ {
+  "fact": "gold_precision",
+  "spec": ".1%",
+  "value": 0.925,
+  "shown": "92.5%",
+  "start": 4167,
+  "end": 4172
+ },
+ {
+  "fact": "gold_stated_partly",
+  "spec": "",
+  "value": 11,
+  "shown": "11",
+  "start": 4214,
+  "end": 4216
+ },
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 4220,
+  "end": 4222
+ },
+ {
+  "fact": "cov_with_evidence",
+  "spec": "",
+  "value": 31,
+  "shown": "31",
+  "start": 4346,
+  "end": 4348
+ },
+ {
+  "fact": "cov_applicable",
+  "spec": "",
+  "value": 110,
+  "shown": "110",
+  "start": 4352,
+  "end": 4355
+ },
+ {
+  "fact": "uk_differ",
+  "spec": "",
+  "value": 74,
+  "shown": "74",
+  "start": 4518,
+  "end": 4520
+ },
+ {
+  "fact": "uk_mapped",
+  "spec": "",
+  "value": 110,
+  "shown": "110",
+  "start": 4524,
+  "end": 4527
+ },
+ {
+  "fact": "manual_right",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 4600,
+  "end": 4601
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 4605,
+  "end": 4607
+ },
+ {
+  "fact": "data_train_rows",
+  "spec": "",
+  "value": 800,
+  "shown": "800",
+  "start": 4787,
+  "end": 4790
+ },
+ {
+  "fact": "data_test_rows",
+  "spec": "",
+  "value": 200,
+  "shown": "200",
+  "start": 4843,
+  "end": 4846
+ },
+ {
+  "fact": "chk_lr_acc01_accuracy",
+  "spec": ".0%",
+  "value": 0.7544000000000001,
+  "shown": "75%",
+  "start": 4963,
+  "end": 4966
+ },
+ {
+  "fact": "chk_rf_acc01_accuracy",
+  "spec": ".0%",
+  "value": 0.7622,
+  "shown": "76%",
+  "start": 4969,
+  "end": 4972
+ },
+ {
+  "fact": "chk_lr_acc01_recall_negative_class",
+  "spec": ".0%",
+  "value": 0.48,
+  "shown": "48%",
+  "start": 4996,
+  "end": 4999
+ },
+ {
+  "fact": "chk_rf_acc01_recall_negative_class",
+  "spec": ".0%",
+  "value": 0.39,
+  "shown": "39%",
+  "start": 5002,
+  "end": 5005
+ },
+ {
+  "fact": "fam_lr_all_pass",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 5047,
+  "end": 5048
+ },
+ {
+  "fact": "fam_lr_all_needs_review",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 5051,
+  "end": 5052
+ },
+ {
+  "fact": "fam_lr_all_fail",
+  "spec": "",
+  "value": 0,
+  "shown": "0",
+  "start": 5055,
+  "end": 5056
+ },
+ {
+  "fact": "fam_rf_all_pass",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 5059,
+  "end": 5060
+ },
+ {
+  "fact": "fam_rf_all_needs_review",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 5063,
+  "end": 5064
+ },
+ {
+  "fact": "fam_rf_all_fail",
+  "spec": "",
+  "value": 1,
+  "shown": "1",
+  "start": 5067,
+  "end": 5068
+ },
+ {
+  "fact": "bench_const_accuracy",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 5138,
+  "end": 5141
+ },
+ {
+  "fact": "audit_checks",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 5235,
+  "end": 5237
+ },
+ {
+  "fact": "grp_lr_younger_approved",
+  "spec": ".0%",
+  "value": 0.6285714285714286,
+  "shown": "63%",
+  "start": 6087,
+  "end": 6090
+ },
+ {
+  "fact": "grp_lr_older_approved",
+  "spec": ".0%",
+  "value": 0.7575757575757576,
+  "shown": "76%",
+  "start": 6140,
+  "end": 6143
+ },
+ {
+  "fact": "grp_lr_women_approved",
+  "spec": ".0%",
+  "value": 0.6666666666666666,
+  "shown": "67%",
+  "start": 6163,
+  "end": 6166
+ },
+ {
+  "fact": "grp_lr_men_approved",
+  "spec": ".0%",
+  "value": 0.7642857142857142,
+  "shown": "76%",
+  "start": 6184,
+  "end": 6187
+ },
+ {
+  "fact": "grp_lr_younger_n",
+  "spec": ".0f",
+  "value": 35,
+  "shown": "35",
+  "start": 6240,
+  "end": 6242
+ },
+ {
+  "fact": "uk_run_a_align",
+  "spec": "",
+  "value": 12,
+  "shown": "12",
+  "start": 7455,
+  "end": 7457
+ },
+ {
+  "fact": "uk_run_b_align",
+  "spec": "",
+  "value": 0,
+  "shown": "0",
+  "start": 7459,
+  "end": 7460
+ },
+ {
+  "fact": "uk_run_c_align",
+  "spec": "",
+  "value": 27,
+  "shown": "27",
+  "start": 7464,
+  "end": 7466
+ },
+ {
+  "fact": "atk_tried",
+  "spec": ",",
+  "value": 1144,
+  "shown": "1,144",
+  "start": 8348,
+  "end": 8353
+ },
+ {
+  "fact": "audit_checks",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 9953,
+  "end": 9955
+ },
+ {
+  "fact": "audit_models",
+  "spec": "",
+  "value": 2,
+  "shown": "2",
+  "start": 9986,
+  "end": 9987
+ },
+ {
+  "fact": "reg_passages",
+  "spec": ",",
+  "value": 1651,
+  "shown": "1,651",
+  "start": 10266,
+  "end": 10271
+ },
+ {
+  "fact": "reg_passages_eu",
+  "spec": "",
+  "value": 979,
+  "shown": "979",
+  "start": 10282,
+  "end": 10285
+ },
+ {
+  "fact": "reg_passages_uk",
+  "spec": "",
+  "value": 231,
+  "shown": "231",
+  "start": 10300,
+  "end": 10303
+ },
+ {
+  "fact": "reg_passages_ico",
+  "spec": "",
+  "value": 441,
+  "shown": "441",
+  "start": 10332,
+  "end": 10335
+ },
+ {
+  "fact": "reg_passages_in_scope",
+  "spec": "",
+  "value": 42,
+  "shown": "42",
+  "start": 10359,
+  "end": 10361
+ },
+ {
+  "fact": "ret_mrr",
+  "spec": ".2f",
+  "value": 0.7142857142857143,
+  "shown": "0.71",
+  "start": 10498,
+  "end": 10502
+ },
+ {
+  "fact": "ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 10506,
+  "end": 10507
+ },
+ {
+  "fact": "bench_ret_bm25_mrr",
+  "spec": ".2f",
+  "value": 0.5,
+  "shown": "0.50",
+  "start": 10552,
+  "end": 10556
+ },
+ {
+  "fact": "ext_runs",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 10765,
+  "end": 10766
+ },
+ {
+  "fact": "ext_per_run_min",
+  "spec": ".0f",
+  "value": 117.0,
+  "shown": "117",
+  "start": 10773,
+  "end": 10776
+ },
+ {
+  "fact": "ext_per_run_max",
+  "spec": ".0f",
+  "value": 121.0,
+  "shown": "121",
+  "start": 10780,
+  "end": 10783
+ },
+ {
+  "fact": "cov_quote_too_short",
+  "spec": "",
+  "value": 3,
+  "shown": "3",
+  "start": 10943,
+  "end": 10944
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 10948,
+  "end": 10951
+ },
+ {
+  "fact": "cfg_folds",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 11301,
+  "end": 11302
+ },
+ {
+  "fact": "cfg_repeats",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 11335,
+  "end": 11336
+ },
+ {
+  "fact": "cfg_fits",
+  "spec": "",
+  "value": 25,
+  "shown": "25",
+  "start": 11433,
+  "end": 11435
+ },
+ {
+  "fact": "chk_lr_acc01_accuracy_limit",
+  "spec": ".2f",
+  "value": 0.7,
+  "shown": "0.70",
+  "start": 12022,
+  "end": 12026
+ },
+ {
+  "fact": "chk_lr_acc01_macro_f1_limit",
+  "spec": ".2f",
+  "value": 0.6,
+  "shown": "0.60",
+  "start": 12029,
+  "end": 12033
+ },
+ {
+  "fact": "chk_lr_acc01_recall_negative_class_limit",
+  "spec": ".2f",
+  "value": 0.5,
+  "shown": "0.50",
+  "start": 12036,
+  "end": 12040
+ },
+ {
+  "fact": "chk_lr_fair01_sex_limit",
+  "spec": ".2f",
+  "value": 0.8,
+  "shown": "0.80",
+  "start": 12086,
+  "end": 12090
+ },
+ {
+  "fact": "chk_lr_fair02_sex_limit",
+  "spec": ".2f",
+  "value": 0.1,
+  "shown": "0.10",
+  "start": 12147,
+  "end": 12151
+ },
+ {
+  "fact": "chk_lr_fair03_sex_limit",
+  "spec": ".2f",
+  "value": 0.1,
+  "shown": "0.10",
+  "start": 12154,
+  "end": 12158
+ },
+ {
+  "fact": "cfg_noise",
+  "spec": ".1f",
+  "value": 0.5,
+  "shown": "0.5",
+  "start": 12192,
+  "end": 12195
+ },
+ {
+  "fact": "cfg_missing",
+  "spec": ".0%",
+  "value": 0.1,
+  "shown": "10%",
+  "start": 12220,
+  "end": 12223
+ },
+ {
+  "fact": "chk_lr_rob01_limit",
+  "spec": ".2f",
+  "value": 0.05,
+  "shown": "0.05",
+  "start": 12249,
+  "end": 12253
+ },
+ {
+  "fact": "chk_data_dq01_limit",
+  "spec": ".2f",
+  "value": 0.05,
+  "shown": "0.05",
+  "start": 12292,
+  "end": 12296
+ },
+ {
+  "fact": "chk_data_dq02_limit",
+  "spec": ".2f",
+  "value": 0.01,
+  "shown": "0.01",
+  "start": 12299,
+  "end": 12303
+ },
+ {
+  "fact": "chk_data_dq03_limit",
+  "spec": ".2f",
+  "value": 0.2,
+  "shown": "0.20",
+  "start": 12350,
+  "end": 12354
+ },
+ {
+  "fact": "chk_data_dq04_sex_limit",
+  "spec": ".2f",
+  "value": 0.1,
+  "shown": "0.10",
+  "start": 12357,
+  "end": 12361
+ },
+ {
+  "fact": "chk_lr_exp01_limit",
+  "spec": ".2f",
+  "value": 0.9,
+  "shown": "0.90",
+  "start": 12416,
+  "end": 12420
+ },
+ {
+  "fact": "chk_lr_log01_limit",
+  "spec": ".0%",
+  "value": 1.0,
+  "shown": "100%",
+  "start": 12462,
+  "end": 12466
+ },
+ {
+  "fact": "chk_lr_doc01_limit",
+  "spec": ".0%",
+  "value": 1.0,
+  "shown": "100%",
+  "start": 12469,
+  "end": 12473
+ },
+ {
+  "fact": "rob_need_10_points",
+  "spec": "",
+  "value": 97,
+  "shown": "97",
+  "start": 12675,
+  "end": 12677
+ },
+ {
+  "fact": "law_touched",
+  "spec": "",
+  "value": 15,
+  "shown": "15",
+  "start": 13078,
+  "end": 13080
+ },
+ {
+  "fact": "frozen_files",
+  "spec": "",
+  "value": 243,
+  "shown": "243",
+  "start": 13252,
+  "end": 13255
+ }
+]

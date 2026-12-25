@@ -1,0 +1,19 @@
+{
+ "studied": {"act": "Regulation (EU) 2024/1689", "text": "Official Journal version of 2024-07-12", "file": "regulations/raw/eu_ai_act/32024R1689_EN.xhtml"},
+ "amending": {"act": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)", "signed": "2026-07-08", "published": "2026-07-24", "in_force": "2026-07-27",
+  "official": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+  "read_in": ["https://data.consilium.europa.eu/doc/document/PE-30-2026-REV-1/en/pdf", "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/", "https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act"]},
+ "read_on": "2026-12-25",
+ "review_status": "REVIEW_REQUIRED",
+ "changes": [
+  {"passage": "eu_ai_act:art_10:par_1", "requirements": ["REQ-10-01"], "kind": "replaced", "what": "Same duty for training, validation and testing data. It now points to paragraphs 2 to 4 and to the new Article 4a(1) instead of paragraphs 2 to 5."},
+  {"passage": "eu_ai_act:art_10:par_5", "requirements": ["REQ-10-18", "REQ-10-19", "REQ-10-20", "REQ-10-21", "REQ-10-22", "REQ-10-23", "REQ-10-24", "REQ-10-25", "REQ-10-26"], "kind": "moved", "what": "Deleted here. The conditions for using sensitive personal data to find and correct bias are now in the new Article 4a(1), and Article 4a(2) opens them to more AI systems and to deployers."},
+  {"passage": "eu_ai_act:art_10:par_6", "requirements": ["REQ-10-27"], "kind": "replaced", "what": "Same rule for systems that are not trained on data. The paragraph numbers it points to changed."},
+  {"passage": "eu_ai_act:art_11:par_1:p2", "requirements": ["REQ-11-03", "REQ-11-04", "REQ-11-05", "REQ-11-06"], "kind": "replaced", "what": "The technical file must still show compliance and hold the Annex IV elements. The simplified form for small companies is now also open to small mid-cap companies."}
+ ],
+ "dates": [
+  {"rule": "High-risk duties, systems listed in Annex III (this study's credit scoring)", "original": "2026-08-02", "now": "2027-12-02"},
+  {"rule": "High-risk duties, AI inside products listed in Annex I", "original": "2027-08-02", "now": "2028-08-02"}
+ ],
+ "also_changed": "Articles 5 (two new prohibitions), 6 (when something is a safety component) and 50 (codes of practice) also changed. The risk classifier reads those articles. The ten risk cases and the credit scoring tier rest on passages in Annex III, Article 5(1) and Article 50(1) and (4) for which no change was seen."
+}

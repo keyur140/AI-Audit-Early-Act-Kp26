@@ -30,8 +30,21 @@ jobs:
         run: pip install "git+https://github.com/keyur140/kp26-method@v1.2.3"
       - name: Every tracked file matches SHA256SUMS.txt
         run: python -m kp26kit verify . --strict && sha256sum -c --quiet SHA256SUMS.txt
-      - name: Every number in the README, RESULTS and wiki is traced to a fact from results/
+      - name: Every number on the rendered pages is traced to a fact from results/
         run: python tools/make_docs.py --check
+      - name: The second checker finds the same results, with the standard library only
+        run: python -I -c "import runpy, sys; sys.path.insert(0, 'tools'); runpy.run_path('tools/recheck.py', run_name='__main__')"
+      - name: The checkers give known answers
+        run: python -m unittest discover -s checks
+      - name: The attack tests give the published result
+        run: python tools/attack_tests.py --check
+      - name: The parts list matches the lock file
+        run: python tools/sbom.py --check
+      - name: The package builds to the same bytes twice, with no links and no secrets inside
+        run: |
+          python tools/package.py /tmp/build-a --label ci
+          python tools/package.py /tmp/build-b --label ci
+          cmp /tmp/build-a/*.zip /tmp/build-b/*.zip
       - name: The frozen commit (tag dissertation-results-v1) still matches freeze/FREEZE.json
         env:
           FROZEN_COMMIT: e60fc30c789de9dd4d7d8d520b155958b8eead4f   # the commit the tag points to

@@ -1,6 +1,7 @@
 **AI AUDIT ACT KP26**
 
 - [[Home|Home]]
+- [[Guided tour|Guided-tour]]
 - [[Results|Results]]
 - [[Benchmarks|Benchmarks]]
 - [[Pipeline|Pipeline]]

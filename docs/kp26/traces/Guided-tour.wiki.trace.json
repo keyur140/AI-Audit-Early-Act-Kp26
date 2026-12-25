@@ -1,0 +1,98 @@
+[
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 1715,
+  "end": 1717
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 1721,
+  "end": 1723
+ },
+ {
+  "fact": "gold_testability_right",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 1829,
+  "end": 1830
+ },
+ {
+  "fact": "gold_testability_n",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 1834,
+  "end": 1836
+ },
+ {
+  "fact": "manual_right",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 1958,
+  "end": 1959
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1963,
+  "end": 1965
+ },
+ {
+  "fact": "cov_with_evidence",
+  "spec": "",
+  "value": 31,
+  "shown": "31",
+  "start": 2025,
+  "end": 2027
+ },
+ {
+  "fact": "cov_applicable",
+  "spec": "",
+  "value": 110,
+  "shown": "110",
+  "start": 2035,
+  "end": 2038
+ },
+ {
+  "fact": "cov_no_evidence",
+  "spec": "",
+  "value": 79,
+  "shown": "79",
+  "start": 2061,
+  "end": 2063
+ },
+ {
+  "fact": "chk_rf_acc01_recall_negative_class",
+  "spec": ".0%",
+  "value": 0.39,
+  "shown": "39%",
+  "start": 2166,
+  "end": 2169
+ },
+ {
+  "fact": "ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 2531,
+  "end": 2532
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 2536,
+  "end": 2538
+ }
+]
