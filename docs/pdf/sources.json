@@ -1,8 +1,8 @@
 {
  "docs/pdf/1_Guided_Tour.pdf": {
-  "pdf": "22ec0ba35b3e4deb33590e0e5c7192418ce1b2e05db84e235e3eed26dd971065",
+  "pdf": "1437074be5861fd797f0377e57881b02dc0b3b86fb341fd63840f60637f4a537",
   "sources": {
-   "docs/GUIDE.md": "7a4d33687a5d94784eb9ebd7a72d93435c0580d11011d27058f97b15636b9591",
+   "docs/GUIDE.md": "a6543da65a017647e792c06edf1b1caec885a96100076b9e25c6c30c8f1fcf69",
    "docs/img/audit_status.png": "69a37cf8195e985c2ba27e79e1aab41bca39d924c46685449a12adfb105fb201",
    "docs/img/coverage.png": "c2c10c5f5e48e8873d6f99350e3c95706b0fc5dece6976a6e01a628e23fcc565",
    "docs/img/exam_results.png": "cee1042b0275c1c13ee48f5f5d243efb9cf2e8a6c519208c4b440fd00522d9d9",
@@ -16,9 +16,9 @@
   }
  },
  "docs/pdf/2_Results.pdf": {
-  "pdf": "ffd0e460aa2c97ed5dee96339d00824ef2c5497e14ca14e4283a0ef09202a8e6",
+  "pdf": "1aac1895d8709369ac896defd8a059421bcdfea03ac3ee5b14a2e1888936d173",
   "sources": {
-   "docs/RESULTS.md": "cc7ee9731ebf3c56a172362f815e544e869bd8a38e79bbd203e591c5b1441fcf",
+   "docs/RESULTS.md": "9e265c356177b351b7a8de41cea5eca138b9d10bec663dad591872b25f840ef8",
    "docs/img/agreement_kappa.png": "8019093e342ec9eae7bfc8f40b52c9bee343d59fc98678abb1fbac7a0a86dd48",
    "docs/img/audit_status.png": "69a37cf8195e985c2ba27e79e1aab41bca39d924c46685449a12adfb105fb201",
    "docs/img/coverage.png": "c2c10c5f5e48e8873d6f99350e3c95706b0fc5dece6976a6e01a628e23fcc565",
@@ -50,16 +50,16 @@
   }
  },
  "docs/pdf/6_Attack_Tests.pdf": {
-  "pdf": "532029147aec327f5b071aada349eee83736278de8af3c7b482f1799d4d42a9e",
+  "pdf": "4f849353f06db98cd33ab7e62ffbfa6a76d68b1343cd1e203fb44f918a311614",
   "sources": {
-   "docs/ATTACKS.md": "5543aa1cf3219533835c0a0a3d957b7613e107186988983610abc8efc043056b",
+   "docs/ATTACKS.md": "02e4aa8d81b97bef0540917dd4797e1c6d549d8bbf2b5ab4f2cbf3ed7cf24f38",
    "docs/img/attacks.png": "78776dc51a2410be0b253ba7762e98fea3fd4c84f0550fe01a9de2109f1cb1b9"
   }
  },
  "docs/pdf/7_Law_Version.pdf": {
-  "pdf": "3124f0e90ce53b77232a27d915674657dc4fc6d63a5a5bbb991decca0e74871e",
+  "pdf": "aafaf69943de7faf64308f3c42322fdda138eef4b2f13bc88d5db4d79ba9df69",
   "sources": {
-   "docs/LAW_VERSION.md": "a17abf9749306338810d44818848db29a9248433139a3f8dd6b0a83cc2f9afba"
+   "docs/LAW_VERSION.md": "e8c35e10754015c24577327e287cb6e6bd0d14e16f1f46d0ed1a771c29e584d6"
   }
  },
  "docs/pdf/8_How_to_Repeat.pdf": {

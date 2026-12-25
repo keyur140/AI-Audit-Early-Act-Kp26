@@ -17,7 +17,7 @@ authors:
 abstract: >-
   A KP26 Research Lab study. Conducted independently; not an official Brunel University London project.
   An LLM-based pipeline downloads the official texts, extracts the requirements of Articles 9 to 15 of the EU AI
-  Act with verbatim, checked citations, classifies the risk tier of an AI system, runs technical checks (data
+  Act (as published on 12 July 2024) with verbatim, checked citations, classifies the risk tier of an AI system, runs technical checks (data
   quality, accuracy, fairness, robustness, explainability, record keeping) on a credit-scoring model, maps each
   EU requirement to UK principles-based expectations, and writes an audit report whose numbers are inserted by
   code. The pipeline is evaluated against the author's own labels, a manual audit and planted faults. Developed

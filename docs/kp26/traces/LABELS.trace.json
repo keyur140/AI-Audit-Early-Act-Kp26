@@ -1,0 +1,50 @@
+[
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 1199,
+  "end": 1201
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 1205,
+  "end": 1208
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1567,
+  "end": 1569
+ },
+ {
+  "fact": "audit_checks",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 1573,
+  "end": 1575
+ },
+ {
+  "fact": "ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 1956,
+  "end": 1957
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 2127,
+  "end": 2129
+ }
+]

@@ -159,7 +159,7 @@ We also attacked our own evidence, 1,144 times: [attack tests](ATTACKS.md).
 
 **Did an AI mark its own homework?** Nearly, and we stopped it. On 17 October 2026 the first set of answers turned out to be drafted by the AI assistant that also helped with the code. The same day they were withdrawn. The author then made every judgement again on a random sample. The withdrawn results are kept and labelled.
 
-**Did the assistant have any part in the final answers?** It offered the wording of the questions and cases and some options to choose from. The judgements are the author's.
+**Did the assistant have any part in the final answers?** Yes, a limited one. It offered the wording of the questions and cases and some options to choose from, and it helped to write the notebook that measured the ten hand-made checks with the author's limits. The judgements are the author's. File by file: [the author's labels](LABELS.md).
 
 **Why show bad results?** Because a tool that hides its mistakes is dangerous. The weak result on "who can check this duty" is one of the most useful things here.
 
@@ -256,6 +256,7 @@ python verify.py
 
 - [What we claim and what we do not](CLAIMS.md)
 - [All results](RESULTS.md) · [Compared with simple methods](BENCHMARKS.md) · [How solid are they?](ROBUSTNESS.md)
+- [The author's labels, file by file](LABELS.md)
 - [Attack tests](ATTACKS.md) · [What could go wrong](THREAT_MODEL.md) · [Which law did we read?](LAW_VERSION.md)
 - [The audit report itself](../reports/audit_report.md) · [Repeat the study](../REPRODUCE.md)
 - [Found a mistake?](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/issues/new/choose)

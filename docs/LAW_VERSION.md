@@ -14,7 +14,7 @@
 | What the study read | Regulation (EU) 2024/1689, Official Journal version of 12 July 2024. The downloaded file and its fingerprint are kept in [`regulations/raw/`](../regulations/raw/) |
 | What changed it | [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj), "Digital Omnibus on AI", in force since 27 July 2026 |
 
-The study began in October 2026, so the newer law was already in force. The research log said that later amendments were not included (limitation L11), but not that one was already in force. This is recorded in [`ISSUES.md`](../ISSUES.md).
+The study began in October 2026, so the newer law was already in force. The research log said that later corrections were not included (limitation L11), and [`regulations/SOURCES.md`](../regulations/SOURCES.md) that later amendments were not. Neither said that one was already in force. This is recorded in [`ISSUES.md`](../ISSUES.md).
 
 ## What it means for the results
 

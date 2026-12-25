@@ -86,14 +86,14 @@ The EU AI Act sets legal duties for high-risk AI systems (risk management, data 
 | Stage | What was measured | Result | Verdict |
 |---|---|---|---|
 | 🔧 Technical audit | 33 check results on the data and 2 models (German Credit, 800 training and 200 test rows) | 19 pass · 13 needs review · 1 fail | 🟢 runs end to end |
-| 📜 Requirement extraction | 120 requirements from Articles 9 to 15; precision on 40 that Keyur judged | **92.5%** (95% Wilson interval 80.1% to 97.4%) | 🟢 strong |
+| 📜 Requirement extraction | 120 requirements from Articles 9 to 15; precision on 40 that the author judged | **92.5%** (95% Wilson interval 80.1% to 97.4%) | 🟢 strong |
 | 🧭 Reach of the tests | 110 requirements that apply to this system | 31 have some automated evidence · 79 need a person | 🟡 tests cover a part |
 | 🔎 Grounding | Quotes that do not occur in the cited passage, over 5 runs | **0.0%** invented · 2.2% too short to verify | 🟢 strong |
-| 🏷️ Testability labels | Agreement with Keyur on 37 requirements | 21.6% · Cohen's kappa **0.01** | 🔴 no better than chance |
+| 🏷️ Testability labels | Agreement with the author on 37 requirements | 21.6% · Cohen's kappa **0.01** | 🔴 no better than chance |
 | 📚 Retrieval | 7 gold questions over the Act | MRR **0.71** · right passage first 57% · in top three 86% | 🟡 mixed, few questions |
 | 🇬🇧 EU beside UK | 110 requirements compared by the LLM, not checked by a person | 10 align · 74 differ · 26 no counterpart found | 🟡 depends on the prompt |
 | ⚖️ Risk tier | 10 cases × 3 runs (Opus) | **70%** accuracy · 100% of cases identical across runs · 0% ungrounded | 🟡 mixed |
-| 🧑‍⚖️ Against a manual audit | 10 checks that Keyur audited by hand | 60% agreement · kappa **0.45** · Keyur agreed with the reasoning on 8 of 10 | 🟡 moderate |
+| 🧑‍⚖️ Against a manual audit | 10 checks that the author audited by hand | 60% agreement · kappa **0.45** · the author agreed with the reasoning on 8 of 10 | 🟡 moderate |
 | 🧪 Planted faults | Biased sample and flipped labels, 20 runs per cell | strongest faults caught in 100% and 100% of runs; moderate faults often missed | 🟡 strong faults only |
 | 📝 Prediction log faults | 5 broken-log scenarios | 5 caught · 0% false alarms on the clean log | 🟢 strong |
 | ✍️ LLM narrative | Sentences rejected by the number checker, 5 runs | 16.8% rejected, all for a number the model wrote | 🟢 guard works |
@@ -192,6 +192,7 @@ CI runs all of them, the tests and the attack tests on every push. New experimen
 | [Results](docs/RESULTS.md) · [Benchmarks](docs/BENCHMARKS.md) | What came out, and is it better than a very simple method? |
 | [Claims](docs/CLAIMS.md) · [Robustness](docs/ROBUSTNESS.md) | What may I conclude, and how solid is it? |
 | [Attack tests](docs/ATTACKS.md) · [Threat model](docs/THREAT_MODEL.md) | Would a mistake or a fake be noticed? |
+| [The author's labels](docs/LABELS.md) | Who wrote the right answers, and how? |
 | [Law version](docs/LAW_VERSION.md) | Is this still the law today? |
 | [Repeat the study](REPRODUCE.md) · [Responsible use](RESPONSIBLE_USE.md) | How do I check it, and what must I not use it for? |
 | [Audit report](reports/audit_report.md) | The report the program wrote |
@@ -206,7 +207,7 @@ CI runs all of them, the tests and the attack tests on every push. New experimen
 | `src/reporting/` | Report templates, placeholders for numbers, optional narrative, verifier |
 | `src/app/` | Streamlit front end |
 | `src/evaluation/` | Evaluation harness, seeded faults, timer, results chapter |
-| `data/gold/` | The author's own labels: requirement sample, missed requirements, manual audit, retrieval questions, risk cases |
+| `data/gold/` | The author's own labels, explained in [`docs/LABELS.md`](docs/LABELS.md) (the `README.md` in that folder is an older state) |
 | `data/processed/` | System profile, system description and model card facts |
 | `regulations/` | Raw downloads (byte-identical, hashed in `raw/manifest.json`), clean chunks and `SOURCES.md` |
 | `results/`, `reports/` | Frozen outputs; `v1/` folders keep version 1 for comparison; `withdrawn_ai_draft_gold/` keeps withdrawn results as a record |
@@ -233,7 +234,7 @@ The item-by-item score against the KP26 checklist, with a pointer for every item
 
 ## Limits
 
-The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, the law has changed in part since ([`docs/LAW_VERSION.md`](docs/LAW_VERSION.md)), and the gold labels come from one person. **How the labels were made:** every judgement is the author's, but the AI assistant offered the wording of the retrieval questions, the risk-case descriptions and the options for the manual-audit criteria, from which the author chose. After seeing the Act's passages the author changed the expected tier of some risk cases; the status line of each file in `data/gold/` says which. The full register (L1 to L27) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
+The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, the law has changed in part since ([`docs/LAW_VERSION.md`](docs/LAW_VERSION.md)), and the gold labels come from one person. **How the labels were made:** every judgement is the author's, but the AI assistant offered the wording of the retrieval questions, the risk-case descriptions and the options for the manual-audit criteria, from which the author chose; it also helped to write the notebook that measured the manual audit with those criteria. After seeing the Act's passages the author changed the expected tier of some risk cases; the status line of each file in `data/gold/` says which. The full register (L1 to L30) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
 
 ## Cite
 

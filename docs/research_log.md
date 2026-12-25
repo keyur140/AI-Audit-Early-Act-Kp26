@@ -1,7 +1,7 @@
 # Research log
 
 One entry per work session: what you did, what failed, what you decided and why.
-This feeds the methodology chapter of the dissertation.
+This is the study's diary. The entries stay as they were written; corrections are added with their date.
 
 ## Decisions and limitations register
 
@@ -69,11 +69,14 @@ A running list for the methods and limitations sections, kept up to date at ever
 | L20 | The PDF converter has a plain layout, and the summary charts are stacked into one image. |
 | L21 | V2: on this data, no status rule both avoids false alarms and catches moderate planted faults; statuses are a coarse summary of the measured values. |
 | L22 | V2: comparison labels are highly sensitive to the wording of the label definitions (Haiku align 12 -> 0 -> 27 across three prompt versions). |
-| L23 | V2: two models given the same rules and evidence agree on only 65% to 76% of comparison labels (Opus against the three Haiku runs). |
+| L23 | V2: two models given the same rules and evidence agree on only 65% to 76% of comparison labels (Opus against the three Haiku runs). Correction 2026-12-25: the lowest is 64.5%, so 64% to 76%. |
 | L24 | V2: the two label flags work from wording and can misfire (for example REQ-13-04 is flagged although the UK passage does set an expectation). |
 | L25 | V2: no counterpart means only that the retrieved UK passages do not address a point; ICO retrieval uses the same small embedding model. |
 | L26 | The first requirement gold standard (2026-10-17) was drafted by the assistant and accepted by Keyur, so it measured agreement between two LLMs, not correctness. It was reversed the same day (D31). The replacement is Keyur's own labelling of a random sample of 40 of the 120 extracted requirements, done without access to the drafts: precision and agreement will rest on 40 items and carry sampling uncertainty (reported with 95% Wilson intervals), and recall depends on his own review of missed obligations. |
 | L27 | The first manual audit (2026-10-17) was assisted: the assistant offered the criteria options, wrote the calculations (notebook 05) and proposed statuses that Keyur confirmed. It was reversed the same day (D31). The replacement is Keyur's own audit of a random sample of 10 of the 33 checks; with 10 checks each one is worth 10 points of agreement, so agreement and kappa will be very uncertain. |
+| L28 | Added 2026-12-25: Regulation (EU) 2026/1744 had changed the AI Act on 27 July 2026, before the study began. The study read the first version; 15 of the 120 requirements sit in changed passages (`docs/LAW_VERSION.md`). |
+| L29 | Added 2026-12-25: nobody tested whether instructions hidden in a source text can steer the language model (`docs/THREAT_MODEL.md`). |
+| L30 | Added 2026-12-25: no second person has labelled the same items and nobody outside the lab has repeated the study. The second checker and the attack tests come from the same lab and were made after the results were known. |
 
 ## 2026-10-13
 
@@ -604,3 +607,12 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 - The state used for the dissertation is tagged `dissertation-results-v1`. Every figure in the write-up should come from this tag. To see it later: `git checkout dissertation-results-v1`.
 - Later experiments go on a separate branch (for example `git switch -c experiments`), so this tag and `main` stay unchanged.
 - Open at the freeze: SQ4 has no valid manual-time figure (only a question-writing session was timed).
+
+## 2026-12-25
+
+### KP26 standards, stronger checks and a full read of every page
+
+- No frozen file changed. The work is listed in `CHANGELOG.md`, the decisions in `DECISIONS.md` (K1 to K9) and the problems found in `ISSUES.md` (9 to 25).
+- Added after the results were known: simple baselines, a second checker, attack tests, a robustness page, a list of claims and a check against the changed law.
+- Main lessons: with the author's limits on the program's numbers, nine of ten hand-made checks agree instead of six; the random forest fails the recall check in every clean run, so that failure is real and not a false alarm; a genuine quote does not prove that the sentence built on it is right.
+- For a next study: labels by more than one person, the consolidated text of the Act, tests with hidden instructions, more than one language model, and a plan registered before the first run.

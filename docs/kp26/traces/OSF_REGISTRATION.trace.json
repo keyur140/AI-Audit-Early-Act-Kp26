@@ -308,31 +308,31 @@
   "spec": "",
   "value": 15,
   "shown": "15",
-  "start": 4954,
-  "end": 4956
+  "start": 5099,
+  "end": 5101
  },
  {
   "fact": "req_extracted",
   "spec": "",
   "value": 120,
   "shown": "120",
-  "start": 4964,
-  "end": 4967
+  "start": 5109,
+  "end": 5112
  },
  {
   "fact": "atk_tried",
   "spec": ",",
   "value": 1144,
   "shown": "1,144",
-  "start": 5258,
-  "end": 5263
+  "start": 5403,
+  "end": 5408
  },
  {
   "fact": "frozen_files",
   "spec": "",
   "value": 243,
   "shown": "243",
-  "start": 5421,
-  "end": 5424
+  "start": 5566,
+  "end": 5569
  }
 ]

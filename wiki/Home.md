@@ -23,4 +23,6 @@ Can an LLM-based pipeline turn the requirements of the EU AI Act into tests, run
 
 ![Headline results](img/scoreboard.png)
 
+**Which law?** The study read the EU AI Act as first published on 12 July 2024. Parts of it changed in July 2026: see `docs/LAW_VERSION.md` in the repository.
+
 **Not legal advice.** The tool gives technical evidence about an AI system, not a compliance decision.

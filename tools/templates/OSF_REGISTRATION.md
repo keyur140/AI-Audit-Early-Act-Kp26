@@ -53,7 +53,7 @@ EU beside UK ({{uk_mapped}} duties, labelled by the language model and not check
 
 HONEST LIMITS
 
-One person made all the labels and is not a lawyer. The sets are small: ten risk cases, ten hand-made checks, seven search questions. The wording of the questions and cases and some options were offered by an AI assistant; the judgements are the author's. The first set of labels turned out to be drafted by the assistant and was withdrawn on 17 October 2026; it is kept and marked. The manual audit was not timed, so nothing is said about speed. One old dataset, two models and one language model without a fixed seed. The limits are the study's choice, not the law's. Nobody outside the lab has repeated the study yet.
+One person made all the labels and is not a lawyer. The sets are small: ten risk cases, ten hand-made checks, seven search questions. The wording of the questions and cases and some options were offered by an AI assistant; the judgements are the author's. The ten hand-made checks were measured by a separate notebook that applies limits the author chose beforehand; the assistant helped to write it. The first set of labels turned out to be drafted by the assistant and was withdrawn on 17 October 2026; it is kept and marked. The manual audit was not timed, so nothing is said about speed. One old dataset, two models and one language model without a fixed seed. The limits are the study's choice, not the law's. Nobody outside the lab has repeated the study yet.
 
 WHICH LAW
 

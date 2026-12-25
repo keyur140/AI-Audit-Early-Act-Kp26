@@ -7,6 +7,8 @@
 
 > **In easy words:** this page holds every main result with its number. New to the topic? Start with the [guided tour](GUIDE.md). Want to know what may be concluded? See [what we claim and what we do not](CLAIMS.md).
 
+The study read the EU AI Act as first published on 12 July 2024; parts of it changed in July 2026 ([which law did we read?](LAW_VERSION.md)).
+
 The results describe one state of the code and data, tagged `dissertation-results-v1`, and checked by `python -m kp26kit status freeze/FREEZE.json`.
 
 ## Technical audit of the system
@@ -35,18 +37,18 @@ The extractor read Articles 9 to 15 and wrote **120 requirements** (mean 118.8 p
 
 ![Requirements per article](img/requirements_by_article.png)
 
-| Measure (against Keyur's own labels) | Value |
+| Measure (against [the author's own labels](LABELS.md)) | Value |
 |---|---|
 | Requirements judged (random sample) | 40 of 120 |
 | Precision | **92.5%** (95% Wilson interval 80.1% to 97.4%) |
 | Correctly stated: yes / partly | 70.3% / 29.7% |
-| Estimated recall (rests on Keyur's review of missed obligations) | 100.0% |
+| Estimated recall (rests on the author's review of missed obligations) | 100.0% |
 | Invented quotes, mean over runs | 0.0% |
 | Quotes too short to verify, mean over runs | 2.2% |
 | Testability agreement · Cohen's kappa (37 items) | 21.6% · **0.01** |
 | Applicability agreement · Cohen's kappa | 91.9% · 0.00 |
 
-The extractor labelled requirements as human (51.9%), semi-automatic (43.8%) or automatic (4.4%). Against Keyur its testability labels are no better than chance, and the applicability kappa cannot rise above zero because one side labelled every item as applicable.
+The extractor labelled requirements as human (51.9%), semi-automatic (43.8%) or automatic (4.4%). Against the author its testability labels are no better than chance, and the applicability kappa cannot rise above zero because one side labelled every item as applicable.
 
 ![Agreement and kappa](img/agreement_kappa.png)
 
@@ -89,7 +91,7 @@ A language model compared 110 requirements with the UK white paper and the ICO g
 
 ## Automated audit against a manual audit
 
-On the 10 checks Keyur audited by hand: **60% agreement**, Cohen's kappa **0.45**. Keyur agreed with the pipeline's reasoning on 8 checks, partly on 1 and not on 1. The measured values match closely. Most disagreements come from Keyur's own, mostly stricter limits: with those limits on the program's numbers, 9 of 10 agree ([`ROBUSTNESS.md`](ROBUSTNESS.md), worked out after the results were known).
+On the 10 checks the author audited by hand: **60% agreement**, Cohen's kappa **0.45**. The author agreed with the pipeline's reasoning on 8 checks, partly on 1 and not on 1. The measured values match closely. Most disagreements come from the author's own, mostly stricter limits: with those limits on the program's numbers, 9 of 10 agree ([`ROBUSTNESS.md`](ROBUSTNESS.md), worked out after the results were known).
 
 The automated stages took 5.1 minutes. No manual-audit session was timed, so there is no valid time comparison (the only timed session, 24.4 minutes, was spent writing gold questions, not auditing).
 

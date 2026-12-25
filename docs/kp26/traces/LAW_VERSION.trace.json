@@ -20,55 +20,55 @@
   "spec": "",
   "value": 105,
   "shown": "105",
-  "start": 1289,
-  "end": 1292
+  "start": 1385,
+  "end": 1388
  },
  {
   "fact": "law_touched",
   "spec": "",
   "value": 15,
   "shown": "15",
-  "start": 1344,
-  "end": 1346
+  "start": 1440,
+  "end": 1442
  },
  {
   "fact": "law_moved",
   "spec": "",
   "value": 9,
   "shown": "9",
-  "start": 1354,
-  "end": 1355
+  "start": 1450,
+  "end": 1451
  },
  {
   "fact": "law_replaced",
   "spec": "",
   "value": 6,
   "shown": "6",
-  "start": 1383,
-  "end": 1384
+  "start": 1479,
+  "end": 1480
  },
  {
   "fact": "law_checks_touched",
   "spec": "",
   "value": 0,
   "shown": "0",
-  "start": 1714,
-  "end": 1715
+  "start": 1810,
+  "end": 1811
  },
  {
   "fact": "law_touched_judged",
   "spec": "",
   "value": 6,
   "shown": "6",
-  "start": 1775,
-  "end": 1776
+  "start": 1871,
+  "end": 1872
  },
  {
   "fact": "gold_req_judged",
   "spec": "",
   "value": 40,
   "shown": "40",
-  "start": 1784,
-  "end": 1786
+  "start": 1880,
+  "end": 1882
  }
 ]

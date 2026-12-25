@@ -5,6 +5,13 @@
 The frozen results never change in place. Anything after `dissertation-results-v1` is listed here with what it
 touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen files are still as they were.
 
+## 2026-12-25: every page compared with every other (frozen code, data and results unchanged)
+- [`docs/LABELS.md`](docs/LABELS.md): the author's label files as they are now. It replaces the frozen, outdated `data/gold/README.md` (ISSUES #18).
+- `checks/test_documents.py`: CI now compares titles, identifiers, links, issue numbers and counts across all pages (ISSUES #25).
+- Corrected: commands on the wiki page about the frozen state (ISSUES #23), a rounding (ISSUES #24), what the study had said about later changes
+  of the law (ISSUES #16). The version of the law is now named on the results page, the wiki and in the citation file.
+- Limitations L28 to L30 added to the research log.
+
 ## 2026-12-25: stronger checks (frozen code, data and results unchanged)
 - A second checker with its own formulas (`tools/recheck.py`, standard library only) and one command for everything (`verify.py`).
 - Attack tests (`tools/attack_tests.py`, [`docs/ATTACKS.md`](docs/ATTACKS.md)) and a word screen for changed meaning (`tools/meaning.py`).
@@ -42,7 +49,7 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
 - Later multi-LLM experiments (OpenRouter run over three models, quote verifier, comparison report). Kept on its
   own branch so the frozen results stay as they are; not part of `dissertation-results-v1`.
 
-## dissertation-results-v1 (2026-10-23): results frozen for the dissertation
+## dissertation-results-v1 (2026-10-23): results frozen
 - 2026-10-23: the author's own labels (requirement sample, missed-requirement review, manual audit sample,
   retrieval questions, risk cases); risk classifier on the author's cases (Opus, 3 runs); results chapter rebuilt.
 - 2026-10-17: model card facts; AI-drafted gold standard and manual audit withdrawn the same day (decision D31),

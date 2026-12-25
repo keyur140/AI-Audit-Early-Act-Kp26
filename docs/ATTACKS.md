@@ -7,7 +7,7 @@
 
 > **In easy words:** a smoke alarm that has never been tested proves nothing. So we light small fires on purpose. We change one number, one quote, one label or one word of the evidence, and look whether an alarm goes off. This page shows the alarms that rang and the ones that stayed silent.
 
-We tried **1144 changes of 26 kinds**, one at a time. Without looking at any fingerprint, the checks noticed 1019 of them.
+We tried **1144 changes of 26 kinds**, one at a time. Without looking at any fingerprint, the checks noticed 1019 of them. With the fingerprints of the frozen files it is 1134. The rest are changes to the facts file, which another check stops (see below).
 
 ![What was noticed](img/attacks.png)
 
