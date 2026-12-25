@@ -6,7 +6,7 @@
   "codeRepository": "https://github.com/keyur140/AI-Audit-Early-Act-Kp26",
   "version": "1.0.0",
   "datePublished": "2026-12-25",
-  "identifier": "https://doi.org/10.17605/OSF.IO/8AP4S",
+  "identifier": "https://doi.org/10.5281/zenodo.25635255",
   "license": "https://spdx.org/licenses/AGPL-3.0-only.html",
   "author": {
     "@type": "Person",
@@ -27,6 +27,7 @@
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.11 or newer",
   "relatedLink": [
+    "https://doi.org/10.17605/OSF.IO/8AP4S",
     "https://keyur140.github.io/AI-Audit-Early-Act-Kp26/",
     "https://github.com/keyur140/kp26-method"
   ]

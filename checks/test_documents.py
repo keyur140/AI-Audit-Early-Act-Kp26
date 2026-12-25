@@ -162,14 +162,15 @@ class SameStory(unittest.TestCase):
                      f"{f['law_touched']} of {f['gold_req_extracted']} requirements", f"{f['frozen_files']} files frozen"):
             self.assertIn(text, page)
 
-    def test_one_osf_doi_everywhere(self):
-        doi = re.search(r'^doi: "(.+)"$', LIVE["CITATION.cff"], re.M)[1]
+    def test_the_same_dois_everywhere(self):
+        zenodo, every_version, osf = re.findall(r'^(?:doi|    value): "(.+)"$', LIVE["CITATION.cff"], re.M)
         texts = {**LIVE, "docs/index.html": (ROOT / "docs" / "index.html").read_text(encoding="utf-8")}
         for name, text in texts.items():
-            for found in re.findall(r"10\.17605/OSF\.IO/\w+", text, re.I):
-                self.assertEqual(found, doi, name)
-        for name in ("README.md", "wiki/Home.md", "wiki/How-to-cite.md", ".zenodo.json", "codemeta.json", "docs/index.html"):
-            self.assertIn(doi, texts[name], name)
+            found = set(re.findall(r"10\.17605/OSF\.IO/\w+|10\.5281/zenodo\.\d+", text, re.I))
+            self.assertLessEqual(found, {zenodo, every_version, osf}, name)
+        for name in ("README.md", "wiki/Home.md", "wiki/How-to-cite.md", "codemeta.json", "docs/index.html"):
+            self.assertIn(zenodo, texts[name], name)
+            self.assertIn(osf, texts[name], name)
 
 
 if __name__ == "__main__":

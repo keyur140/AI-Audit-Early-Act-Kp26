@@ -31,4 +31,11 @@ keywords:
   - AI regulation
   - UK AI regulation
   - reproducibility
-doi: "10.17605/OSF.IO/8AP4S"
+doi: "10.5281/zenodo.25635255"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25635254"
+    description: "All versions on Zenodo"
+  - type: doi
+    value: "10.17605/OSF.IO/8AP4S"
+    description: "Deposit of the finished results on OSF (not a preregistration)"

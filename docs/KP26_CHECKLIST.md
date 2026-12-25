@@ -9,7 +9,7 @@ wrong). Level reached: 🥈 level 2 "honest" except item 8 (not applicable); lev
 | # | Item | Answer | Evidence |
 |---|---|---|---|
 | 1 | Plan frozen before confirmatory data were opened | no | [`DEVIATIONS.md`](../DEVIATIONS.md) K1 |
-| 2 | Lock file with SHA-256 of plan, config and code, whole folders, root recorded outside | half: lock yes; OSF deposit made, its files not yet compared with this repository | [`freeze/FREEZE.json`](../freeze/FREEZE.json), DEVIATIONS K5 |
+| 2 | Lock file with SHA-256 of plan, config and code, whole folders, root recorded outside | yes, but the outside record came two months after the freeze | [`freeze/FREEZE.json`](../freeze/FREEZE.json), DEVIATIONS K5 |
 | 3 | `status` command prints `MATCHES_FREEZE` or what changed | yes | `python -m kp26kit status freeze/FREEZE.json` |
 | 4 | Confirmatory command refuses to start if the freeze is broken | no | DEVIATIONS K4 |
 | 5 | Plan registered publicly with a timestamp | no | DEVIATIONS K1 |
@@ -20,7 +20,7 @@ wrong). Level reached: 🥈 level 2 "honest" except item 8 (not applicable); lev
 | 10 | Every tracked file in one checksum file | yes | [`SHA256SUMS.txt`](../SHA256SUMS.txt) |
 | 11 | CI fails if a checksum is wrong | yes | [`.github/workflows/tests.yml`](../.github/workflows/tests.yml) |
 | 12 | Each run writes a manifest (config, seeds, versions) | yes | `results/audit_results.json` → `run`, `config`; `regulations/raw/manifest.json`; LLM usage files |
-| 13 | Each release archived with its own DOI | half: OSF deposit [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S); no Zenodo archive | DEVIATIONS K5 |
+| 13 | Each release archived with its own DOI | yes: v1.0.0 is [10.5281/zenodo.25635255](https://doi.org/10.5281/zenodo.25635255) | DEVIATIONS K5 |
 | 14 | Every number in reports, tables and figures produced by code | yes | `src/reporting/` placeholders (D19), `python -m evaluation.results_chapter`, `tools/make_docs.py`, `tools/make_visuals.py` |
 | 15 | Every number traced to a named output | yes | `docs/kp26/traces/`, `python tools/make_docs.py --check`; report verifier `reports/audit_report_verification.json` |
 | 16 | A planted-effect check passes before real results count | yes | `results/evaluation/seeded_faults_*_summary.csv` |
@@ -29,9 +29,8 @@ wrong). Level reached: 🥈 level 2 "honest" except item 8 (not applicable); lev
 | 19 | `DECISIONS`, `DEVIATIONS` and `ISSUES` logs | yes | [`DECISIONS.md`](../DECISIONS.md), [`DEVIATIONS.md`](../DEVIATIONS.md), [`ISSUES.md`](../ISSUES.md) |
 | 20 | Failed results reported as prominently as supported ones | yes | "What did not work" in [`RESULTS.md`](RESULTS.md); withdrawn results kept and labelled |
 
-**Score: 13 yes and 2 half out of 19 applicable items, with the pointers above.** The next steps to level 3 are
-comparing the files on OSF with the freeze root (item 2), archiving each release with a DOI (item 13) and, for any
-new experiment, freezing and registering its plan first (items 1, 4 and 5).
+**Score: 15 yes and 0 half out of 19 applicable items, with the pointers above.** The next step to level 3 is, for any
+new experiment, to freeze and register its plan first (items 1, 4 and 5).
 
 ## More than the checklist asks
 
