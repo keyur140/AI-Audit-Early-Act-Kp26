@@ -2,7 +2,7 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AI%20AUDIT%20ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AI AUDIT ACT KP26" width="100%"/>
 </p>
 
-**Results deposit on OSF (not a preregistration):** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S) · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki)
+**Results deposit on OSF (not a preregistration):** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S) · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki) · **Zenodo DOI:** [10.5281/zenodo.25635255](https://doi.org/10.5281/zenodo.25635255) (concept DOI [10.5281/zenodo.25635254](https://doi.org/10.5281/zenodo.25635254)) · **Zenodo DOI:** [10.5281/zenodo.25635255](https://doi.org/10.5281/zenodo.25635255) (concept DOI [10.5281/zenodo.25635254](https://doi.org/10.5281/zenodo.25635254))
 
 # AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
 
