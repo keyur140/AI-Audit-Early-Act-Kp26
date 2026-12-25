@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI AUDIT ACT KP26 — Can a program audit AI against the EU AI Act?</title>
+<meta name="description" content="AI AUDIT ACT KP26: an LLM pipeline audits ML systems against the EU AI Act, compared with UK principles. Real duties 37/40, testability 8/37, author agreement 6/10. Results deposit, not legal advice.">
+<link rel="canonical" href="https://keyur140.github.io/AI-Audit-Early-Act-Kp26/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI AUDIT ACT KP26">
+<meta property="og:description" content="Real duties 37/40 · testability 8/37 · author agreement 6/10 · EU–UK 10 align / 74 differ / 26 no counterpart. Honest limits included.">
+<meta property="og:url" content="https://keyur140.github.io/AI-Audit-Early-Act-Kp26/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"AI AUDIT ACT KP26","author":{"@type":"Person","name":"KEYUR SHAILESHKUMAR PATEL","identifier":"https://orcid.org/0009-0008-5261-043X"},"codeRepository":"https://github.com/keyur140/AI-Audit-Early-Act-Kp26","license":"https://spdx.org/licenses/AGPL-3.0-only.html","description":"LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations (results deposit)."}
+</script>
+<style>
+:root{--bg:#0d0b07;--card:#1a160e;--gold:#d4af37;--text:#f5eeda;--muted:#cbbf9f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px}h1,h2{color:var(--gold);line-height:1.2}
+a{color:var(--gold)}a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid #4a3d1c;border-radius:14px;padding:18px}
+.big{font-size:2rem;font-weight:800;color:var(--gold)}small,.muted{color:var(--muted)}
+img{max-width:100%;height:auto;border-radius:12px}
+</style>
+</head>
+<body><main>
+<p class="muted">KP26 Research Lab (independent) · Results deposit — not a preregistration</p>
+<h1>AI AUDIT ACT KP26</h1>
+<p><strong>Can a computer program read the EU AI Act, turn it into a checklist, test an AI system against it and write the audit report?</strong> We built one and marked its work like an exam.</p>
+<p>In easy words: Europe has a law about artificial intelligence. Checking a system against it is slow expert work. Our program reads the law, writes a checklist, tests two loan-judging AI systems, compares the duties with British guidance, and writes a report. It is good at finding the duties, weak at knowing who can check them, and it cannot replace a person.</p>
+
+<h2>Headline numbers</h2>
+<div class="grid" role="list">
+<div class="card" role="listitem"><div class="big">37/40</div>real duties found (92.5%)<br><small>No quotation invented in 5 runs</small></div>
+<div class="card" role="listitem"><div class="big">8/37</div>testability labels right<br><small>kappa 0.01 — worse than always giving the most common answer</small></div>
+<div class="card" role="listitem"><div class="big">6/10</div>same verdict as the author<br><small>kappa 0.45, hand-made checks</small></div>
+<div class="card" role="listitem"><div class="big">10 · 74 · 26</div>EU beside UK, of 110 duties<br><small>align · differ · no counterpart (model-labelled, not human-checked)</small></div>
+</div>
+<p>Reach: 31 of 110 applicable duties have some automated evidence; 79 have none. Audited models: 19 checks pass, 13 need review, 1 fails.</p>
+<img src="img/scoreboard.png" alt="Headline results scoreboard for AI AUDIT ACT KP26" loading="lazy">
+
+<h2>Honest limits</h2>
+<ul>
+<li>One person made all the labels and is not a lawyer. Sets are small: 10 risk cases, 10 hand-made checks, 7 search questions.</li>
+<li>The manual audit was not timed, so nothing is said about speed.</li>
+<li>One old dataset (German Credit), two models, one language model without a fixed seed.</li>
+<li>The study read the Act as published in July 2024; parts changed in July 2026. 15 of 120 requirements sit in changed passages; no technical check rests on one.</li>
+<li>Nobody outside the lab has repeated the study yet.</li>
+</ul>
+
+<h2>Check it yourself</h2>
+<p>243 files frozen at commit <code>e60fc30</code>, tag <code>dissertation-results-v1</code>, Merkle root <code>3c5d8516…221c2</code>. Unzip and run <code>python verify.py</code> — Python only.</p>
+<p>
+<a href="https://github.com/keyur140/AI-Audit-Early-Act-Kp26">GitHub repository</a> ·
+<a href="pdf/1_Guided_Tour.pdf">Guided Tour (PDF)</a> ·
+<a href="pdf/2_Results.pdf">Results (PDF)</a> ·
+<a href="pdf/8_How_to_Repeat.pdf">How to Repeat (PDF)</a>
+</p>
+<p class="muted">OSF DOI: <span id="osf-doi">to be added when issued</span></p>
+
+<footer><small>By KEYUR SHAILESHKUMAR PATEL, ORCID 0009-0008-5261-043X. MSc AI student, Brunel University London; KP26 Research Lab is the author's personal research name, not a registered company. Conducted independently — not an official Brunel project. <strong>Not legal advice.</strong> Code AGPL-3.0-only or commercial licence; documents/results CC BY 4.0. An AI assistant (Claude) helped write/test code and draft documents under the author's direction; the author takes full responsibility.</small></footer>
+</main></body></html>
