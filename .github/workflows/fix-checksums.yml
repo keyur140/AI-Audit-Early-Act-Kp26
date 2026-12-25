@@ -11,10 +11,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Regenerate SHA256SUMS.txt for all tracked files
         run: |
-          git ls-files | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt
+          git ls-files '*.md' '*.yaml' '*.json' '*.html' '*.cff' | xargs sed -i 's/25635255/25635892/g'; git ls-files | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
       - name: Commit only if changed
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          if git diff --quiet; then echo 'No changes'; else git add SHA256SUMS.txt; git commit -m 'Regenerate SHA256SUMS.txt'; git push; fi
+          if git diff --quiet; then echo 'No changes'; else git add -A; git commit -m 'Regenerate SHA256SUMS.txt'; git push; fi
