@@ -1,0 +1,71 @@
+{
+ "docs/pdf/1_Guided_Tour.pdf": {
+  "pdf": "22ec0ba35b3e4deb33590e0e5c7192418ce1b2e05db84e235e3eed26dd971065",
+  "sources": {
+   "docs/GUIDE.md": "7a4d33687a5d94784eb9ebd7a72d93435c0580d11011d27058f97b15636b9591",
+   "docs/img/audit_status.png": "69a37cf8195e985c2ba27e79e1aab41bca39d924c46685449a12adfb105fb201",
+   "docs/img/coverage.png": "c2c10c5f5e48e8873d6f99350e3c95706b0fc5dece6976a6e01a628e23fcc565",
+   "docs/img/exam_results.png": "cee1042b0275c1c13ee48f5f5d243efb9cf2e8a6c519208c4b440fd00522d9d9",
+   "docs/img/fairness.png": "3699fe1dc037c236fa884732af7c40215a13e78c291b5578500901fbf61ff60e",
+   "docs/img/how_it_works.png": "454a12cff1cae68b5a8841ac535384bcff9a8f19e484b5f94994531eb24ffd28",
+   "docs/img/law_to_report.png": "b0f7dd8de959a7b40067f3d1d421e064eda157778849d9d83280477261f42cb4",
+   "docs/img/pass_review_fail.png": "6ac1d6c5e5714302499ead5064964067c1ac7a3f3b2c85a44a4c8a103afcf28e",
+   "docs/img/risk_cases.png": "7918d64c196541687b7828106fa7c4643166cadf326d91504003cbb99500fde7",
+   "docs/img/seeded_faults.png": "5372743a0aff82e41b6c88e0c3254bebb48cb9759f1c5772d9e6dfe8323ffe3b",
+   "docs/img/uk_comparison.png": "d9945107917be65e2ce0529b6acf24a6957ead5c3478851cae9603ea8bf71b38"
+  }
+ },
+ "docs/pdf/2_Results.pdf": {
+  "pdf": "ffd0e460aa2c97ed5dee96339d00824ef2c5497e14ca14e4283a0ef09202a8e6",
+  "sources": {
+   "docs/RESULTS.md": "cc7ee9731ebf3c56a172362f815e544e869bd8a38e79bbd203e591c5b1441fcf",
+   "docs/img/agreement_kappa.png": "8019093e342ec9eae7bfc8f40b52c9bee343d59fc98678abb1fbac7a0a86dd48",
+   "docs/img/audit_status.png": "69a37cf8195e985c2ba27e79e1aab41bca39d924c46685449a12adfb105fb201",
+   "docs/img/coverage.png": "c2c10c5f5e48e8873d6f99350e3c95706b0fc5dece6976a6e01a628e23fcc565",
+   "docs/img/fairness.png": "3699fe1dc037c236fa884732af7c40215a13e78c291b5578500901fbf61ff60e",
+   "docs/img/requirements_by_article.png": "37df1892cfd3e5b744cf2676b020f0f9a71115757e654c779f7516efa8d6bf00",
+   "docs/img/retrieval.png": "046beb332ebcd026b61af3d7f30d021ed1d384ec9b6a812faa02d55f73d2def6",
+   "docs/img/risk_cases.png": "7918d64c196541687b7828106fa7c4643166cadf326d91504003cbb99500fde7",
+   "docs/img/seeded_faults.png": "5372743a0aff82e41b6c88e0c3254bebb48cb9759f1c5772d9e6dfe8323ffe3b",
+   "docs/img/uk_comparison.png": "d9945107917be65e2ce0529b6acf24a6957ead5c3478851cae9603ea8bf71b38"
+  }
+ },
+ "docs/pdf/3_Claims_and_Limits.pdf": {
+  "pdf": "f484eaa6841aee2b0c1c6137d743c50c560cfb99274d7e2de523af45b375f65f",
+  "sources": {
+   "docs/CLAIMS.md": "0191063de1aa42c3e0d47e5a089e190cc7b634c7f61c6b211772e81c1a2be336"
+  }
+ },
+ "docs/pdf/4_Benchmarks.pdf": {
+  "pdf": "3c0506d15b1d75a534692130661203d43ac8718d2257614b3928498689e943e0",
+  "sources": {
+   "docs/BENCHMARKS.md": "c982322296283e42c02de3c8f4ccd076a6ef290d848a495ebc748e8155517267",
+   "docs/img/benchmarks.png": "65b3e6493ae640e3ac8443dd173af7535c98b2a67ebcc7349bff035e22d1e916"
+  }
+ },
+ "docs/pdf/5_Robustness.pdf": {
+  "pdf": "cc3bcf365e0a777571ea42065f29b5323ced8036cf8dab86546270074a385c8b",
+  "sources": {
+   "docs/ROBUSTNESS.md": "6802e408ea6d64513d4739a82834b1925836dffcb6f1198510aafb4d4e5d233a"
+  }
+ },
+ "docs/pdf/6_Attack_Tests.pdf": {
+  "pdf": "532029147aec327f5b071aada349eee83736278de8af3c7b482f1799d4d42a9e",
+  "sources": {
+   "docs/ATTACKS.md": "5543aa1cf3219533835c0a0a3d957b7613e107186988983610abc8efc043056b",
+   "docs/img/attacks.png": "78776dc51a2410be0b253ba7762e98fea3fd4c84f0550fe01a9de2109f1cb1b9"
+  }
+ },
+ "docs/pdf/7_Law_Version.pdf": {
+  "pdf": "3124f0e90ce53b77232a27d915674657dc4fc6d63a5a5bbb991decca0e74871e",
+  "sources": {
+   "docs/LAW_VERSION.md": "a17abf9749306338810d44818848db29a9248433139a3f8dd6b0a83cc2f9afba"
+  }
+ },
+ "docs/pdf/8_How_to_Repeat.pdf": {
+  "pdf": "907e15f9835aeeba1bbf5b896f624348672b6ded78a318ea2a4c5f5e3d57edc7",
+  "sources": {
+   "REPRODUCE.md": "fb37fb71172d60a4b4f9636d87b7edcea200353d8245141b37f8173b50b91f27"
+  }
+ }
+}

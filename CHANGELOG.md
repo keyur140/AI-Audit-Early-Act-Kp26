@@ -10,6 +10,8 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
 - Attack tests (`tools/attack_tests.py`, [`docs/ATTACKS.md`](docs/ATTACKS.md)) and a word screen for changed meaning (`tools/meaning.py`).
 - The law check: which duties the 2026 amendment touches (`tools/law_check.py`, [`docs/LAW_VERSION.md`](docs/LAW_VERSION.md)).
 - [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md), [`docs/CLAIMS.md`](docs/CLAIMS.md) and [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
+- [`docs/GUIDE.md`](docs/GUIDE.md), a tour in three layers that starts without computer knowledge, and PDFs of the main pages in `docs/pdf/`.
+- `tools/osf_deposit.py` and [`osf/OSF_REGISTRATION.md`](osf/OSF_REGISTRATION.md) for the OSF deposit, tested against a stand-in server.
 - [`REPRODUCE.md`](REPRODUCE.md), [`RESPONSIBLE_USE.md`](RESPONSIBLE_USE.md), `CODE_OF_CONDUCT.md`, `AUTHORS.yaml`, `codemeta.json`, `.zenodo.json`,
   `Dockerfile`, a parts list (`sbom.cdx.json`), forms for issues and pull requests.
 - Workflows: CodeQL and OpenSSF Scorecard (they start when the repository is public), a monthly look-up of known package

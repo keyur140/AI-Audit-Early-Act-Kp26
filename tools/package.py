@@ -21,7 +21,7 @@ from pathlib import Path
 
 from kp26kit import sha256_file
 from kp26kit.hashing import real_files, tracked_files
-from kp26kit.wizard.privacy import secret_kinds
+from kp26kit.wizard.privacy import find_secrets
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -32,8 +32,7 @@ def build(out_dir: Path, label: str) -> Path:
     files = real_files(ROOT, tracked_files(ROOT, include_links=True))
     hits = []
     for name, path in files:
-        with open(path, "rb") as f:
-            hits += [f"{name}: {kind}" for kind in secret_kinds(f)]
+        hits += [f"{name}: {kind}" for kind, _ in find_secrets(path.read_bytes().decode("utf-8", "ignore"))]
     if hits:
         raise SystemExit("NOT PACKAGED, this looks like a secret:\n  " + "\n  ".join(hits))
     out_dir.mkdir(parents=True, exist_ok=True)

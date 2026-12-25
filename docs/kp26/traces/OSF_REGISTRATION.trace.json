@@ -1,0 +1,338 @@
+[
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 670,
+  "end": 672
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 676,
+  "end": 678
+ },
+ {
+  "fact": "manual_right",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 761,
+  "end": 762
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 766,
+  "end": 768
+ },
+ {
+  "fact": "gold_testability_right",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 838,
+  "end": 839
+ },
+ {
+  "fact": "gold_testability_n",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 843,
+  "end": 845
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 2895,
+  "end": 2898
+ },
+ {
+  "fact": "audit_checks",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 2994,
+  "end": 2996
+ },
+ {
+  "fact": "audit_models",
+  "spec": "",
+  "value": 2,
+  "shown": "2",
+  "start": 3023,
+  "end": 3024
+ },
+ {
+  "fact": "data_train_rows",
+  "spec": "",
+  "value": 800,
+  "shown": "800",
+  "start": 3089,
+  "end": 3092
+ },
+ {
+  "fact": "data_test_rows",
+  "spec": "",
+  "value": 200,
+  "shown": "200",
+  "start": 3111,
+  "end": 3114
+ },
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 3357,
+  "end": 3359
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 3363,
+  "end": 3365
+ },
+ {
+  "fact": "gold_precision",
+  "spec": ".1%",
+  "value": 0.925,
+  "shown": "92.5%",
+  "start": 3396,
+  "end": 3401
+ },
+ {
+  "fact": "gold_precision_lo",
+  "spec": ".1%",
+  "value": 0.8013546984090248,
+  "shown": "80.1%",
+  "start": 3416,
+  "end": 3421
+ },
+ {
+  "fact": "gold_precision_hi",
+  "spec": ".1%",
+  "value": 0.9741644432281419,
+  "shown": "97.4%",
+  "start": 3425,
+  "end": 3430
+ },
+ {
+  "fact": "gold_stated_partly",
+  "spec": "",
+  "value": 11,
+  "shown": "11",
+  "start": 3433,
+  "end": 3435
+ },
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 3443,
+  "end": 3445
+ },
+ {
+  "fact": "ext_runs",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 3504,
+  "end": 3505
+ },
+ {
+  "fact": "gold_testability_right",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 3534,
+  "end": 3535
+ },
+ {
+  "fact": "gold_testability_n",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 3539,
+  "end": 3541
+ },
+ {
+  "fact": "gold_testability_kappa",
+  "spec": ".2f",
+  "value": 0.008317929759704242,
+  "shown": "0.01",
+  "start": 3555,
+  "end": 3559
+ },
+ {
+  "fact": "cov_with_evidence",
+  "spec": "",
+  "value": 31,
+  "shown": "31",
+  "start": 3618,
+  "end": 3620
+ },
+ {
+  "fact": "cov_applicable",
+  "spec": "",
+  "value": 110,
+  "shown": "110",
+  "start": 3628,
+  "end": 3631
+ },
+ {
+  "fact": "cov_no_evidence",
+  "spec": "",
+  "value": 79,
+  "shown": "79",
+  "start": 3680,
+  "end": 3682
+ },
+ {
+  "fact": "risk_correct_cases",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 3706,
+  "end": 3707
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 3711,
+  "end": 3713
+ },
+ {
+  "fact": "manual_right",
+  "spec": "",
+  "value": 6,
+  "shown": "6",
+  "start": 3795,
+  "end": 3796
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 3800,
+  "end": 3802
+ },
+ {
+  "fact": "manual_kappa",
+  "spec": ".2f",
+  "value": 0.4520547945205479,
+  "shown": "0.45",
+  "start": 3817,
+  "end": 3821
+ },
+ {
+  "fact": "audit_pass",
+  "spec": "",
+  "value": 19,
+  "shown": "19",
+  "start": 3844,
+  "end": 3846
+ },
+ {
+  "fact": "audit_needs_review",
+  "spec": "",
+  "value": 13,
+  "shown": "13",
+  "start": 3860,
+  "end": 3862
+ },
+ {
+  "fact": "audit_fail",
+  "spec": "",
+  "value": 1,
+  "shown": "1",
+  "start": 3876,
+  "end": 3877
+ },
+ {
+  "fact": "chk_rf_acc01_recall_negative_class",
+  "spec": ".0%",
+  "value": 0.39,
+  "shown": "39%",
+  "start": 3914,
+  "end": 3917
+ },
+ {
+  "fact": "uk_mapped",
+  "spec": "",
+  "value": 110,
+  "shown": "110",
+  "start": 4035,
+  "end": 4038
+ },
+ {
+  "fact": "uk_align",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 4108,
+  "end": 4110
+ },
+ {
+  "fact": "uk_differ",
+  "spec": "",
+  "value": 74,
+  "shown": "74",
+  "start": 4118,
+  "end": 4120
+ },
+ {
+  "fact": "uk_none",
+  "spec": "",
+  "value": 26,
+  "shown": "26",
+  "start": 4129,
+  "end": 4131
+ },
+ {
+  "fact": "law_touched",
+  "spec": "",
+  "value": 15,
+  "shown": "15",
+  "start": 4954,
+  "end": 4956
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 4964,
+  "end": 4967
+ },
+ {
+  "fact": "atk_tried",
+  "spec": ",",
+  "value": 1144,
+  "shown": "1,144",
+  "start": 5258,
+  "end": 5263
+ },
+ {
+  "fact": "frozen_files",
+  "spec": "",
+  "value": 243,
+  "shown": "243",
+  "start": 5421,
+  "end": 5424
+ }
+]

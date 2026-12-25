@@ -166,7 +166,7 @@ All commands run from the project root with the virtual environment active.
 | 9. Open the app | `streamlit run src/app/app.py` | browser page |
 | 10. Run the evaluation | `python -m evaluation` (add `--llm` for the LLM stages) | `results/evaluation/` |
 | 11. Rebuild the results chapter | `python -m evaluation.results_chapter` | `docs/results_chapter/` |
-| 12. Rebuild the numbers and charts of all pages | `python tools/kp26_facts.py && python tools/attack_tests.py && python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py` | `docs/kp26/`, `docs/img/`, `docs/RESULTS.md` |
+| 12. Rebuild the numbers and charts of all pages | `python tools/kp26_facts.py && python tools/attack_tests.py && python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py && python tools/make_docs_pdfs.py` | `docs/kp26/`, `docs/img/`, `docs/RESULTS.md` |
 
 Step 2a stands in for the operator of a deployed system handing over its prediction log. The audit only reads that log; it never writes the log it checks. Notebooks 01 to 05 show each stage with explanations. Rerunning steps 6, 7 or 10 with `--llm` changes the frozen results: do it on a separate branch (see [Frozen state](#-frozen-state-and-how-to-check-it)).
 
@@ -187,6 +187,7 @@ CI runs all of them, the tests and the attack tests on every push. New experimen
 
 | Page | What it answers |
 |---|---|
+| 📄 [All main pages as PDF](docs/pdf/) | To read offline, print or share |
 | [Guided tour](docs/GUIDE.md) | What is this, from easy words to the details |
 | [Results](docs/RESULTS.md) · [Benchmarks](docs/BENCHMARKS.md) | What came out, and is it better than a very simple method? |
 | [Claims](docs/CLAIMS.md) · [Robustness](docs/ROBUSTNESS.md) | What may I conclude, and how solid is it? |
@@ -210,9 +211,10 @@ CI runs all of them, the tests and the attack tests on every push. New experimen
 | `regulations/` | Raw downloads (byte-identical, hashed in `raw/manifest.json`), clean chunks and `SOURCES.md` |
 | `results/`, `reports/` | Frozen outputs; `v1/` folders keep version 1 for comparison; `withdrawn_ai_draft_gold/` keeps withdrawn results as a record |
 | `docs/` | Research log, results chapter tables and figures, [`RESULTS.md`](docs/RESULTS.md), charts, KP26 facts and traces |
-| `tools/`, `verify.py` | Facts, charts, rendered pages, second checker, attack tests, law check, packaging |
+| `tools/`, `verify.py` | Facts, charts, rendered pages, second checker, attack tests, law check, PDFs, packaging, OSF deposit |
 | `checks/` | Tests of the checkers themselves |
 | `freeze/`, `SHA256SUMS.txt` | Freeze lock and file fingerprints |
+| `osf/` | The text of the OSF deposit |
 | `wiki/` | Pages for the GitHub wiki (synced by the `wiki-sync` workflow) |
 | `tests/` | pytest tests for everything in `src/` |
 

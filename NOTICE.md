@@ -11,7 +11,7 @@ ORCID: https://orcid.org/0009-0008-5261-043X · Contact: kp26.research.lab@gmail
 
 | Part | Licence |
 |---|---|
-| Code: `src/`, `tests/`, `tools/`, notebooks' code cells, workflows | GNU Affero General Public License v3.0 only (`AGPL-3.0-only`, full text in [`LICENSE`](LICENSE)), or a paid commercial licence ([`COMMERCIAL.md`](COMMERCIAL.md)) |
+| Code: `src/`, `tests/`, `tools/`, `checks/`, `verify.py`, notebooks' code cells, workflows | GNU Affero General Public License v3.0 only (`AGPL-3.0-only`, full text in [`LICENSE`](LICENSE)), or a paid commercial licence ([`COMMERCIAL.md`](COMMERCIAL.md)) |
 | Documents, figures, results, reports and the author's gold labels | CC BY 4.0 ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)) |
 | Regulation (EU) 2024/1689 (AI Act), `regulations/raw/eu_ai_act/` and the chunks made from it | EU legal texts; reuse under the EUR-Lex legal notice and Commission Decision 2011/833/EU, with the source acknowledged. Only the Official Journal text is authentic. |
 | UK white paper *A pro-innovation approach to AI regulation*, `regulations/raw/uk_ai_white_paper/` | © Crown copyright, Open Government Licence v3.0 |

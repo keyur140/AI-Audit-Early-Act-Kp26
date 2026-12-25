@@ -45,6 +45,7 @@ BLOCKS = [
     ("ROBUSTNESS.md", "docs/ROBUSTNESS.md", True),
     ("ATTACKS.md", "docs/ATTACKS.md", True),
     ("LAW_VERSION.md", "docs/LAW_VERSION.md", True),
+    ("OSF_REGISTRATION.md", "osf/OSF_REGISTRATION.md", True),
 ]
 ALLOWED = ["95%"]   # the confidence level written in labels ("95% Wilson interval")
 
@@ -54,8 +55,8 @@ MONTH = "(?:January|February|March|April|May|June|July|August|September|October|
 POINT = r"\d+[a-z]?(?:\(\w+\))*"
 LABELS = re.compile("|".join([
     rf"\b(?:Articles?|Arts?\.) {POINT}(?:(?:, | to | and | or ){POINT})*", r"\(EU\) \d{4}/\d+",
-    rf"\b(?:\d{{1,2}} )?{MONTH} \d{{4}}\b", r"\b\d{4}-\d{2}-\d{2}\b", r"\bSHA-256\b", r"\bv\d+(?:\.\d+)+\b", r"\bPython \d\.\d+",
-    r"\b(?:REQ|RQ|RC|UKP)-[\d-]+\b", r"https?://[^\s)>\]]+", r"\b(?=[0-9]*[a-f])[0-9a-f]{7,64}\b", r"\bclaude-[a-z]+-[\d-]+\b", r"\(\d{4}\)", r"\bof 20\d\d\b", r"\bin 20\d\d\b"]))
+    rf"\b(?:\d{{1,2}} )?{MONTH} \d{{4}}\b", r"\b\d{4}-\d{4}-\d{4}-\d{3}[\dX]\b", r"\b\d{4}-\d{2}-\d{2}\b", r"\bSHA-256\b", r"\bv\d+(?:\.\d+)+\b", r"\bPython \d\.\d+",
+    r"\b(?:REQ|RQ|RC|UKP)-[\d-]+\b", r"https?://[^\s)>\]]+", r"\b(?=[0-9]*[a-f])[0-9a-f]{7,64}\b", r"\bAGPL-3\.0", r"\bCC BY 4\.0", r"\b\d_[A-Z]\w+\.pdf", r"\bclaude-[a-z]+-[\d-]+\b", r"\(\d{4}\)", r"\bof 20\d\d\b", r"\bin 20\d\d\b"]))
 
 
 def hide_labels(text: str, trace: list[dict]) -> str:

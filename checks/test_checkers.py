@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import sys
 import unittest
@@ -104,6 +105,16 @@ class Law(unittest.TestCase):
         law["changes"][0]["requirements"] = []
         with self.assertRaises(SystemExit):
             law_check.touched(recheck.Files(changed={law_check.CHANGES: json.dumps(law).encode()}))
+
+
+class Pdfs(unittest.TestCase):
+    def test_every_pdf_is_as_new_as_its_page(self):
+        made = json.loads((ROOT / "docs" / "pdf" / "sources.json").read_text(encoding="utf-8"))
+        self.assertEqual({Path(p).name for p in made}, {p.name for p in (ROOT / "docs" / "pdf").glob("*.pdf")})
+        for pdf, record in made.items():
+            for name, digest in {pdf: record["pdf"], **record["sources"]}.items():
+                self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), digest,
+                                 f"{name}: run python tools/make_docs_pdfs.py")
 
 
 if __name__ == "__main__":

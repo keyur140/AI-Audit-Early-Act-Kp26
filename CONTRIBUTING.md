@@ -8,7 +8,7 @@ Before a pull request:
 
 ```bash
 pytest -q                                    # every test passes
-python tools/kp26_facts.py && python tools/attack_tests.py && python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py   # only if results changed
+python tools/kp26_facts.py && python tools/attack_tests.py && python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py && python tools/make_docs_pdfs.py   # only if results changed
 python -m kp26kit sums .                     # refresh SHA256SUMS.txt last
 ```
 
