@@ -1,3 +1,4 @@
+# AI AUDIT ACT KP26: makes SHA256SUMS.txt again after an edit on the website, by hand (Actions > Fix checksums > Run workflow).
 name: Fix checksums
 on:
   workflow_dispatch:
@@ -7,7 +8,7 @@ jobs:
   fix:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Regenerate SHA256SUMS.txt for all tracked files
         run: |
           git ls-files | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt
