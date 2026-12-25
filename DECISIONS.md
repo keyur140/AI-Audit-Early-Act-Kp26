@@ -14,5 +14,5 @@ Decisions made after the results were frozen:
 | K1 | 2026-12-25 | Adopt the KP26 Method (level 2, "honest") for the repository: checksums, freeze lock, traced numbers, three logs, CI. | The author's standard across all KP26 repositories. |
 | K2 | 2026-12-25 | Do not change any frozen file to fit the KP26 rules (for example the seed). Record the differences in `DEVIATIONS.md` instead. | Changing a frozen file would change or invalidate the frozen results. |
 | K3 | 2026-12-25 | The freeze covers results, code, tests, gold labels, regulations, notebooks and the results chapter; the research log and the new KP26 documents are outside it. | The log and the documents keep growing; the results must not. |
-| K4 | 2026-12-25 | CI checks the freeze on the tag `dissertation-results-v1`, not on `main`. | Work continues on `main`; the tag is the frozen state. |
+| K4 | 2026-12-25 | CI checks the freeze on the frozen commit `e60fc30` (tag `dissertation-results-v1`), not on `main`. | Work continues on `main`; the tag is the frozen state. |
 | K5 | 2026-12-25 | Code AGPL-3.0-only or a commercial licence; documents, results and gold labels CC BY 4.0. | The author's licensing across KP26 repositories. |

@@ -32,9 +32,11 @@ jobs:
         run: python -m kp26kit verify . --strict && sha256sum -c --quiet SHA256SUMS.txt
       - name: Every number in the README, RESULTS and wiki is traced to a fact from results/
         run: python tools/make_docs.py --check
-      - name: The tag dissertation-results-v1 still matches freeze/FREEZE.json
+      - name: The frozen commit (tag dissertation-results-v1) still matches freeze/FREEZE.json
+        env:
+          FROZEN_COMMIT: e60fc30c789de9dd4d7d8d520b155958b8eead4f   # the commit the tag points to
         run: |
-          git worktree add --detach /tmp/frozen dissertation-results-v1
+          git worktree add --detach /tmp/frozen "$FROZEN_COMMIT"
           cp freeze/FREEZE.json /tmp/frozen/FREEZE.json
           python -m kp26kit status FREEZE.json --root /tmp/frozen
       - name: State of main against the freeze (report only; work continues on main)
