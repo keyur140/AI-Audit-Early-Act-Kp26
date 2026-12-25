@@ -6,8 +6,9 @@ The frozen results never change in place. Anything after `dissertation-results-v
 touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen files are still as they were.
 
 ## 2026-12-25: KP26 standards (repository only; frozen code, data and results unchanged)
-- The tag `dissertation-results-v1` named in the research log is not on GitHub; it belongs on commit `e60fc30`
-  (ISSUES #9). CI checks that commit against the freeze by its full hash, so the check works with or without the tag.
+- The tag `dissertation-results-v1` named in the research log is now on GitHub, on commit `e60fc30`, published by the
+  author as the release "AI AUDIT ACT KP26: frozen results v1" with the freeze's Merkle root (ISSUES #9). CI checks
+  that commit against the freeze by its full hash.
 - `freeze/FREEZE.json`: SHA-256 and Merkle root of every file in the frozen folders, with watch patterns so an
   added file is caught (`tools/freeze_results.py` rebuilds it byte for byte from the tag).
 - `SHA256SUMS.txt` for every tracked file; CI fails on a wrong checksum.
