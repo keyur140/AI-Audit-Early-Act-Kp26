@@ -36,6 +36,8 @@ BLOCKS = [
     ("README.results.md", "README.md", False),
     ("RESULTS.md", "docs/RESULTS.md", True),
     ("wiki-Results.md", "wiki/Results.md", True),
+    ("BENCHMARKS.md", "docs/BENCHMARKS.md", True),
+    ("wiki-Benchmarks.md", "wiki/Benchmarks.md", True),
 ]
 ALLOWED = ["95%"]   # the confidence level written in labels ("95% Wilson interval")
 

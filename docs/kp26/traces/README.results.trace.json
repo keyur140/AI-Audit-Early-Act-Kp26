@@ -334,5 +334,69 @@
   "shown": "16.8%",
   "start": 1834,
   "end": 1839
+ },
+ {
+  "fact": "bench_risk_score",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 1999,
+  "end": 2002
+ },
+ {
+  "fact": "bench_risk_majority",
+  "spec": ".0%",
+  "value": 0.4,
+  "shown": "40%",
+  "start": 2011,
+  "end": 2014
+ },
+ {
+  "fact": "ret_mrr",
+  "spec": ".2f",
+  "value": 0.7142857142857143,
+  "shown": "0.71",
+  "start": 2071,
+  "end": 2075
+ },
+ {
+  "fact": "bench_ret_bm25_mrr",
+  "spec": ".2f",
+  "value": 0.5,
+  "shown": "0.50",
+  "start": 2084,
+  "end": 2088
+ },
+ {
+  "fact": "bench_manual_score",
+  "spec": ".0%",
+  "value": 0.6,
+  "shown": "60%",
+  "start": 2133,
+  "end": 2136
+ },
+ {
+  "fact": "bench_manual_majority",
+  "spec": ".0%",
+  "value": 0.5,
+  "shown": "50%",
+  "start": 2145,
+  "end": 2148
+ },
+ {
+  "fact": "bench_testability_score",
+  "spec": ".1%",
+  "value": 0.21621621621621623,
+  "shown": "21.6%",
+  "start": 2170,
+  "end": 2175
+ },
+ {
+  "fact": "bench_testability_majority",
+  "spec": ".1%",
+  "value": 0.6216216216216216,
+  "shown": "62.2%",
+  "start": 2184,
+  "end": 2189
  }
 ]

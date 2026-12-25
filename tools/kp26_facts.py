@@ -19,6 +19,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import benchmarks
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "kp26" / "facts.json"
 
@@ -145,6 +147,11 @@ def build() -> dict[str, float]:
     f["uk_articles_mapped"] = len(uk["articles"])
 
     f.update(seeded_fault_facts())
+
+    f.update(benchmarks.build())
+    for bench, reported in (("risk", "risk_accuracy"), ("testability", "gold_testability_agree"), ("manual", "manual_agreement")):
+        if abs(f[f"bench_{bench}_score"] - f[reported]) > 1e-9:      # recounted from the raw rows, not copied
+            raise SystemExit(f"{bench}: the recount from the raw rows does not match the reported result")
     return f
 
 

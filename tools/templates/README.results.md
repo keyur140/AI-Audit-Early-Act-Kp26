@@ -15,7 +15,11 @@
 | 📝 Prediction log faults | {{fault_logging_scenarios}} broken-log scenarios | {{fault_logging_detected}} caught · {{fault_logging_clean_false_alarm:.0%}} false alarms on the clean log | 🟢 strong |
 | ✍️ LLM narrative | Sentences rejected by the number checker, {{narr_runs}} runs | {{narr_rejection:.1%}} rejected, all for a number the model wrote | 🟢 guard works |
 
+**Against simple baselines** (chosen after the freeze, so context rather than a test): risk tier {{bench_risk_score:.0%}} against {{bench_risk_majority:.0%}} for always giving the most common label · retrieval MRR {{ret_mrr:.2f}} against {{bench_ret_bm25_mrr:.2f}} for keyword search · manual-audit agreement {{bench_manual_score:.0%}} against {{bench_manual_majority:.0%}} · testability labels {{bench_testability_score:.1%}} against {{bench_testability_majority:.1%}}, **worse than the baseline**. The question sets are small and the intervals wide: see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
+
 ![Headline results of the LLM stages](docs/img/scoreboard.png)
+
+![Each stage against a simple baseline](docs/img/benchmarks.png)
 
 ![Planted faults: share of runs in which each check fails](docs/img/seeded_faults.png)
 

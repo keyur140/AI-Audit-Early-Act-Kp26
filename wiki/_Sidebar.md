@@ -2,6 +2,7 @@
 
 - [[Home|Home]]
 - [[Results|Results]]
+- [[Benchmarks|Benchmarks]]
 - [[Pipeline|Pipeline]]
 - [[Quick start|Quick-start]]
 - [[Frozen state|Frozen-state]]

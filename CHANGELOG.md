@@ -11,9 +11,11 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
   that commit against the freeze by its full hash.
 - `freeze/FREEZE.json`: SHA-256 and Merkle root of every file in the frozen folders, with watch patterns so an
   added file is caught (`tools/freeze_results.py` rebuilds it byte for byte from the tag).
+- Benchmarks page (`docs/BENCHMARKS.md`, `tools/benchmarks.py`): each headline score beside a simple baseline (most
+  common label, BM25 keyword search, random order), computed from the frozen files without any LLM call (decision K6).
 - `SHA256SUMS.txt` for every tracked file; CI fails on a wrong checksum.
 - README rewritten in the KP26 style; its results block, `docs/RESULTS.md` and the wiki results page are rendered
-  from `docs/kp26/facts.json` with a trace (`tools/kp26_facts.py`, `tools/make_docs.py`); seven charts drawn from
+  from `docs/kp26/facts.json` with a trace (`tools/kp26_facts.py`, `tools/make_docs.py`); eight charts drawn from
   the results files (`tools/make_visuals.py`).
 - Licences: code AGPL-3.0-only or commercial (`LICENSE`, `COMMERCIAL.md`), documents and results CC BY 4.0
   (`LICENSE-DOCS.md`), third-party terms in `NOTICE.md`; `CITATION.cff`.

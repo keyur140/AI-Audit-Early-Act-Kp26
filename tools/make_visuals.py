@@ -22,6 +22,9 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402
+
+import benchmarks  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "img"
@@ -208,11 +211,42 @@ def risk_cases() -> None:
     save(fig, "risk_cases.png")
 
 
+def benchmark_chart() -> None:
+    f = benchmarks.build()
+    ret = load("results/evaluation/retrieval_summary.json")
+    n_ret = ret["n_questions"]
+    items = [      # label, pipeline score, 95% interval, baseline score
+        (f"Risk tier accuracy ({f['bench_risk_n']} cases)", f["bench_risk_score"],
+         (f["bench_risk_lo"], f["bench_risk_hi"]), f["bench_risk_majority"]),
+        (f"Right passage in top three ({n_ret} questions)", ret["hit@3"],
+         benchmarks.wilson(round(ret["hit@3"] * n_ret), n_ret), f["bench_ret_bm25_hit3"]),
+        (f"Agreement with manual audit ({f['bench_manual_n']} checks)", f["bench_manual_score"],
+         (f["bench_manual_lo"], f["bench_manual_hi"]), f["bench_manual_majority"]),
+        (f"Testability agreement ({f['bench_testability_n']} items)", f["bench_testability_score"],
+         (f["bench_testability_lo"], f["bench_testability_hi"]), f["bench_testability_majority"]),
+    ]
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    for y, (_, score, (lo, hi), base) in enumerate(items):
+        ax.plot([lo, hi], [y, y], color=BLUE, lw=3, alpha=0.35, solid_capstyle="round", label="95% Wilson interval" if y == 0 else None)
+        ax.plot(score, y, "o", color=BLUE, ms=10, label="this pipeline" if y == 0 else None)
+        ax.plot(base, y, "D", color=ORANGE, ms=8, label="simple baseline" if y == 0 else None)
+        ax.text(score, y - 0.2, f"{score:.0%}", ha="center", va="bottom", color=BLUE, fontweight="bold")
+        ax.text(base, y + 0.2, f"{base:.0%}", ha="center", va="top", color="#B4500F", fontweight="bold")
+    ax.set_yticks(range(len(items)), [i[0] for i in items])
+    ax.set_ylim(len(items) - 0.4, -0.6)
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
+    ax.set_title("Each stage against a simple baseline", loc="left")
+    ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.35, -0.12), frameon=False)
+    ax.grid(axis="y", visible=False)
+    save(fig, "benchmarks.png")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     print("drawing charts:")
     for draw in (audit_status, requirements_by_article, retrieval, scoreboard, agreement_vs_kappa, seeded_faults,
-                 risk_cases):
+                 risk_cases, benchmark_chart):
         draw()
 
 

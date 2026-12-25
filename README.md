@@ -80,7 +80,11 @@ The EU AI Act sets legal duties for high-risk AI systems (risk management, data 
 | 📝 Prediction log faults | 5 broken-log scenarios | 5 caught · 0% false alarms on the clean log | 🟢 strong |
 | ✍️ LLM narrative | Sentences rejected by the number checker, 5 runs | 16.8% rejected, all for a number the model wrote | 🟢 guard works |
 
+**Against simple baselines** (chosen after the freeze, so context rather than a test): risk tier 70% against 40% for always giving the most common label · retrieval MRR 0.71 against 0.50 for keyword search · manual-audit agreement 60% against 50% · testability labels 21.6% against 62.2%, **worse than the baseline**. The question sets are small and the intervals wide: see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
+
 ![Headline results of the LLM stages](docs/img/scoreboard.png)
+
+![Each stage against a simple baseline](docs/img/benchmarks.png)
 
 ![Planted faults: share of runs in which each check fails](docs/img/seeded_faults.png)
 

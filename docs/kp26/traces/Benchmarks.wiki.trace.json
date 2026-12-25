@@ -1,0 +1,98 @@
+[
+ {
+  "fact": "bench_risk_n",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 306,
+  "end": 308
+ },
+ {
+  "fact": "bench_risk_score",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 318,
+  "end": 321
+ },
+ {
+  "fact": "bench_risk_majority",
+  "spec": ".0%",
+  "value": 0.4,
+  "shown": "40%",
+  "start": 324,
+  "end": 327
+ },
+ {
+  "fact": "bench_ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 383,
+  "end": 384
+ },
+ {
+  "fact": "ret_mrr",
+  "spec": ".2f",
+  "value": 0.7142857142857143,
+  "shown": "0.71",
+  "start": 398,
+  "end": 402
+ },
+ {
+  "fact": "bench_ret_bm25_mrr",
+  "spec": ".2f",
+  "value": 0.5,
+  "shown": "0.50",
+  "start": 405,
+  "end": 409
+ },
+ {
+  "fact": "bench_manual_n",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 468,
+  "end": 470
+ },
+ {
+  "fact": "bench_manual_score",
+  "spec": ".0%",
+  "value": 0.6,
+  "shown": "60%",
+  "start": 481,
+  "end": 484
+ },
+ {
+  "fact": "bench_manual_majority",
+  "spec": ".0%",
+  "value": 0.5,
+  "shown": "50%",
+  "start": 487,
+  "end": 490
+ },
+ {
+  "fact": "bench_testability_n",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 535,
+  "end": 537
+ },
+ {
+  "fact": "bench_testability_score",
+  "spec": ".1%",
+  "value": 0.21621621621621623,
+  "shown": "21.6%",
+  "start": 554,
+  "end": 559
+ },
+ {
+  "fact": "bench_testability_majority",
+  "spec": ".1%",
+  "value": 0.6216216216216216,
+  "shown": "62.2%",
+  "start": 562,
+  "end": 567
+ }
+]

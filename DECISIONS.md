@@ -16,3 +16,4 @@ Decisions made after the results were frozen:
 | K3 | 2026-12-25 | The freeze covers results, code, tests, gold labels, regulations, notebooks and the results chapter; the research log and the new KP26 documents are outside it. | The log and the documents keep growing; the results must not. |
 | K4 | 2026-12-25 | CI checks the freeze on the frozen commit `e60fc30` (tag `dissertation-results-v1`), not on `main`. | Work continues on `main`; the tag is the frozen state. |
 | K5 | 2026-12-25 | Code AGPL-3.0-only or a commercial licence; documents, results and gold labels CC BY 4.0. | The author's licensing across KP26 repositories. |
+| K6 | 2026-12-25 | Add simple baselines (most common label, untuned BM25, random order) for the headline scores, labelled as chosen after the freeze. | A score without a baseline is hard to read. They are context, not a preregistered test, and change no frozen file. |
