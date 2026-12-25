@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 title: "AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations"
 type: software
-version: dissertation-results-v1
-date-released: 2026-10-23
+version: 1.0.0
+date-released: 2026-12-25
 license:
   - AGPL-3.0-only
   - CC-BY-4.0
@@ -31,3 +31,4 @@ keywords:
   - AI regulation
   - UK AI regulation
   - reproducibility
+doi: "10.17605/OSF.IO/8AP4S"
