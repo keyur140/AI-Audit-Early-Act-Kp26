@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software or its results, please cite it as below."
 title: "AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations"
 type: software
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-25
 license:
   - AGPL-3.0-only
@@ -31,7 +31,7 @@ keywords:
   - AI regulation
   - UK AI regulation
   - reproducibility
-doi: "10.5281/zenodo.25635255"
+doi: "10.5281/zenodo.25635892"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25635254"
