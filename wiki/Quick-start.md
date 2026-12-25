@@ -1,7 +1,7 @@
 # Quick start
 
 ```bash
-git clone https://github.com/keyur140/ai-audit-dissertation && cd ai-audit-dissertation
+git clone https://github.com/keyur140/AI-Audit-Early-Act-Kp26 && cd AI-Audit-Early-Act-Kp26
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest

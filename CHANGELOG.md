@@ -13,6 +13,7 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
   added file is caught (`tools/freeze_results.py` rebuilds it byte for byte from the tag).
 - Benchmarks page (`docs/BENCHMARKS.md`, `tools/benchmarks.py`): each headline score beside a simple baseline (most
   common label, BM25 keyword search, random order), computed from the frozen files without any LLM call (decision K6).
+- Repository renamed by the author from `ai-audit-dissertation` to `AI-Audit-Early-Act-Kp26`; links updated, old links redirect.
 - `SHA256SUMS.txt` for every tracked file; CI fails on a wrong checksum.
 - README rewritten in the KP26 style; its results block, `docs/RESULTS.md` and the wiki results page are rendered
   from `docs/kp26/facts.json` with a trace (`tools/kp26_facts.py`, `tools/make_docs.py`); eight charts drawn from

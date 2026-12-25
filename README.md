@@ -15,7 +15,7 @@
 
 ![Status](https://img.shields.io/badge/results-frozen%20(dissertation--results--v1)-257de0)
 ![Python](https://img.shields.io/badge/python-3.11%2B-257de0)
-[![tests](https://github.com/keyur140/ai-audit-dissertation/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/ai-audit-dissertation/actions/workflows/tests.yml)
+[![tests](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-00b894)
 ![Docs licence](https://img.shields.io/badge/docs%20%26%20data-CC%20BY%204.0-00b894)
 ![KP26](https://img.shields.io/badge/KP26%20Method-level%202%20(honest)-6c5ce7)
@@ -96,7 +96,7 @@ More charts: [check results by status](docs/img/audit_status.png) · [requiremen
 Python 3.11 or newer. macOS or Linux:
 
 ```bash
-git clone https://github.com/keyur140/ai-audit-dissertation && cd ai-audit-dissertation
+git clone https://github.com/keyur140/AI-Audit-Early-Act-Kp26 && cd AI-Audit-Early-Act-Kp26
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest                                          # the whole test suite, no API key needed
@@ -189,7 +189,7 @@ The prototype gives technical evidence, not a legal opinion. It was tested on on
 
 See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (software and results, tag `dissertation-results-v1`). KP26 Research Lab. https://github.com/keyur140/ai-audit-dissertation
+> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (software and results, tag `dissertation-results-v1`). KP26 Research Lab. https://github.com/keyur140/AI-Audit-Early-Act-Kp26
 
 ---
 
