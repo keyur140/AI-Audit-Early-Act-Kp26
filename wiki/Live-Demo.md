@@ -17,3 +17,4 @@ Try the live project page: **https://keyur140.github.io/AI-Audit-Early-Act-Kp26/
 ## Honest limits
 
 Results are frozen. This is **not legal advice** and not Brunel official. See [[Limits]] and [[Results]].
+- Zenodo v1.0.1: [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892)
