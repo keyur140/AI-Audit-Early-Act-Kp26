@@ -1,3 +1,7 @@
+[![OSF DOI](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F8AP4S-blue)](https://doi.org/10.17605/OSF.IO/8AP4S)  
+
+**OSF results deposit, not preregistration:** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S) · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki) 
+
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AI%20AUDIT%20ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AI AUDIT ACT KP26" width="100%"/>
 </p>
