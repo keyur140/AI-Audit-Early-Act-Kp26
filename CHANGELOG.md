@@ -14,7 +14,7 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
 ## v1.0.0 (2026-12-25): published by the author
 - The repository is public, with a live page (`docs/index.html`) and a wiki.
 - The finished results are deposited on OSF: [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S). It is not a preregistration.
-- Zenodo archived the release: [10.5281/zenodo.25635255](https://doi.org/10.5281/zenodo.25635255).
+- Zenodo archived the release: [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892).
 
 ## 2026-12-25: every page compared with every other (frozen code, data and results unchanged)
 - [`docs/LABELS.md`](docs/LABELS.md): the author's label files as they are now. It replaces the frozen, outdated `data/gold/README.md` (ISSUES #18).
