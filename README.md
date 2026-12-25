@@ -1,36 +1,103 @@
-# AI Audit Dissertation
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AUDIT-ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AUDIT-ACT KP26" width="100%"/>
+</p>
 
-MSc AI dissertation: **An LLM-Based Automated Framework for Auditing AI Systems Against EU AI Act and UK Regulatory Expectations.**
+# AUDIT-ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
 
-The project builds a prototype that runs technical checks on a machine-learning system, maps them to regulatory requirements with retrieval-augmented generation (RAG), and generates an audit report.
+**Author:** KEYUR SHAILESHKUMAR PATEL · ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
+**Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
+*Conducted independently; not an official Brunel University London project.*  
+**Contact:** KP26 Research Lab, kp26.research.lab@gmail.com · Built with [the KP26 Method](https://github.com/keyur140/kp26-method)
 
-## Folder structure
+**Use of AI assistance:** The research idea, questions, design and every key decision are the author's. An AI assistant (Claude, by Anthropic) was used under the author's direction to help write and test code and to draft documents; the author reviewed all outputs and takes full responsibility for the work. Separately, the pipeline itself calls an LLM (`claude-opus-5-5` through the Anthropic API) to extract requirements, classify the risk tier and map EU requirements to UK expectations. Every LLM answer must quote the passage it cites word for word, and a checker rejects any report sentence with a number the code did not compute. Every gold judgement (tiers, expected passages, correctness and status labels) is the author's own; the wording of the retrieval questions and risk-case descriptions was drafted by the assistant and chosen by the author, a limitation recorded in [`docs/research_log.md`](docs/research_log.md) (decision D31, 2026-10-23).
 
-| Folder | What goes there |
-|---|---|
-| `data/raw/` | Downloaded datasets, never edited (ignored by git) |
-| `data/processed/` | Cleaned data |
-| `data/gold/` | Your hand-made checklists and test questions for evaluation |
-| `notebooks/` | Experiments: `01_baseline_model` to `04_evaluation` |
-| `src/audit_runner/` | Technical checks (data quality, accuracy, fairness, robustness, explainability, logging, model card) |
-| `src/regulation_mapper/` | RAG over the regulations and the risk classifier |
-| `src/reporting/` | Report templates and generator |
-| `src/app/` | Streamlit front end |
-| `src/evaluation/` | Seeded-fault experiments and evaluation metrics |
-| `regulations/` | Raw downloads, cleaned chunks and `SOURCES.md` for the EU AI Act, UK white paper and ICO guidance |
-| `results/` | Output JSON, tables and figures |
-| `reports/` | Generated audit reports |
-| `docs/` | Research log and dissertation drafts |
-| `tests/` | pytest tests for the code in `src/` |
+**Licence:** code AGPL-3.0-only ([`LICENSE`](LICENSE)) or a paid commercial licence ([`COMMERCIAL.md`](COMMERCIAL.md)); documents, figures, results and the author's gold labels CC BY 4.0 ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)). The regulation texts and the dataset keep their own terms ([`NOTICE.md`](NOTICE.md)). **Not legal advice.**
 
-## Set up (Python 3.11 or newer)
+![Status](https://img.shields.io/badge/results-frozen%20(dissertation--results--v1)-257de0)
+![Python](https://img.shields.io/badge/python-3.11%2B-257de0)
+[![tests](https://github.com/keyur140/ai-audit-dissertation/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/ai-audit-dissertation/actions/workflows/tests.yml)
+![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-00b894)
+![Docs licence](https://img.shields.io/badge/docs%20%26%20data-CC%20BY%204.0-00b894)
+![KP26](https://img.shields.io/badge/KP26%20Method-level%202%20(honest)-6c5ce7)
+![EU AI Act](https://img.shields.io/badge/EU%20AI%20Act-Articles%209%E2%80%9315-f47230)
+![LLM](https://img.shields.io/badge/LLM-Claude%20Opus%205.5-6c5ce7)
+![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5261--043X-a6ce39)
 
-macOS or Linux:
+```mermaid
+flowchart LR
+    A["🏦 System under audit<br/>German Credit models<br/>+ operator's prediction log"]:::sys --> B["🔧 Audit runner<br/>data quality, accuracy,<br/>fairness, robustness,<br/>SHAP, logging, model card"]:::run
+    R["📜 Official texts<br/>EU AI Act, UK white paper,<br/>ICO guidance (hashed)"]:::src --> C["📚 Regulation mapper<br/>chunks + embeddings,<br/>LLM extracts requirements<br/>and the risk tier"]:::llm
+    C --> D["🇬🇧 EU to UK map<br/>align / differ /<br/>no counterpart,<br/>verbatim quotes"]:::llm
+    B --> E["📝 Report<br/>numbers by code,<br/>every claim cited,<br/>verifier re-reads it"]:::rep
+    C --> E
+    D --> E
+    E --> F["🧑‍⚖️ Evaluation<br/>against the author's labels,<br/>manual audit,<br/>planted faults"]:::eval
+    classDef sys fill:#ffffff,stroke:#5f6b7a,color:#123
+    classDef run fill:#257de0,stroke:#257de0,color:#fff
+    classDef src fill:#ffffff,stroke:#f47230,color:#123
+    classDef llm fill:#6c5ce7,stroke:#6c5ce7,color:#fff
+    classDef rep fill:#f47230,stroke:#f47230,color:#fff
+    classDef eval fill:#00b894,stroke:#00b894,color:#fff
+```
+
+```mermaid
+timeline
+    title Project timeline (2026)
+    13 Oct : Baseline models : Audit runner : Regulations downloaded and hashed
+    16 Oct : Report, verifier, app : First real LLM runs : Version 2 (interval-based statuses)
+    17 Oct : AI-drafted gold data withdrawn : Independent labelling set up
+    23 Oct : Author's own gold labels : Risk classifier on the author's cases : Results frozen
+    25 Dec : KP26 standards : checksums, freeze, traced numbers, CI, wiki
+```
+
+---
+
+## What it does, in one paragraph
+
+The EU AI Act sets legal duties for high-risk AI systems (risk management, data governance, record keeping, transparency, human oversight, accuracy and robustness), but it sets almost no numbers, so an audit has to turn legal text into tests. This project builds and evaluates a prototype that does exactly that. It downloads the official texts, lets an LLM extract the concrete requirements of Articles 9 to 15 and decide the system's risk tier, quoting the passage behind every answer. It runs technical checks on a real credit-scoring model, maps every EU requirement to the UK's principles-based expectations, and writes an audit report in which code inserts every number and a verifier re-reads every claim. It then measures how far that automated audit can be trusted, against the author's own labels and a manual audit.
+
+## In easy words
+
+- **The problem:** checking an AI system against a law is slow, expert work, and the law rarely says "accuracy must be above X".
+- **What we do:** a pipeline reads the law, turns it into a checklist, tests the AI system against it and writes the report, showing its evidence at every step.
+- **What we found:** the pipeline is good at finding and quoting the requirements, but poor at judging which of them a machine can test. Its audit agrees only moderately with a human auditor, and it catches strong planted faults but often misses moderate ones. Every result, including the failures, is below.
+
+<!-- kp26:results:start -->
+## Results at a glance
+
+*Rendered by `python tools/make_docs.py` from the frozen results (tag `dissertation-results-v1`). Every number below is traced to a named fact in [`docs/kp26/facts.json`](docs/kp26/facts.json); CI fails if one is typed or edited by hand. The full tables are in [`docs/RESULTS.md`](docs/RESULTS.md) and [`docs/results_chapter/`](docs/results_chapter/INDEX.md).*
+
+| Stage | What was measured | Result | Verdict |
+|---|---|---|---|
+| 🔧 Technical audit | 33 check results on the data and 2 models (German Credit, 800 training and 200 test rows) | 19 pass · 13 needs review · 1 fail | 🟢 runs end to end |
+| 📜 Requirement extraction | 120 requirements from Articles 9 to 15; precision on 40 that Keyur judged | **92.5%** (95% Wilson interval 80.1% to 97.4%) | 🟢 strong |
+| 🔎 Grounding | Quotes that do not occur in the cited passage, over 5 runs | **0.0%** invented · 2.2% too short to verify | 🟢 strong |
+| 🏷️ Testability labels | Agreement with Keyur on 37 requirements | 21.6% · Cohen's kappa **0.01** | 🔴 no better than chance |
+| 📚 Retrieval | 7 gold questions over the Act | MRR **0.71** · right passage first 57% · in top three 86% | 🟡 mixed, few questions |
+| ⚖️ Risk tier | 10 cases × 3 runs (Opus) | **70%** accuracy · 100% of cases identical across runs · 0% ungrounded | 🟡 mixed |
+| 🧑‍⚖️ Against a manual audit | 10 checks that Keyur audited by hand | 60% agreement · kappa **0.45** · Keyur agreed with the reasoning on 8 of 10 | 🟡 moderate |
+| 🧪 Planted faults | Biased sample and flipped labels, 20 runs per cell | strongest faults caught in 100% and 100% of runs; moderate faults often missed | 🟡 strong faults only |
+| 📝 Prediction log faults | 5 broken-log scenarios | 5 caught · 0% false alarms on the clean log | 🟢 strong |
+| ✍️ LLM narrative | Sentences rejected by the number checker, 5 runs | 16.8% rejected, all for a number the model wrote | 🟢 guard works |
+
+![Headline results of the LLM stages](docs/img/scoreboard.png)
+
+![Planted faults: share of runs in which each check fails](docs/img/seeded_faults.png)
+
+More charts: [check results by status](docs/img/audit_status.png) · [requirements per article](docs/img/requirements_by_article.png) · [retrieval](docs/img/retrieval.png) · [agreement and kappa](docs/img/agreement_kappa.png) · [risk cases](docs/img/risk_cases.png)
+<!-- kp26:results:end -->
+
+## Quick start
+
+Python 3.11 or newer. macOS or Linux:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/keyur140/ai-audit-dissertation && cd ai-audit-dissertation
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+pytest                                          # the whole test suite, no API key needed
+python -m kp26kit status freeze/FREEZE.json     # MATCHES_FREEZE: you have the frozen state of the study
+streamlit run src/app/app.py                    # the app in your browser
 ```
 
 Windows (PowerShell):
@@ -39,15 +106,14 @@ Windows (PowerShell):
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+$env:PYTHONPATH = "src"
 ```
+
+The stages that call the LLM need an Anthropic API key. Copy [`.env.example`](.env.example) to `.env` and fill in `ANTHROPIC_API_KEY`. The `.env` file is git-ignored; never commit a key. Exact package versions of the last full test run are in [`requirements-lock.txt`](requirements-lock.txt).
 
 ## Run the pipeline
 
-All commands run from the project root with the virtual environment active. In PowerShell, set the import path once per session:
-
-```powershell
-$env:PYTHONPATH = "src"
-```
+All commands run from the project root with the virtual environment active.
 
 | Step | Command | Output |
 |---|---|---|
@@ -59,21 +125,68 @@ $env:PYTHONPATH = "src"
 | 5. Build the search index | `python -m regulation_mapper index` | `data/processed/chroma/` |
 | 6. Extract requirements (LLM) | `python -m regulation_mapper extract` | `results/requirements.json` |
 | 7. Classify the risk tier (LLM) | `python -m regulation_mapper classify` | `results/risk_classification.json` |
-| 8. Generate the report | `python -m reporting` | `reports/audit_report.md`, `.html`, `.pdf` |
+| 8. Generate the report | `python -m reporting` (add `--llm` for narrative sentences) | `reports/audit_report.md`, `.html`, `.pdf` |
 | 9. Open the app | `streamlit run src/app/app.py` | browser page |
 | 10. Run the evaluation | `python -m evaluation` (add `--llm` for the LLM stages) | `results/evaluation/` |
+| 11. Rebuild the results chapter | `python -m evaluation.results_chapter` | `docs/results_chapter/` |
+| 12. Rebuild this README's numbers and charts | `python tools/kp26_facts.py && python tools/make_visuals.py && python tools/make_docs.py` | `docs/kp26/`, `docs/img/`, `docs/RESULTS.md` |
 
-Steps 6 and 7 call the Anthropic API. Create a file named `.env` in the project root containing one line, `ANTHROPIC_API_KEY=...`. The file is git-ignored. Add `--llm` to step 8 to let the LLM write the report's narrative sentences.
+Step 2a stands in for the operator of a deployed system handing over its prediction log. The audit only reads that log; it never writes the log it checks. Notebooks 01 to 05 show each stage with explanations. Rerunning steps 6, 7 or 10 with `--llm` changes the frozen results: do it on a separate branch (see [Frozen state](#-frozen-state-and-how-to-check-it)).
 
-Step 2a stands in for the operator of a deployed system handing over its prediction log. The audit only reads that log; it never writes the log it checks. Without it, the record-keeping check reports "not measurable".
+## 🧊 Frozen state and how to check it
 
-Outputs from before the version 2 changes are kept in `reports/v1/` and `results/v1/`.
+The frozen state of the study is the git tag **`dissertation-results-v1`**. [`freeze/FREEZE.json`](freeze/FREEZE.json) fingerprints, with SHA-256 and a Merkle root, every file that produced or holds a result: `src/`, `tests/`, `data/gold/`, `data/processed/`, `regulations/`, `results/`, `reports/`, `docs/results_chapter/`, `notebooks/`, `requirements.txt` and `pyproject.toml`. A file changed, removed or added in those folders shows up at once:
 
-Run the tests with `pytest`.
+```bash
+python -m kp26kit status freeze/FREEZE.json      # MATCHES_FREEZE, or the list of what changed
+python -m kp26kit verify . --strict              # every tracked file against SHA256SUMS.txt
+python tools/make_docs.py --check                # every README and RESULTS number traced to a fact
+```
 
-Notebooks 01 to 04 show each stage with explanations. The first run of notebook 01 downloads the German Credit dataset from OpenML, so it needs an internet connection.
+CI runs all three, plus the tests, on every push. New experiments go on a branch, never on the frozen files.
 
-## Notes
+## Project layout
 
-- Never commit API keys. Put them in a `.env` file, which is git-ignored.
-- Write a short entry in `docs/research_log.md` after each work session.
+| Folder | What is there |
+|---|---|
+| `src/audit_runner/` | Technical checks: data quality, accuracy, fairness, robustness, explainability, record keeping, model card |
+| `src/regulation_mapper/` | Download, parsing and chunking of the regulations, retrieval, requirement extraction, risk tier, EU to UK comparison |
+| `src/reporting/` | Report templates, placeholders for numbers, optional narrative, verifier |
+| `src/app/` | Streamlit front end |
+| `src/evaluation/` | Evaluation harness, seeded faults, timer, results chapter |
+| `data/gold/` | The author's own labels: requirement sample, missed requirements, manual audit, retrieval questions, risk cases |
+| `data/processed/` | System profile, system description and model card facts |
+| `regulations/` | Raw downloads (byte-identical, hashed in `raw/manifest.json`), clean chunks and `SOURCES.md` |
+| `results/`, `reports/` | Frozen outputs; `v1/` folders keep version 1 for comparison; `withdrawn_ai_draft_gold/` keeps withdrawn results as a record |
+| `docs/` | Research log, results chapter tables and figures, [`RESULTS.md`](docs/RESULTS.md), charts, KP26 facts and traces |
+| `tools/` | KP26 tools: facts, charts, rendered documents |
+| `freeze/`, `SHA256SUMS.txt` | Freeze lock and file fingerprints |
+| `wiki/` | Pages for the GitHub wiki (synced by the `wiki-sync` workflow) |
+| `tests/` | pytest tests for everything in `src/` |
+
+## The KP26 habits in this project
+
+| Habit | Here |
+|---|---|
+| 🧊 Freeze first | Results frozen at `dissertation-results-v1`; `freeze/FREEZE.json` and `kp26kit status` ([`DEVIATIONS.md`](DEVIATIONS.md): the plan itself was not frozen before the run) |
+| 🎲 One master seed | `random_state` in `AuditConfig`, saved in every `audit_results.json`; sample seeds written in the research log |
+| 🔏 Fingerprint everything | `SHA256SUMS.txt`, `freeze/FREEZE.json`, `regulations/raw/manifest.json`, model fingerprints in every run |
+| 🧮 Code writes every number | Report numbers by placeholder (D19), results chapter by `evaluation.results_chapter`, README and `RESULTS.md` by `tools/make_docs.py` with a trace |
+| ✅ Proof it works first | Planted faults with a clean control run, a pytest suite for every stage, the verifier on every report |
+| 📢 Report everything | [`ISSUES.md`](ISSUES.md), [`DECISIONS.md`](DECISIONS.md), [`DEVIATIONS.md`](DEVIATIONS.md), withdrawn results kept and labelled |
+
+The item-by-item score against the KP26 checklist, with a pointer for every item, is in [`docs/KP26_CHECKLIST.md`](docs/KP26_CHECKLIST.md).
+
+## Limits
+
+The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, and the gold labels come from one person. The full register (L1 to L27) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
+
+## Cite
+
+See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
+
+> PATEL, K. S. (2026). *AUDIT-ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (software and results, tag `dissertation-results-v1`). KP26 Research Lab. https://github.com/keyur140/ai-audit-dissertation
+
+---
+
+<p align="center"><sub>AUDIT-ACT KP26 · KEYUR SHAILESHKUMAR PATEL · KP26 Research Lab · 2026</sub></p>

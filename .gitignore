@@ -31,3 +31,7 @@ results/deployment_logs/
 
 # Timer state for a running manual-audit session
 data/gold/.timer_running.json
+
+# Test and build caches
+.pytest_cache/
+*.egg-info/

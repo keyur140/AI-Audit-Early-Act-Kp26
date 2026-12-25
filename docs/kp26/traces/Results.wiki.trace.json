@@ -1,0 +1,162 @@
+[
+ {
+  "fact": "audit_checks",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 200,
+  "end": 202
+ },
+ {
+  "fact": "audit_pass",
+  "spec": "",
+  "value": 19,
+  "shown": "19",
+  "start": 218,
+  "end": 220
+ },
+ {
+  "fact": "audit_needs_review",
+  "spec": "",
+  "value": 13,
+  "shown": "13",
+  "start": 227,
+  "end": 229
+ },
+ {
+  "fact": "audit_fail",
+  "spec": "",
+  "value": 1,
+  "shown": "1",
+  "start": 244,
+  "end": 245
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 280,
+  "end": 283
+ },
+ {
+  "fact": "gold_precision",
+  "spec": ".1%",
+  "value": 0.925,
+  "shown": "92.5%",
+  "start": 308,
+  "end": 313
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 317,
+  "end": 319
+ },
+ {
+  "fact": "ext_hallucination",
+  "spec": ".1%",
+  "value": 0.0,
+  "shown": "0.0%",
+  "start": 343,
+  "end": 347
+ },
+ {
+  "fact": "ext_runs",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 369,
+  "end": 370
+ },
+ {
+  "fact": "gold_testability_kappa",
+  "spec": ".2f",
+  "value": 0.008317929759704242,
+  "shown": "0.01",
+  "start": 407,
+  "end": 411
+ },
+ {
+  "fact": "ret_mrr",
+  "spec": ".2f",
+  "value": 0.7142857142857143,
+  "shown": "0.71",
+  "start": 456,
+  "end": 460
+ },
+ {
+  "fact": "ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 464,
+  "end": 465
+ },
+ {
+  "fact": "risk_accuracy",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 492,
+  "end": 495
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 508,
+  "end": 510
+ },
+ {
+  "fact": "risk_runs",
+  "spec": "",
+  "value": 3,
+  "shown": "3",
+  "start": 518,
+  "end": 519
+ },
+ {
+  "fact": "manual_agreement",
+  "spec": ".0%",
+  "value": 0.6,
+  "shown": "60%",
+  "start": 544,
+  "end": 547
+ },
+ {
+  "fact": "manual_kappa",
+  "spec": ".2f",
+  "value": 0.4520547945205479,
+  "shown": "0.45",
+  "start": 565,
+  "end": 569
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 573,
+  "end": 575
+ },
+ {
+  "fact": "fault_logging_detected",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 611,
+  "end": 612
+ },
+ {
+  "fact": "fault_logging_scenarios",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 616,
+  "end": 617
+ }
+]

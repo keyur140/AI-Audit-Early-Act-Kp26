@@ -1,0 +1,65 @@
+# AUDIT-ACT KP26: tests and KP26 checks on every push and pull request (powers the "tests" badge).
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID 0009-0008-5261-043X. SPDX-License-Identifier: AGPL-3.0-only
+# Needs no API key: the LLM stages are tested with a fake LLM, and the frozen results are only read.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kp26:
+    name: KP26 checks (checksums, traced numbers, freeze)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install kp26kit
+        run: pip install "git+https://github.com/keyur140/kp26-method@v1.2.3"
+      - name: Every tracked file matches SHA256SUMS.txt
+        run: python -m kp26kit verify . --strict && sha256sum -c --quiet SHA256SUMS.txt
+      - name: Every number in the README, RESULTS and wiki is traced to a fact from results/
+        run: python tools/make_docs.py --check
+      - name: The tag dissertation-results-v1 still matches freeze/FREEZE.json
+        run: |
+          git worktree add --detach /tmp/frozen dissertation-results-v1
+          cp freeze/FREEZE.json /tmp/frozen/FREEZE.json
+          python -m kp26kit status FREEZE.json --root /tmp/frozen
+      - name: State of main against the freeze (report only; work continues on main)
+        run: |
+          { echo "### main against freeze/FREEZE.json"; echo '```'; python -m kp26kit status freeze/FREEZE.json || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  pytest:
+    name: tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install (CPU-only PyTorch first, to keep the install small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q

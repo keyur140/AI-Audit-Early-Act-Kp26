@@ -1,0 +1,338 @@
+[
+ {
+  "fact": "audit_checks",
+  "spec": "",
+  "value": 33,
+  "shown": "33",
+  "start": 476,
+  "end": 478
+ },
+ {
+  "fact": "audit_models",
+  "spec": "",
+  "value": 2,
+  "shown": "2",
+  "start": 509,
+  "end": 510
+ },
+ {
+  "fact": "data_train_rows",
+  "spec": "",
+  "value": 800,
+  "shown": "800",
+  "start": 534,
+  "end": 537
+ },
+ {
+  "fact": "data_test_rows",
+  "spec": "",
+  "value": 200,
+  "shown": "200",
+  "start": 551,
+  "end": 554
+ },
+ {
+  "fact": "audit_pass",
+  "spec": "",
+  "value": 19,
+  "shown": "19",
+  "start": 568,
+  "end": 570
+ },
+ {
+  "fact": "audit_needs_review",
+  "spec": "",
+  "value": 13,
+  "shown": "13",
+  "start": 578,
+  "end": 580
+ },
+ {
+  "fact": "audit_fail",
+  "spec": "",
+  "value": 1,
+  "shown": "1",
+  "start": 596,
+  "end": 597
+ },
+ {
+  "fact": "req_extracted",
+  "spec": "",
+  "value": 120,
+  "shown": "120",
+  "start": 654,
+  "end": 657
+ },
+ {
+  "fact": "req_first_article",
+  "spec": "",
+  "value": 9,
+  "shown": "9",
+  "start": 685,
+  "end": 686
+ },
+ {
+  "fact": "req_last_article",
+  "spec": "",
+  "value": 15,
+  "shown": "15",
+  "start": 690,
+  "end": 692
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 707,
+  "end": 709
+ },
+ {
+  "fact": "gold_precision",
+  "spec": ".1%",
+  "value": 0.925,
+  "shown": "92.5%",
+  "start": 732,
+  "end": 737
+ },
+ {
+  "fact": "gold_precision_lo",
+  "spec": ".1%",
+  "value": 0.8013546984090248,
+  "shown": "80.1%",
+  "start": 761,
+  "end": 766
+ },
+ {
+  "fact": "gold_precision_hi",
+  "spec": ".1%",
+  "value": 0.9741644432281419,
+  "shown": "97.4%",
+  "start": 770,
+  "end": 775
+ },
+ {
+  "fact": "ext_runs",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 858,
+  "end": 859
+ },
+ {
+  "fact": "ext_hallucination",
+  "spec": ".1%",
+  "value": 0.0,
+  "shown": "0.0%",
+  "start": 869,
+  "end": 873
+ },
+ {
+  "fact": "ext_unverifiable",
+  "spec": ".1%",
+  "value": 0.02188007466716793,
+  "shown": "2.2%",
+  "start": 887,
+  "end": 891
+ },
+ {
+  "fact": "gold_testability_n",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 975,
+  "end": 977
+ },
+ {
+  "fact": "gold_testability_agree",
+  "spec": ".1%",
+  "value": 0.21621621621621623,
+  "shown": "21.6%",
+  "start": 993,
+  "end": 998
+ },
+ {
+  "fact": "gold_testability_kappa",
+  "spec": ".2f",
+  "value": 0.008317929759704242,
+  "shown": "0.01",
+  "start": 1017,
+  "end": 1021
+ },
+ {
+  "fact": "ret_questions",
+  "spec": "",
+  "value": 7,
+  "shown": "7",
+  "start": 1068,
+  "end": 1069
+ },
+ {
+  "fact": "ret_mrr",
+  "spec": ".2f",
+  "value": 0.7142857142857143,
+  "shown": "0.71",
+  "start": 1106,
+  "end": 1110
+ },
+ {
+  "fact": "ret_hit1",
+  "spec": ".0%",
+  "value": 0.5714285714285714,
+  "shown": "57%",
+  "start": 1135,
+  "end": 1138
+ },
+ {
+  "fact": "ret_hit3",
+  "spec": ".0%",
+  "value": 0.8571428571428571,
+  "shown": "86%",
+  "start": 1154,
+  "end": 1157
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1202,
+  "end": 1204
+ },
+ {
+  "fact": "risk_runs",
+  "spec": "",
+  "value": 3,
+  "shown": "3",
+  "start": 1213,
+  "end": 1214
+ },
+ {
+  "fact": "risk_accuracy",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 1231,
+  "end": 1234
+ },
+ {
+  "fact": "risk_stable",
+  "spec": ".0%",
+  "value": 1.0,
+  "shown": "100%",
+  "start": 1248,
+  "end": 1252
+ },
+ {
+  "fact": "risk_ungrounded",
+  "spec": ".0%",
+  "value": 0.0,
+  "shown": "0%",
+  "start": 1286,
+  "end": 1288
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1344,
+  "end": 1346
+ },
+ {
+  "fact": "manual_agreement",
+  "spec": ".0%",
+  "value": 0.6,
+  "shown": "60%",
+  "start": 1383,
+  "end": 1386
+ },
+ {
+  "fact": "manual_kappa",
+  "spec": ".2f",
+  "value": 0.4520547945205479,
+  "shown": "0.45",
+  "start": 1407,
+  "end": 1411
+ },
+ {
+  "fact": "manual_reason_yes",
+  "spec": "",
+  "value": 8,
+  "shown": "8",
+  "start": 1451,
+  "end": 1452
+ },
+ {
+  "fact": "manual_compared",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 1456,
+  "end": 1458
+ },
+ {
+  "fact": "fault_biased_sample_runs",
+  "spec": "",
+  "value": 20,
+  "shown": "20",
+  "start": 1529,
+  "end": 1531
+ },
+ {
+  "fact": "fault_biased_sample_best_detection",
+  "spec": ".0%",
+  "value": 1.0,
+  "shown": "100%",
+  "start": 1575,
+  "end": 1579
+ },
+ {
+  "fact": "fault_degraded_accuracy_best_detection",
+  "spec": ".0%",
+  "value": 1.0,
+  "shown": "100%",
+  "start": 1584,
+  "end": 1588
+ },
+ {
+  "fact": "fault_logging_scenarios",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 1680,
+  "end": 1681
+ },
+ {
+  "fact": "fault_logging_detected",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 1705,
+  "end": 1706
+ },
+ {
+  "fact": "fault_logging_clean_false_alarm",
+  "spec": ".0%",
+  "value": 0.0,
+  "shown": "0%",
+  "start": 1716,
+  "end": 1718
+ },
+ {
+  "fact": "narr_runs",
+  "spec": "",
+  "value": 5,
+  "shown": "5",
+  "start": 1825,
+  "end": 1826
+ },
+ {
+  "fact": "narr_rejection",
+  "spec": ".1%",
+  "value": 0.1681159420289855,
+  "shown": "16.8%",
+  "start": 1834,
+  "end": 1839
+ }
+]
