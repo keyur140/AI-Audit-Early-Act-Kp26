@@ -4,6 +4,9 @@
   "name": "AI AUDIT ACT KP26",
   "description": "An LLM-based pipeline that turns Articles 9 to 15 of the EU AI Act (as published on 12 July 2024) into a checklist with checked quotations, runs technical checks on two credit-scoring models, compares the duties with UK expectations and writes an audit report, evaluated against the author's own labels, a hand-made audit and planted faults.",
   "codeRepository": "https://github.com/keyur140/AI-Audit-Early-Act-Kp26",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "identifier": "https://doi.org/10.17605/OSF.IO/8AP4S",
   "license": "https://spdx.org/licenses/AGPL-3.0-only.html",
   "author": {
     "@type": "Person",
@@ -24,6 +27,7 @@
   "programmingLanguage": "Python",
   "runtimePlatform": "Python 3.11 or newer",
   "relatedLink": [
+    "https://keyur140.github.io/AI-Audit-Early-Act-Kp26/",
     "https://github.com/keyur140/kp26-method"
   ]
 }

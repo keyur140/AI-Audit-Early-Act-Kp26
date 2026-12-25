@@ -1,10 +1,8 @@
-[![OSF DOI](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F8AP4S-blue)](https://doi.org/10.17605/OSF.IO/8AP4S)  
-
-**OSF results deposit, not preregistration:** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S) · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki) 
-
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AI%20AUDIT%20ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AI AUDIT ACT KP26" width="100%"/>
 </p>
+
+**Results deposit on OSF (not a preregistration):** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S) · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki)
 
 # AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
 
@@ -17,6 +15,7 @@
 
 **Licence:** code AGPL-3.0-only ([`LICENSE`](LICENSE)) or a paid commercial licence ([`COMMERCIAL.md`](COMMERCIAL.md)); documents, figures, results and the author's gold labels CC BY 4.0 ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)). The regulation texts and the dataset keep their own terms ([`NOTICE.md`](NOTICE.md)). **Not legal advice.**
 
+[![OSF DOI](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F8AP4S-257de0)](https://doi.org/10.17605/OSF.IO/8AP4S)
 ![Status](https://img.shields.io/badge/results-frozen%20(dissertation--results--v1)-257de0)
 ![Python](https://img.shields.io/badge/python-3.11%2B-257de0)
 [![Read the guided tour](https://img.shields.io/badge/start%20here-guided%20tour-f47230)](docs/GUIDE.md)
@@ -246,7 +245,7 @@ The prototype gives technical evidence, not a legal opinion. It was tested on on
 
 See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (software and results, tag `dissertation-results-v1`). KP26 Research Lab. https://github.com/keyur140/AI-Audit-Early-Act-Kp26
+> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (version 1.0.0; results frozen at the tag `dissertation-results-v1`). KP26 Research Lab. https://doi.org/10.17605/OSF.IO/8AP4S
 
 ---
 

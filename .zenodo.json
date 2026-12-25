@@ -23,8 +23,14 @@
     {
       "identifier": "https://github.com/keyur140/AI-Audit-Early-Act-Kp26",
       "relation": "isSupplementTo",
-      "scheme": "url"}, {"identifier": "10.17605/OSF.IO/8AP4S", "relation": "isSupplementedBy", "scheme": "doi"
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.17605/OSF.IO/8AP4S",
+      "relation": "isSupplementedBy",
+      "scheme": "doi"
     }
   ],
-  "access_right": "open", "version": "1.0.0"
+  "access_right": "open",
+  "version": "1.0.0"
 }

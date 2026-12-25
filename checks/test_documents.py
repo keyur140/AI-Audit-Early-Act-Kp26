@@ -151,6 +151,26 @@ class SameStory(unittest.TestCase):
             for name, value in s["numbers"].items():
                 self.assertEqual(FACTS[f"pub_{s['id']}_{name}"], value)
 
+    def test_the_live_page_shows_the_facts(self):
+        page = re.sub(r"<(style|script).*?</\1>|<[^>]+>", " ", (ROOT / "docs" / "index.html").read_text(encoding="utf-8"), flags=re.S)
+        page, f = re.sub(r"\s+", " ", page), FACTS
+        for text in (f"{f['gold_right']}/{f['gold_req_judged']} real duties", f"({f['gold_right'] / f['gold_req_judged']:.1%})",
+                     f"{f['gold_testability_right']}/{f['gold_testability_n']} testability", f"{f['manual_right']}/{f['manual_compared']} same verdict",
+                     f"kappa {f['manual_kappa']:.2f}", f"{f['uk_align']} · {f['uk_differ']} · {f['uk_none']} EU beside UK, of {f['uk_mapped']} duties",
+                     f"{f['cov_with_evidence']} of {f['cov_applicable']} applicable duties have some automated evidence; {f['cov_no_evidence']} have none",
+                     f"{f['audit_pass']} checks pass, {f['audit_needs_review']} need review, {f['audit_fail']} fails",
+                     f"{f['law_touched']} of {f['gold_req_extracted']} requirements", f"{f['frozen_files']} files frozen"):
+            self.assertIn(text, page)
+
+    def test_one_osf_doi_everywhere(self):
+        doi = re.search(r'^doi: "(.+)"$', LIVE["CITATION.cff"], re.M)[1]
+        texts = {**LIVE, "docs/index.html": (ROOT / "docs" / "index.html").read_text(encoding="utf-8")}
+        for name, text in texts.items():
+            for found in re.findall(r"10\.17605/OSF\.IO/\w+", text, re.I):
+                self.assertEqual(found, doi, name)
+        for name in ("README.md", "wiki/Home.md", "wiki/How-to-cite.md", ".zenodo.json", "codemeta.json", "docs/index.html"):
+            self.assertIn(doi, texts[name], name)
+
 
 if __name__ == "__main__":
     unittest.main()
