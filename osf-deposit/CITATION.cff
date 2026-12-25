@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations"
+type: software
+version: dissertation-results-v1
+date-released: 2026-10-23
+license:
+  - AGPL-3.0-only
+  - CC-BY-4.0
+repository-code: "https://github.com/keyur140/AI-Audit-Early-Act-Kp26"
+authors:
+  - given-names: "KEYUR SHAILESHKUMAR"
+    family-names: "PATEL"
+    orcid: "https://orcid.org/0009-0008-5261-043X"
+    affiliation: "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; KP26 Research Lab, London, UK"
+    email: "kp26.research.lab@gmail.com"
+abstract: >-
+  A KP26 Research Lab study. Conducted independently; not an official Brunel University London project.
+  An LLM-based pipeline downloads the official texts, extracts the requirements of Articles 9 to 15 of the EU AI
+  Act (as published on 12 July 2024) with verbatim, checked citations, classifies the risk tier of an AI system, runs technical checks (data
+  quality, accuracy, fairness, robustness, explainability, record keeping) on a credit-scoring model, maps each
+  EU requirement to UK principles-based expectations, and writes an audit report whose numbers are inserted by
+  code. The pipeline is evaluated against the author's own labels, a manual audit and planted faults. Developed
+  with help from an AI assistant (Claude, by Anthropic) under the author's direction.
+keywords:
+  - EU AI Act
+  - AI auditing
+  - large language models
+  - retrieval-augmented generation
+  - algorithmic fairness
+  - AI regulation
+  - UK AI regulation
+  - reproducibility
