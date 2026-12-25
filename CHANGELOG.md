@@ -7,6 +7,7 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
 
 ## 2026-12-25: every page compared with every other (frozen code, data and results unchanged)
 - [`docs/LABELS.md`](docs/LABELS.md): the author's label files as they are now. It replaces the frozen, outdated `data/gold/README.md` (ISSUES #18).
+- [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) now also shows seven published sources with dates and links (`docs/kp26/published_benchmarks.json`).
 - `checks/test_documents.py`: CI now compares titles, identifiers, links, issue numbers and counts across all pages (ISSUES #25).
 - Corrected: commands on the wiki page about the frozen state (ISSUES #23), a rounding (ISSUES #24), what the study had said about later changes
   of the law (ISSUES #16). The version of the law is now named on the results page, the wiki and in the citation file.

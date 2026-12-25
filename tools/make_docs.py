@@ -50,14 +50,14 @@ BLOCKS = [
 ]
 ALLOWED = ["95%"]   # the confidence level written in labels ("95% Wilson interval")
 
-# Numbers that are names, not results: articles, laws, dates, years of cited papers, versions, model names, ids, web addresses and hashes.
+# Numbers that are names, not results: papers and their tables, articles, laws, dates, years of cited papers, versions, model names, ids, web addresses and hashes.
 # They are hidden before the check, so that every other number still has to come from a fact.
 MONTH = "(?:January|February|March|April|May|June|July|August|September|October|November|December)"
 POINT = r"\d+[a-z]?(?:\(\w+\))*"
 LABELS = re.compile("|".join([
     rf"\b(?:Articles?|Arts?\.) {POINT}(?:(?:, | to | and | or ){POINT})*", r"\(EU\) \d{4}/\d+",
     rf"\b(?:\d{{1,2}} )?{MONTH} \d{{4}}\b", r"\b\d{4}-\d{4}-\d{4}-\d{3}[\dX]\b", r"\b\d{4}-\d{2}-\d{2}\b", r"\bSHA-256\b", r"\bv\d+(?:\.\d+)+\b", r"\bPython \d\.\d+",
-    r"\b(?:REQ|RQ|RC|UKP)-[\d-]+\b", r"https?://[^\s)>\]]+", r"\b(?=[0-9]*[a-f])[0-9a-f]{7,64}\b", r"\bAGPL-3\.0", r"\b\d\d_\w+\.ipynb", r"\bCC BY 4\.0", r"\b\d_[A-Z]\w+\.pdf", r"\bclaude-[a-z]+-[\d-]+\b", r"\(\d{4}\)", r"\bof 20\d\d\b", r"\bin 20\d\d\b"]))
+    r"\b(?:REQ|RQ|RC|UKP)-[\d-]+\b", r"https?://[^\s)>\]]+", r"\b(?=[0-9]*[a-f])[0-9a-f]{7,64}\b", r"\barXiv:\d{4}\.\d{4,5}", r"\bdoi:10\.\S+", r"\bTable \d+\b", r"\bVol-\d+\b", r"\bversion \d\b", r"\bAGPL-3\.0", r"\b\d\d_\w+\.ipynb", r"\bCC BY 4\.0", r"\b\d_[A-Z]\w+\.pdf", r"\bclaude-[a-z]+-[\d-]+\b", r"\(\d{4}\)", r"\bof 20\d\d\b", r"\bin 20\d\d\b"]))
 
 
 def hide_labels(text: str, trace: list[dict]) -> str:

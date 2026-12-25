@@ -1,0 +1,70 @@
+{
+ "read_on": "2026-12-25",
+ "how": "Read on the papers' own pages (stored web copies) with the help of an AI reading tool, the tables of the first two twice. Context only: no paper used our questions, cases or labels.",
+ "sources": [
+  {
+   "id": "risk",
+   "authors": "Davvetas, Papademas, Ziouvelou, Karkaletsis",
+   "title": "AI Act Evaluation Benchmark: An Open, Transparent, and Reproducible Evaluation Dataset for NLP and RAG Systems",
+   "published": "2026-03-10",
+   "where": "arXiv:2603.09435, Table 4 (weighted average)",
+   "url": "https://arxiv.org/abs/2603.09435",
+   "numbers": {"scenarios": 339, "recall": 0.71, "f1": 0.69, "recall_lowest_class": 0.29, "recall_highest_class": 0.89}
+  },
+  {
+   "id": "aireg",
+   "authors": "Marino, Hunter, Schnabl, Jamali, Kalpakos, Kashyap, Hinton, Hanson, Nazir, Steffek, Wen, Lane",
+   "title": "AIReg-Bench: Benchmarking Language Models That Assess AI Regulation Compliance",
+   "published": "2026-02-07",
+   "where": "arXiv:2510.01474 version 3, Table 2 (quadratically weighted kappa)",
+   "url": "https://arxiv.org/abs/2510.01474",
+   "numbers": {"excerpts": 120, "models": 10, "kappa_lowest": 0.624, "kappa_highest": 0.863}
+  },
+  {
+   "id": "gdpr",
+   "authors": "Abualhaija, Ceci, Sannier, Bianculli, Lannier, Siclari, Voordeckers, Tosza",
+   "title": "LLM-assisted Extraction of Regulatory Requirements: A Case Study on the GDPR",
+   "published": "2025-09",
+   "where": "33rd IEEE International Requirements Engineering Conference, doi:10.1109/RE63999.2025.00023 (right of access)",
+   "url": "https://orbilu.uni.lu/handle/10993/65265",
+   "numbers": {"right": 18, "judged": 22, "share": 0.818},
+   "note": "The two copies we read give different figures for the second right in the paper, so it is left out."
+  },
+  {
+   "id": "lookup",
+   "authors": "Chowdhury, De Lazzari, Scantamburlo, Falcarin",
+   "title": "Retrieval-Augmented Question Answering using the EU AI Act",
+   "published": "2026-11-26",
+   "where": "EKAW 2026 Satellite Events, CEUR-WS Vol-4340, Table 1",
+   "url": "https://ceur-ws.org/Vol-4340/paper15.pdf",
+   "numbers": {"questions": 10, "right_standard": 5, "right_guided": 3}
+  },
+  {
+   "id": "answers",
+   "authors": "Virgolin, Haszprunar, Regenold",
+   "title": "Are LLM Assistants Regulatory Ready? Answers from regenold's 2026 EU AI Act Q&A Challenge",
+   "published": "2026-11-04",
+   "where": "arXiv:2611.04546, Table 3 (strict answer correctness, easy and hard mode)",
+   "url": "https://arxiv.org/abs/2611.04546",
+   "numbers": {"questions": 110, "systems": 8, "lowest": 0.618, "highest": 0.903}
+  },
+  {
+   "id": "tools",
+   "authors": "Magesh, Surani, Dahl, Suzgun, Manning, Ho",
+   "title": "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools",
+   "published": "2025-04-23",
+   "where": "Journal of Empirical Legal Studies, doi:10.1111/jels.12413",
+   "url": "https://doi.org/10.1111/jels.12413",
+   "numbers": {"queries": 202, "lowest": 0.17, "highest": 0.34}
+  },
+  {
+   "id": "credit",
+   "authors": "Gonsalves",
+   "title": "Different Approaches of Machine Learning Models in Credit Risk: A Case Study on Default on Credit Cards",
+   "published": "2022-11",
+   "where": "Master's dissertation, NOVA IMS, Table 17 (South German Credit, a corrected version of the same data)",
+   "url": "https://run.unl.pt/bitstreams/26ca20c1-f5a5-4a58-9acb-eae386facdfd/download",
+   "numbers": {"rows": 1000, "lr_accuracy": 0.748, "rf_accuracy": 0.76}
+  }
+ ]
+}

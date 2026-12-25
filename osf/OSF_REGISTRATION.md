@@ -61,7 +61,7 @@ The study read the Act as first published. Regulation (EU) 2026/1744 changed par
 
 ADDED AFTER THE RESULTS WERE KNOWN
 
-Comparisons with simple baselines, a robustness page, a second checker with its own formulas, 1,144 planted changes to the saved evidence, and the check for changes in the law. They change no frozen file and are labelled in the documents.
+Comparisons with simple baselines and with seven published sources, a robustness page, a second checker with its own formulas, 1,144 planted changes to the saved evidence, and the check for changes in the law. They change no frozen file and are labelled in the documents.
 
 HOW TO CHECK IT
 

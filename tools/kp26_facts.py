@@ -318,6 +318,7 @@ def build() -> dict:
     f.update(attack_facts())
 
     f.update(benchmarks.build())
+    f.update(benchmarks.published())
     for bench, reported in (("risk", "risk_accuracy"), ("testability", "gold_testability_agree"), ("manual", "manual_agreement")):
         if abs(f[f"bench_{bench}_score"] - f[reported]) > 1e-9:      # recounted from the raw rows, not copied
             raise SystemExit(f"{bench}: the recount from the raw rows does not match the reported result")

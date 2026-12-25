@@ -102,6 +102,8 @@ The EU AI Act sets legal duties for high-risk AI systems (risk management, data 
 
 **Against simple baselines** (chosen after the freeze, so context rather than a test): risk tier 70% against 40% for always giving the most common label · retrieval MRR 0.71 against 0.50 for keyword search · manual-audit agreement 60% against 50% · testability labels 21.6% against 62.2%, **worse than the baseline**. The question sets are small and the intervals wide: see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
+**Beside published work** (other data and rules, so not a ranking): risk level 70% here and 71% in a published AI Act benchmark (March 2026) · agreement with a person, kappa 0.45 here and weighted kappa 0.62 to 0.86 with three legal experts per text (February 2026). Seven sources with dates and links: [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md#second-beside-published-results).
+
 ![Exam results, one dot per answer](docs/img/exam_results.png)
 
 ![How well each stage did](docs/img/scoreboard.png)
@@ -189,7 +191,7 @@ CI runs all of them, the tests and the attack tests on every push. New experimen
 |---|---|
 | 📄 [All main pages as PDF](docs/pdf/) | To read offline, print or share |
 | [Guided tour](docs/GUIDE.md) | What is this, from easy words to the details |
-| [Results](docs/RESULTS.md) · [Benchmarks](docs/BENCHMARKS.md) | What came out, and is it better than a very simple method? |
+| [Results](docs/RESULTS.md) · [Benchmarks](docs/BENCHMARKS.md) | What came out, is it better than a very simple method, and what did others publish? |
 | [Claims](docs/CLAIMS.md) · [Robustness](docs/ROBUSTNESS.md) | What may I conclude, and how solid is it? |
 | [Attack tests](docs/ATTACKS.md) · [Threat model](docs/THREAT_MODEL.md) | Would a mistake or a fake be noticed? |
 | [The author's labels](docs/LABELS.md) | Who wrote the right answers, and how? |

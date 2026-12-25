@@ -140,6 +140,17 @@ class SameStory(unittest.TestCase):
         self.assertIn("data/gold/README.md", PAGES["docs/LABELS.md"])
         self.assertIn("docs/LABELS.md", PAGES["README.md"])
 
+    def test_every_published_number_has_a_source_on_the_page(self):
+        saved = json.loads((ROOT / "docs" / "kp26" / "published_benchmarks.json").read_text(encoding="utf-8"))
+        page = PAGES["docs/BENCHMARKS.md"]
+        for s in saved["sources"]:
+            doi = re.search(r"doi:(10\.[^\s,]+)", s["where"])
+            self.assertIn(f"https://doi.org/{doi[1]}" if doi else s["url"], page, s["id"])
+            self.assertIn(s["authors"].split(",")[0], page, s["id"])
+            self.assertRegex(s["published"], r"^20\d\d-\d\d")
+            for name, value in s["numbers"].items():
+                self.assertEqual(FACTS[f"pub_{s['id']}_{name}"], value)
+
 
 if __name__ == "__main__":
     unittest.main()

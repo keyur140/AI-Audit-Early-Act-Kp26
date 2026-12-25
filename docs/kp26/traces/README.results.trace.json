@@ -470,5 +470,45 @@
   "shown": "62.2%",
   "start": 2760,
   "end": 2765
+ },
+ {
+  "fact": "risk_accuracy",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 2976,
+  "end": 2979
+ },
+ {
+  "fact": "pub_risk_recall",
+  "spec": ".0%",
+  "value": 0.71,
+  "shown": "71%",
+  "start": 2989,
+  "end": 2992
+ },
+ {
+  "fact": "manual_kappa",
+  "spec": ".2f",
+  "value": 0.4520547945205479,
+  "shown": "0.45",
+  "start": 3071,
+  "end": 3075
+ },
+ {
+  "fact": "pub_aireg_kappa_lowest",
+  "spec": ".2f",
+  "value": 0.624,
+  "shown": "0.62",
+  "start": 3100,
+  "end": 3104
+ },
+ {
+  "fact": "pub_aireg_kappa_highest",
+  "spec": ".2f",
+  "value": 0.863,
+  "shown": "0.86",
+  "start": 3108,
+  "end": 3112
  }
 ]

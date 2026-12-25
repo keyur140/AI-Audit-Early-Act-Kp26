@@ -324,15 +324,15 @@
   "spec": ",",
   "value": 1144,
   "shown": "1,144",
-  "start": 5403,
-  "end": 5408
+  "start": 5436,
+  "end": 5441
  },
  {
   "fact": "frozen_files",
   "spec": "",
   "value": 243,
   "shown": "243",
-  "start": 5566,
-  "end": 5569
+  "start": 5599,
+  "end": 5602
  }
 ]

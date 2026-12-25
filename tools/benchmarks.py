@@ -13,6 +13,8 @@ preregistered test. They only read the frozen files and call no LLM:
 - BM25 keyword search with its usual settings (k1 = 1.5, b = 0.75, not tuned) over the same passages as the retriever;
 - the chance that a random order of those passages puts a right one in the top three.
 
+The results of other papers are context as well. They are kept with their sources in docs/kp26/published_benchmarks.json.
+
 `tools/kp26_facts.py` adds the numbers to docs/kp26/facts.json; `tools/make_docs.py` renders docs/BENCHMARKS.md.
 """
 from __future__ import annotations
@@ -129,6 +131,12 @@ def build() -> dict[str, float]:
     f |= label_facts("manual", [r["manual_status"] for r in manual],
                      sum(status[r["result_id"]] == r["manual_status"] for r in manual))
     return f
+
+
+def published() -> dict:
+    """Numbers from other people's papers, typed once in docs/kp26/published_benchmarks.json with their source."""
+    saved = json.loads((ROOT / "docs" / "kp26" / "published_benchmarks.json").read_text(encoding="utf-8"))
+    return {f"pub_{s['id']}_{name}": value for s in saved["sources"] for name, value in s["numbers"].items()}
 
 
 if __name__ == "__main__":

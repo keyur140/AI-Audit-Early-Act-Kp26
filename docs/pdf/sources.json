@@ -1,8 +1,8 @@
 {
  "docs/pdf/1_Guided_Tour.pdf": {
-  "pdf": "1437074be5861fd797f0377e57881b02dc0b3b86fb341fd63840f60637f4a537",
+  "pdf": "6e8ff0767df3170bfa22fbc9804204a9698511df640f12a80d7aa1cd81bce82c",
   "sources": {
-   "docs/GUIDE.md": "a6543da65a017647e792c06edf1b1caec885a96100076b9e25c6c30c8f1fcf69",
+   "docs/GUIDE.md": "78032adf68b23df1b62b1b3ef2ba3ac602ff5f8a655de8e351bb0cd68f4b1045",
    "docs/img/audit_status.png": "69a37cf8195e985c2ba27e79e1aab41bca39d924c46685449a12adfb105fb201",
    "docs/img/coverage.png": "c2c10c5f5e48e8873d6f99350e3c95706b0fc5dece6976a6e01a628e23fcc565",
    "docs/img/exam_results.png": "cee1042b0275c1c13ee48f5f5d243efb9cf2e8a6c519208c4b440fd00522d9d9",
@@ -37,9 +37,9 @@
   }
  },
  "docs/pdf/4_Benchmarks.pdf": {
-  "pdf": "3c0506d15b1d75a534692130661203d43ac8718d2257614b3928498689e943e0",
+  "pdf": "a3ce02dcedfb09fb164f4552544d2bcd441702a3fe69e8b3a5d1af2583aaeb0e",
   "sources": {
-   "docs/BENCHMARKS.md": "c982322296283e42c02de3c8f4ccd076a6ef290d848a495ebc748e8155517267",
+   "docs/BENCHMARKS.md": "403712a933d6576f1ee4444abbe64529c6e61f5b046d3fa9fd13bde5cae73c1f",
    "docs/img/benchmarks.png": "65b3e6493ae640e3ac8443dd173af7535c98b2a67ebcc7349bff035e22d1e916"
   }
  },

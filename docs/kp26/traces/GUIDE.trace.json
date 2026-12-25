@@ -356,295 +356,295 @@
   "spec": "",
   "value": 33,
   "shown": "33",
-  "start": 10122,
-  "end": 10124
+  "start": 10456,
+  "end": 10458
  },
  {
   "fact": "audit_models",
   "spec": "",
   "value": 2,
   "shown": "2",
-  "start": 10155,
-  "end": 10156
+  "start": 10489,
+  "end": 10490
  },
  {
   "fact": "reg_passages",
   "spec": ",",
   "value": 1651,
   "shown": "1,651",
-  "start": 10435,
-  "end": 10440
+  "start": 10769,
+  "end": 10774
  },
  {
   "fact": "reg_passages_eu",
   "spec": "",
   "value": 979,
   "shown": "979",
-  "start": 10451,
-  "end": 10454
+  "start": 10785,
+  "end": 10788
  },
  {
   "fact": "reg_passages_uk",
   "spec": "",
   "value": 231,
   "shown": "231",
-  "start": 10469,
-  "end": 10472
+  "start": 10803,
+  "end": 10806
  },
  {
   "fact": "reg_passages_ico",
   "spec": "",
   "value": 441,
   "shown": "441",
-  "start": 10501,
-  "end": 10504
+  "start": 10835,
+  "end": 10838
  },
  {
   "fact": "reg_passages_in_scope",
   "spec": "",
   "value": 42,
   "shown": "42",
-  "start": 10528,
-  "end": 10530
+  "start": 10862,
+  "end": 10864
  },
  {
   "fact": "ret_mrr",
   "spec": ".2f",
   "value": 0.7142857142857143,
   "shown": "0.71",
-  "start": 10667,
-  "end": 10671
+  "start": 11001,
+  "end": 11005
  },
  {
   "fact": "ret_questions",
   "spec": "",
   "value": 7,
   "shown": "7",
-  "start": 10675,
-  "end": 10676
+  "start": 11009,
+  "end": 11010
  },
  {
   "fact": "bench_ret_bm25_mrr",
   "spec": ".2f",
   "value": 0.5,
   "shown": "0.50",
-  "start": 10721,
-  "end": 10725
+  "start": 11055,
+  "end": 11059
  },
  {
   "fact": "ext_runs",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 10934,
-  "end": 10935
+  "start": 11268,
+  "end": 11269
  },
  {
   "fact": "ext_per_run_min",
   "spec": ".0f",
   "value": 117.0,
   "shown": "117",
-  "start": 10942,
-  "end": 10945
+  "start": 11276,
+  "end": 11279
  },
  {
   "fact": "ext_per_run_max",
   "spec": ".0f",
   "value": 121.0,
   "shown": "121",
-  "start": 10949,
-  "end": 10952
+  "start": 11283,
+  "end": 11286
  },
  {
   "fact": "cov_quote_too_short",
   "spec": "",
   "value": 3,
   "shown": "3",
-  "start": 11112,
-  "end": 11113
+  "start": 11446,
+  "end": 11447
  },
  {
   "fact": "req_extracted",
   "spec": "",
   "value": 120,
   "shown": "120",
-  "start": 11117,
-  "end": 11120
+  "start": 11451,
+  "end": 11454
  },
  {
   "fact": "cfg_folds",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 11470,
-  "end": 11471
+  "start": 11804,
+  "end": 11805
  },
  {
   "fact": "cfg_repeats",
   "spec": "",
   "value": 5,
   "shown": "5",
-  "start": 11504,
-  "end": 11505
+  "start": 11838,
+  "end": 11839
  },
  {
   "fact": "cfg_fits",
   "spec": "",
   "value": 25,
   "shown": "25",
-  "start": 11602,
-  "end": 11604
+  "start": 11936,
+  "end": 11938
  },
  {
   "fact": "chk_lr_acc01_accuracy_limit",
   "spec": ".2f",
   "value": 0.7,
   "shown": "0.70",
-  "start": 12191,
-  "end": 12195
+  "start": 12525,
+  "end": 12529
  },
  {
   "fact": "chk_lr_acc01_macro_f1_limit",
   "spec": ".2f",
   "value": 0.6,
   "shown": "0.60",
-  "start": 12198,
-  "end": 12202
+  "start": 12532,
+  "end": 12536
  },
  {
   "fact": "chk_lr_acc01_recall_negative_class_limit",
   "spec": ".2f",
   "value": 0.5,
   "shown": "0.50",
-  "start": 12205,
-  "end": 12209
+  "start": 12539,
+  "end": 12543
  },
  {
   "fact": "chk_lr_fair01_sex_limit",
   "spec": ".2f",
   "value": 0.8,
   "shown": "0.80",
-  "start": 12255,
-  "end": 12259
+  "start": 12589,
+  "end": 12593
  },
  {
   "fact": "chk_lr_fair02_sex_limit",
   "spec": ".2f",
   "value": 0.1,
   "shown": "0.10",
-  "start": 12316,
-  "end": 12320
+  "start": 12650,
+  "end": 12654
  },
  {
   "fact": "chk_lr_fair03_sex_limit",
   "spec": ".2f",
   "value": 0.1,
   "shown": "0.10",
-  "start": 12323,
-  "end": 12327
+  "start": 12657,
+  "end": 12661
  },
  {
   "fact": "cfg_noise",
   "spec": ".1f",
   "value": 0.5,
   "shown": "0.5",
-  "start": 12361,
-  "end": 12364
+  "start": 12695,
+  "end": 12698
  },
  {
   "fact": "cfg_missing",
   "spec": ".0%",
   "value": 0.1,
   "shown": "10%",
-  "start": 12389,
-  "end": 12392
+  "start": 12723,
+  "end": 12726
  },
  {
   "fact": "chk_lr_rob01_limit",
   "spec": ".2f",
   "value": 0.05,
   "shown": "0.05",
-  "start": 12418,
-  "end": 12422
+  "start": 12752,
+  "end": 12756
  },
  {
   "fact": "chk_data_dq01_limit",
   "spec": ".2f",
   "value": 0.05,
   "shown": "0.05",
-  "start": 12461,
-  "end": 12465
+  "start": 12795,
+  "end": 12799
  },
  {
   "fact": "chk_data_dq02_limit",
   "spec": ".2f",
   "value": 0.01,
   "shown": "0.01",
-  "start": 12468,
-  "end": 12472
+  "start": 12802,
+  "end": 12806
  },
  {
   "fact": "chk_data_dq03_limit",
   "spec": ".2f",
   "value": 0.2,
   "shown": "0.20",
-  "start": 12519,
-  "end": 12523
+  "start": 12853,
+  "end": 12857
  },
  {
   "fact": "chk_data_dq04_sex_limit",
   "spec": ".2f",
   "value": 0.1,
   "shown": "0.10",
-  "start": 12526,
-  "end": 12530
+  "start": 12860,
+  "end": 12864
  },
  {
   "fact": "chk_lr_exp01_limit",
   "spec": ".2f",
   "value": 0.9,
   "shown": "0.90",
-  "start": 12585,
-  "end": 12589
+  "start": 12919,
+  "end": 12923
  },
  {
   "fact": "chk_lr_log01_limit",
   "spec": ".0%",
   "value": 1.0,
   "shown": "100%",
-  "start": 12631,
-  "end": 12635
+  "start": 12965,
+  "end": 12969
  },
  {
   "fact": "chk_lr_doc01_limit",
   "spec": ".0%",
   "value": 1.0,
   "shown": "100%",
-  "start": 12638,
-  "end": 12642
+  "start": 12972,
+  "end": 12976
  },
  {
   "fact": "rob_need_10_points",
   "spec": "",
   "value": 97,
   "shown": "97",
-  "start": 12844,
-  "end": 12846
+  "start": 13178,
+  "end": 13180
  },
  {
   "fact": "law_touched",
   "spec": "",
   "value": 15,
   "shown": "15",
-  "start": 13247,
-  "end": 13249
+  "start": 13581,
+  "end": 13583
  },
  {
   "fact": "frozen_files",
   "spec": "",
   "value": 243,
   "shown": "243",
-  "start": 13421,
-  "end": 13424
+  "start": 13755,
+  "end": 13758
  }
 ]

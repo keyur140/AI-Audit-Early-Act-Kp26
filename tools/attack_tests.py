@@ -144,7 +144,7 @@ def report_status() -> tuple:
 
 def fact_value() -> tuple:
     # facts about the attacks themselves are left out: they are made from the result of this program
-    names = sorted(k for k, v in original.json(FACTS).items() if isinstance(v, (int, float)) and not k.startswith("atk_"))
+    names = sorted(k for k, v in original.json(FACTS).items() if isinstance(v, (int, float)) and not k.startswith(("atk_", "pub_")))   # not results of this study
 
     def make(i: int) -> dict[str, bytes]:
         data = original.json(FACTS)

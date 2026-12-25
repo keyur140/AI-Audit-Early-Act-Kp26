@@ -20,3 +20,4 @@ Decisions made after the results were frozen:
 | K7 | 2026-12-25 | Add a second checker that shares no code with the study, attack tests, a robustness page, a claims page and a law check. All are post hoc and change no frozen file. | One program can repeat its own mistake, and a check that never failed proves little. |
 | K8 | 2026-12-25 | Keep the frozen results on the 2024 text of the Act and mark the changed duties, instead of running again on the new text. | A new text needs new model answers and new labels: that is a new version, not a correction. |
 | K9 | 2026-12-25 | Tests of the new tools live in `checks/`, not in `tests/`. | `tests/` is frozen, and a file added there would break the freeze. |
+| K10 | 2026-12-25 | Show published results of others beside ours, each with its source, date and the reason why the two cannot be compared directly. | A reader wants to know whether a score is usual. A ranking would be false, because no paper used our questions. |

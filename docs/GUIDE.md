@@ -165,6 +165,8 @@ We also attacked our own evidence, 1,144 times: [attack tests](ATTACKS.md).
 
 **Can I trust the numbers?** You can check them yourself with one command: [how to repeat the study](../REPRODUCE.md). Nobody outside the lab has done so yet.
 
+**Is that good or bad compared with others?** Other researchers did similar tasks with other data, so it is no race. On naming the risk level, our score is close to a published one. On judging like a person, published work with three legal experts per text got higher agreement. All of it, with sources: [benchmarks](BENCHMARKS.md).
+
 **Is it legal advice?** No.
 
 ---

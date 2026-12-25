@@ -94,5 +94,117 @@
   "shown": "62.2%",
   "start": 562,
   "end": 567
+ },
+ {
+  "fact": "risk_accuracy",
+  "spec": ".0%",
+  "value": 0.7,
+  "shown": "70%",
+  "start": 829,
+  "end": 832
+ },
+ {
+  "fact": "risk_cases",
+  "spec": "",
+  "value": 10,
+  "shown": "10",
+  "start": 836,
+  "end": 838
+ },
+ {
+  "fact": "pub_risk_recall",
+  "spec": ".0%",
+  "value": 0.71,
+  "shown": "71%",
+  "start": 847,
+  "end": 850
+ },
+ {
+  "fact": "manual_kappa",
+  "spec": ".2f",
+  "value": 0.4520547945205479,
+  "shown": "0.45",
+  "start": 937,
+  "end": 941
+ },
+ {
+  "fact": "pub_aireg_kappa_lowest",
+  "spec": ".2f",
+  "value": 0.624,
+  "shown": "0.62",
+  "start": 959,
+  "end": 963
+ },
+ {
+  "fact": "pub_aireg_kappa_highest",
+  "spec": ".2f",
+  "value": 0.863,
+  "shown": "0.86",
+  "start": 967,
+  "end": 971
+ },
+ {
+  "fact": "gold_right",
+  "spec": "",
+  "value": 37,
+  "shown": "37",
+  "start": 1039,
+  "end": 1041
+ },
+ {
+  "fact": "gold_req_judged",
+  "spec": "",
+  "value": 40,
+  "shown": "40",
+  "start": 1045,
+  "end": 1047
+ },
+ {
+  "fact": "pub_gdpr_right",
+  "spec": "",
+  "value": 18,
+  "shown": "18",
+  "start": 1050,
+  "end": 1052
+ },
+ {
+  "fact": "pub_gdpr_judged",
+  "spec": "",
+  "value": 22,
+  "shown": "22",
+  "start": 1056,
+  "end": 1058
+ },
+ {
+  "fact": "bench_lr_accuracy",
+  "spec": ".1%",
+  "value": 0.7544000000000001,
+  "shown": "75.4%",
+  "start": 1146,
+  "end": 1151
+ },
+ {
+  "fact": "bench_rf_accuracy",
+  "spec": ".1%",
+  "value": 0.7622,
+  "shown": "76.2%",
+  "start": 1156,
+  "end": 1161
+ },
+ {
+  "fact": "pub_credit_lr_accuracy",
+  "spec": ".1%",
+  "value": 0.748,
+  "shown": "74.8%",
+  "start": 1164,
+  "end": 1169
+ },
+ {
+  "fact": "pub_credit_rf_accuracy",
+  "spec": ".1%",
+  "value": 0.76,
+  "shown": "76.0%",
+  "start": 1174,
+  "end": 1179
  }
 ]

@@ -21,6 +21,8 @@
 
 **Against simple baselines** (chosen after the freeze, so context rather than a test): risk tier {{bench_risk_score:.0%}} against {{bench_risk_majority:.0%}} for always giving the most common label · retrieval MRR {{ret_mrr:.2f}} against {{bench_ret_bm25_mrr:.2f}} for keyword search · manual-audit agreement {{bench_manual_score:.0%}} against {{bench_manual_majority:.0%}} · testability labels {{bench_testability_score:.1%}} against {{bench_testability_majority:.1%}}, **worse than the baseline**. The question sets are small and the intervals wide: see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
+**Beside published work** (other data and rules, so not a ranking): risk level {{risk_accuracy:.0%}} here and {{pub_risk_recall:.0%}} in a published AI Act benchmark (March 2026) · agreement with a person, kappa {{manual_kappa:.2f}} here and weighted kappa {{pub_aireg_kappa_lowest:.2f}} to {{pub_aireg_kappa_highest:.2f}} with three legal experts per text (February 2026). Seven sources with dates and links: [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md#second-beside-published-results).
+
 ![Exam results, one dot per answer](docs/img/exam_results.png)
 
 ![How well each stage did](docs/img/scoreboard.png)

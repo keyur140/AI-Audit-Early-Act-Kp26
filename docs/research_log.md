@@ -612,7 +612,7 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 
 ### KP26 standards, stronger checks and a full read of every page
 
-- No frozen file changed. The work is listed in `CHANGELOG.md`, the decisions in `DECISIONS.md` (K1 to K9) and the problems found in `ISSUES.md` (9 to 25).
+- No frozen file changed. The work is listed in `CHANGELOG.md`, the decisions in `DECISIONS.md` (K1 to K10) and the problems found in `ISSUES.md` (9 to 25).
 - Added after the results were known: simple baselines, a second checker, attack tests, a robustness page, a list of claims and a check against the changed law.
 - Main lessons: with the author's limits on the program's numbers, nine of ten hand-made checks agree instead of six; the random forest fails the recall check in every clean run, so that failure is real and not a false alarm; a genuine quote does not prove that the sentence built on it is right.
 - For a next study: labels by more than one person, the consolidated text of the Act, tests with hidden instructions, more than one language model, and a plan registered before the first run.
