@@ -183,7 +183,7 @@ The item-by-item score against the KP26 checklist, with a pointer for every item
 
 ## Limits
 
-The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, and the gold labels come from one person. The full register (L1 to L27) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
+The prototype gives technical evidence, not a legal opinion. It was tested on one dataset of a thousand rows and one kind of system, every threshold is a heuristic, LLM answers cannot be pinned to a seed, and the gold labels come from one person. **How the labels were made:** every judgement is the author's, but the AI assistant offered the wording of the retrieval questions, the risk-case descriptions and the options for the manual-audit criteria, from which the author chose. After seeing the Act's passages the author changed the expected tier of some risk cases; the status line of each file in `data/gold/` says which. The full register (L1 to L27) is in [`docs/research_log.md`](docs/research_log.md#limitations); open problems are in [`ISSUES.md`](ISSUES.md).
 
 ## Cite
 
