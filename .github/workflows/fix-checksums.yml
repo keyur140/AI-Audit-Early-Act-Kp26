@@ -1,0 +1,19 @@
+name: Fix checksums
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate SHA256SUMS.txt for all tracked files
+        run: |
+          git ls-files | grep -v '^SHA256SUMS.txt$' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Commit only if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git diff --quiet; then echo 'No changes'; else git add SHA256SUMS.txt; git commit -m 'Regenerate SHA256SUMS.txt'; git push; fi
