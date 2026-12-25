@@ -17,7 +17,7 @@
 
 **Licence:** code AGPL-3.0-only ([`LICENSE`](LICENSE)) or a paid commercial licence ([`COMMERCIAL.md`](COMMERCIAL.md)); documents, figures, results and the author's gold labels CC BY 4.0 ([`LICENSE-DOCS.md`](LICENSE-DOCS.md)). The regulation texts and the dataset keep their own terms ([`NOTICE.md`](NOTICE.md)). **Not legal advice.**
 
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25635255-257de0)](https://doi.org/10.5281/zenodo.25635255)
+[![Zenodo DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25635892-257de0)](https://doi.org/10.5281/zenodo.25635892)
 [![OSF DOI](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F8AP4S-257de0)](https://doi.org/10.17605/OSF.IO/8AP4S)
 ![Status](https://img.shields.io/badge/results-frozen%20(dissertation--results--v1)-257de0)
 ![Python](https://img.shields.io/badge/python-3.11%2B-257de0)
@@ -248,7 +248,7 @@ The prototype gives technical evidence, not a legal opinion. It was tested on on
 
 See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (version 1.0.0; results frozen at the tag `dissertation-results-v1`). KP26 Research Lab. https://doi.org/10.5281/zenodo.25635255
+> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (version 1.0.0; results frozen at the tag `dissertation-results-v1`). KP26 Research Lab. https://doi.org/10.5281/zenodo.25635892
 
 The finished results are also deposited on OSF: [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S).
 

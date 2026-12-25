@@ -12,7 +12,7 @@ Try the live project page: **https://keyur140.github.io/AI-Audit-Early-Act-Kp26/
 ## DOIs
 
 - OSF results deposit (not preregistration): [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S)
-- Zenodo: [10.5281/zenodo.25635255](https://doi.org/10.5281/zenodo.25635255)
+- Zenodo: [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892)
 
 ## Honest limits
 
