@@ -5,7 +5,11 @@
 The frozen results never change in place. Anything after `dissertation-results-v1` is listed here with what it
 touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen files are still as they were.
 
-## After v1.0.0 (frozen code, data and results unchanged)
+## After v1.0.1 (frozen code, data and results unchanged)
+- The two Zenodo DOIs are named with the right release again (ISSUES #29).
+
+## v1.0.1 (2026-12-25): published by the author (frozen code, data and results unchanged)
+- Zenodo archived the release: [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892).
 - `.github/workflows/fix-checksums.yml`, added by the author: makes the checksum list again after an edit on the website.
 - The checksum list made again after the edits of the release (ISSUES #26); the OSF and Zenodo DOIs on every page that names a source or a citation.
 - `checks/test_documents.py` also compares the live page, `docs/index.html`, with the facts.
@@ -14,7 +18,7 @@ touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen 
 ## v1.0.0 (2026-12-25): published by the author
 - The repository is public, with a live page (`docs/index.html`) and a wiki.
 - The finished results are deposited on OSF: [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S). It is not a preregistration.
-- Zenodo archived the release: [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892).
+- Zenodo archived the release: [10.5281/zenodo.25635255](https://doi.org/10.5281/zenodo.25635255).
 
 ## 2026-12-25: every page compared with every other (frozen code, data and results unchanged)
 - [`docs/LABELS.md`](docs/LABELS.md): the author's label files as they are now. It replaces the frozen, outdated `data/gold/README.md` (ISSUES #18).

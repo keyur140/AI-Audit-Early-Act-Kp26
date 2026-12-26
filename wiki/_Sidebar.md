@@ -2,6 +2,7 @@
 
 - [[Home|Home]]
 - [[Guided tour|Guided-tour]]
+- [[Live demo|Live-Demo]]
 - [[Results|Results]]
 - [[Benchmarks|Benchmarks]]
 - [[Pipeline|Pipeline]]
@@ -13,4 +14,3 @@
 - [[How to cite|How-to-cite]]
 
 A KP26 Research Lab study · [KP26 Method](https://github.com/keyur140/kp26-method)
-- [[Live demo|Live-Demo]]

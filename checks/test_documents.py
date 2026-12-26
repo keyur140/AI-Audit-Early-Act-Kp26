@@ -163,14 +163,18 @@ class SameStory(unittest.TestCase):
             self.assertIn(text, page)
 
     def test_the_same_dois_everywhere(self):
-        zenodo, every_version, osf = re.findall(r'^(?:doi|    value): "(.+)"$', LIVE["CITATION.cff"], re.M)
+        zenodo, every_version, first, osf = re.findall(r'^(?:doi|    value): "(.+)"$', LIVE["CITATION.cff"], re.M)
         texts = {**LIVE, "docs/index.html": (ROOT / "docs" / "index.html").read_text(encoding="utf-8")}
         for name, text in texts.items():
             found = set(re.findall(r"10\.17605/OSF\.IO/\w+|10\.5281/zenodo\.\d+", text, re.I))
-            self.assertLessEqual(found, {zenodo, every_version, osf}, name)
+            self.assertLessEqual(found, {zenodo, every_version, first, osf}, name)
         for name in ("README.md", "wiki/Home.md", "wiki/How-to-cite.md", "codemeta.json", "docs/index.html"):
             self.assertIn(zenodo, texts[name], name)
             self.assertIn(osf, texts[name], name)
+        version = re.search(r"^version: (.+)$", LIVE["CITATION.cff"], re.M)[1]
+        self.assertEqual({json.loads(LIVE[n])["version"] for n in (".zenodo.json", "codemeta.json")}, {version})
+        for name in ("README.md", "wiki/Home.md"):
+            self.assertIn(f"Release v{version} on Zenodo:** [{zenodo}]", texts[name], name)
 
 
 if __name__ == "__main__":

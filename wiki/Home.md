@@ -4,7 +4,7 @@
 **Affiliations:** 1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; 2) KP26 Research Lab, London, UK
 *Conducted independently; not an official Brunel University London project.*  
 **Contact:** KP26 Research Lab, kp26.research.lab@gmail.com  
-**Release v1.0.0 on Zenodo:** [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892)  
+**Release v1.0.1 on Zenodo:** [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892)  
 **Results deposit on OSF (not a preregistration):** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S) · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/)
 
 **Use of AI assistance:** The research idea, questions, design and every key decision are the author's. An AI assistant (Claude, by Anthropic) was used under the author's direction to help write and test code and to draft documents; the author reviewed all outputs and takes full responsibility for the work. Every gold judgement is the author's own; some question and case wording was drafted by the assistant and chosen by the author (research log, 2026-10-23).

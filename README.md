@@ -248,7 +248,7 @@ The prototype gives technical evidence, not a legal opinion. It was tested on on
 
 See [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (version 1.0.0; results frozen at the tag `dissertation-results-v1`). KP26 Research Lab. https://doi.org/10.5281/zenodo.25635892
+> PATEL, K. S. (2026). *AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations* (version 1.0.1; results frozen at the tag `dissertation-results-v1`). KP26 Research Lab. https://doi.org/10.5281/zenodo.25635892
 
 The finished results are also deposited on OSF: [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S).
 
