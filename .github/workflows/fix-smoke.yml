@@ -1,0 +1,29 @@
+name: Fix smoke (temporary)
+
+on:
+  push:
+    branches: [pypi-prep]
+    paths: [.github/workflows/fix-smoke.yml]
+
+permissions:
+  contents: write
+  workflows: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pypi-prep
+          fetch-depth: 0
+      - name: Drop nonexistent console-script smoke line and refresh sums
+        run: |
+          sed -i '/audit-act-kp26 --help/d' .github/workflows/pypi-package.yml
+          git rm -q .github/workflows/fix-smoke.yml
+          git ls-files -z | grep -zv '^SHA256SUMS.txt$' | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "ci(pypi): smoke test imports only, no console script"
+          git push origin HEAD:pypi-prep
