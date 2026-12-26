@@ -38,6 +38,9 @@ dependencies = [
   "pandas",
   "python-dotenv",
   "scikit-learn",
+  "matplotlib"
+,
+"shap",
 ]
 
 [project.optional-dependencies]
