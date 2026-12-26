@@ -6,6 +6,8 @@ The frozen results never change in place. Anything after `dissertation-results-v
 touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen files are still as they were.
 
 ## After v1.0.1 (frozen code, data and results unchanged)
+- The code packages `audit_runner`, `regulation_mapper` and `reporting` are on PyPI as [`ai-audit-act-kp26`](https://pypi.org/project/ai-audit-act-kp26/) (0.1.0 and 0.1.1, both 26 December 2026; 0.1.1 changed only wording). The files are in `packaging/`; `packaging/PUBLISHING.md` says how it works.
+- The logo banner that was on the README for part of 26 December, and two one-time workflows, are removed.
 - A [live demo](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/) in `docs/demo/`, made from the saved results by `tools/make_demo.py`. `checks/test_demo.py` compares it with them.
 - The two Zenodo DOIs are named with the right release again (ISSUES #29).
 
