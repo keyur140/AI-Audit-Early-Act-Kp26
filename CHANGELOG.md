@@ -6,6 +6,7 @@ The frozen results never change in place. Anything after `dissertation-results-v
 touches; `python -m kp26kit status freeze/FREEZE.json` shows whether the frozen files are still as they were.
 
 ## After v1.0.1 (frozen code, data and results unchanged)
+- A [live demo](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/) in `docs/demo/`, made from the saved results by `tools/make_demo.py`. `checks/test_demo.py` compares it with them.
 - The two Zenodo DOIs are named with the right release again (ISSUES #29).
 
 ## v1.0.1 (2026-12-25): published by the author (frozen code, data and results unchanged)

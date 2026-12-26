@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- AI AUDIT ACT KP26, live demo. Author: KEYUR SHAILESHKUMAR PATEL (ORCID 0009-0008-5261-043X), KP26 Research Lab.
+     Conducted independently; not an official Brunel University London project. SPDX-License-Identifier: AGPL-3.0-only
+     Every number comes from data.js, which tools/make_demo.py makes from the saved results. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI AUDIT ACT KP26: live demo</title>
+<meta name="description" content="Be the auditor. Move the limits of a real AI audit, guess who can check a legal duty, and try to fool the quote checker. Runs in your browser. Not legal advice.">
+<link rel="canonical" href="https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI AUDIT ACT KP26: live demo">
+<meta property="og:description" content="Be the auditor of an AI that judges loan applications. Runs in your browser, sends nothing anywhere.">
+<meta property="og:url" content="https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/">
+<style>
+:root{color-scheme:light dark;--bg:#f6f8fb;--card:#fff;--ink:#16202c;--muted:#56616f;--line:#dfe5ec;--blue:#1b67c4;--dot:#257de0;--band:#a9cbf3;--limit:#d1540f;
+--ok:#0b6b4f;--okbg:#dcf3ea;--look:#6d4a00;--lookbg:#fdf0cf;--bad:#a3261b;--badbg:#fde4e0;--soft:#eaf1fb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202a;--ink:#e9eef5;--muted:#a7b2c0;--line:#2c3744;--blue:#86b9f6;--dot:#5b9ff0;--band:#2f4f78;--limit:#ff8a4a;
+--ok:#8fe0c2;--okbg:#123c30;--look:#f6d68a;--lookbg:#41330f;--bad:#ffb3a8;--badbg:#4a1c17;--soft:#1d2b3d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(120deg,#1a5fb8,#5a49c4 62%,#b34a17);color:#fff;padding:30px 0 28px}
+header p{margin:0 0 6px;max-width:42em}
+h1{margin:0 0 10px;font-size:clamp(30px,7vw,46px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(23px,4.6vw,29px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:18px;margin:0}
+a{color:var(--blue)}
+header a{color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 10px;white-space:nowrap;text-decoration:none;font-weight:600;font-size:15.5px}
+section{margin:44px 0}
+.lead{margin:0 0 16px;max-width:42em}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-weight:600}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--card)}
+button.main{background:var(--blue);border-color:var(--blue);color:var(--card)}
+button:disabled{cursor:default;opacity:1}
+:focus-visible{outline:3px solid var(--limit);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-block;border-radius:999px;padding:2px 11px;font-size:14.5px;font-weight:700;white-space:nowrap}
+.pass{color:var(--ok);background:var(--okbg)}.needs_review{color:var(--look);background:var(--lookbg)}.fail{color:var(--bad);background:var(--badbg)}.plain{color:var(--ink);background:var(--soft)}
+.sum{position:sticky;top:49px;z-index:4;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sum button{margin-left:auto;min-height:40px;padding:5px 14px}
+.check{padding:14px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0;padding-top:0}.check:last-child{padding-bottom:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.plot{display:block;width:100%;height:44px;margin:4px 0 -4px;overflow:visible}
+.plotbox{padding:0 13px}
+.plot .axis{stroke:var(--line);stroke-width:2}.plot .band{stroke:var(--band);stroke-width:12;stroke-linecap:round}.plot .dot{fill:var(--dot);stroke:var(--card);stroke-width:2}.plot .lim{stroke:var(--limit);stroke-width:3}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--limit);border:3px solid var(--card);box-shadow:0 0 0 1px var(--limit)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--limit);border:3px solid var(--card);box-shadow:0 0 0 1px var(--limit)}
+.nums{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nums b{color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--muted);margin:0 0 4px}
+.key i{display:inline-block;vertical-align:middle;margin-right:6px}
+.k1{width:11px;height:11px;border-radius:50%;background:var(--dot)}.k2{width:26px;height:10px;border-radius:5px;background:var(--band)}.k3{width:3px;height:16px;background:var(--limit)}
+details{margin-top:6px}summary{cursor:pointer;padding:6px 0;color:var(--blue);font-weight:600;font-size:15.5px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere}
+.ask{font-size:20px;line-height:1.4;font-weight:600;margin:8px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:14px 0}
+.opts button{text-align:left;padding:10px 14px}
+.opts button.you{outline:3px solid var(--dot);outline-offset:1px}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:10px 0}
+.verdicts div{background:var(--soft);border-radius:8px;padding:10px 12px}.verdicts span{display:block;font-size:14.5px;color:var(--muted)}
+.score{font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:112px;padding:12px;border:1px solid var(--muted);border-radius:10px;background:var(--card);resize:vertical}
+input[type=search],select{min-height:44px;padding:8px 12px;border:1px solid var(--muted);border-radius:10px;background:var(--card);max-width:100%}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;align-items:end}
+.filters label,.lab{display:block;font-size:15px;color:var(--muted)}.filters input,.filters select{width:100%;margin-top:3px}
+mark{background:var(--lookbg);color:inherit;border-radius:3px;padding:1px 0}
+.result{min-height:92px}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:22px 0 48px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Be the auditor</h1>
+<p>A program read the EU AI Act and tested two AI models that judge loan applications. Here you can redo its work with your own hands.</p>
+<p>AI AUDIT ACT KP26, live demo. These are the saved results of the study. No language model runs here, and nothing you type leaves your browser.</p>
+</div></header>
+<nav aria-label="Parts of the demo"><div class="wrap"><a href="#limits">Set the limits</a><a href="#guess">Guess</a><a href="#quote">Fool the checker</a><a href="#duties">All duties</a><a href="#honest">Honest limits</a></div></nav>
+<main class="wrap">
+<noscript><p class="card">This demo needs JavaScript. The results are also in the <a href="../pdf/2_Results.pdf">results PDF</a>.</p></noscript>
+
+<section id="limits" aria-labelledby="h-limits">
+<h2 id="h-limits">Set the limits yourself</h2>
+<p class="lead">The law does not say how fair or how accurate is enough. Somebody has to choose. Move a limit and watch the verdict change.</p>
+<div class="row" role="group" aria-label="What to audit" id="scopes"></div>
+<p class="muted small" id="about" style="margin:10px 0 0"></p>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div class="key"><span><i class="k1"></i>measured</span><span><i class="k2"></i>where the true value probably is (95% interval)</span><span><i class="k3"></i>limit</span></div>
+<div class="card" id="checks"></div>
+<p class="small muted">The rule: a check passes or fails only if the whole interval is on one side of the limit. If the interval crosses the limit, a person has to look. The first limits are the study's own choice, not the law's.</p>
+</section>
+
+<section id="guess" aria-labelledby="h-guess">
+<h2 id="h-guess">Can you guess better than the program?</h2>
+<p class="lead">The author judged each of these by hand, and the program was marked against that. One person's opinion is not the truth, so you may disagree with both.</p>
+<div class="row" role="group" aria-label="Which question" id="games"></div>
+<div class="card" id="game"></div>
+</section>
+
+<section id="quote" aria-labelledby="h-quote">
+<h2 id="h-quote">Try to fool the quote checker</h2>
+<p class="lead">Language models sometimes invent quotes. So the study looks up every quote in the law. Change one word below and see what happens.</p>
+<div class="card">
+<label class="lab" for="q">A quote from Articles 9 to 15 of the EU AI Act</label>
+<textarea id="q" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button type="button" id="q-real">Another real quote</button><button type="button" id="q-word">Swap one word</button><button type="button" id="q-fake">An invented quote</button></div>
+<div class="result" id="q-out" aria-live="polite"></div>
+</div>
+<p class="small muted">The checker ignores capital letters, spaces and punctuation. A quote needs at least 20 letters or digits. It proves that the words are in the law, not that they were understood.</p>
+</section>
+
+<section id="duties" aria-labelledby="h-duties">
+<h2 id="h-duties">Every duty the program found</h2>
+<p class="lead">Each one comes with the words of the law it rests on, and with the British guidance the program put beside it.</p>
+<div class="card filters">
+<label>Search<input type="search" id="f-text" placeholder="For example: logs, bias, human"></label>
+<label>Article<select id="f-art"></select></label>
+<label>Who can check it (the program's answer)<select id="f-who"></select></label>
+<label>EU beside UK (the program's answer)<select id="f-uk"></select></label>
+</div>
+<p class="muted" id="count" aria-live="polite"></p>
+<div id="list"></div>
+<button type="button" id="more">Show more</button>
+</section>
+
+<section id="honest" aria-labelledby="h-honest">
+<h2 id="h-honest">Before you believe any of this</h2>
+<div class="card" id="exam"></div>
+<ul>
+<li>One person, who is not a lawyer, made all the labels, and the samples are small.</li>
+<li>The program's answers on who can check a duty are weak. They are shown here as it gave them.</li>
+<li>The study read the law as published in July 2024. Parts of it changed in July 2026; those duties are marked in the list.</li>
+<li>The models were trained on one old public dataset about loans in Germany. This study gave or refused nobody a loan.</li>
+<li><strong>This is not legal advice.</strong></li>
+</ul>
+<p><a href="../">About the study</a> · <a href="../pdf/1_Guided_Tour.pdf">Guided tour (PDF)</a> · <a href="https://github.com/keyur140/AI-Audit-Early-Act-Kp26">Code and data on GitHub</a> · <a href="https://doi.org/10.17605/OSF.IO/8AP4S">Results on OSF</a></p>
+</section>
+</main>
+<footer><div class="wrap">
+<p>KEYUR SHAILESHKUMAR PATEL · ORCID <a href="https://orcid.org/0009-0008-5261-043X">0009-0008-5261-043X</a> · KP26 Research Lab, the author's personal research name, not a registered company. Conducted independently; not an official Brunel University London project. An AI assistant (Claude, by Anthropic) helped to build this page.</p>
+<p>Code: AGPL-3.0-only or a commercial licence. Results: CC BY 4.0. EU legal text: © European Union, Regulation (EU) 2024/1689, Official Journal of 12 July 2024; only the Official Journal is authentic. UK texts: © Crown copyright and © Information Commissioner's Office, Open Government Licence v3.0. Data behind the models: German Credit, Hofmann (1994), CC BY 4.0.</p>
+</div></footer>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

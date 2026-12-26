@@ -4,7 +4,7 @@
 
 **Release v1.0.1 on Zenodo:** [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892) (all versions: [10.5281/zenodo.25635254](https://doi.org/10.5281/zenodo.25635254))  
 **Results deposit on OSF (not a preregistration):** [10.17605/OSF.IO/8AP4S](https://doi.org/10.17605/OSF.IO/8AP4S)  
-[Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki)
+**[Try the live demo](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/)** · [Live page](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/) · [Wiki](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/wiki)
 
 # AI AUDIT ACT KP26: an LLM-based automated audit of AI systems against the EU AI Act, compared with UK principles-based expectations
 
@@ -21,6 +21,7 @@
 [![OSF DOI](https://img.shields.io/badge/OSF-10.17605%2FOSF.IO%2F8AP4S-257de0)](https://doi.org/10.17605/OSF.IO/8AP4S)
 ![Status](https://img.shields.io/badge/results-frozen%20(dissertation--results--v1)-257de0)
 ![Python](https://img.shields.io/badge/python-3.11%2B-257de0)
+[![Try the live demo](https://img.shields.io/badge/live%20demo-be%20the%20auditor-f47230)](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/)
 [![Read the guided tour](https://img.shields.io/badge/start%20here-guided%20tour-f47230)](docs/GUIDE.md)
 [![tests](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-00b894)
@@ -35,6 +36,7 @@
 | You are... | Read this |
 |---|---|
 | 🙂 **Anyone**, no computer knowledge needed | [The guided tour](docs/GUIDE.md), layer one: a few minutes, with pictures |
+| 🎮 **Someone who would rather try it** | [The live demo](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/): move the limits, guess against the program, try to fool the quote checker |
 | 🎓 **A student, auditor or policy person** | [The guided tour](docs/GUIDE.md), layer two, then [what we claim and what we do not](docs/CLAIMS.md) |
 | 🔬 **A reviewer or researcher** | [All results](docs/RESULTS.md), [how solid they are](docs/ROBUSTNESS.md), [attack tests](docs/ATTACKS.md), [how to repeat the study](REPRODUCE.md) |
 | 💻 **A developer** | [Quick start](#quick-start) and [project layout](#project-layout) |
@@ -223,6 +225,7 @@ CI runs all of them, the tests and the attack tests on every push. New experimen
 | `tools/`, `verify.py` | Facts, charts, rendered pages, second checker, attack tests, law check, PDFs, packaging, OSF deposit |
 | `checks/` | Tests of the checkers themselves |
 | `freeze/`, `SHA256SUMS.txt` | Freeze lock and file fingerprints |
+| `docs/demo/` | The live demo: one page, its script, and the saved results it shows (made by `tools/make_demo.py`) |
 | `osf/` | The text of the OSF deposit |
 | `wiki/` | Pages for the GitHub wiki (synced by the `wiki-sync` workflow) |
 | `tests/` | pytest tests for everything in `src/` |

@@ -9,7 +9,7 @@
 
 **Use of AI assistance:** The research idea, questions, design and every key decision are the author's. An AI assistant (Claude, by Anthropic) was used under the author's direction to help write and test code and to draft documents; the author reviewed all outputs and takes full responsibility for the work. Every gold judgement is the author's own; some question and case wording was drafted by the assistant and chosen by the author (research log, 2026-10-23).
 
-**New here? Read the [[guided tour|Guided-tour]].** It needs no computer knowledge.
+**New here? Read the [[guided tour|Guided-tour]].** It needs no computer knowledge. Would you rather try it? Open the [live demo](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/).
 
 ![How it works in seven steps](img/how_it_works.png)
 

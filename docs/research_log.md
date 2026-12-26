@@ -581,6 +581,7 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 
 - Extractor precision on the 40-requirement sample: 0.925 (37/40), 95% Wilson interval 0.80 to 0.97. Correctly stated: 70% yes, 30% partly. Estimated recall: 1.0, resting on Keyur's review that found no missed obligations.
 - Testability: agreement 22% (8 of 37), Cohen's kappa 0.01, so the extractor's testability labels are no better than chance against Keyur's. Most disagreements are requirements the extractor called automatic and Keyur called human (12) or semi_automatic (8).
+  - *Correction, 2026-12-26 (ISSUES #30): the other way round. Keyur called these duties automatic, and the extractor called them human (12) or semi_automatic (8). See `results/evaluation/requirement_agreement.csv`.*
 - Applicability: agreement 92% (34 of 37), but kappa 0.0, because one side labelled every item "yes" (kappa cannot exceed chance when one rater uses a single category).
 - Manual audit sample: agreement 60% (6 of 10), Cohen's kappa 0.45. The 4 disagreements are cases where Keyur gave fail and the pipeline needs_review (3) or pass (1); they come from Keyur's stricter thresholds, since the measured values match closely. Keyur agreed with the pipeline's reasoning on 8 of 10 checks (partly 1, no 1).
 - Retrieval (7 questions): hit@1 0.57, hit@3 and hit@5 0.86, MRR 0.71. Seven questions give very wide uncertainty.
@@ -612,7 +613,7 @@ First results against Keyur's labels (`results/evaluation/harness_summary.json`,
 
 ### KP26 standards, stronger checks and a full read of every page
 
-- No frozen file changed. The work is listed in `CHANGELOG.md`, the decisions in `DECISIONS.md` (K1 to K10) and the problems found in `ISSUES.md` (9 to 25).
+- No frozen file changed. The work is listed in `CHANGELOG.md`, the decisions in `DECISIONS.md` (K1 to K11) and the problems found in `ISSUES.md` (9 to 25).
 - Added after the results were known: simple baselines, a second checker, attack tests, a robustness page, a list of claims and a check against the changed law.
 - Main lessons: with the author's limits on the program's numbers, nine of ten hand-made checks agree instead of six; the random forest fails the recall check in every clean run, so that failure is real and not a false alarm; a genuine quote does not prove that the sentence built on it is right.
 - For a next study: labels by more than one person, the consolidated text of the Act, tests with hidden instructions, more than one language model, and a plan registered before the first run.

@@ -21,3 +21,4 @@ Decisions made after the results were frozen:
 | K8 | 2026-12-25 | Keep the frozen results on the 2024 text of the Act and mark the changed duties, instead of running again on the new text. | A new text needs new model answers and new labels: that is a new version, not a correction. |
 | K9 | 2026-12-25 | Tests of the new tools live in `checks/`, not in `tests/`. | `tests/` is frozen, and a file added there would break the freeze. |
 | K10 | 2026-12-25 | Show published results of others beside ours, each with its source, date and the reason why the two cannot be compared directly. | A reader wants to know whether a score is usual. A ranking would be false, because no paper used our questions. |
+| K11 | 2026-12-26 | The live demo is a plain web page with the saved results. It calls no language model and sends nothing. | It costs nothing to keep running, needs no key, and shows exactly what was frozen. A demo with a live model would give new, unchecked answers. |
