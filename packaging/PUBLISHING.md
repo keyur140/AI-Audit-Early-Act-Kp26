@@ -1,4 +1,4 @@
-# Publishing checklist (preparation only)
+# Publishing checklist (published)
 
 > **Not legal advice.** Nothing here authorises a release. Do not publish until each step is explicitly approved.
 
