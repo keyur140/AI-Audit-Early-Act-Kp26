@@ -35,6 +35,10 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install build tools
         run: python -m pip install --upgrade pip build twine
+      - name: Stage scoped packages
+        run: |
+          mkdir -p packaging/src
+          cp -R src/audit_runner src/regulation_mapper src/reporting packaging/src/
       - name: Build sdist and wheel
         working-directory: packaging
         run: python -m build
@@ -43,10 +47,12 @@ jobs:
       - name: Smoke test installed wheel
         run: |
           python -m pip install packaging/dist/*.whl
-          python -c "import importlib.metadata as m; print(m.version('ai-audit-act-kp26'))"
+          cd /tmp
+          python -c "import audit_runner, regulation_mapper, reporting; print('imports ok')"
+          audit-act-kp26 --help
       - uses: actions/upload-artifact@v4
         with:
-          name: dist-py${{ matrix.python-version }}
+          name: ai-audit-act-kp26-${{ matrix.python-version }}
           path: packaging/dist/*
           if-no-files-found: error
 
@@ -59,7 +65,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: dist-py3.12
+          name: ai-audit-act-kp26-3.12
           path: dist
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
