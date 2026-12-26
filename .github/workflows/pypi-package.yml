@@ -1,22 +1,40 @@
-# Build on PRs; publish to PyPI via trusted publishing on a v* tag
-# or a manual workflow_dispatch run from main. Not legal advice.
+# AI AUDIT ACT KP26: builds and checks the PyPI package ai-audit-act-kp26 on every change to it.
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID 0009-0008-5261-043X. SPDX-License-Identifier: AGPL-3.0-only
+# It uploads in one case only: a person starts it by hand from main and picks "pypi" (packaging/PUBLISHING.md).
+# A release or a tag of this repository uploads nothing. What is uploaded is the build that was tested here.
+# Trusted Publishing: no token is stored. Not legal advice.
 name: PyPI package
 
 on:
   push:
-    branches: [pypi-prep]
-    tags: ["v*"]
+    branches: [main]
     paths:
       - "packaging/**"
       - "src/audit_runner/**"
       - "src/regulation_mapper/**"
       - "src/reporting/**"
+      - "src/evaluation/__init__.py"
+      - "src/evaluation/timings.py"
+      - "LICENSE"
       - ".github/workflows/pypi-package.yml"
   pull_request:
     paths:
       - "packaging/**"
+      - "src/audit_runner/**"
+      - "src/regulation_mapper/**"
+      - "src/reporting/**"
+      - "src/evaluation/__init__.py"
+      - "src/evaluation/timings.py"
+      - "LICENSE"
       - ".github/workflows/pypi-package.yml"
   workflow_dispatch:
+    inputs:
+      target:
+        description: "build-only tests the package. pypi uploads it: a version number can be used only once"
+        type: choice
+        required: true
+        default: build-only
+        options: [build-only, pypi]
 
 permissions:
   contents: read
@@ -24,48 +42,76 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.11", "3.12"]
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Install build tools
-        run: python -m pip install --upgrade pip build twine
-      - name: Stage scoped packages
-        run: |
-          mkdir -p packaging/src
-          cp -R src/audit_runner src/regulation_mapper src/reporting packaging/src/
-      - name: Build sdist and wheel
-        working-directory: packaging
-        run: python -m build
-      - name: Check distributions
-        run: python -m twine check packaging/dist/*
-      - name: Smoke test installed wheel
-        run: |
-          python -m pip install packaging/dist/*.whl
-          cd /tmp
-          python -c "import audit_runner, regulation_mapper, reporting; print('imports ok')"
-      - uses: actions/upload-artifact@v4
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          name: ai-audit-act-kp26-${{ matrix.python-version }}
+          python-version: "3.13"
+      - name: Build the wheel and the source archive
+        run: |
+          python -m pip install -q build twine
+          python packaging/extract.py
+          python -m build packaging
+          python -m twine check --strict packaging/dist/*
+      - name: The files inside are the right ones, with the licence text, and the page has no dead links
+        run: python packaging/check_package.py files
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
           path: packaging/dist/*
           if-no-files-found: error
 
-  publish:
+  try:
+    name: try it (Python ${{ matrix.python-version }})
     needs: build
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    permissions:
-      id-token: write
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: ai-audit-act-kp26-3.12
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: dist
           path: dist
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Install it as a new user would
+        run: python -m pip install -q dist/*.whl
+      - name: Every command starts, and audit_runner runs to its last line
+        run: python packaging/check_package.py commands
+      - name: With every extra, every module loads (CPU-only PyTorch, to keep it small)
+        if: matrix.python-version == '3.13'
+        run: |
+          python -m pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q "$(ls dist/*.whl)[all]"
+          python packaging/check_package.py modules
+
+  publish:
+    needs: [build, try]
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'pypi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: dist
+          path: dist
+      - name: PyPI does not have this version yet
+        run: |
+          version=$(basename dist/*.tar.gz .tar.gz | sed 's/^ai_audit_act_kp26-//')
+          answer=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/ai-audit-act-kp26/$version/json")
+          [ "$answer" = 404 ] || { echo "::error::PyPI answered $answer for version $version, 404 was expected. Raise the version in packaging/pyproject.toml first."; exit 1; }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           packages-dir: dist
