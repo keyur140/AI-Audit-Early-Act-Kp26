@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AI%20AUDIT%20ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AI AUDIT ACT KP26" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:257DE0,50:6C5CE7,100:F47230&height=160&section=header&text=AI%20AUDIT%20ACT%20KP26&fontColor=ffffff&fontSize=44&desc=Auditing%20an%20AI%20system%20against%20the%20EU%20AI%20Act%2C%20compared%20with%20UK%20expectations&descSize=15&descAlignY=72" alt="AI AUDIT ACT KP26" width="100%"/>
 </p>
 
 **Release v1.0.1 on Zenodo:** [10.5281/zenodo.25635892](https://doi.org/10.5281/zenodo.25635892) (all versions: [10.5281/zenodo.25635254](https://doi.org/10.5281/zenodo.25635254))  
