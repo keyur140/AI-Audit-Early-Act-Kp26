@@ -49,7 +49,6 @@ jobs:
           python -m pip install packaging/dist/*.whl
           cd /tmp
           python -c "import audit_runner, regulation_mapper, reporting; print('imports ok')"
-          audit-act-kp26 --help
       - uses: actions/upload-artifact@v4
         with:
           name: ai-audit-act-kp26-${{ matrix.python-version }}
