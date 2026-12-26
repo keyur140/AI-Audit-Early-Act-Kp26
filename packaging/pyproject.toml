@@ -1,9 +1,10 @@
-# PyPI preparation for ai-audit-act-kp26 0.1.0.
+# The PyPI package ai-audit-act-kp26.
 # This file deliberately lives outside the frozen repository root:
 # the root pyproject.toml, src/, tests/ and requirements.txt are
 # fingerprinted by freeze/FREEZE.json and must not be edited here.
 # Run `python packaging/extract.py` first; it stages the scoped
-# packages into packaging/src/ (generated, not committed).
+# packages into packaging/src/ and the licence text into
+# packaging/LICENSE (both generated, not committed).
 
 [build-system]
 requires = ["hatchling>=1.25"]
@@ -11,7 +12,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ai-audit-act-kp26"
-version = "0.1.1"
+version = "0.1.2"
 description = "Research pipeline for auditing ML systems against EU AI Act duties, compared with UK principles. Not legal advice."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,19 +29,26 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
-# Core install stays as light as the scoped packages allow. Heavy,
-# networked and presentation dependencies are optional extras below.
+# Core install: what the three commands import when they start, so that each
+# of them starts after a plain `pip install`. The embedding model (PyTorch),
+# the LLM client and the rest are optional extras below.
 dependencies = [
+  "beautifulsoup4",
+  "chromadb",
   "fairlearn",
+  "lxml",
+  "markdown",
+  "matplotlib",
   "numpy",
   "pandas",
   "python-dotenv",
+  "requests",
   "scikit-learn",
-  "matplotlib"
-,
-"shap",
+  "shap",
+  "xhtml2pdf",
 ]
 
 [project.optional-dependencies]
@@ -58,6 +66,7 @@ all = [
 Homepage = "https://github.com/keyur140/AI-Audit-Early-Act-Kp26"
 Repository = "https://github.com/keyur140/AI-Audit-Early-Act-Kp26"
 Issues = "https://github.com/keyur140/AI-Audit-Early-Act-Kp26/issues"
+Changelog = "https://github.com/keyur140/AI-Audit-Early-Act-Kp26/blob/main/CHANGELOG.md"
 "Commercial licence" = "https://github.com/keyur140/AI-Audit-Early-Act-Kp26/blob/main/COMMERCIAL.md"
 "Responsible use" = "https://github.com/keyur140/AI-Audit-Early-Act-Kp26/blob/main/RESPONSIBLE_USE.md"
 
@@ -66,6 +75,7 @@ packages = [
   "src/audit_runner",
   "src/regulation_mapper",
   "src/reporting",
+  "src/evaluation",
 ]
 
 [tool.hatch.build.targets.sdist]
@@ -79,7 +89,7 @@ include = [
 ]
 
 # Staged sources are git-ignored, so Hatch must not apply VCS
-# ignore rules or the wheel would be empty (caught by CI).
+# ignore rules or the wheel would be empty (caught by check_package.py).
 [tool.hatch.build]
 ignore-vcs = true
 artifacts = ["src/**", "LICENSE"]

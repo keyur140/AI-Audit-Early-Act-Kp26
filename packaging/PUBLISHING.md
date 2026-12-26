@@ -2,18 +2,24 @@
 
 > **Not legal advice.** Nothing here authorises a release. Do not publish a new version until each step is explicitly approved.
 
-Package: [`ai-audit-act-kp26`](https://pypi.org/project/ai-audit-act-kp26/), scoped to `audit_runner`, `regulation_mapper` and `reporting`. Versions `0.1.0` and `0.1.1` were published on PyPI on 26 December 2026. `0.1.1` changed only the wording of the package description.
+Package: [`ai-audit-act-kp26`](https://pypi.org/project/ai-audit-act-kp26/), scoped to `audit_runner`, `regulation_mapper` and `reporting`. It has its own version numbers. They are independent of the releases of this repository (`v1.0.0`, `v1.0.1`).
 
-The package has its own version numbers. They are independent of the releases of this repository (`v1.0.0`, `v1.0.1`).
+| Version | What it is |
+|---|---|
+| `0.1.0`, `0.1.1` (26 December 2026) | First uploads. `evaluation/timings.py` and the licence text were missing, so two of the three commands did not start (ISSUES #31). `0.1.1` changed only the wording of the page |
+| `0.1.2` | Both are in. All three commands start after a plain `pip install` |
 
 ## How it is published
 
-`.github/workflows/pypi-package.yml` builds the package on Python 3.11 and 3.12 for every pull request that touches `packaging/`, and uploads nothing there. It uploads to PyPI, with Trusted Publishing (OIDC, no stored token), in two cases only:
+`.github/workflows/pypi-package.yml` runs on every change to the package, on pull requests and on `main`:
 
-- the workflow is started by hand (Actions, PyPI package, Run workflow), or
-- a person pushes a tag that starts with `v`, or makes one with a release on the website.
+1. `packaging/extract.py` copies the package's files from `src/` and stops if one of them imports something that is not copied.
+2. The wheel and the source archive are built once. `packaging/check_package.py files` compares every file with `src/`, looks for the licence text, and refuses a relative link on the page.
+3. The same build is installed in a clean environment on Python 3.11, 3.12 and 3.13. `check_package.py commands` starts every command and runs `audit_runner` to its last line on made-up data. On 3.13 every module is loaded with all extras.
 
-So a new release of the repository made on the website also starts an upload. PyPI never accepts the same version twice: if `version` in `packaging/pyproject.toml` was not raised, that upload is refused and the run ends red. Nothing on PyPI changes then.
+It uploads in one case only: a person starts it by hand (Actions, PyPI package, Run workflow) on `main` and picks `pypi`. Then the build that was just tested goes to PyPI with Trusted Publishing (OIDC, no stored token). A tag or a release of this repository uploads nothing.
+
+A version number can be used once. PyPI never accepts it again, even after a file is deleted, and a published page can only be changed with a new version. So collect small corrections and publish them together.
 
 ## Build and verify locally
 
@@ -21,17 +27,20 @@ So a new release of the repository made on the website also starts an upload. Py
 python packaging/extract.py
 python -m pip install --upgrade build twine
 python -m build packaging
-python -m twine check packaging/dist/*
-```
+python -m twine check --strict packaging/dist/*
+python packaging/check_package.py files
 
-Then install the wheel into a clean virtual environment (outside the repository, so imports cannot leak from `src/`) and import all three packages. Inspect the wheel and sdist file lists: no `app`, `evaluation`, data, results, notebooks, regulation texts, secrets or `.env` files.
+python -m venv /tmp/try && /tmp/try/bin/pip install packaging/dist/*.whl
+/tmp/try/bin/python packaging/check_package.py commands
+```
 
 ## Before a new version
 
 - [ ] Confirm the freeze position: packaging lives under `packaging/` so frozen root files are untouched; merging must not alter fingerprinted paths without updating the freeze record deliberately.
 - [ ] Re-check the current law and guidance dates in `packaging/README.md`.
 - [ ] Confirm licence metadata: AGPL-3.0-only in the distribution, commercial licence linked, docs/results CC BY 4.0 where stated.
-- [ ] Run the repository test suite and the build on Python 3.11 and 3.12.
-- [ ] Raise `version` in `packaging/pyproject.toml` and the version named in `packaging/README.md`.
-- [ ] Publish to TestPyPI first, install from TestPyPI in a clean environment, and check the rendered project page, then seek explicit approval for PyPI.
-- [ ] Tag the exact commit built, record the hashes of the files, and update the changelog.
+- [ ] Raise `version` in `packaging/pyproject.toml`, and add the change to `CHANGELOG.md` and to the table above. Do not write "published" before it is.
+- [ ] Every check of the pull request is green, and so is `main` after the merge.
+- [ ] Read `packaging/README.md` as a stranger would: it is the page on PyPI.
+- [ ] The author says yes to this version.
+- [ ] After the upload: install it from PyPI in an empty environment and run `check_package.py commands`.
