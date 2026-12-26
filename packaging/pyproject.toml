@@ -74,3 +74,9 @@ include = [
   "/LICENSE",
   "/src",
 ]
+
+# Staged sources are git-ignored, so Hatch must not apply VCS
+# ignore rules or the wheel would be empty (caught by CI).
+[tool.hatch.build]
+ignore-vcs = true
+artifacts = ["src/**", "LICENSE"]
