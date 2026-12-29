@@ -24,6 +24,8 @@
 [![Try the live demo](https://img.shields.io/badge/live%20demo-be%20the%20auditor-f47230)](https://keyur140.github.io/AI-Audit-Early-Act-Kp26/demo/)
 [![Read the guided tour](https://img.shields.io/badge/start%20here-guided%20tour-f47230)](docs/GUIDE.md)
 [![tests](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/AI-Audit-Early-Act-Kp26/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/ai-audit-act-kp26?label=PyPI&color=257de0)](https://pypi.org/project/ai-audit-act-kp26/)
+[![Hugging Face Space](https://img.shields.io/badge/Hugging%20Face-Space-f47230)](https://huggingface.co/spaces/kp26-research-lab/ai-audit-early-act-kp26)
 ![Code licence](https://img.shields.io/badge/code-AGPL--3.0%20%2B%20commercial-00b894)
 ![Docs licence](https://img.shields.io/badge/docs%20%26%20data-CC%20BY%204.0-00b894)
 ![KP26](https://img.shields.io/badge/KP26%20Method-level%202%20(honest)-6c5ce7)
@@ -136,12 +138,14 @@ It compares every file with its fingerprint, and a second program works out the 
 
 ## Quick start
 
-Python 3.11 or newer. macOS or Linux:
+**Python package:** `pip install ai-audit-act-kp26` ([PyPI](https://pypi.org/project/ai-audit-act-kp26/), version 0.1.2). The research release is v1.0.1; the Python package version is 0.1.2 — they are separate version lines. Try it in the browser on the [Hugging Face Space](https://huggingface.co/spaces/kp26-research-lab/ai-audit-early-act-kp26).
+
+For the full repository, Python 3.11 or newer. macOS or Linux:
 
 ```bash
 git clone https://github.com/keyur140/AI-Audit-Early-Act-Kp26 && cd AI-Audit-Early-Act-Kp26
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt "git+https://github.com/keyur140/kp26-method@v1.2.3"
+pip install -r requirements.txt kp26kit
 pytest                                          # the whole test suite, no API key needed
 python -m kp26kit status freeze/FREEZE.json     # MATCHES_FREEZE: you have the frozen state of the study
 streamlit run src/app/app.py                    # the app in your browser
@@ -152,7 +156,7 @@ Windows (PowerShell):
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt "git+https://github.com/keyur140/kp26-method@v1.2.3"
+pip install -r requirements.txt kp26kit
 $env:PYTHONPATH = "src"
 ```
 
