@@ -3,7 +3,8 @@
 # the root pyproject.toml, src/, tests/ and requirements.txt are
 # fingerprinted by freeze/FREEZE.json and must not be edited here.
 # Run `python packaging/extract.py` first; it stages the scoped
-# packages into packaging/src/ and the licence text into
+# packages into packaging/src/, with the corrected files from
+# packaging/fixed/ in their place, and the licence text into
 # packaging/LICENSE (both generated, not committed).
 
 [build-system]
@@ -12,7 +13,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ai-audit-act-kp26"
-version = "0.1.2"
+version = "0.1.3"
 description = "Research pipeline for auditing ML systems against EU AI Act duties, compared with UK principles. Not legal advice."
 readme = "README.md"
 requires-python = ">=3.11"

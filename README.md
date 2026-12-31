@@ -138,7 +138,7 @@ It compares every file with its fingerprint, and a second program works out the 
 
 ## Quick start
 
-**Python package:** `pip install ai-audit-act-kp26` ([PyPI](https://pypi.org/project/ai-audit-act-kp26/), version 0.1.2). The research release is v1.0.1; the Python package version is 0.1.2 — they are separate version lines. Try it in the browser on the [Hugging Face Space](https://huggingface.co/spaces/kp26-research-lab/ai-audit-early-act-kp26).
+**Python package:** `pip install ai-audit-act-kp26` ([PyPI](https://pypi.org/project/ai-audit-act-kp26/)). The package has its own version numbers, separate from the research releases; [what changed in each](packaging/PUBLISHING.md). Try it in the browser on the [Hugging Face Space](https://huggingface.co/spaces/kp26-research-lab/ai-audit-early-act-kp26).
 
 For the full repository, Python 3.11 or newer. macOS or Linux:
 

@@ -6,6 +6,10 @@ use (PARTS) and the root LICENSE. The copies are git-ignored and must not be
 committed: the repository src/ tree stays the single source of truth, and
 frozen files are read, never modified. Not legal advice.
 
+src/ made the frozen results, so an error found in it later is not corrected
+there. The corrected file goes into packaging/fixed/, under the same path, and
+takes the place of the copy (first used in 0.1.3, ISSUES #32).
+
 The script stops when a staged file imports a package of this repository that
 is not staged. 0.1.0 and 0.1.1 went out without evaluation/timings.py, so
 `python -m audit_runner` and `python -m reporting` stopped at the first line.
@@ -22,6 +26,12 @@ PACKAGES = ("audit_runner", "regulation_mapper", "reporting")
 # Single files from a package that is otherwise left out: evaluation holds the
 # research experiments, but the commands write their run time with timings.py.
 PARTS = {"evaluation": ("__init__.py", "timings.py")}
+FIXED = Path(__file__).resolve().parent / "fixed"
+
+
+def fixed_files() -> dict[str, Path]:
+    """The corrected files, by their path inside src/."""
+    return {p.relative_to(FIXED).as_posix(): p for p in sorted(FIXED.rglob("*.py"))}
 
 
 def imported_modules(path: Path) -> set[str]:
@@ -78,6 +88,13 @@ def main() -> int:
         for file in files:
             shutil.copyfile(source_root / name / file, staging / name / file)
             print(f"staged {name}/{file}")
+
+    for name, corrected in fixed_files().items():
+        if not (staging / name).is_file():
+            print(f"error: packaging/fixed/{name} corrects a file that is not in the package", file=sys.stderr)
+            return 1
+        shutil.copyfile(corrected, staging / name)
+        print(f"staged the corrected {name}")
 
     problems = missing_imports(staging, source_root)
     if problems:

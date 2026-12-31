@@ -3,7 +3,7 @@
     python packaging/extract.py && python -m build packaging
     python packaging/check_package.py files       # looks into the wheel and the source archive
     python -m pip install packaging/dist/*.whl    # in a clean environment
-    python packaging/check_package.py commands    # starts every command, runs one to the end
+    python packaging/check_package.py commands    # starts every command, runs an audit and its report
     python packaging/check_package.py modules     # loads every module (needs the extra "all")
 
 0.1.0 and 0.1.1 were uploaded with commands that did not start and without the
@@ -22,20 +22,26 @@ import tomllib
 import zipfile
 from pathlib import Path
 
+from extract import fixed_files
+
 PACKAGING = Path(__file__).resolve().parent
 REPO = PACKAGING.parent
 PARTS = {"evaluation/__init__.py", "evaluation/timings.py"}
 PACKAGES = ("audit_runner", "regulation_mapper", "reporting")
 
-# Runs audit_runner to its last line on 240 made-up applicants, so that no download is needed.
+# Runs audit_runner and reporting to their last line on 240 made-up applicants, so that no download is needed.
+# One model is prepared as in the study, one as many people do it (0.1.2 stopped there, ISSUES #32), and
+# the third is one that SHAP cannot explain (the charts of 0.1.2 stopped at a third model, ISSUES #33).
 # The columns are the ones the package reads from the real data set (OpenML credit-g).
 FULL_RUN = """
-import runpy, joblib, numpy as np, pandas as pd, sklearn.datasets
+import runpy, sys, joblib, numpy as np, pandas as pd, sklearn.datasets
 from pathlib import Path
 from types import SimpleNamespace
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
+from sklearn.ensemble import BaggingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 rng, n = np.random.default_rng(26), 240
@@ -51,7 +57,16 @@ steps = ColumnTransformer([("cat", OneHotEncoder(handle_unknown="ignore"), ["per
 model = Pipeline([("pre", steps), ("clf", LogisticRegression(max_iter=1000))]).fit(X, y)
 Path("results/models").mkdir(parents=True)
 joblib.dump(model, "results/models/logistic_regression.joblib")
+steps = ColumnTransformer([
+    ("num", make_pipeline(SimpleImputer(), StandardScaler()), ["duration", "credit_amount", "age"]),
+    ("cat", make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(drop="first")), ["personal_status"])])
+model = Pipeline([("pre", steps), ("clf", RandomForestClassifier(20, random_state=0))]).fit(X, y)
+joblib.dump(model, "results/models/random_forest.joblib")
+model = Pipeline([("pre", steps), ("clf", BaggingClassifier(n_estimators=5, random_state=0))]).fit(X, y)
+joblib.dump(model, "results/models/bagging.joblib")
 runpy.run_module("audit_runner", run_name="__main__")
+sys.argv = ["reporting", "--no-uk"]
+runpy.run_module("reporting", run_name="__main__")
 """
 
 
@@ -78,10 +93,14 @@ def check_files() -> list[str]:
     wanted = {p.relative_to(REPO / "src").as_posix(): p.read_bytes()
               for name in PACKAGES for p in (REPO / "src" / name).rglob("*.py")}
     wanted |= {name: (REPO / "src" / name).read_bytes() for name in PARTS}
+    for name, corrected in fixed_files().items():
+        if corrected.read_bytes() == wanted.get(name):
+            problems.append(f"packaging/fixed/{name} is the same as the file in src/: remove it")
+        wanted[name] = corrected.read_bytes()
     for label, found in (("wheel", code), ("source archive", packed)):
         problems += [f"the {label} lacks {n}" for n in sorted(wanted.keys() - found.keys())]
         problems += [f"the {label} holds {n}, which is not part of the package" for n in sorted(found.keys() - wanted.keys())]
-        problems += [f"{n} in the {label} is not the file in src/" for n in sorted(wanted.keys() & found.keys())
+        problems += [f"{n} in the {label} is not the file in src/ or packaging/fixed/" for n in sorted(wanted.keys() & found.keys())
                      if wanted[n] != found[n]]
 
     page = (PACKAGING / "README.md").read_text(encoding="utf-8")
@@ -97,7 +116,9 @@ def check_commands() -> list[str]:
         ("python -m regulation_mapper --help", ["-m", "regulation_mapper", "--help"], 0, "usage: regulation_mapper"),
         ("python -m reporting --help", ["-m", "reporting", "--help"], 0, "usage: reporting"),
         ("python -m audit_runner, without models", ["-m", "audit_runner"], 1, "No models found in results/models/"),
-        ("python -m audit_runner, on made-up data", ["-c", FULL_RUN], 0, "Saved results/audit_results.json"),
+        ("audit_runner, then reporting --no-uk, on made-up data", ["-c", FULL_RUN], 0, "Verification passed"),
+        ("the explanations, on many ways to prepare the data", [str(PACKAGING / "check_explanations.py")], 0,
+         "explanations: 0 problem(s)"),
     )
     problems = []
     for label, arguments, code, text in runs:
